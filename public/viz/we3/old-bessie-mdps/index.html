@@ -362,6 +362,88 @@ sup { top: -0.55em; }
   .s1-out1 { width: 150px; }
 }
 </style>
+<style>/* sec1b.css */
+/* sec1b.css: page 1, Last-Minute Pricing and ANYmal beside Old Bessie, scenes 310 to 720 (main session, 2026-11-30).
+   Classes start with s1b-. The colours are the games' own (01_arcade): the price tags PREMIUM blue and STANDARD
+   amber (last-minute-pricing/js/art.js, PRICE; the words PRICE_DARK, STANDARD's darkened from #A85C00 to #9C5600 for
+   4.5:1 on its card), the arrow pad's key blue (anymal/css/game.css);
+   ../../../COLOR.md has them and their measures. Sizes of words as core.css says: calc(V * var(--tx)) up to 18 px,
+   larger calc(V * (1 + (var(--tx) - 1) * (44 - V) / 26)), times var(--fz). */
+:root {
+  --s1b-premium: #2F6CB1; --s1b-premium-ink: #1C4B82; --s1b-premium-soft: #E2EBF6;
+  --s1b-standard: #EE8A12; --s1b-standard-ink: #9C5600; --s1b-standard-soft: #FDEBD3;
+  --s1b-key-soft: #E1EEFB; --s1b-sky: #E3F4FF;
+}
+
+/* A flight: the plane, the seats left, the departure board (the game's TAKEOFF IN n DAYS). */
+.s1b-flight { display: inline-flex; flex-direction: column; align-items: center; gap: calc(5px * var(--tx)); flex: 0 0 auto; }
+.s1b-flight > .ob-art { line-height: 0; }
+.s1b-flight .tag { font-family: var(--sign); font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); line-height: 1.2; letter-spacing: 0.04em; color: var(--ink); white-space: nowrap; }
+.s1b-board { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--sign); color: var(--yellow);
+  background: var(--ink); border: 3px solid #FFFFFF; box-shadow: 0 0 0 2.5px var(--ink); border-radius: 12px; padding: 4px 12px 6px; line-height: 1; }
+.s1b-board .head { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.08em; color: #FFFFFF; white-space: nowrap; }
+.s1b-board .row { display: inline-flex; align-items: center; gap: 6px; }
+.s1b-board .flip { display: inline-grid; place-items: center; min-width: 1.15em; padding: 0.06em 0.12em 0; font-weight: 400;
+  font-size: calc(calc(20px * (1 + (var(--tx) - 1) * 0.923)) * var(--fz, 1)); line-height: 1.1; color: var(--ink); background: var(--yellow); border-radius: 7px; }
+.s1b-board .unit { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); white-space: nowrap; }
+.s1b-board.short { border-width: 2px; box-shadow: 0 0 0 2px var(--ink); border-radius: 9px; padding: 2px 7px 3px; }
+.s1b-board.short .row { gap: 4px; }
+.s1b-board.short .flip { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); border-radius: 5px; }
+.s1b-board.short .unit { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); }
+.s1b-flight.mini { gap: 4px; }
+.s1b-flight.mini .tag { font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); }
+
+/* 310: one state large beside the board of all 20, seats left down, days to takeoff across. */
+.s1b-pstates { display: flex; align-items: center; justify-content: center; gap: calc(26px * var(--tx)) calc(34px * var(--tx)); flex-wrap: wrap; }
+.s1b-ptab { display: grid; grid-template-columns: auto repeat(4, auto); gap: 5px 6px; align-items: center; justify-items: center; padding: 10px 12px 12px; }
+.s1b-ptab .ch { padding-bottom: 3px; }
+.s1b-ptab .rh { justify-self: end; text-align: right; font-family: var(--sign); font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); line-height: 1.2; letter-spacing: 0.04em; color: var(--ink); white-space: nowrap; padding-right: 4px; }
+.s1b-pcell { display: block; line-height: 0; padding: 5px 7px; border-radius: 10px; background: var(--s1b-sky); }
+
+/* 320: three gardens and their count. */
+.s1b-boards { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: calc(14px * var(--tx)) calc(26px * var(--tx)); }
+.s1b-garden { display: inline-block; line-height: 0; flex: 0 0 auto; }
+.s1b-count { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 4px calc(10px * var(--tx)); font-size: calc(calc(14px * var(--tx)) * var(--fz, 1)); line-height: 1; }
+.s1b-count .f { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.s1b-count .f .ob-art { line-height: 0; }
+.s1b-count .op, .s1b-count .ob-tex { padding-bottom: 1px; }
+
+/* 510 and 520: the actions, as Old Bessie's cards (sec1.css, .s1-act). */
+.s1-act.s1b-p0, .s1-act.s1b-p1, .s1-act.s1b-dir { border-color: var(--ink); }
+.s1-act.s1b-p0 { background: var(--s1b-premium-soft); }
+.s1-act.s1b-p0 .name, .s1-act.s1b-p0 .big-glyph { color: var(--s1b-premium-ink); }
+.s1-act.s1b-p1 { background: var(--s1b-standard-soft); }
+.s1-act.s1b-p1 .name, .s1-act.s1b-p1 .big-glyph { color: var(--s1b-standard-ink); }
+.s1-act.s1b-dir { background: var(--s1b-key-soft); width: calc(150px + 34px * var(--tx)); }
+.s1-act.s1b-dir .name { color: var(--ink); }
+.ob-chip.s1b-pc.premium { background: var(--s1b-premium); color: #FFFFFF; border-color: var(--ink); }
+.ob-chip.s1b-pc.standard { background: var(--s1b-standard); color: var(--ink); border-color: var(--ink); }
+.ob-chip.s1b-dc { background: #FFFFFF; color: var(--ink); border-color: var(--ink); padding-left: 0.45em; }
+
+/* 710 and 720: the rolls and the outcomes, as Old Bessie's (sec1.css, scene 700). */
+.s1b-why { font-family: var(--sign); font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); line-height: 1.2; letter-spacing: 0.04em; color: var(--ink2); white-space: nowrap; }
+.s1-out1.s1b-out1 .bd { color: var(--ink2); }
+.s1b-out1 .s1b-garden, .s1b-roll .s1b-garden { margin-top: 2px; }
+.s1b-left { margin-top: calc(2px * var(--tx)); }
+
+@media (max-width: 760px) {
+  .s1b-roll .s1b-gsvg { width: 94px; height: 94px; }
+  .s1b-roll .s1b-flight.mini svg { width: 88px; height: auto; }
+}
+@media (max-width: 560px) {
+  .s1b-flight.big svg { width: 190px; height: auto; }
+  .s1b-ptab { gap: 3px 3px; padding: 6px 6px 8px; }
+  .s1b-ptab .rh { font-size: calc(8px * var(--fz, 1)); white-space: normal; width: 4.2em; }
+  .s1b-pcell { padding: 3px 3px; }
+  .s1b-pcell svg { width: 58px; height: auto; }
+  .s1b-boards .s1b-gsvg { width: 106px; height: 106px; }
+  .s1b-boards { gap: 8px; }
+  .s1b-count .f svg { width: 24px; height: auto; }
+  .s1-act.s1b-dir { width: calc(50% - 8px); flex-direction: column; text-align: center; }
+  .s1-act.s1b-dir .big-glyph svg { width: 40px; height: 40px; }
+  .s1-act.s1b-p0 .big-glyph svg, .s1-act.s1b-p1 .big-glyph svg { width: 40px; height: 40px; }
+}
+</style>
 <style>/* skin-base.css */
 /* skin-base.css: what every concept of the design round of 2026-11-15 shares, loaded after the sections' CSS and
    before the concept's skin.css. Figures of equal width wherever numbers stand in columns or roll, smooth vector art.
@@ -2561,6 +2643,751 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         }
         P.counts.forEach(function (b, j) { api.roll(b, COUNT[j], { from: shown[j], delay: api.instant ? 0 : 1700 }); });
       }
+    }
+  });
+})();
+</script>
+<script>/* sec1b-art.js */
+/* sec1b-art.js: page 1, the pictures of Last-Minute Pricing and ANYmal for scenes 310 to 720 (main session,
+   2026-11-30), window.OB.art3. The games' own drawings (01_arcade/last-minute-pricing/js/art.js and
+   01_arcade/anymal/js/art.js: the plane, the seats and passengers, the price tags, the departure board, the garden,
+   the robot dog, the ghosts, the bone, the arrow pad) as stickers in the page's look: the skin's navy outline and a
+   white sticker edge, as skin.js draws Old Bessie's van. No ids inside the SVGs: a flying copy clones them.
+
+   plane(u, w)              SVG string, w px wide: 5 windows, the first 5 - u with a passenger (sold), the rest a seat
+   flight(u, d, opts)       element span.s1b-flight: the plane, the tag "u SEATS LEFT", the departure board
+                            opts: size (px), tag (false: none), board ("full" TAKEOFF IN d DAYS, "short" d DAYS,
+                            "tile" the number only, false: none), cls
+   priceGlyph(id, px)       SVG string, crown (premium) or ticket (standard), in currentColor
+   priceChip(id)            element span.ob-chip.s1b-pc.<id>: the glyph and the price's name
+   garden(s, opts)          SVG string of a state of ANYmal {anymal, ghosts, treat}: opts size (px), crop {r0, c0, n}
+                            (a part of the garden, dashed, without the hedge), paw (a cell: ANYmal's last cell),
+                            treat (false: no treat)
+   board(s, opts)           the garden in an element span.s1b-garden
+   keyGlyph(dir, px)        SVG string: the pad's key with the arrow of up, down, left or right
+   dirChip(dir)             element span.ob-chip.s1b-dc: the key and the direction's name
+   points(x)                element span.ob-money: "9 points", "-1 point" (gain or loss colour, the minus sign)
+   icon(name, px)           SVG string: dog, ghost0, ghost1, bone, seat (the count of scene 320) */
+(function () {
+  "use strict";
+  var OB = window.OB, el = OB.el;
+  var NAVY = "#1E1442";
+  /* Last-Minute Pricing (01_arcade/last-minute-pricing/js/art.js) */
+  var LIVERY = "#F2655A", SEAT = "#33B5A5", SEAT_DARK = "#23877B";
+  var PAX = [
+    { skin: "#FFD8B5", hair: "#5A3A22", shirt: "#E85D75" },
+    { skin: "#C98B5E", hair: "#2B2B2B", shirt: "#4AA3DF" },
+    { skin: "#F2C29B", hair: "#F2B33D", shirt: "#7BC96F" },
+    { skin: "#8D5A3B", hair: "#1F1A17", shirt: "#B07BE0" },
+    { skin: "#FFE0C7", hair: "#C65A2E", shirt: "#F2A33A" }
+  ];
+  var SEATS = 5, WIN_X = [150, 194, 238, 282, 326], WIN_Y = 96;
+  var BODY = "M64 64 H330 C372 64 398 84 406 104 C410 116 402 128 386 132 C376 135 360 136 340 136 H64 C44 136 28 120 28 100 C28 80 44 64 64 64 Z";
+  var TAIL = "M50 74 L30 16 Q28 7 37 7 L64 7 Q72 7 76 14 L114 74 Z";
+  var WING = "M204 118 L292 118 L240 158 L176 158 Z";
+  /* ANYmal (01_arcade/anymal/js/art.js, css/game.css) */
+  var DOG = { body: "#EF5A3C", shade: "#CC3F27", light: "#FF8F73", leg: "#4A5774", far: "#364260", joint: "#7A88A3" };
+  var GHOST = [{ body: "#FFFFFF", shade: "#DCD2FF", blush: "#FFB3CF" }, { body: "#FFE3F0", shade: "#FFB1D3", blush: "#FF86B4" }];
+  var LAWN = ["#B8E78F", "#A5DC7C"], HEDGE = "#3E9C4F", KEY = "#2E8BE6", KEY_DARK = "#1C62AE";
+  var GRID = 7;
+
+  function svg(vb, w, h, body, cls) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="' + w + '" height="' + h + '" class="smooth' +
+      (cls ? " " + cls : "") + '" aria-hidden="true">' + body + "</svg>";
+  }
+  function wrap(markup, cls) {
+    var s = el("span", "ob-art" + (cls ? " " + cls : ""));
+    s.innerHTML = markup;
+    return s;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The plane, viewBox 420 x 180 widened by the sticker edge. */
+  function passenger(n, x) {
+    var p = PAX[n % PAX.length], o = 'stroke="' + NAVY + '" stroke-width="2"';
+    return '<path d="M' + (x - 11) + ' 110 q0 -8 11 -8 q11 0 11 8 z" fill="' + p.shirt + '" ' + o + '/>' +
+      '<circle cx="' + x + '" cy="92" r="7.5" fill="' + p.skin + '" ' + o + '/>' +
+      '<path d="M' + (x - 7.5) + ' 91 q0 -9 7.5 -9 q7.5 0 7.5 9 q-3.5 -4.5 -7.5 -3.5 q-4.5 0 -7.5 3.5 z" fill="' + p.hair + '" ' + o + ' stroke-linejoin="round"/>' +
+      '<circle cx="' + (x - 2.8) + '" cy="92.6" r="1.3" fill="' + NAVY + '"/><circle cx="' + (x + 2.8) + '" cy="92.6" r="1.3" fill="' + NAVY + '"/>' +
+      '<path d="M' + (x - 2.5) + ' 95.6 q2.5 2.5 5 0" fill="none" stroke="' + NAVY + '" stroke-width="1.4" stroke-linecap="round"/>';
+  }
+  function seat(x) {
+    return '<rect x="' + (x - 10) + '" y="90" width="20" height="21" rx="6" fill="' + SEAT + '" stroke="' + SEAT_DARK + '" stroke-width="2"/>' +
+      '<rect x="' + (x - 6.5) + '" y="93" width="13" height="5" rx="2.5" fill="#FFFFFF" opacity="0.75"/>';
+  }
+  function plane(u, w) {
+    var sold = SEATS - u, o = 'stroke="' + NAVY + '" stroke-linejoin="round"', s = [];
+    s.push('<g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"><path d="' + TAIL + '"/><path d="' + BODY + '"/>' +
+      '<path d="' + WING + '"/><rect x="214" y="140" width="58" height="22" rx="11"/><circle cx="226" cy="166" r="9"/><circle cx="372" cy="166" r="9"/></g>');
+    s.push('<path d="' + TAIL + '" fill="' + LIVERY + '" ' + o + ' stroke-width="5"/>');
+    s.push('<path d="M58 22 l3.2 7.4 7.8 0.8 -5.9 5.2 1.7 7.7 -6.8 -4 -6.8 4 1.7 -7.7 -5.9 -5.2 7.8 -0.8z" fill="#FFFFFF"/>');
+    s.push('<path d="' + BODY + '" fill="#FFFFFF"/>');
+    s.push('<rect x="42" y="113" width="346" height="7" fill="' + LIVERY + '"/>');
+    s.push('<path d="M350 78 H376 Q392 84 400 100 H350 Q344 100 344 94 V84 Q344 78 350 78 Z" fill="#BDF0FF" ' + o + ' stroke-width="3.5"/>');
+    s.push('<path d="M353 95 l7 -12 M361 95 l4 -7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>');
+    s.push('<rect x="100" y="72" width="24" height="56" rx="7" fill="#F4F7FB" ' + o + ' stroke-width="3.5"/>' +
+      '<circle cx="112" cy="88" r="5" fill="#BDF0FF" stroke="' + NAVY + '" stroke-width="2"/>');
+    for (var i = 0; i < SEATS; i++) {
+      var x = WIN_X[i];
+      s.push('<circle cx="' + x + '" cy="' + WIN_Y + '" r="18" fill="#FFF1D6"/>');
+      s.push(i < sold ? passenger(i, x) : seat(x));
+      s.push('<circle cx="' + x + '" cy="' + WIN_Y + '" r="18" fill="none" stroke="' + NAVY + '" stroke-width="4"/>');
+    }
+    s.push('<path d="' + BODY + '" fill="none" stroke="' + NAVY + '" stroke-width="5"/>');
+    s.push('<path d="' + WING + '" fill="#DCE5F1" ' + o + ' stroke-width="4"/>');
+    s.push('<rect x="214" y="140" width="58" height="22" rx="11" fill="#F4F7FB" ' + o + ' stroke-width="3.5"/>');
+    s.push('<ellipse cx="270" cy="151" rx="5" ry="9" fill="#9AA7BC" stroke="' + NAVY + '" stroke-width="2.5"/>');
+    s.push('<path d="M226 162 V164 M372 134 V160" stroke="' + NAVY + '" stroke-width="4.5" stroke-linecap="round"/>');
+    [226, 372].forEach(function (cx) {
+      s.push('<circle cx="' + cx + '" cy="166" r="8" fill="' + NAVY + '"/><circle cx="' + cx + '" cy="166" r="3.4" fill="#C4CEDD"/>');
+    });
+    return svg("10 -4 410 186", w, Math.round(w * 186 / 410), s.join(""));
+  }
+
+  function dboard(d, kind) {
+    var b = el("span", "s1b-board " + kind);
+    if (kind === "full") b.appendChild(el("span", "head", "TAKEOFF IN"));
+    var row = el("span", "row");
+    row.appendChild(el("b", "flip", String(d)));
+    if (kind !== "tile") row.appendChild(el("span", "unit", d === 1 ? "DAY" : "DAYS"));
+    b.appendChild(row);
+    return b;
+  }
+  function flight(u, d, opts) {
+    opts = opts || {};
+    var box = el("span", "s1b-flight" + (opts.cls ? " " + opts.cls : ""));
+    box.appendChild(wrap(plane(u, opts.size || 200)));
+    if (opts.tag !== false) box.appendChild(el("span", "tag", u + (u === 1 ? " SEAT LEFT" : " SEATS LEFT")));
+    if (opts.board !== false) box.appendChild(dboard(d, opts.board || "full"));
+    return box;
+  }
+
+  /* The two price tags' icons (the game's crown and ticket). */
+  function priceGlyph(id, px) {
+    var p = px || 24;
+    if (id === "premium") return svg("0 0 24 24", p, p, '<path d="M3 18 L4.5 7.5 L9 11.5 L12 5 L15 11.5 L19.5 7.5 L21 18 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<rect x="3.5" y="18.5" width="17" height="2.6" rx="1.3" fill="currentColor"/>');
+    return svg("0 0 24 24", p, p, '<path d="M3 7 Q3 5 5 5 H19 Q21 5 21 7 V9.5 Q18.5 9.5 18.5 12 Q18.5 14.5 21 14.5 V17 Q21 19 19 19 H5 Q3 19 3 17 V14.5 Q5.5 14.5 5.5 12 Q5.5 9.5 3 9.5 Z" fill="currentColor"/>' +
+      '<path d="M9 8 V16" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="1.6 1.6"/>');
+  }
+  function priceChip(id) {
+    var c = el("span", "ob-chip s1b-pc " + id);
+    c.innerHTML = priceGlyph(id, 18);
+    c.appendChild(document.createTextNode(id === "premium" ? "PREMIUM" : "STANDARD"));
+    return c;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     ANYmal's pieces, each drawn in its own box and placed by place(). */
+  function leg(d, color) {
+    return '<path d="' + d + '" fill="none" stroke="' + NAVY + '" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /* the robot dog, facing right, box 120 x 100 */
+  function dogBody() {
+    return leg("M40 58 L33 74 L39 87", DOG.far) + leg("M80 58 L88 74 L81 87", DOG.far) +
+      '<path d="M24 44 L12 31" stroke="' + NAVY + '" stroke-width="4.5" stroke-linecap="round"/><circle cx="11" cy="30" r="5" fill="#FFC531" stroke="' + NAVY + '" stroke-width="3"/>' +
+      '<rect x="20" y="33" width="72" height="31" rx="14" fill="' + DOG.body + '" stroke="' + NAVY + '" stroke-width="4"/>' +
+      '<rect x="27" y="38" width="46" height="6" rx="3" fill="' + DOG.light + '"/>' +
+      '<rect x="36" y="48" width="34" height="10" rx="5" fill="' + NAVY + '"/>' +
+      '<circle cx="43" cy="53" r="2.4" fill="#7FF0FF"/><circle cx="51" cy="53" r="2.4" fill="#FFC531"/><circle cx="59" cy="53" r="2.4" fill="#9BE36D"/>' +
+      leg("M34 58 L26 74 L33 87", DOG.leg) + leg("M86 58 L94 74 L87 87", DOG.leg) +
+      '<circle cx="26" cy="74" r="4.6" fill="' + DOG.joint + '" stroke="' + NAVY + '" stroke-width="2.5"/><circle cx="94" cy="74" r="4.6" fill="' + DOG.joint + '" stroke="' + NAVY + '" stroke-width="2.5"/>' +
+      '<ellipse cx="34" cy="89" rx="7" ry="4" fill="' + NAVY + '"/><ellipse cx="88" cy="89" rx="7" ry="4" fill="' + NAVY + '"/>' +
+      '<circle cx="34" cy="58" r="6.5" fill="' + DOG.shade + '" stroke="' + NAVY + '" stroke-width="3"/><circle cx="86" cy="58" r="6.5" fill="' + DOG.shade + '" stroke="' + NAVY + '" stroke-width="3"/>' +
+      '<path d="M92 23 L88 11" stroke="' + NAVY + '" stroke-width="3.5" stroke-linecap="round"/><circle cx="87.5" cy="9.5" r="4.6" fill="#FFC531" stroke="' + NAVY + '" stroke-width="2.5"/>' +
+      '<rect x="80" y="20" width="36" height="32" rx="13" fill="' + DOG.body + '" stroke="' + NAVY + '" stroke-width="4"/>' +
+      '<rect x="85" y="23" width="20" height="5" rx="2.5" fill="' + DOG.light + '"/>' +
+      '<rect x="91" y="28" width="22" height="18" rx="7.5" fill="' + NAVY + '"/>' +
+      '<ellipse cx="98.5" cy="37" rx="3.2" ry="4.2" fill="#7FF0FF"/><ellipse cx="106.5" cy="37" rx="3.2" ry="4.2" fill="#7FF0FF"/>' +
+      '<circle cx="99.6" cy="35.4" r="1.2" fill="#FFFFFF"/><circle cx="107.6" cy="35.4" r="1.2" fill="#FFFFFF"/>';
+  }
+  /* a ghost, box 100 x 100; tone 0 white and lilac, 1 pink */
+  function ghostBody(tone) {
+    var t = GHOST[tone ? 1 : 0];
+    return '<path d="M18 52 C18 26 32 11 50 11 C68 11 82 26 82 52 L82 83 C78 78 74 78 70 83 C66 89 60 89 56 83 C53 78 47 78 44 83 C40 89 34 89 30 83 C26 78 22 78 18 83 Z" fill="' + t.body + '" stroke="' + NAVY + '" stroke-width="5" stroke-linejoin="round"/>' +
+      '<path d="M64 16 C76 24 80 38 80 52 L80 80 C77 78 74 78 71 81 C73 58 72 32 64 16 Z" fill="' + t.shade + '"/>' +
+      '<ellipse cx="38" cy="46" rx="8.5" ry="10.5" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="3.5"/>' +
+      '<ellipse cx="62" cy="46" rx="8.5" ry="10.5" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="3.5"/>' +
+      '<circle cx="38" cy="47" r="4.8" fill="' + NAVY + '"/><circle cx="62" cy="47" r="4.8" fill="' + NAVY + '"/>' +
+      '<ellipse cx="27" cy="61" rx="6" ry="3.5" fill="' + t.blush + '"/><ellipse cx="73" cy="61" rx="6" ry="3.5" fill="' + t.blush + '"/>' +
+      '<path d="M44 62 Q50 69 56 62" fill="none" stroke="' + NAVY + '" stroke-width="3" stroke-linecap="round"/>';
+  }
+  /* the treat, a golden bone, box 100 x 64 */
+  function boneBody() {
+    function shapes(fill, stroke, sw) {
+      var a = ' fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + sw + '"' : "");
+      return '<circle cx="19" cy="21" r="13"' + a + '/><circle cx="19" cy="43" r="13"' + a + '/>' +
+        '<circle cx="81" cy="21" r="13"' + a + '/><circle cx="81" cy="43" r="13"' + a + '/><rect x="19" y="21" width="62" height="22"' + a + '/>';
+    }
+    return shapes(NAVY, NAVY, 9) + shapes("#FFC531") +
+      '<path d="M10 46 q9 9 18 0 h44 q9 9 18 0" fill="none" stroke="#E3A100" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M26 26 h40" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.85"/>';
+  }
+  /* ANYmal's last cell: a paw print, box 32 x 32 */
+  function pawBody() {
+    return '<g fill="' + DOG.body + '" opacity="0.45"><ellipse cx="16" cy="21" rx="8" ry="6.5"/><circle cx="7" cy="13" r="3.4"/>' +
+      '<circle cx="12.5" cy="7.5" r="3.4"/><circle cx="19.5" cy="7.5" r="3.4"/><circle cx="25" cy="13" r="3.4"/></g>';
+  }
+  /* a piece of box bw x bh, fitted into a cell of side C at (x, y), shrunk by k */
+  function place(body, bw, bh, x, y, C, k) {
+    var s = (C * k) / Math.max(bw, bh), dx = x + (C - bw * s) / 2, dy = y + (C - bh * s) / 2;
+    return '<g transform="translate(' + dx.toFixed(2) + " " + dy.toFixed(2) + ") scale(" + s.toFixed(4) + ')">' + body + "</g>";
+  }
+
+  function garden(st, opts) {
+    opts = opts || {};
+    var crop = opts.crop || { r0: 0, c0: 0, n: GRID }, n = crop.n, C = 20, whole = n === GRID, pad = whole ? 6 : 2;
+    var W = n * C + 2 * pad, b = [];
+    function inside(p) { return p && p.r >= crop.r0 && p.r < crop.r0 + n && p.c >= crop.c0 && p.c < crop.c0 + n; }
+    function xy(p) { return { x: pad + (p.c - crop.c0) * C, y: pad + (p.r - crop.r0) * C }; }
+    if (whole) b.push('<rect x="1" y="1" width="' + (W - 2) + '" height="' + (W - 2) + '" rx="7" fill="' + HEDGE + '" stroke="' + NAVY + '" stroke-width="2.5"/>');
+    for (var r = crop.r0; r < crop.r0 + n; r++) for (var c = crop.c0; c < crop.c0 + n; c++) {
+      var q = xy({ r: r, c: c });
+      b.push('<rect x="' + q.x + '" y="' + q.y + '" width="' + C + '" height="' + C + '" fill="' + LAWN[(r + c) % 2] + '"/>');
+    }
+    if (!whole) b.push('<rect x="' + pad + '" y="' + pad + '" width="' + n * C + '" height="' + n * C + '" fill="none" stroke="' + NAVY +
+      '" stroke-width="1.6" stroke-dasharray="4 3"/>');
+    if (opts.paw && inside(opts.paw) && !(opts.paw.r === st.anymal.r && opts.paw.c === st.anymal.c)) {
+      var pw = xy(opts.paw);
+      b.push(place(pawBody(), 32, 32, pw.x, pw.y, C, 0.7));
+    }
+    if (opts.treat !== false && inside(st.treat)) { var t = xy(st.treat); b.push(place(boneBody(), 100, 64, t.x, t.y, C, 0.86)); }
+    var meet = st.ghosts.length > 1 && st.ghosts[0].r === st.ghosts[1].r && st.ghosts[0].c === st.ghosts[1].c;
+    st.ghosts.forEach(function (g, i) {
+      if (!inside(g)) return;
+      var p = xy(g), off = meet ? (i ? 3 : -3) : 0;
+      b.push(place(ghostBody(i), 100, 100, p.x + off, p.y, C, 0.9));
+    });
+    var a = xy(st.anymal);
+    b.push(place(dogBody(), 120, 100, a.x, a.y, C, 1.02));
+    var size = opts.size || 150;
+    return svg("0 0 " + W + " " + W, size, size, b.join(""), "s1b-gsvg");
+  }
+  function board(st, opts) {
+    var e = el("span", "s1b-garden" + (opts && opts.cls ? " " + opts.cls : ""));
+    e.innerHTML = garden(st, opts);
+    return e;
+  }
+
+  /* The arrow pad's key (the game's blue key, its white arrow), box 40 x 40. */
+  var TURN = { up: 0, right: 90, down: 180, left: 270 };
+  function keyGlyph(dir, px) {
+    var p = px || 24;
+    return svg("0 0 40 40", p, p, '<rect x="2" y="2" width="36" height="36" rx="9" fill="' + KEY + '" stroke="' + NAVY + '" stroke-width="2.6"/>' +
+      '<rect x="4" y="29" width="32" height="7" rx="3.5" fill="' + KEY_DARK + '" opacity="0.55"/>' +
+      '<g transform="rotate(' + TURN[dir] + ' 20 20) translate(6.4 5.6) scale(0.68)"><path d="M20 6 L35 24 H26 V34 H14 V24 H5 Z" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="3.6" stroke-linejoin="round"/></g>');
+  }
+  var NAMES = { up: "UP", down: "DOWN", left: "LEFT", right: "RIGHT" };
+  function dirChip(dir) {
+    var c = el("span", "ob-chip s1b-dc");
+    c.innerHTML = keyGlyph(dir, 22);
+    c.appendChild(document.createTextNode(NAMES[dir]));
+    return c;
+  }
+  function points(x) {
+    return el("span", "ob-money " + (x > 0 ? "gain" : x < 0 ? "loss" : ""), OB.num(x) + (Math.abs(x) === 1 ? " point" : " points"));
+  }
+  function icon(name, px) {
+    var p = px || 30;
+    if (name === "dog") return svg("0 0 120 100", p, Math.round(p * 100 / 120), dogBody());
+    if (name === "ghost0" || name === "ghost1") return svg("0 0 100 100", p, p, ghostBody(name === "ghost1" ? 1 : 0));
+    if (name === "bone") return svg("-6 -6 112 76", p, Math.round(p * 76 / 112), boneBody());
+    return "";
+  }
+
+  OB.art3 = {
+    plane: plane, flight: flight, dboard: dboard, priceGlyph: priceGlyph, priceChip: priceChip,
+    garden: garden, board: board, keyGlyph: keyGlyph, dirChip: dirChip, points: points, icon: icon, wrap: wrap,
+    NAMES: NAMES
+  };
+})();
+</script>
+<script>/* sec1b-data.js */
+/* sec1b-data.js: page 1, the MDPs of Last-Minute Pricing and ANYmal beside Old Bessie's (main session, 2026-11-30).
+   Carlos that day: "in the mdp viz when illustrating states and actions and transitions dynamics it also shows them
+   for the last minute pricing and anymal, not only for the old bessie". No drawing here: the numbers and the rules.
+
+   Every number and rule below is the games' own, copied because the page is one file: Last-Minute Pricing from
+   01_arcade/last-minute-pricing/js/levers.js and js/pricing.js, ANYmal from 01_arcade/anymal/js/rules.js.
+   tools/check_mdps.js loads those files in node and asserts that the prices, the buyers' odds, the 20 states, the
+   garden, the glitch, the ghosts, every roll of the dice and every count below equal theirs. In the browser this is
+   window.OB.mdp3 (scenes 310, 320, 510, 520, 710 and 720 of sec1b.js); in node the check runs it in a vm. */
+(function (W) {
+  "use strict";
+  var OB = W.OB = W.OB || {};
+
+  /* Mulberry32, the arcade's generator (Pricing.makeRng, AnymalRules.seed). */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ============================================================================================================
+     Last-Minute Pricing. A state is (seats left u, days to takeoff d): u from 5 to 1, d from 4 to 1, 20 states in the
+     order of Pricing.NON_TERMINAL_STATES. An action is one of two prices. A day: the buyers k are drawn from the
+     price's odds, the seats sold are the smaller of k and u, the reward is the price times the seats sold, and the
+     flight moves one day closer to takeoff (pricing.js, sample and step). */
+  var SEATS = 5, DAYS = 4;
+  var PRICES = [
+    { id: "premium", name: "PREMIUM", price: 5, demand: [[0, 0.60], [1, 0.40]] },
+    { id: "standard", name: "STANDARD", price: 2, demand: [[1, 0.20], [2, 0.40], [3, 0.40]] }
+  ];
+  function price(id) { for (var i = 0; i < PRICES.length; i += 1) if (PRICES[i].id === id) return PRICES[i]; return null; }
+  var STATES = [];
+  for (var u0 = SEATS; u0 >= 1; u0 -= 1) for (var d0 = DAYS; d0 >= 1; d0 -= 1) STATES.push({ u: u0, d: d0 });
+
+  /* pricing.js sampleDist: the first entry whose running sum of odds passes the random number x. */
+  function buyers(x, demand) {
+    var cum = 0;
+    for (var i = 0; i < demand.length; i += 1) { cum += demand[i][1]; if (x < cum) return demand[i][0]; }
+    return demand[demand.length - 1][0];
+  }
+  /* pricing.js step: the next state after a day that sold `sold` seats. */
+  function after(s, sold) {
+    var u2 = s.u - sold, d2 = s.d - 1;
+    if (u2 <= 0) return { terminal: true, soldout: true };
+    if (d2 <= 0) return { terminal: true, deadline: true };
+    return { u: u2, d: d2 };
+  }
+  /* One day from state s at price id, with the random number x (Pricing.sample spends exactly one). */
+  function day(s, id, x) {
+    var p = price(id), k = buyers(x, p.demand), sold = Math.min(k, s.u);
+    return { buyers: k, sold: sold, reward: p.price * sold, next: after(s, sold) };
+  }
+  function key(n) { return n.terminal ? (n.soldout ? "SOLDOUT" : "DEADLINE") : n.u + "|" + n.d; }
+
+  /* The state that scene 310 draws large before the board of all 20: 3 seats left, 2 days to takeoff. */
+  var SHOW = { u: 3, d: 2 };
+
+  /* The example of scene 710: the start of a flight (Pricing.initialState()) at STANDARD, 100 days drawn from one
+     stream of the dice. SEED 1 is the smallest seed whose first SHOWN rolls bring 1, 2 and 3 buyers, so the rolls
+     on screen show every outcome, as Old Bessie's six rolls do (scene 700). */
+  var PX = { s: { u: SEATS, d: DAYS }, a: "standard", SEED: 1, ROLLS: 100, SHOWN: 4 };
+  (function () {
+    var r = rng(PX.SEED);
+    PX.rolls = [];
+    for (var i = 0; i < PX.ROLLS; i += 1) PX.rolls.push(day(PX.s, PX.a, r()));
+    /* Its outcomes, merged as Pricing.successors merges them (same next state and same reward), in the order of
+       the odds; each with its probability and the buyers that bring it. */
+    PX.outcomes = [];
+    price(PX.a).demand.forEach(function (kp) {
+      var sold = Math.min(kp[0], PX.s.u), o = { next: after(PX.s, sold), reward: price(PX.a).price * sold, p: kp[1], buyers: [kp[0]] };
+      for (var j = 0; j < PX.outcomes.length; j += 1) {
+        var q = PX.outcomes[j];
+        if (key(q.next) === key(o.next) && q.reward === o.reward) { q.p += o.p; q.buyers.push(kp[0]); return; }
+      }
+      PX.outcomes.push(o);
+    });
+    PX.kind = function (roll) {
+      for (var j = 0; j < PX.outcomes.length; j += 1) if (key(PX.outcomes[j].next) === key(roll.next) && PX.outcomes[j].reward === roll.reward) return j;
+      return -1;
+    };
+    PX.counts = PX.outcomes.map(function () { return 0; });
+    PX.rolls.forEach(function (roll) { PX.counts[PX.kind(roll)] += 1; });
+  })();
+
+  /* ============================================================================================================
+     ANYmal. The garden is GRID x GRID cells, row 0 on top. A state is where ANYmal, the two ghosts and the treat are
+     (rl-arcade's anymal-mdp page of FS26: "the position of ANYmal, the positions of both ghosts, the position of the
+     current reward"); rules.js calls the treat `reward`. A ghost on ANYmal's cell ends the game, and a treat on
+     ANYmal's cell is eaten at once, so in a state neither shares ANYmal's cell: 49 x 48 x 48 x 48 states. */
+  var GRID = 7, MALFUNCTION = 0.08, GHOST_RANDOMNESS = 0.6, MAX_ROUNDS = 100;
+  var STEP = -1, TREAT = 10, CAUGHT = -100;                 /* rules.js: score -= 1; score += 10; score -= 100 */
+  var DIRS = ["up", "down", "left", "right"];                /* the order of the action cards (the FS26 page) */
+  var GLITCH = ["up", "left", "down", "right"];              /* rules.js: the glitch's draw, in this order */
+  var NAMES = { up: "UP", down: "DOWN", left: "LEFT", right: "RIGHT" };
+  var CELLS = GRID * GRID, N_STATES = CELLS * (CELLS - 1) * (CELLS - 1) * (CELLS - 1);
+
+  function delta(dir) {
+    if (dir === "up") return { dr: -1, dc: 0 };
+    if (dir === "down") return { dr: 1, dc: 0 };
+    if (dir === "left") return { dr: 0, dc: -1 };
+    if (dir === "right") return { dr: 0, dc: 1 };
+    return { dr: 0, dc: 0 };
+  }
+  function clamp(v) { return Math.max(0, Math.min(GRID - 1, v)); }
+  function same(a, b) { return a.r === b.r && a.c === b.c; }
+  function cell(r, c) { return { r: r, c: c }; }
+  function copy(s) { return { anymal: cell(s.anymal.r, s.anymal.c), ghosts: s.ghosts.map(function (g) { return cell(g.r, g.c); }), treat: cell(s.treat.r, s.treat.c) }; }
+  /* rules.js placeEmpty: random cells, row then column, until one is free (at most 500 tries). */
+  function placeEmpty(occupied, rnd) {
+    var r, c, tries = 0;
+    do {
+      r = Math.floor(rnd() * GRID); c = Math.floor(rnd() * GRID); tries += 1;
+      if (tries > 500) break;
+    } while (occupied.some(function (o) { return o.r === r && o.c === c; }));
+    return cell(r, c);
+  }
+  /* rules.js moveGhost: stay with weight 1 - p, each direction p / 4, plus 0.25 p for each direction towards ANYmal
+     (one or two); a move into the fence keeps the ghost in place. `a` is ANYmal's cell after its move. */
+  function ghostWeights(g, a) {
+    var p = GHOST_RANDOMNESS, tr = a.r - g.r, tc = a.c - g.c, prefer = [];
+    if (Math.abs(tr) > Math.abs(tc)) {
+      prefer.push(tr < 0 ? "up" : "down");
+      if (tc !== 0) prefer.push(tc < 0 ? "left" : "right");
+    } else {
+      if (tc !== 0) prefer.push(tc < 0 ? "left" : "right");
+      if (tr !== 0) prefer.push(tr < 0 ? "up" : "down");
+    }
+    return ["stay", "up", "down", "left", "right"].map(function (ch) {
+      if (ch === "stay") return { ch: ch, w: 1 - p };
+      var w = p / 4;
+      if (prefer.indexOf(ch) >= 0) w += 0.25 * p;
+      return { ch: ch, w: w };
+    });
+  }
+  function moveGhost(g, a, rnd) {
+    var ws = ghostWeights(g, a), cum = [], acc = 0;
+    for (var i = 0; i < ws.length; i += 1) { acc = acc + ws[i].w; cum[i] = acc; }
+    var x = rnd() * cum[cum.length - 1], pick = 0;
+    while (x > cum[pick]) pick += 1;
+    var d = delta(ws[pick].ch);
+    return cell(clamp(g.r + d.dr), clamp(g.c + d.dc));
+  }
+  /* rules.js step(dir) on a copy of state s: the step costs 1; with probability MALFUNCTION ANYmal glitches into a
+     random direction (the pressed one included); a treat on its new cell gives 10 and a new one appears on a free
+     cell; then the ghosts move; a ghost on ANYmal's cell costs 100 and ends the game. */
+  function step(s, dir, rnd) {
+    var t = copy(s), reward = STEP, move = dir, glitch = false, treat = false, caught = false;
+    if (rnd() < MALFUNCTION) { move = GLITCH[Math.floor(rnd() * 4)]; glitch = true; }
+    var d = delta(move);
+    t.anymal = cell(clamp(t.anymal.r + d.dr), clamp(t.anymal.c + d.dc));
+    if (same(t.anymal, t.treat)) {
+      reward += TREAT;
+      treat = true;
+      t.treat = placeEmpty([t.anymal, t.ghosts[0], t.ghosts[1]], rnd);
+    }
+    t.ghosts = t.ghosts.map(function (g) { return moveGhost(g, t.anymal, rnd); });
+    if (t.ghosts.some(function (g) { return same(g, t.anymal); })) { reward += CAUGHT; caught = true; }
+    return { next: t, reward: reward, glitch: glitch, move: move, treat: treat, caught: caught };
+  }
+
+  /* The example of scene 720, also the first state of scene 320: ANYmal in the centre, the treat on its right, the
+     ghosts two cells or more from every cell ANYmal can reach, so no ghost can catch it this step and the reward
+     depends on ANYmal's move alone (the check tries every move of ANYmal and of both ghosts). 100 steps on one stream
+     of the dice, the board put back before each, as AnymalRules.load(s) then step("right") does. SEED 12 is the
+     smallest seed whose first roll moves ANYmal RIGHT, whose first SHOWN rolls hold exactly one move off RIGHT (a
+     glitch), and whose 100 rolls move ANYmal every way at least once. */
+  var AX = {
+    s: { anymal: cell(3, 3), ghosts: [cell(1, 1), cell(5, 5)], treat: cell(3, 4) },
+    a: "right", SEED: 12, ROLLS: 100, SHOWN: 4
+  };
+  /* Two more states of scene 320. */
+  var OTHERS = [
+    { anymal: cell(1, 1), ghosts: [cell(1, 3), cell(4, 0)], treat: cell(5, 5) },
+    { anymal: cell(5, 4), ghosts: [cell(4, 4), cell(0, 6)], treat: cell(2, 1) }
+  ];
+  (function () {
+    var r = rng(AX.SEED);
+    AX.rolls = [];
+    for (var i = 0; i < AX.ROLLS; i += 1) AX.rolls.push(step(AX.s, AX.a, r));
+    /* The part of the outcomes the page draws: where ANYmal goes and the reward, the pressed way first. */
+    AX.groups = [AX.a].concat(DIRS.filter(function (x) { return x !== AX.a; })).map(function (m) {
+      var d = delta(m), to = cell(clamp(AX.s.anymal.r + d.dr), clamp(AX.s.anymal.c + d.dc));
+      return { move: m, to: to, treat: same(to, AX.s.treat), reward: STEP + (same(to, AX.s.treat) ? TREAT : 0) };
+    });
+    AX.kind = function (roll) {
+      for (var j = 0; j < AX.groups.length; j += 1) if (same(AX.groups[j].to, roll.next.anymal)) return j;
+      return -1;
+    };
+    AX.counts = AX.groups.map(function () { return 0; });
+    AX.rolls.forEach(function (roll) { AX.counts[AX.kind(roll)] += 1; });
+  })();
+
+  OB.mdp3 = {
+    rng: rng,
+    pricing: { SEATS: SEATS, DAYS: DAYS, PRICES: PRICES, price: price, STATES: STATES, buyers: buyers, after: after, day: day, key: key,
+      SHOW: SHOW, EX: PX },
+    anymal: { GRID: GRID, MALFUNCTION: MALFUNCTION, GHOST_RANDOMNESS: GHOST_RANDOMNESS, MAX_ROUNDS: MAX_ROUNDS,
+      STEP: STEP, TREAT: TREAT, CAUGHT: CAUGHT, DIRS: DIRS, GLITCH: GLITCH, NAMES: NAMES, N_STATES: N_STATES,
+      delta: delta, clamp: clamp, same: same, cell: cell, copy: copy, ghostWeights: ghostWeights, moveGhost: moveGhost,
+      placeEmpty: placeEmpty, step: step, EX: AX, OTHERS: OTHERS }
+  };
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>/* sec1b.js */
+/* sec1b.js: page 1, the states, actions and transition dynamics of Last-Minute Pricing and ANYmal beside Old Bessie's
+   (main session, 2026-11-30). Carlos that day: "in the mdp viz when illustrating states and actions and transitions
+   dynamics it also shows them for the last minute pricing and anymal, not only for the old bessie".
+   Each game gets a scene right after Old Bessie's, in its drawing: 310 and 320 after the states (300), 510 and 520
+   after the actions (500), 710 and 720 after the transition dynamics (700), whose rolls and counts they repeat.
+   Every number comes from sec1b-data.js (window.OB.mdp3), which tools/check_mdps.js checks against the games' code;
+   the pictures are sec1b-art.js (window.OB.art3). */
+(function () {
+  "use strict";
+  var OB = window.OB, art = OB.art, A3 = OB.art3, el = OB.el, M = OB.mdp3, P = M.pricing, Y = M.anymal;
+  var PX = P.EX, AX = Y.EX;
+
+  function slot(cap, child) {
+    var s = el("div", "s1-slot");
+    s.appendChild(el("span", "s1-cap", cap));
+    s.appendChild(child);
+    return s;
+  }
+  function plural(n, one, many) { return OB.num(n) + " " + (n === 1 ? one : many); }
+
+  /* 310. Last-Minute Pricing's 20 states: one drawn large, then the board of all 20 (the FS26 game's "every
+     situation you could be in", seats left down, days to takeoff across). */
+  OB.scene({
+    page: 1, key: "pricing-states", order: 310, title: "Last-Minute Pricing's " + P.STATES.length + " states", beats: 2,
+    build: function (root) {
+      var parts = this.parts = { cells: {} };
+      root.appendChild(el("p", "ob-say", "Last-Minute Pricing's state is the seats left and the days to takeoff."));
+      var wrap = el("div", "s1b-pstates");
+      parts.ex = A3.flight(P.SHOW.u, P.SHOW.d, { size: 230, cls: "big" });
+      wrap.appendChild(parts.ex);
+      var tab = el("div", "s1b-ptab ob-box white");
+      tab.appendChild(el("span", "corner", ""));
+      for (var d = P.DAYS; d >= 1; d--) {
+        var h = el("span", "ch");
+        h.appendChild(A3.dboard(d, "short"));
+        tab.appendChild(h);
+      }
+      for (var u = P.SEATS; u >= 1; u--) {
+        tab.appendChild(el("span", "rh", u + (u === 1 ? " SEAT LEFT" : " SEATS LEFT")));
+        for (d = P.DAYS; d >= 1; d--) {
+          var c = el("span", "s1b-pcell");
+          c.appendChild(A3.wrap(A3.plane(u, 100)));
+          tab.appendChild(c);
+          parts.cells[u + "|" + d] = c;
+        }
+      }
+      wrap.appendChild(tab);
+      parts.tab = tab;
+      root.appendChild(wrap);
+      parts.note = el("p", "ob-note", "The flight is over once every seat is sold or the plane takes off.");
+      root.appendChild(parts.note);
+    },
+    beat: function (k, api) {
+      var p = this.parts, lit = p.cells[P.SHOW.u + "|" + P.SHOW.d];
+      api.show(p.tab, k >= 1);
+      api.show(p.note, k >= 1, { delay: k === 1 ? 600 : 0 });
+      if (k >= 1) {
+        if (api.forward && !api.instant && api.from === 0) api.at(1300, function () { api.ring(lit); });
+        else api.ring(lit);
+      } else api.ring(lit, false);
+    }
+  });
+
+  /* 320. ANYmal's states: where ANYmal, the two ghosts and the treat are. Three boards, and how many there are. */
+  OB.scene({
+    page: 1, key: "anymal-states", order: 320, title: "ANYmal's " + OB.num(Y.N_STATES) + " states", beats: 2,
+    build: function (root) {
+      var parts = this.parts = { boards: [] };
+      root.appendChild(el("p", "ob-say", "ANYmal's state is where ANYmal, the two ghosts and the treat are."));
+      var row = el("div", "s1b-boards");
+      [AX.s].concat(Y.OTHERS).forEach(function (s) {
+        var b = A3.board(s, { size: 240 });
+        row.appendChild(b);
+        parts.boards.push(b);
+      });
+      root.appendChild(row);
+      var cnt = el("div", "s1b-count");
+      var n = Y.GRID * Y.GRID;
+      [["dog", n], ["ghost0", n - 1], ["ghost1", n - 1], ["bone", n - 1]].forEach(function (f, i) {
+        if (i) cnt.appendChild(OB.texEl("\\times", "op"));
+        var fx = el("span", "f");
+        fx.appendChild(A3.wrap(A3.icon(f[0], 34)));
+        fx.appendChild(OB.texEl(String(f[1])));
+        cnt.appendChild(fx);
+      });
+      cnt.appendChild(OB.texEl("=", "op"));
+      cnt.appendChild(OB.texEl(OB.texNum(OB.num(Y.N_STATES)), "tot"));
+      root.appendChild(cnt);
+      parts.cnt = cnt;
+      parts.note = el("p", "ob-note", "Three of them are drawn here; the other " + OB.num(Y.N_STATES - 3) + " are left out.");
+      root.appendChild(parts.note);
+    },
+    beat: function (k, api) {
+      var p = this.parts;
+      for (var i = 1; i < p.boards.length; i++) api.show(p.boards[i], k >= 1, { delay: k === 1 ? 350 * (i - 1) : 0 });
+      api.show(p.cnt, k >= 1, { delay: k === 1 ? 900 : 0 });
+      api.show(p.note, k >= 1, { delay: k === 1 ? 1500 : 0 });
+    }
+  });
+
+  /* 510. Last-Minute Pricing's two actions, the game's price tags. */
+  OB.scene({
+    page: 1, key: "pricing-actions", order: 510, title: "Last-Minute Pricing's two actions", beats: P.PRICES.length,
+    build: function (root) {
+      root.appendChild(el("p", "ob-say", "In every state, the seller chooses one of two prices:"));
+      var row = el("div", "s1-acts");
+      P.PRICES.forEach(function (p, i) {
+        var c = el("div", "s1-act ob-box s1b-p" + i);
+        c.appendChild(OB.html("span", "big-glyph", A3.priceGlyph(p.id, 80)));
+        c.appendChild(el("div", "name", p.name));
+        c.appendChild(el("div", "gloss", "Each seat sells for " + OB.money(p.price) + "."));
+        row.appendChild(c);
+      });
+      root.appendChild(row);
+    },
+    beat: function (k, api) {
+      var cards = api.root.querySelectorAll(".s1-act");
+      for (var i = 0; i < cards.length; i++) api.show(cards[i], i <= k);
+    }
+  });
+
+  /* 520. ANYmal's four actions, the keys of the game's arrow pad. */
+  OB.scene({
+    page: 1, key: "anymal-actions", order: 520, title: "ANYmal's four actions", beats: 1,
+    build: function (root) {
+      root.appendChild(el("p", "ob-say", "In every state, the player chooses one of four moves:"));
+      var row = el("div", "s1-acts s1b-dirs");
+      Y.DIRS.forEach(function (d) {
+        var c = el("div", "s1-act ob-box s1b-dir ob-hide");
+        c.appendChild(OB.html("span", "big-glyph", A3.keyGlyph(d, 72)));
+        c.appendChild(el("div", "name", Y.NAMES[d]));
+        c.appendChild(el("div", "gloss", "One tile " + d + "."));
+        row.appendChild(c);
+      });
+      root.appendChild(row);
+    },
+    /* the four cards come in one after the other, as Old Bessie's three do over three beats */
+    beat: function (k, api) {
+      var cards = api.root.querySelectorAll(".s1-act"), slow = api.forward && !api.instant;
+      for (var i = 0; i < cards.length; i++) api.show(cards[i], true, { delay: slow ? 300 + 450 * i : 0 });
+    }
+  });
+
+  /* 710 and 720. The transition dynamics of each game, drawn as Old Bessie's (scene 700): the state and the action
+     go into the box of the transition dynamics, SHOWN rolls land side by side, then every outcome, counted in ROLLS
+     rolls of the same dice, each shown roll flying to its outcome. */
+  function dynamics(o) {
+    OB.scene({
+      page: 1, key: o.key, order: o.order, title: o.title, beats: o.SHOWN + 2,
+      build: function (root) {
+        var P2 = this.parts = { got: [], cards: [], counts: [] };
+        root.appendChild(el("p", "ob-say", o.say));
+        var f = el("div", "s1-rflow s1b-rflow");
+        var inn = el("div", "s1-pair");
+        inn.appendChild(slot("STATE", o.state()));
+        inn.appendChild(slot("ACTION", o.action()));
+        var td = el("div", "s1-td ob-box white");
+        td.appendChild(el("div", "name", "TRANSITION DYNAMICS"));
+        P2.die = art.dieEl(0, 4);
+        td.appendChild(P2.die);
+        f.appendChild(inn);
+        f.appendChild(td);
+        root.appendChild(f);
+        P2.inn = inn;
+        P2.td = td;
+
+        var area = el("div", "s1-area");
+        var rolls = el("div", "s1-rolls"), row = el("div", "s1-row");
+        for (var i = 0; i < o.SHOWN; i++) {
+          var sl = el("div", "s1-roll s1b-roll");
+          sl.appendChild(el("span", "no", "ROLL " + (i + 1)));
+          var got = el("div", "s1-got");
+          o.got(o.rolls[i]).forEach(function (x) { got.appendChild(x); });
+          sl.appendChild(got);
+          row.appendChild(sl);
+          P2.got.push(got);
+        }
+        rolls.appendChild(row);
+        area.appendChild(rolls);
+        var outs = el("div", "s1-outs");
+        outs.appendChild(el("div", "s1-cap2", o.cap));
+        var orow = el("div", "s1-row");
+        o.outs.forEach(function (out, j) {
+          var c = el("div", "s1-out1 ob-box s1b-out1");
+          o.card(out).forEach(function (x) { c.appendChild(x); });
+          var cnt = el("div", "count"), b = el("b", "", String(o.counts[j]));
+          cnt.appendChild(b);
+          cnt.appendChild(document.createTextNode(o.counts[j] === 1 ? " roll" : " rolls"));
+          c.appendChild(cnt);
+          orow.appendChild(c);
+          P2.cards.push(c);
+          P2.counts.push(b);
+        });
+        outs.appendChild(orow);
+        if (o.note) outs.appendChild(el("p", "ob-note s1b-left", o.note));
+        area.appendChild(outs);
+        root.appendChild(area);
+        P2.rolls = rolls;
+        P2.outs = outs;
+      },
+      beat: function (k, api) {
+        var P2 = this.parts, n = o.SHOWN, i;
+        if (k < n) api.nextLabel("Roll");
+        api.arrow("in", P2.inn, P2.td);
+        var all = k === n + 1;
+        api.show(P2.rolls, !all);
+        api.show(P2.outs, all);
+        for (i = 0; i < n; i++) api.show(P2.got[i], k > i);
+        if (k >= 1 && k <= n) {
+          if (api.forward && !api.instant && api.from === k - 1) {
+            art.setDie(P2.die, 0, true);
+            api.fly(P2.die, P2.got[k - 1], { delay: 1500, scale: false });
+          } else art.setDie(P2.die, 0, false);
+        }
+        if (all) {
+          var shown = o.outs.map(function () { return 0; });
+          for (i = 0; i < n; i++) {
+            var j = o.kind(o.rolls[i]);
+            shown[j]++;
+            if (api.forward && !api.instant) api.fly(P2.got[i], P2.cards[j], { scale: false });
+          }
+          P2.counts.forEach(function (b, j) { api.roll(b, o.counts[j], { from: shown[j], delay: api.instant ? 0 : 1700 }); });
+        }
+      }
+    });
+  }
+
+  /* 710. Last-Minute Pricing: the start of a flight at STANDARD. */
+  var pName = P.price(PX.a);
+  function buyersTag(k) { return plural(k, "BUYER", "BUYERS"); }
+  function pricingRoll(r) {
+    if (r.next.terminal) console.error("sec1b: scene 710 draws no end of a flight", r);
+    return [A3.flight(r.next.u, r.next.d, { size: 92, board: "short", cls: "mini" }), OB.moneyEl(r.reward), el("span", "s1b-why", buyersTag(r.buyers))];
+  }
+  dynamics({
+    key: "pricing-random", order: 710, title: "Last-Minute Pricing's transition dynamics",
+    say: "How many buyers come is random, so the new state and the reward can differ every time.",
+    SHOWN: PX.SHOWN, rolls: PX.rolls, outs: PX.outcomes, counts: PX.counts, kind: PX.kind,
+    state: function () { return A3.flight(PX.s.u, PX.s.d, { size: 150, cls: "state" }); },
+    action: function () { return A3.priceChip(PX.a); },
+    got: pricingRoll,
+    cap: "All its outcomes, counted in " + PX.ROLLS + " rolls:",
+    card: function (out) {
+      var bd = el("span", "bd");
+      bd.innerHTML = out.buyers.map(buyersTag).join(", ") + "<br>" +
+        OB.tex(out.buyers.map(function (k) { return Math.min(k, PX.s.u); }).join(", ") + " \\times " + OB.texNum(OB.money(pName.price)));
+      return [A3.flight(out.next.u, out.next.d, { size: 92, board: "short", cls: "mini" }), OB.moneyEl(out.reward), bd];
+    }
+  });
+
+  /* 720. ANYmal: the centre of the garden, the treat on its right, RIGHT. The outcomes are grouped by where ANYmal
+     ends up, drawn on the 3 x 3 tiles round its cell; where the ghosts and a new treat land is left out. */
+  var CROP = { r0: AX.s.anymal.r - 1, c0: AX.s.anymal.c - 1, n: 3 };
+  function anymalTag(r) {
+    var t = [];
+    if (r.glitch && r.move !== AX.a) t.push("GLITCH");
+    if (r.treat) t.push("TREAT");
+    if (r.caught) t.push("CAUGHT");
+    return t.join(", ") || " ";
+  }
+  dynamics({
+    key: "anymal-random", order: 720, title: "ANYmal's transition dynamics",
+    say: "A glitch can send ANYmal another way, and the ghosts move at random.",
+    SHOWN: AX.SHOWN, rolls: AX.rolls, outs: AX.groups, counts: AX.counts, kind: AX.kind,
+    state: function () { return A3.board(AX.s, { size: 150, cls: "state" }); },
+    action: function () { return A3.dirChip(AX.a); },
+    got: function (r) { return [A3.board(r.next, { size: 118, paw: AX.s.anymal }), A3.points(r.reward), el("span", "s1b-why", anymalTag(r))]; },
+    cap: "Its outcomes by where ANYmal ends up, counted in " + AX.ROLLS + " rolls:",
+    note: "Left out: where the ghosts and a new treat land.",
+    card: function (g) {
+      var st = { anymal: g.to, ghosts: AX.s.ghosts, treat: AX.s.treat };
+      var bd = el("span", "bd");
+      if (g.treat) bd.innerHTML = "TREAT<br>" + OB.tex(OB.texNum(OB.num(Y.STEP)) + " + " + Y.TREAT);
+      else bd.textContent = "GLITCH";
+      return [A3.board(st, { size: 96, crop: CROP, paw: AX.s.anymal, treat: !g.treat }), A3.points(g.reward), bd];
     }
   });
 })();
