@@ -716,7 +716,8 @@ export const weekends: Weekend[] = [
         // 2026-12-01, when it was archived at Carlos's request. Built in the private repository
         // eth-ainit-hs26/w3-cx-private, folder 01_arcade, copied here without its tools and CLAUDE.md files.
         // Then "Old Bessie 1: MDPs", the first page of the visualization (states, actions, transition dynamics), from
-        // w3-cx-private 02_old_bessie (Carlos: "I don't want slides. I want a visualization").
+        // w3-cx-private 02_old_bessie (Carlos: "I don't want slides. I want a visualization"). Since 2026-12-01 also those of
+        // Last-Minute Pricing and ANYmal, each opened by its game's name and screenshot, then the MDP and a summary.
         // A lecture until 2026-11-19; the tab's first row is "CX MDPs" since.
         links: [
           { label: 'Press Start, three games', url: viz(3, 'arcade') },
@@ -728,7 +729,8 @@ export const weekends: Weekend[] = [
         title: 'Episodes and returns',
         type: 'lecture',
         // The second page of the visualization, from w3-cx-private 02_old_bessie: episodes, episodes are random, the
-        // return G1 and the goal of RL. Its folder was old-bessie-runs until 2026-11-17 (that address redirects here).
+        // return G1, the discounted return, the goal of RL and what we learned (redone on 2026-12-01 at Carlos's request).
+        // Its folder was old-bessie-runs until 2026-11-17 (that address redirects here).
         // On the 10:00 row until 2026-11-19.
         links: [{ label: 'Old Bessie 2: Episodes and returns', url: viz(3, 'old-bessie-episodes') }],
       },
@@ -749,7 +751,8 @@ export const weekends: Weekend[] = [
         title: 'proto-REINFORCE',
         type: 'lecture',
         // The third page of the visualization, from w3-cx-private 02_old_bessie: try a policy, action preferences and softmax,
-        // the forward and backward pass of proto-REINFORCE, the update up close, and a movie of 300 updates.
+        // a summary of the policy, the forward and backward pass of proto-REINFORCE, the update up close, and a movie of
+        // 300 updates.
         links: [{ label: 'Old Bessie 3: proto-REINFORCE', url: viz(3, 'old-bessie-proto-reinforce') }],
       },
       {

@@ -888,6 +888,8 @@ sup { top: -0.55em; }
 
 /* 250. The button that opens the aside "How softmax works, and why" (core.js, OB.openAside). */
 .s3b-how { margin-top: calc(22px * var(--tx)); font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
+/* Since 2026-12-01 the button stands in the room of the read line of the board of 240 to 244 (sec3b.js, gentle). */
+.s3b-read2 > .s3b-how { margin-top: 0; }
 
 /* The ruler of probabilities with a pin, the six draws and the counts of 100: scene 240 "The policy" until 2026-11-16,
    kept for agent V's scene 260 (sec3b-policy.js), which may reuse them. */
@@ -951,6 +953,22 @@ sup { top: -0.55em; }
 .tb-c.s3b-pair { background: #D9F4FC; box-shadow: inset 0 0 0 4px var(--cyan); }
 .s3b-rows .tb-c { transition: background-color 0.3s ease, box-shadow 0.3s ease; }
 html.fx-still .s3b-rows .tb-c { transition: none; }
+
+/* 240 to 244 (agent PG, 2026-12-01). The probability table carries a column of the rows' sums, each row as one full
+   bar: a narrower column than the cells, so that both tables and the arrow fit a screen of 1080 px. */
+.s3b-sumt.tb-m { --tb-sw: 84px; }
+.s3b-sumt .tb-sum .tb-bar { width: calc(var(--tb-sw) - 26px); }
+.s3b-flow.s3b-gentle { gap: 136px; }
+@media (max-width: 1240px) { .s3b-flow.s3b-gentle { gap: 112px; } }
+/* The line that reads out a probability (242, 244) keeps two lines of room; the note under it one. */
+.s3b-read.s3b-read2 { min-height: calc(2 * 1.75em); margin-top: 0; display: flex; align-items: center; justify-content: center; }
+/* The board is tall (a lead and a read-out of two lines each), so its parts sit a little closer than a scene's. */
+.scene-inner.s3b-groot { gap: calc(10px * var(--tx)); }
+/* A row of 240 that is not yet converted, and the lights of 242 and 244, change smoothly. */
+.s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: opacity 0.4s ease; }
+html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
+@media (max-width: 760px) { .s3b-flow.s3b-gentle { gap: 56px; } }
+@media (max-width: 560px) { .s3b-read.s3b-read2 { min-height: calc(3 * 1.75em); } }
 </style>
 <style>/* sec3c-runs.css */
 /* sec3c-runs.css: the episodes of the proto-REINFORCE diagram (agent W, 2026-11-16), OB.s3cRuns in sec3c-runs.js.
@@ -1190,60 +1208,12 @@ html.fx-still .s3b-rows .tb-c { transition: none; }
 }
 .s3d-eqv { display: inline-block; min-width: 3em; text-align: left; }
 
-/* 370. The update: w = w + alpha nabla, each part with a small tag under it; then the sign beside weekend 2's. */
+/* 370. The update: theta = theta + alpha nabla, each part with a small tag under it. */
 .s3d-upf { display: flex; align-items: flex-start; justify-content: center; gap: calc(14px * var(--tx)); }
 .s3d-uc { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .s3d-us { font-size: calc(calc(40px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); line-height: 1.2; padding: 4px 8px 2px; }
 .s3d-ut { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); line-height: 1.2; min-height: 1.2em; color: var(--ink2); letter-spacing: 0.06em; white-space: nowrap; }
 .s3d-al { font-size: calc(calc(16px * var(--tx)) * var(--fz, 1)); line-height: calc(1.3 * var(--lh, 1)); }
-.s3d-signs { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: calc(18px * var(--tx)); }
-.s3d-sign { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 20px; }
-.s3d-sk { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); line-height: 1.2; color: var(--ink2); letter-spacing: 0.08em; }
-.s3d-sl { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); line-height: calc(1.4 * var(--lh, 1)); text-align: center; }
-.s3d-sf { font-size: calc(calc(18px * var(--tx)) * var(--fz, 1)); line-height: calc(1.3 * var(--lh, 1)); white-space: nowrap; }
-.s3d-sg { background: var(--yellow); padding: 0 0.15em; }
-.s3d-old { opacity: 0.5; }
-.s3d-old .s3d-sg { background: var(--press); }
-.s3d-new { outline: 4px solid var(--yellow); outline-offset: 3px; }
-
-/* 370's why cards (scene 380 until 2026-11-17): four cards in a row, each a small copy of 360's triangle of the hop
-   (the axes and their names, BEFORE and AFTER, the tinted right triangle, the words of its sides, its slope) over the
-   line of the preference and its move, then two short lines. The picture is an SVG board: its words and strokes are
-   in the units of its viewBox,
-   plain px on a desk, and shrink with it. Colours, strokes and faces as on 360's plot (written for Grand Prix;
-   skin.css restyles them for Arcade Marquee). */
-.s3d-whys {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 256px)); justify-content: center; align-items: stretch;
-  gap: calc(14px * var(--tx)); width: 100%;
-}
-.s3d-why { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 12px 14px; min-width: 0; }
-.s3d-wsvg { display: block; width: 100%; max-width: 232px; height: auto; overflow: visible; }
-.s3d-wsvg text { font-family: var(--px); fill: var(--ink); }
-/* nabla beside the slope in the face of the formulas (the rule above would set it in the face of the words). */
-.s3d-wsvg text.s3d-tex { font-family: KaTeX_Main, "Times New Roman", serif; font-weight: 400; }
-.s3d-wax line { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: square; }
-.s3d-wsvg .s3d-wtit { font-family: var(--disp); font-weight: 700; letter-spacing: 0.06em; font-size: calc(12px * var(--fz, 1)); fill: var(--ink2); }
-.s3d-wsub { font-size: calc(9px * var(--fz, 1)); }
-.s3d-wtf { fill: var(--yellow); fill-opacity: 0.7; }
-.s3d-wleg { stroke: var(--ink); stroke-width: 4; stroke-linecap: square; }
-.s3d-wleg.s3d-wup { stroke: var(--gain); }
-.s3d-wleg.s3d-wdown { stroke: var(--loss); }
-.s3d-whyp { stroke: var(--ink); stroke-width: 3; }
-.s3d-wpt { fill: var(--ink); stroke: var(--ink); stroke-width: 2.5; }
-.s3d-wpt.s3d-wold { fill: var(--white); }
-.s3d-wsvg .s3d-wtag { font-family: var(--disp); font-weight: 700; letter-spacing: 0.06em; font-size: calc(11px * var(--fz, 1)); fill: var(--ink2); }
-.s3d-wsvg .s3d-wlab { font-weight: 700; font-size: calc(13px * var(--fz, 1)); }
-.s3d-wsvg .s3d-wword { font-family: var(--disp); letter-spacing: 0.06em; }
-.s3d-wsvg .s3d-wgain { fill: var(--gain); }
-.s3d-wsvg .s3d-wloss { fill: var(--loss); }
-.s3d-wbl { stroke: var(--ink2); stroke-width: 3; }
-.s3d-wbet { fill: var(--ink); }
-.s3d-wmv line { stroke: var(--ink); stroke-width: 5; }
-.s3d-wmv polygon { fill: var(--ink); }
-.s3d-wghost line { stroke: var(--ink2); stroke-width: 3; stroke-dasharray: 5 5; }
-.s3d-wghost polygon { fill: var(--ink2); }
-.s3d-wc { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); line-height: calc(1.3 * var(--lh, 1)); white-space: nowrap; }
-.s3d-we { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); line-height: calc(1.3 * var(--lh, 1)); color: var(--ink2); letter-spacing: 0.06em; white-space: nowrap; }
 
 /* 370's update worked out (scene 390 until 2026-11-17), the equals signs one under the other. */
 .s3d-work {
@@ -1260,12 +1230,6 @@ html.fx-still .s3b-rows .tb-c { transition: none; }
   .s3d-eq { font-size: calc(15px * var(--fz, 1)); }
   .s3d-us { font-size: calc(30px * var(--fz, 1)); }
   .s3d-al { font-size: calc(13px * var(--fz, 1)); }
-  .s3d-sign { padding: 12px 14px; }
-  .s3d-sf { font-size: calc(15px * var(--fz, 1)); }
-  .s3d-whys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .s3d-why { padding: 8px 6px 10px; gap: 4px; }
-  .s3d-wc { font-size: calc(10px * var(--fz, 1)); }
-  .s3d-we { font-size: calc(8px * var(--fz, 1)); }
   .s3d-work { font-size: calc(14px * var(--fz, 1)); padding: 12px 14px; }
 }
 
@@ -1337,16 +1301,17 @@ html.fx-still .s3b-rows .tb-c { transition: none; }
 }
 
 /* Since 2026-11-17 (main session): the table of preferences theta, small, on 360 and 370, its entry lit; 360's left
-   column; 370 on one screen: the table, the update and the sign on top, the update worked out under the table and the
-   four why cards beside it; the arrow from theta_{s,a} to its entry (s3d-route, drawn by sec3d.js). */
+   column; 370 on one screen: the table on the left; on the right the update, alpha and nabla under it, and under them
+   the line of a term, then the update worked out in its place (2026-12-01); the arrow from theta to its entry
+   (s3d-route, drawn by sec3d.js). */
 .s3d-theta { flex: 0 0 auto; }
 .s3d-tcol { display: flex; flex-direction: column; align-items: center; gap: calc(12px * var(--tx)); }
 .s3d-rcol { display: flex; flex-direction: column; align-items: center; gap: calc(4px * var(--tx)); max-width: 100%; }
 .s3d-ugrid {
   display: grid; width: 100%; padding-top: 20px; box-sizing: border-box;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "th form signs" "work whys whys";
-  column-gap: calc(16px * var(--tx)); row-gap: calc(12px * var(--tx));
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "th form";
+  column-gap: calc(24px * var(--tx)); row-gap: calc(12px * var(--tx));
   align-items: start; justify-items: center;
 }
 .s3d-uth { grid-area: th; }
@@ -1355,24 +1320,14 @@ html.fx-still .s3b-rows .tb-c { transition: none; }
 .s3d-uform .s3d-ut:empty { min-height: 0; }
 .s3d-uform .s3d-upf { gap: calc(10px * var(--tx)); }
 .s3d-ual { white-space: nowrap; }
-.s3d-usigns { grid-area: signs; flex-direction: column; flex-wrap: nowrap; gap: calc(8px * var(--tx)); }
-.s3d-usigns .s3d-sign { padding: 6px 12px 7px; gap: 3px; }
-.s3d-usigns .s3d-sf { font-size: calc(calc(15px * var(--tx)) * var(--fz, 1)); }
-.s3d-uwork { grid-area: work; justify-self: stretch; padding: 12px 16px 10px; gap: 8px;
+.s3d-uwork { padding: 12px 22px 10px; gap: 8px;
   font-size: calc(calc(17px * (1 + (var(--tx) - 1) * 0.923)) * var(--fz, 1)); }
-.s3d-uwhys { grid-area: whys; grid-template-columns: repeat(4, minmax(0, 176px)); gap: calc(10px * var(--tx)); }
-.s3d-uwhys .s3d-why { padding: 6px 8px 8px; gap: 3px; }
-.s3d-uwhys .s3d-wsvg { max-width: 128px; }
 .s3d-route { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 6; }
 @media (max-width: 999px) {
-  .s3d-ugrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "th" "form" "signs" "whys" "work"; padding-top: 0; }
-  .s3d-usigns { flex-direction: row; flex-wrap: wrap; }
-  .s3d-uwork { justify-self: center; }
+  .s3d-ugrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "th" "form"; padding-top: 0; }
 }
 @media (max-width: 560px) {
   .s3d-uform .s3d-us { font-size: calc(26px * var(--fz, 1)); }
-  .s3d-uwhys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .s3d-usigns .s3d-sf { font-size: calc(14px * var(--fz, 1)); }
   .s3d-uwork { font-size: calc(14px * var(--fz, 1)); padding: 10px 12px; }
   .s3d-rcol { width: 100%; }
 }
@@ -1393,13 +1348,35 @@ html.fx-still .s3b-rows .tb-c { transition: none; }
 .ob-ica0, .ob-ica1, .ob-ica2 { width: 0.8em; height: 0.8em; margin-left: 0.08em; vertical-align: -0.12em; }
 /* 370: the left side of the update worked out holds theta with its icons. */
 .s3d-uwork .s3d-wl { width: 2.3em; }
-/* 370: the update with theta's icons stays clear of the sign cards on a desk. */
+/* 370: the update with theta's icons, on a desk. */
 @media (min-width: 1000px) {
   .s3d-uform .s3d-us { font-size: calc(calc(28px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); padding: 4px 4px 2px; }
   .s3d-uform .s3d-upf { gap: calc(4px * var(--tx)); }
 }
 @media (min-width: 1000px) and (max-width: 1279px) {
   .s3d-uform .s3d-us { font-size: calc(calc(25px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); }
+}
+
+/* 370, the terms of the update (agent PG, 2026-12-01): a part of the update lit in yellow while its term is explained
+   (alpha and nabla each alone); under the update, the line of the term with its number in a coin (as the cards of 430),
+   two lines of room, and in the
+   same place the update worked out from beat 5 (the two stacked in one cell, so nothing moves). */
+.s3d-uform .s3d-us, .s3d-tal, .s3d-tnb { transition: background-color 0.35s ease; border-radius: 4px; }
+.s3d-tal, .s3d-tnb { display: inline-block; padding: 0 0.06em; }
+.s3d-tpl { display: inline-block; margin-right: 0.22em; }
+.s3d-uform .s3d-tlit { background: var(--yellow); }
+html.fx-still .s3d-uform .s3d-us, html.fx-still .s3d-tal, html.fx-still .s3d-tnb { transition: none; }
+.s3d-ugrid .s3d-uform { justify-self: stretch; }   /* the column's width, whatever the hidden line of a term holds */
+.s3d-uslot { display: grid; justify-items: center; align-items: start; width: 100%; margin-top: calc(6px * var(--tx)); }
+.s3d-uslot > * { grid-area: 1 / 1; }
+.s3d-term { min-height: calc(2 * 1.75em); display: flex; align-items: center; justify-content: center; max-width: 46ch; }
+.s3d-tno {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 1.9em; margin-right: 0.7em;
+  border-radius: 50%; background: var(--yellow); color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 0 2.5px 0 0 var(--ink);
+  font-family: var(--sign, var(--disp)); font-size: 0.62em; line-height: 1; vertical-align: 0.3em; box-sizing: border-box;
+}
+@media (max-width: 560px) {
+  .s3d-term { min-height: calc(3 * 1.75em); }
 }
 </style>
 <style>/* sec3e.css */
@@ -1490,6 +1467,28 @@ html.fx-still .s3b-rows .tb-c { transition: none; }
   .s3e-name { font-size: calc(13px * var(--fz, 1)); }
   .s3e-cap { font-size: calc(10px * var(--fz, 1)); }
   .s3e-pic { height: auto; min-height: 100px; }
+}
+
+/* 290, the summary of the policy (sec3e.js, agent PG, 2026-12-01): four cards in one row; a number in each cell of a
+   table, bars of probabilities, SHAKY's beliefs, HEALTHY's roulette. */
+.s3e-grid.s3e-g4 { grid-template-columns: repeat(4, minmax(0, 290px)); }
+.s3e-g4 .s3e-pic { height: 146px; }
+.s3e-svg .s3e-cn { font-size: calc(11px * var(--fz, 1)); }
+.s3e-sumc { fill: var(--box); }
+.s3e-track { fill: #FFFFFF; stroke: var(--line); stroke-width: 1.5; }
+.s3e-svg .s3e-an.a0 { fill: var(--run); }
+.s3e-svg .s3e-an.a1 { fill: #9A5E00; }
+.s3e-svg .s3e-an.a2 { fill: var(--replace); }
+.s3e-bel, .s3e-rou { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
+.s3e-bel .ob-van, .s3e-rou .ob-van { flex: 0 0 auto; }
+.s3e-bel .s3e-svg { flex: 0 1 156px; }
+.s3e-rou .s3e-svg { flex: 0 1 112px; }
+@media (max-width: 999px) {
+  .s3e-grid.s3e-g4 { grid-template-columns: repeat(2, minmax(0, 360px)); }
+}
+@media (max-width: 560px) {
+  .s3e-grid.s3e-g4 { grid-template-columns: minmax(0, 1fr); }
+  .s3e-g4 .s3e-pic { height: auto; min-height: 100px; }
 }
 </style>
 <style>/* sec3f.css */
@@ -1587,6 +1586,13 @@ button { font-family: var(--px); color: var(--ink); }
 .beats i { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--ink); background: #FFFFFF; }
 .beats i.past { background: var(--ink); }
 .beats i.on { background: var(--yellow); }
+/* On a phone the dots of a scene of many beats (13 on page 2's Discounted return, 10 on page 3's pick) had no room
+   between Back and Next and were cut at both ends: there they are smaller and closer, and shrink further if they
+   must (2026-12-01). */
+@media (max-width: 560px) {
+  .beats { gap: 3px; }
+  .beats i { width: 8px; height: auto; aspect-ratio: 1; flex: 0 1 8px; min-width: 4px; border-width: 2px; }
+}
 
 /* Panels: stickers on the cabinet. */
 .ob-box { background: #FFFFFF; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 0 var(--ink); }
@@ -3372,7 +3378,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var MINUS = String.fromCharCode(8722);
   var OPTS = {
     output: "html", throwOnError: false, strict: false,
-    /* \htmlClass only: it lets a formula mark a part of itself for a skin's highlight (scene 370's sign). */
+    /* \htmlClass only: it lets a formula mark a part of itself for a skin's highlight (scene 360's fraction). */
     trust: function (c) { return c.command === "\\htmlClass"; }
   };
   var cache = Object.create(null);
@@ -6038,6 +6044,98 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   });
 })(typeof window !== "undefined" ? window : this);
 </script>
+<script>/* sec3b-text.js */
+/* sec3b-text.js: the words of scenes 240, 242 and 244 (sec3b.js: from preferences to probabilities, what a probability
+   says, what HEALTHY's probabilities say) and of scene 290, the summary of the policy (sec3e.js), every number in them
+   taken from sec3b-data.js (window.S3B). Agent PG, 2026-12-01. In the browser window.S3BT (loaded after sec3b-data.js
+   and before sec3b.js); in node a module, so that tools/check_tables.js asserts every line. A formula stands between
+   \( and \) (OB.texIn draws it).
+
+   Carlos, 2026-12-01, of scene 240: "needs to be done more gently. We need to explain first that to make this more
+   interpretable for us humans, we want to convert this tsble into a list of probabilities over actions, one list of
+   probabilities per state ... do this one row at s time so it is clear that we need each row to be a separate distr.
+   Then include in another slide that this works as an intuition of how much the computer believes it should take one
+   action in a particular state. In particular show that in the thord line the policy strongly beleives that the right
+   action when shaky is to replace. Then in another [slide] explain for another state how the percentages explain how
+   much the computer believes each action is correct. Then right before proto reinforce include a summary [slide] about
+   this section."
+
+   Percentages: a probability is read out as the tables write it and as a percentage, "0.47, or 47%", the same form on
+   every slide; both round the same number (two decimals of a probability are whole percents). The state of the
+   second reading (244) is HEALTHY, whose belief is spread over the three actions, and whose row scene 260 then turns
+   into a roulette. */
+(function (root) {
+  "use strict";
+  var NODE = typeof module !== "undefined" && module.exports;
+  var D = NODE ? require("./sec3b-data.js") : root.S3B;
+  var B = NODE ? require("./bessie.js") : root.B;
+  var S = B.STATES, A = B.ACTIONS, P = D.P;
+  var ROWS = [B.HEALTHY, B.WORN, B.SHAKY, B.FAILING];
+
+  /* A probability as the tables write it, and as a percentage. */
+  function prob(s, a) { return D.show("prob", P[s][a]); }
+  function pct(s, a) { return D.num(P[s][a] * 100, 0) + "%"; }
+  /* The actions of a row, the likeliest first. */
+  function ranked(s) { return [0, 1, 2].sort(function (x, y) { return P[s][y] - P[s][x]; }); }
+  /* "RUN: 0.47, or 47%." */
+  function read(s, a) { return A[a] + ": " + prob(s, a) + ", or " + pct(s, a) + "."; }
+  /* One action of a row read out as a belief, by its place in the row. */
+  function belief(s, a) {
+    var r = ranked(s), i = r.indexOf(a);
+    if (i === 0) return read(s, a) + " The policy believes most that " + A[a] + " is right.";
+    if (i === 2) return read(s, a) + " The policy believes least that " + A[a] + " is right.";
+    return read(s, a) + " Less than " + A[r[0]] + ", more than " + A[r[2]] + ".";
+  }
+
+  /* 242: the state whose row is almost all on one action (SHAKY, REPLACE, 1.00); 244: the state whose belief is
+     spread (HEALTHY). */
+  var SURE = B.SHAKY, SURE_A = ranked(SURE)[0];
+  var SPREAD = B.HEALTHY;
+
+  var T = {
+    ROWS: ROWS, SURE: SURE, SURE_A: SURE_A, SPREAD: SPREAD,
+    prob: prob, pct: pct, ranked: ranked, read: read, belief: belief,
+
+    /* 240, from preferences to probabilities: why, then one row per beat, each its own list that adds up to 1. */
+    L240: [
+      "To make the table more interpretable for us humans, we convert it into probabilities over the actions.",
+      "One list of probabilities per state, one row at a time. " + S[ROWS[0]] + "'s list adds up to 1.",
+      S[ROWS[1]] + " gets a separate list. It adds up to 1 on its own.",
+      S[ROWS[2]] + ": a separate list, adding up to 1.",
+      S[ROWS[3]] + ": a separate list. Each state has its own list of probabilities.",
+      "The higher the preference, the higher the probability."
+    ],
+    note: "Probabilities are rounded to two decimals.",
+
+    /* 242, what a probability says: the rule, then SHAKY's row. */
+    L242: "Each probability says how much the computer believes it should take that action in that state.",
+    R242: read(SURE, SURE_A) + " When " + S[SURE] + ", the policy strongly believes that " + A[SURE_A] + " is right.",
+
+    /* 244, what HEALTHY's probabilities say: the row, then each action left to right. */
+    L244: "In " + S[SPREAD] + " the policy is less sure. Each probability says how much it believes that action is right.",
+    R244: ["", belief(SPREAD, 0), belief(SPREAD, 1), belief(SPREAD, 2)],
+
+    /* 290, the summary of this section (sec3e.js), in the form of scene 430: one card per Next. */
+    SUM: {
+      title: "Summary: the policy",
+      leads: [
+        "We write a policy as a table of preferences \\(\\theta\\).",
+        "Softmax turns each row of preferences into probabilities.",
+        "Each probability says how much the computer believes in its action.",
+        "A roulette of the state's probabilities samples the action."
+      ],
+      cards: [
+        { name: "PREFERENCES", cap: S.length + " STATES, " + A.length + " ACTIONS" },
+        { name: "PROBABILITIES", cap: "EACH ROW ADDS UP TO 1" },
+        { name: "BELIEFS", cap: S[SURE] + ": " + A[SURE_A] + ", " + prob(SURE, SURE_A) },
+        { name: "THE ROULETTE", cap: S[SPREAD] + "'S ROULETTE" }
+      ]
+    }
+  };
+  if (NODE) module.exports = T;
+  else root.S3BT = T;
+})(typeof window !== "undefined" ? window : this);
+</script>
 <script>/* sec3b.js */
 /* sec3b.js: page 3, section 4 of the weekend, preferences and softmax (agent A4b, 2026-11-14; reordered by agent T on
    2026-11-16 at Carlos's request), scenes 200 to 299. Every number comes from sec3b-data.js (window.S3B, computed
@@ -6055,12 +6153,16 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    220 What a preference says (2 beats): the rule; HEALTHY's preference for RUN, 0.40, ringed and read out
    230 Negative preferences (2 beats): the table allows them; HEALTHY's preference for SERVICE, -0.60, ringed and
        read out
-   240 From preferences to probabilities (2 beats): the probability table appears cell by cell, each cell lit with
-       its preference (2026-11-18); the higher the preference, the higher the probability
+   240 From preferences to probabilities (6 beats): why the table becomes probabilities; one row per Next, each its
+       own list of probabilities adding up to 1 (2026-12-01; cell by cell, each cell lit with its preference, since
+       2026-11-18); the higher the preference, the higher the probability
+   242 What a probability says (2 beats): how much the computer believes in an action; SHAKY's REPLACE, 1.00
+   244 What HEALTHY's probabilities say (4 beats): RUN, SERVICE and REPLACE read out one per Next
    250 Softmax (2 beats): softmax turns the table of preferences into the probability table; it is a stochastic policy.
        A button opens the aside "How softmax works, and why"
    260 is agent V's scene "pick" (sec3b-policy.js): how the policy samples an action, the six draws and the counts of
        100.
+   290 "Summary: the policy" is in sec3e.js, in the form of scene 430 (agent PG, 2026-12-01).
    The aside of 250 (core.js, aside: "softmax"; outside the main flow, 10 beats):
    282 Softmax, step 1: e to the power (4 beats): the two steps; e to the power of 0.40, guessed then computed; every
        preference
@@ -6188,72 +6290,141 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   function live(api, k) { return api.forward && !api.instant && api.from === k - 1; }
   /* An arrow's label: above a left-to-right arrow; on a stacked flow (a phone) on the arrow itself. */
   function dy() { return window.matchMedia && window.matchMedia("(max-width: 760px)").matches ? 0 : -22; }
-  var H = B.HEALTHY;
 
-  /* 240. From preferences to probabilities (Carlos, 2026-11-16: "show how the table of bets gives rise to a
-     probabilistic strategy"; 2026-11-18: "after the arrow appears, I want the table of probabilities to appear cell
-     by cell ... as every cell appears, the corresponding cell in the probability tables and in the preferences
-     highlights, so that we can see that there is a connection between them, that one induces the other").
-     Beat 0, with Next: the arrow, then the probability table cell by cell, row by row; as each cell rolls up from 0,
-     it and its preference light together (class s3b-pair). HEALTHY's row slowly, the other rows faster. The last
-     callback of the build clears the light, so a beat finished early stands at rest. */
-  var L240 = [
-    "Each preference gives the probability of its action in its state.",
-    "The higher the preference, the higher the probability."
-  ];
-  var B240 = { arrow: 500, first: 1800, slow: 1150, fast: 420, slowRoll: 900, fastRoll: 520, hold: 700 };
+  /* Scenes 240, 242 and 244 (agent PG, 2026-12-01; until that day scene 240 alone, in 2 beats): Carlos asked for
+     scene 240 "more gently" (sec3b-text.js has his words), as three scenes. Their words are window.S3BT
+     (sec3b-text.js), every number in them from S3B; tools/check_tables.js asserts them.
+     240 From preferences to probabilities (6 beats): why (to make the table more interpretable for us humans, we
+         convert it into probabilities over the actions); then one row per Next, HEALTHY, WORN, SHAKY, FAILING: the row
+         ringed in both tables, each probability rolling up from 0 lit with its preference (class s3b-pair, since
+         2026-11-18), then the row's sum, 1, in a column of sums with the row as one full bar: each row a separate
+         list of probabilities; last, the highest preference and the highest probability of each row.
+     242 What a probability says (2 beats): how much the computer believes it should take that action in that state;
+         SHAKY's row ringed, REPLACE lit: 1.00, or 100%, the policy strongly believes that REPLACE is right.
+     244 What HEALTHY's probabilities say (4 beats): HEALTHY's row ringed; RUN, SERVICE and REPLACE lit one per Next,
+         each read out as a probability and a percentage and placed among the others.
+     The three share one board (gentle below), so the tables stay put from scene to scene; on 242 and 244 the arrow is
+     there at once (drawn in 1 ms). Since 2026-12-01 scene 250 stands on the same board. */
+  var X = window.S3BT;
+  if (!X) { console.error("sec3b: sec3b-text.js is missing"); return; }
+  var ROWS = X.ROWS;
+  /* The motion of a row of 240: the ring, then each cell 1 s after the one before, rolling up in 0.85 s, then the
+     row's sum. */
+  var G = { arrow: 500, table: 900, first: 700, cell: 1000, roll: 850, sum: 300, note: 900 };
   function pair(P, s, a) {
     [P.W, P.C].forEach(function (T) {
       T.el.querySelectorAll(".s3b-pair").forEach(function (c) { c.classList.remove("s3b-pair"); });
       if (s !== null) { var c = T.cell(s, a); if (c) c.classList.add("s3b-pair"); }
     });
   }
+  /* The board of 240 to 244: the lead; the table of preferences, the arrow, the probability table with the rows' sums;
+     the line that reads out a probability; the note on rounding (the rows of 0.47, 0.17, 0.35 and of 0.52, 0.47, 0.00
+     show 0.99 beside their sum 1.00). Every part keeps its room. */
+  function gentle(root, full) {
+    var P = {};
+    root.classList.add("s3b-groot");
+    P.lead = lead(root);
+    var row = el("div", "s3b-flow s3b-wide s3b-rows s3b-gentle");
+    P.W = TB.table(D.W, { kind: "bets", size: "m", cap: "PREFERENCES " + OB.tex("\\theta") });
+    P.C = TB.table(full ? D.P : null, { kind: "prob", size: "m", sum: true, cap: "PROBABILITY TABLE" });
+    P.C.el.classList.add("s3b-sumt");
+    if (full) ROWS.forEach(function (s) { P.C.sum(s, 1); });
+    row.appendChild(P.W.el);
+    row.appendChild(P.C.el);
+    root.appendChild(row);
+    P.read = el("p", "ob-say s3b-read s3b-read2 ob-hide");
+    root.appendChild(P.read);
+    P.note = OB.html("p", "ob-note s3b-note" + (full ? "" : " ob-hide"), X.note);
+    root.appendChild(P.note);
+    return P;
+  }
+  /* The line under the tables: its words change with the beat and fade in on Next; empty, it hides and keeps its
+     room. */
+  function readLine(P, text, api, delay) {
+    if (!text) { P.read.classList.add("ob-hide"); P.read.style.opacity = ""; delete P.read.dataset.t; return; }
+    if (P.read.dataset.t === text && !P.read.classList.contains("ob-hide")) return;
+    P.read.dataset.t = text;
+    P.read.innerHTML = "<span>" + text + "</span>";
+    P.read.classList.add("ob-hide");
+    api.show(P.read, true, { delay: api.forward && !api.instant ? delay || 0 : 0 });
+  }
+
   OB.scene({
-    page: 3, key: "chances", order: 240, title: "From preferences to probabilities", beats: L240.length,
-    build: function (root) {
-      var P = this.parts = {};
-      P.lead = lead(root);
-      var row = el("div", "s3b-flow s3b-wide s3b-rows");
-      P.W = TB.table(D.W, { kind: "bets", size: "m", cap: "PREFERENCES " + OB.tex("\\theta") });
-      P.C = TB.table(null, { kind: "prob", size: "m", cap: "PROBABILITY TABLE" });
-      row.appendChild(P.W.el);
-      row.appendChild(P.C.el);
-      root.appendChild(row);
-    },
+    page: 3, key: "chances", order: 240, title: "From preferences to probabilities", beats: X.L240.length,
+    build: function (root) { this.parts = gentle(root, false); },
     beat: function (k, api) {
-      var P = this.parts, W = P.W, C = P.C, go = live(api, k) && k === 0;
-      say(P.lead, L240[k], api);
+      var P = this.parts, W = P.W, C = P.C, go = live(api, k), last = X.L240.length - 1;
+      say(P.lead, X.L240[k], api);
       pair(P, null);
-      if (go) api.unarrow("ch");
-      api.arrow("ch", W.el, C.el, { delay: go ? B240.arrow : 0 });
-      if (!go) C.set(D.P);
-      else {
-        C.set(null);
-        var t = B240.first;
-        [H, B.WORN, B.SHAKY, B.FAILING].forEach(function (s, r) {
-          for (var a = 0; a < 3; a++) {
-            (function (s, a, t, slow) {
-              // The cell stays empty until its turn: its callback lights the pair and rolls it up from 0 (a beat
-              // finished early runs every callback at once, which sets every cell at rest).
-              api.at(t, function () {
-                pair(P, s, a);
-                C.setCell(s, a, D.P[s][a], { from: 0, dur: slow ? B240.slowRoll : B240.fastRoll });
-              });
-            })(s, a, t, r === 0);
-            t += r === 0 ? B240.slow : B240.fast;
-          }
+      // Beat 0: the arrow draws, then the empty probability table fades in beside it.
+      if (k === 0 && go) { api.unarrow("ch"); C.el.classList.add("ob-hide"); }
+      api.arrow("ch", W.el, C.el, { delay: k === 0 && go ? G.arrow : 0 });
+      api.show(C.el, true, { delay: k === 0 && go ? G.arrow + G.table : 0 });
+      // Beats 1 to 4: row k - 1 becomes its list of probabilities; the rows before it stay converted.
+      var now = k >= 1 && k <= ROWS.length ? ROWS[k - 1] : null;
+      ROWS.forEach(function (s, r) {
+        if (r + 1 > k) { C.setRow(s, null); C.sum(s, null); return; }
+        if (!(go && s === now)) { C.setRow(s, D.P[s]); C.sum(s, 1); return; }
+        // The row of this beat: empty, then each cell lit with its preference and rolling up from 0 (a beat finished
+        // early runs every callback at once and stands at rest), then its sum.
+        C.setRow(s, null);
+        C.sum(s, null);
+        [0, 1, 2].forEach(function (a) {
+          api.at(G.first + a * G.cell, function () {
+            pair(P, s, a);
+            C.setCell(s, a, D.P[s][a], { from: 0, dur: G.roll });
+          });
         });
-        api.at(t + B240.hold, function () { pair(P, null); });
-      }
-      // Beat 1: the highest preference and the highest probability of each row.
-      var tops = k === 1 ? [H, B.WORN, B.SHAKY, B.FAILING].map(function (s) { return [s, D.TOPW[s]]; }) : [];
-      W.mark(tops);
-      C.mark(k === 1 ? [H, B.WORN, B.SHAKY, B.FAILING].map(function (s) { return [s, D.TOPP[s]]; }) : []);
+        api.at(G.first + 3 * G.cell, function () { pair(P, null); C.sum(s, 1); });
+      });
+      W.rings(now !== null ? [[now, null]] : []);
+      C.rings(now !== null ? [[now, null]] : []);
+      api.show(P.note, k >= 1, { delay: k === 1 && go ? G.first + 3 * G.cell + G.note : 0 });
+      // The last beat: the highest preference and the highest probability of each row.
+      W.mark(k === last ? ROWS.map(function (s) { return [s, D.TOPW[s]]; }) : []);
+      C.mark(k === last ? ROWS.map(function (s) { return [s, D.TOPP[s]]; }) : []);
+    }
+  });
+
+  /* 242. What a probability says (Carlos: "this works as an intuition of how much the computer believes it should
+     take one action in a particular state. In particular show that in the thord line the policy strongly beleives
+     that the right action when shaky is to replace"). */
+  OB.scene({
+    page: 3, key: "belief", order: 242, title: "What a probability says", beats: 2,
+    build: function (root) { this.parts = gentle(root, true); },
+    beat: function (k, api) {
+      var P = this.parts;
+      say(P.lead, X.L242, api);
+      api.arrow("ch", P.W.el, P.C.el, { dur: 1 });
+      readLine(P, k >= 1 ? X.R242 : "", api, 700);
+      P.C.rings(k >= 1 ? [[X.SURE, null]] : []);
+      P.C.mark(k >= 1 ? [[X.SURE, X.SURE_A]] : []);
+    }
+  });
+
+  /* 244. What HEALTHY's probabilities say (Carlos: "explain for another state how the percentages explain how much
+     the computer believes each action is correct"): HEALTHY's row, then RUN, SERVICE and REPLACE, one per Next. */
+  OB.scene({
+    page: 3, key: "belief-healthy", order: 244, title: "What " + B.STATES[X.SPREAD] + "'s probabilities say",
+    beats: X.R244.length,
+    build: function (root) { this.parts = gentle(root, true); },
+    beat: function (k, api) {
+      var P = this.parts, s = X.SPREAD;
+      say(P.lead, X.L244, api);
+      api.arrow("ch", P.W.el, P.C.el, { dur: 1 });
+      readLine(P, X.R244[k], api, 500);
+      P.C.rings([[s, null]]);
+      P.C.mark(k === 0 ? [[s, null]] : [[s, k - 1]]);
     }
   });
 
   /* 250. Softmax (Carlos: "show the table normalize to the softmax. There you include the link towards the softmax
-     explanation, but don't explain it there"). The button opens the aside, scenes 282 to 286. */
+     explanation, but don't explain it there"). The button opens the aside, scenes 282 to 286.
+     Since 2026-12-01 it stands on the board of 240 to 244 (gentle above: the column of sums, the note, the same
+     gaps), so the tables stay put from scene 244 to 250; until then a board of its own moved them 40 to 56 px right
+     and 27 px down and dropped the sums. The probabilities are on the board already, so nothing rolls: the arrow is
+     there at once, its label SOFTMAX fades in, and the button sits in the room of the line that reads out a
+     probability, so the board keeps its height. */
   var L250 = [
     "Softmax turns each row of preferences into probabilities.",
     "The probability table is a stochastic policy: a policy with probabilities."
@@ -6261,37 +6432,36 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   OB.scene({
     page: 3, key: "softmax", order: 250, title: "Softmax", beats: L250.length,
     build: function (root) {
-      var P = this.parts = {};
-      P.lead = lead(root);
-      var flow = el("div", "s3b-flow s3b-wide");
-      P.W = TB.table(D.W, { kind: "bets", size: "m", cap: "PREFERENCES " + OB.tex("\\theta") });
-      P.P = TB.table(null, { kind: "prob", size: "m", cap: "PROBABILITY TABLE" });
-      flow.appendChild(P.W.el);
-      flow.appendChild(P.P.el);
-      root.appendChild(flow);
+      var P = this.parts = gentle(root, true);
+      P.root = root;
       P.how = el("button", "ob-btn quiet s3b-how", "How softmax works, and why");
       P.how.type = "button";
       P.how.addEventListener("click", function () { P.how.blur(); OB.openAside("softmax"); });
-      root.appendChild(P.how);
+      P.read.appendChild(P.how);
     },
     beat: function (k, api) {
-      var P = this.parts, W = P.W, T = P.P, go = live(api, k);
+      var P = this.parts, T = P.C, go = live(api, k);
       say(P.lead, L250[k], api);
-      if (k === 0 && go) api.unarrow("sm");
-      api.arrow("sm", W.el, T.el, { label: "SOFTMAX", labelDy: dy(), delay: k === 0 && go ? 600 : 0 });
-      // The probabilities, row by row, rolling up from 0: shown, computed nowhere in the main flow.
-      [H, B.WORN, B.SHAKY, B.FAILING].forEach(function (s, i) {
-        T.setRow(s, D.P[s], { from: 0, delay: k === 0 && go ? 1400 + 500 * i : 0 });
-      });
+      if (k === 0 && go) { api.unarrow("sm"); P.read.classList.add("ob-hide"); }
+      api.arrow("sm", P.W.el, T.el, { label: "SOFTMAX", labelDy: dy(), dur: 1 });
+      /* The label's fade. The engine sets a label's opacity on every redraw of the arrows (core.js, drawArrow), and it
+         redraws them on every frame of any motion, so the fade is a Web Animation, which wins over that opacity while
+         it runs; api.at finishes it at once when the beat is cut short. */
+      var lab = k === 0 && go ? P.root.querySelector(".ob-arrow-label") : null;
+      if (lab && lab.animate) {
+        var fadeIn = lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 250, easing: "ease-out", fill: "backwards" });
+        api.at(1150, function () { fadeIn.finish(); });
+      }
       T.cap.textContent = k >= 1 ? "PROBABILITY TABLE = POLICY" : "PROBABILITY TABLE";
-      api.show(P.how, true, { delay: k === 0 && go ? 3600 : 0 });
+      api.show(P.read, true, { delay: k === 0 && go ? 1100 : 0 });
     }
   });
 })();
 
-/* The aside of scene 250, outside the main flow (orders 280 to 299): how softmax works (Carlos, 2026-11-14: "Include an optional slide
-   where we can dive in on how this is done in 2 steps ... First, you compute the exponential of every entry, and then
-   you normalize each row"; 2026-11-16: "it's something optional that the interested reader can get into details").
+/* The aside of scene 250, outside the main flow (orders 280 to 289; 290 is the summary, sec3e.js): how softmax works
+   (Carlos, 2026-11-14: "Include an optional slide where we can dive in on how this is done in 2 steps ... First, you
+   compute the exponential of every entry, and then you normalize each row"; 2026-11-16: "it's something optional that
+   the interested reader can get into details").
    The exponentials are shown with 3 decimals, so that every shown sum and division agrees with the shown numbers
    (check_tables.js). */
 (function () {
@@ -8121,17 +8291,18 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
        the subtraction formula there because it is distracting"); nabla = 4.37 / 0.02 as a fraction, its two numbers
        flying from the sides (the room guesses); Compute: 218.5. Next from 320's last beat flies 320's table of
        preferences to its place here and 320's four numbers into the table of the four numbers
-   370 The update (9 beats): the table of preferences stays at the top left, its entry lit and ringed, the table
-       flying in from 360. 0: theta = theta + alpha nabla with alpha = 0.01, theta indexed by icons (the van of the
-       state, the glyph of the action; Carlos, 2026-11-18: "index it by icons"), and an arrow from the symbol theta to
-       its entry; 1: the sign: weekend 2's loss had to go down (minus, w = w - alpha nabla),
-       here the average return has to go up (plus); 2 to 5, why this update, one card per Next, each a small copy of
-       360's triangle of the hop (BEFORE, AFTER, across +epsilon, the vertical side UP or DOWN, the slope): a
-       positive nabla raises the preference, a negative one lowers it, a steep slope moves it more, alpha keeps each
-       move small; 6: the update worked out under the table, theta = 0.40 + 0.01 x 218.5 = ?, the 0.40 flying out
-       of the table, 0.01 and 218.5 out of the line under the formula (the room guesses); 7, Compute: 2.585; 8: the new
-       preference, 2.585, flies back into the table. Since 2026-11-18 the hop is 0.02 and alpha 0.01, and the new
-       preference is exact with three decimals (sec3d-data.js). Nothing that comes goes until the scene ends. */
+   370 The update (8 beats; 9 until 2026-12-01, when Carlos found it "too bloated" and the sign beside weekend 2's and
+       the four why cards went): the table of preferences stays at the top left, its entry lit and ringed, the table
+       flying in from 360. 0: theta = theta + alpha nabla with its tags NEW and NOW, theta indexed by icons (the van
+       of the state, the glyph of the action; Carlos, 2026-11-18: "index it by icons"), and an arrow from the symbol
+       theta to its entry; 1 to 4: the terms in Carlos's order, one per Next, each lit in the update with a numbered
+       line under it (the preference now; plus a small fraction of nabla; alpha, usually 0.01, which then stands under
+       the update; nabla, how much a small change in the preference impacts the average return, which then stands
+       beside alpha); 5: the update worked out where the line of the terms stood, theta = 0.40 + 0.01 x 218.5 = ?,
+       the 0.40 flying out of the table, 0.01 and 218.5 out of the line under the update (the room guesses); 6,
+       Compute: 2.585; 7: the new preference, 2.585, flies back into the table. Since 2026-11-18 the hop is 0.02 and
+       alpha 0.01, and the new preference is exact with three decimals (sec3d-data.js). Nothing that comes goes until
+       the scene ends, but the line of the terms, which gives its place to the update worked out. */
 (function () {
   "use strict";
   var OB = window.OB, art = OB.art, el = OB.el, TB = OB.tables, D = window.S3D;
@@ -8165,7 +8336,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   function nabFmt(x) { return D.nabT(Math.round(x * 2) / 2); }
   var avgT = OB.texFmt(avgFmt), betT = OB.texFmt(betFmt), nabTx = OB.texFmt(nabFmt);
 
-  /* Small SVG tools for the plot of 360 and the why cards of 370. */
+  /* Small SVG tools for the plot of 360. */
   function add(parent, tag, attrs) { var n = OB.svgEl(tag, attrs); parent.appendChild(n); return n; }
   function svgText(parent, x, y, t, cls, anchor) {
     var n = add(parent, "text", { x: x, y: y, "class": cls || "", "text-anchor": anchor || "middle" });
@@ -8613,132 +8784,28 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     }
   });
 
-  /* 370. The update, theta = theta + alpha nabla (theta indexed by icons), and its sign. */
-  function wCell(markup, tag, cls) {
-    var c = el("div", "s3d-uc" + (cls ? " " + cls : ""));
+  /* 370. The update (agent PG, 2026-12-01; until that day 9 beats, with the sign beside weekend 2's and four why
+     cards). Carlos, 2026-12-01: "Slide 12 the update it is too bloated with many things. After the formula for the
+     update appears, explain esch term slowly, 1. the new will be computed from the now, 2. the new is obtained by
+     adding a small fraction of the Nabla, this is to avoid drastic changes, 3. in practice alpha defines this small
+     fraction and is usually 0.01 4. we use nabla because it tells us how much a small change in the parameter impacts
+     the average return". So the sign and the why cards went, and so did the first line of the update worked out (the
+     update stays on screen above it). Beats:
+     0  the table of preferences (flying in from 360), the update theta = theta + alpha nabla with its tags NEW and NOW,
+        theta indexed by icons, and the arrow from the symbol theta to its entry
+     1 to 4  the terms, one per Next, each lit in the update with its numbered line under it (TERMS): 1 the preference
+        now; 2 plus alpha nabla; 3 alpha, and alpha = 0.01 appears under the update; 4 nabla, and nabla = 218.5 beside
+        it
+     5  the update worked out where the line of the terms stood: theta = 0.40 + 0.01 x 218.5 = ?, the 0.40 flying out of
+        the table, 0.01 and 218.5 out of the line above (the room guesses)
+     6  Compute: 0.40 + 2.185 = 2.585
+     7  the new preference flies back into the table.
+     The table, its entry lit and ringed, and the update stay on screen from the first beat to the last. */
+  function wCell(markup, tag) {
+    var c = el("div", "s3d-uc");
     c.appendChild(OB.html("span", "s3d-us", markup));
     c.appendChild(el("span", "s3d-ut ob-hide", tag || ""));
     return c;
-  }
-  function signCard(kicker, line, v, sign, cls) {
-    var c = el("div", "s3d-sign ob-box " + cls);
-    c.appendChild(el("div", "s3d-sk", kicker));
-    c.appendChild(OB.html("div", "s3d-sl", line));
-    c.appendChild(OB.html("div", "s3d-sf", tx(v + " = " + v + " \\mathbin{\\htmlClass{s3d-sg}{" + sign + "}} \\alpha\\nabla")));
-    return c;
-  }
-  /* 370's why cards (agent A6's scene 380 until 2026-11-17): four rules, one per Next, each drawn as a small copy of
-     360's triangle of the hop (Carlos,
-     2026-11-16: "When you explain the update with different slopes, make sure that they look like rectangle triangles
-     as in the previous image, so that the participant can really connect where the slope is coming from"). A card has
-     360's axes and their names (the preference across, the average return up), BEFORE and AFTER as its square points,
-     the tinted right triangle with its across side (the hop, +epsilon, the same in every card), its vertical side (the
-     change of the average return: UP in green, DOWN in red) and its hypotenuse, the slope nabla; below them, the line
-     of the preference and the move that the update gives it. A card that comes with Next draws its triangle in 360's
-     order (across, the vertical side, the slope and its tint), then the move. The shapes are schematic: the only
-     numbers are the hop and alpha, both from S3D. */
-  var WV = { w: 232, h: 268 };                       // the card's viewBox, plain px on a desk
-  var WA = { x: 20, y: 190, top: 22, right: 228 };   // the axes: their corner (x, y), the top of the up axis, the end of the across axis
-  var WB = 84, WH = 80, WL = 244;                    // BEFORE's place across, the hop (the across side), the line of the preference
-  /* Each card: BEFORE's height y, AFTER's height minus BEFORE's dy (below zero: AFTER above, the average rose), the
-     move of the preference (0.85 of the vertical side in every card, so a taller side moves the preference more), the
-     move without alpha (ghost, on the card of alpha). */
-  var WHY = [
-    { y: 136, dy: -60, move: 51, cond: tx("\\nabla > 0"), eff: "PREFERENCE UP" },
-    { y: 76, dy: 60, move: -51, cond: tx("\\nabla < 0"), eff: "PREFERENCE DOWN" },
-    { y: 162, dy: -132, move: 112, cond: "STEEP", eff: "BIG MOVE" },
-    { y: 162, dy: -132, move: 18, ghost: 112, cond: tx("\\alpha = " + T.alpha), eff: "SMALL MOVE" }
-  ];
-  function moveArrow(svg, from, len, y, cls) {
-    var g = add(svg, "g", { "class": "s3d-wmv " + (cls || "") });
-    var dir = len < 0 ? -1 : 1, tip = from + len, base = tip - dir * 10;
-    g.line = add(g, "line", { x1: from, y1: y, x2: base, y2: y });
-    g.head = add(g, "polygon", { points: [tip, y, base, y - 7, base, y + 7].join(",") });
-    return g;
-  }
-  function whyCard(w) {
-    var c = el("div", "s3d-why ob-box white ob-hide");
-    var svg = OB.svgEl("svg", { "class": "s3d-wsvg", viewBox: "0 0 " + WV.w + " " + WV.h, width: WV.w, height: WV.h, "aria-hidden": "true" });
-    var bx = WB, by = w.y, ax = WB + WH, ay = w.y + w.dy, rise = w.dy < 0;
-    // 360's axes and their names.
-    var axes = add(svg, "g", { "class": "s3d-wax" });
-    add(axes, "line", { x1: WA.x, y1: WA.y, x2: WA.right, y2: WA.y });
-    add(axes, "line", { x1: WA.x, y1: WA.top, x2: WA.x, y2: WA.y });
-    gBar(svgText(svg, WA.x, 15, "AVERAGE ", "s3d-wtit", "start"), "s3d-wsub");
-    svgText(svg, WA.right, WA.y + 19, "THE PREFERENCE", "s3d-wtit", "end");
-    // The right triangle, under the points: its tint, across (the hop), the vertical side (the change of the average
-    // return) and the slope from BEFORE to AFTER; the words of the two sides; nabla beside the slope, away from the
-    // tint.
-    var R = c.tri = {};
-    R.fill = add(svg, "polygon", { "class": "s3d-wtf", points: [bx, by, ax, by, ax, ay].join(",") });
-    R.across = add(svg, "line", { "class": "s3d-wleg", x1: bx, y1: by, x2: ax, y2: by });
-    R.side = add(svg, "line", { "class": "s3d-wleg " + (rise ? "s3d-wup" : "s3d-wdown"), x1: ax, y1: by, x2: ax, y2: ay });
-    R.hyp = add(svg, "line", { "class": "s3d-whyp", x1: bx, y1: by, x2: ax, y2: ay });
-    R.hop = svgText(svg, bx + WH / 2, rise ? by + 21 : by - 11, "+" + T.eps, "s3d-wlab");
-    R.chg = svgText(svg, ax + 10, (by + ay) / 2 + 6, rise ? "UP" : "DOWN", "s3d-wlab s3d-wword " + (rise ? "s3d-wgain" : "s3d-wloss"), "start");
-    var len = Math.hypot(WH, w.dy), off = rise ? 20 : -20;
-    R.nab = texText(svg, String.fromCharCode(8711), bx + WH / 2 + off * w.dy / len, by + w.dy / 2 - off * WH / len + 8, 24, false);
-    // BEFORE and AFTER, 360's square points (BEFORE white, AFTER ink), each with its tag.
-    var pb = add(svg, "g", {});
-    add(pb, "rect", { "class": "s3d-wpt s3d-wold", x: bx - 7, y: by - 7, width: 14, height: 14 });
-    svgText(pb, bx - 12, by + 5, "BEFORE", "s3d-wtag", "end");
-    var pa = add(svg, "g", {});
-    add(pa, "rect", { "class": "s3d-wpt", x: ax - 7, y: ay - 7, width: 14, height: 14 });
-    svgText(pa, ax + 12, rise ? ay - 3 : ay + 15, "AFTER", "s3d-wtag", "start");
-    // The line of the preference, the preference on it under BEFORE, and the move that the update gives it; on the card
-    // of alpha, under the line, the move without alpha, dashed.
-    add(svg, "line", { "class": "s3d-wbl", x1: WA.x, y1: WL, x2: WA.right, y2: WL });
-    add(svg, "rect", { "class": "s3d-wbet", x: bx - 5, y: WL - 5, width: 10, height: 10 });
-    c.ghost = w.ghost ? moveArrow(svg, bx, w.ghost, WL + 14, "s3d-wghost") : null;
-    c.mv = moveArrow(svg, bx, w.move, WL - 14);
-    c.appendChild(svg);
-    c.appendChild(OB.html("div", "s3d-wc", w.cond));
-    c.appendChild(el("div", "s3d-we", w.eff));
-    return c;
-  }
-  /* A line of a card grows from its start (x1, y1) to its end in dur ms from delay, when go is true; else it stands
-     whole at once. The end is kept on the element (n.end). */
-  function grow(api, n, go, delay, dur) {
-    var e = n.end || (n.end = [+n.getAttribute("x2"), +n.getAttribute("y2")]);
-    var x1 = +n.getAttribute("x1"), y1 = +n.getAttribute("y1");
-    function to(p) { n.setAttribute("x2", x1 + (e[0] - x1) * p); n.setAttribute("y2", y1 + (e[1] - y1) * p); }
-    to(1);
-    n.style.opacity = "";
-    if (!go) { n.classList.remove("ob-hide"); return; }
-    n.classList.add("ob-hide");
-    api.at(delay, function () {
-      to(0);
-      n.classList.remove("ob-hide");
-      api.animate(dur, to, function () { to(1); });
-    });
-  }
-  /* A part of a card fades in from delay when go is true; else it is there at once. */
-  function appear(api, e, go, delay, dur) {
-    if (!go) { e.classList.remove("ob-hide"); e.style.opacity = ""; return; }
-    e.classList.add("ob-hide");
-    api.show(e, true, { delay: delay, dur: dur });
-  }
-  /* A card at rest, or drawn in when go is true: the card fades in from 200 ms with its axes and its two points;
-     across grows from BEFORE (the hop), the vertical side from the corner to AFTER (the change of the average), the
-     slope from BEFORE to AFTER with the tint and nabla, each side in 1.2 s as on 360 and each starting as the one
-     before ends; then the move of the preference grows from the preference, and on the card of alpha the dashed move
-     without alpha comes first. The last motion ends about 6.3 s after Next (7.5 s on the card of alpha). */
-  function drawWhy(api, c, go) {
-    var R = c.tri, t = 1200, d = OB.DUR.arrow;
-    grow(api, R.across, go, t, d);
-    appear(api, R.hop, go, t + 600, 700);
-    t += 1100;
-    grow(api, R.side, go, t, d);
-    appear(api, R.chg, go, t + 600, 700);
-    t += 1100;
-    grow(api, R.hyp, go, t, d);
-    appear(api, R.fill, go, t + 200, 1000);
-    appear(api, R.nab, go, t + 600, 700);
-    t += 1400;
-    if (c.ghost) { appear(api, c.ghost, go, t, 1000); t += 1200; }
-    drawIn(api, c.mv.line, go, t);
-    if (go) c.mv.head.classList.add("ob-hide");
-    api.show(c.mv.head, true, { delay: go ? t + 1100 : 0, dur: 400 });
   }
   /* A line of the update worked out: the left side, the equals sign, the right side (r.right). */
   function eqRow(left, right) {
@@ -8795,20 +8862,37 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   }
   window.addEventListener("resize", function () { ROUTES.forEach(function (R) { R.draw(); }); });
 
-  /* 370. The update, why it works and the update worked out, in one scene: the lines of agent A6's scenes 370, 380 and
-     390, one per beat. */
+  /* The terms of the update, in Carlos's order and close to his words: the line under the update, and the part of the
+     update each one lights (now: the preference now; add: plus alpha nabla; al: alpha; nb: nabla). */
+  var TERMS = [
+    { lit: ["now"], line: "The new preference is computed from the preference now." },
+    { lit: ["add"], line: "The new preference is obtained by adding a small fraction of " + nw(NAB + ",") + " to avoid drastic changes." },
+    { lit: ["al"], line: "In practice " + nw(tx("\\alpha")) + " defines this small fraction. It is usually " + nw(T.alpha + ".") },
+    { lit: ["nb"], line: "We use " + nw(NAB) + " because it tells how much a small change in the preference impacts the average return " + nw(AVG + ".") }
+  ];
+  var TERM0 = 1, WORK = TERM0 + TERMS.length, BACK = WORK + 2;   // the beats of the first term, of the update worked out, of the flight back
   var L370 = [
-    "Call the preference " + nw(tx(THS) + ":") + " the van is its state, the wheel its action. The update adds " + nw(tx("\\alpha\\nabla")) + " to it, with " + nw(tx("\\alpha = " + T.alpha) + "."),
-    "In weekend 2 a loss had to go down: " + nw(tx("w - \\alpha\\nabla") + ".") + " Here the average return " + AVG + " has to go up: " + nw(tx(THS + " + \\alpha\\nabla") + "."),
-    "A positive " + nw(NAB) + " says that raising the preference raised the average return " + nw(AVG + ".") + " So the update raises the preference.",
-    "A negative " + nw(NAB) + " says that raising the preference lowered the average return " + nw(AVG + ".") + " So the update lowers the preference.",
-    "A steep slope, a large " + nw(NAB + ",") + " moves the preference more.",
-    nw(tx("\\alpha = " + T.alpha)) + " keeps each move small: one hundredth of " + nw(NAB + ".") + " The slope was measured near this preference.",
+    "Call the preference " + nw(tx(THS) + ":") + " the van is its state, the wheel its action. The update gives it a new value."
+  ].concat(TERMS.map(function () { return "The update, term by term."; })).concat([
     "Our preference: " + nw(tx(THS + " = " + T.w0) + ",") + " with " + nw(tx("\\nabla = " + T.nabla) + ".") + " What is the new preference? Guess, then press Compute.",
     nw(tx(OB.texArith(T.alpha + " x " + T.nabla + " = " + T.step)) + ",") + " and " + nw(tx(T.w0 + " + " + T.step + " = " + T.wNew) + ":") + " the new preference.",
     "The new preference, " + T.wNew + ", goes back into the table of preferences."
-  ];
-  var WHY0 = 2, WORK = 6;     // the first beat of the why cards, the beat of the update worked out
+  ]);
+  /* The line of a term under the update, with its number: i from 0, or -1 for none (it fades out when go). */
+  function termLine(P, i, api, go) {
+    var e = P.term;
+    if (i < 0) {
+      delete e.dataset.i;
+      if (go && !e.classList.contains("ob-hide")) api.fade(e, false, { dur: 500 });
+      else { e.classList.add("ob-hide"); e.style.opacity = ""; }
+      return;
+    }
+    if (e.dataset.i === String(i) && !e.classList.contains("ob-hide")) return;
+    e.dataset.i = String(i);
+    e.innerHTML = "<span><span class=\"s3d-tno\">" + (i + 1) + "</span>" + TERMS[i].line + "</span>";
+    e.classList.add("ob-hide");
+    api.show(e, true, { delay: go ? 500 : 0 });
+  }
   OB.scene({
     page: 3, key: "closeup-update", order: 370, title: "The update", beats: L370.length,
     build: function (root) {
@@ -8816,67 +8900,63 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       P.root = root;
       P.lead = lead(root);
       var g = el("div", "s3d-ugrid");
-      // Top left: the table of preferences.
+      // Left: the table of preferences.
       var cth = el("div", "s3d-uth");
       P.th = thetaTable();
       cth.appendChild(P.th.el);
       g.appendChild(cth);
-      // Beside it: the update, each part with its tag; under it alpha, and from beat 6 nabla.
+      // Right: the update, each part with its tag; plus alpha nabla in one part, alpha and nabla in it each in a span
+      // of its own, so that each lights alone.
       var cf = el("div", "s3d-uform");
       var f = el("div", "s3d-upf");
       P.newC = wCell(tx(THS), "NEW");
-      f.appendChild(P.newC);
-      f.appendChild(wCell(tx("=")));
-      f.appendChild(wCell(tx(THS), "NOW"));
-      P.plus = wCell(tx("+"), "", "s3d-plus");
-      f.appendChild(P.plus);
-      f.appendChild(wCell(tx("\\alpha\\nabla")));
+      var now = wCell(tx(THS), "NOW");
+      var add = wCell("<span class=\"s3d-tpl\">" + tx("+") + "</span><span class=\"s3d-tal\">" + tx("\\alpha") + "</span><span class=\"s3d-tnb\">" + NAB + "</span>");
+      [P.newC, wCell(tx("=")), now, add].forEach(function (c) { f.appendChild(c); });
       P.f = f;
       P.tags = Array.prototype.slice.call(f.querySelectorAll(".s3d-ut"));
+      P.lit = { now: now.querySelector(".s3d-us"), add: add.querySelector(".s3d-us"), al: add.querySelector(".s3d-tal"), nb: add.querySelector(".s3d-tnb") };
       cf.appendChild(f);
-      P.al = el("div", "s3d-al s3d-ual ob-hide");
+      // Under the update: alpha (from the term of alpha) and nabla (from the term of nabla); the row keeps its room.
+      var vals = el("div", "s3d-al s3d-ual");
+      P.al = el("span", "s3d-uv ob-hide");
       P.al.appendChild(OB.texEl("\\alpha =\\;"));
       P.alN = OB.texNumEl(T.alpha, "s3d-anum");
       P.al.appendChild(P.alN);
-      P.nb = el("span", "s3d-unb ob-hide");
+      P.nb = el("span", "s3d-uv ob-hide");
       P.nb.appendChild(OB.texEl(",\\quad\\nabla =\\;"));
       P.nbN = OB.texNumEl(T.nabla, "s3d-anum");
       P.nb.appendChild(P.nbN);
-      P.al.appendChild(P.nb);
-      cf.appendChild(P.al);
-      g.appendChild(cf);
-      // Right: the sign, weekend 2's and this one, one under the other.
-      var cards = el("div", "s3d-signs s3d-usigns ob-hide");
-      cards.appendChild(signCard("WEEKEND 2", "A LOSS HAD TO GO DOWN", "w", "-", "s3d-old"));
-      cards.appendChild(signCard("OLD BESSIE", "THE AVERAGE RETURN " + AVG + " HAS TO GO UP", THS, "+", "s3d-new"));
-      P.cards = cards;
-      g.appendChild(cards);
-      // Under the table: the update worked out; each number of its second line is an element, for the flights.
+      vals.appendChild(P.al);
+      vals.appendChild(P.nb);
+      cf.appendChild(vals);
+      // Under them, in one place: the line of a term (beats 1 to 4), then the update worked out (from beat 5); each
+      // number of its first line is an element, for the flights.
+      var slot = el("div", "s3d-uslot");
+      P.term = el("p", "ob-say s3d-term ob-hide");
+      slot.appendChild(P.term);
       var w = el("div", "s3d-work s3d-uwork ob-box white ob-hide");
-      w.appendChild(eqRow(tx(THS), tx(THS + " + \\alpha\\nabla")));
-      var r2 = eqRow("", "");
+      var r1 = eqRow(tx(THS), "");
       P.w0 = OB.texNumEl(T.w0, "s3d-cn");
       P.a2 = OB.texNumEl(T.alpha, "s3d-cn");
       P.n2 = OB.texNumEl(T.nabla, "s3d-cn");
-      P.ops2 = [op("+", "s3d-bin"), op("\\times", "s3d-bin")];
-      [P.w0, P.ops2[0], P.a2, P.ops2[1], P.n2].forEach(function (e) { r2.right.appendChild(e); });
-      w.appendChild(r2);
-      P.r3 = eqRow("", "");
+      P.ops = [op("+", "s3d-bin"), op("\\times", "s3d-bin")];
+      [P.w0, P.ops[0], P.a2, P.ops[1], P.n2].forEach(function (e) { r1.right.appendChild(e); });
+      w.appendChild(r1);
+      var r2 = eqRow("", "");
       P.q = el("span", "s3d-q ob-texn", "?");
       P.sum = OB.html("span", "", tx(T.w0 + " + " + T.step));
-      P.r3.right.appendChild(P.q);
-      P.r3.right.appendChild(P.sum);
-      w.appendChild(P.r3);
-      P.r4 = eqRow("", "");
+      r2.right.appendChild(P.q);
+      r2.right.appendChild(P.sum);
+      w.appendChild(r2);
+      P.r3 = eqRow("", "");
       P.res = OB.texNumEl(T.wNew, "s3d-res");
-      P.r4.right.appendChild(P.res);
-      w.appendChild(P.r4);
+      P.r3.right.appendChild(P.res);
+      w.appendChild(P.r3);
       P.work = w;
-      g.appendChild(w);
-      // Under the formula and the sign: why this update, four cards.
-      var row = el("div", "s3d-whys s3d-uwhys");
-      P.whys = WHY.map(function (wy) { var c = whyCard(wy); row.appendChild(c); return c; });
-      g.appendChild(row);
+      slot.appendChild(w);
+      cf.appendChild(slot);
+      g.appendChild(cf);
       root.appendChild(g);
       P.route = Route(root, P.newC.querySelector(".s3d-us"), P.th.cell(D.s, D.a), P.th.el);
     },
@@ -8887,64 +8967,58 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       say(P.lead, L370[k], api);
       if (k === WORK) api.nextLabel("Compute");
       handOut(P);
-      // The table of preferences, its entry in focus: 0.40 until the new preference lands in it (beat 8).
+      // The table of preferences, its entry in focus: 0.40 until the new preference lands in it (the last beat).
       thetaOn(P.th);
       P.th.el.style.visibility = "";
-      if (!(k === 8 && go)) {
-        setEntry(P.th, k >= 8 ? V.wNew : V.w0);
+      if (!(k === BACK && go)) {
+        setEntry(P.th, k >= BACK ? V.wNew : V.w0);
         P.th.num(D.s, D.a).style.visibility = "";
       }
 
-      // 0: the table (from 360), the update, its tags, alpha; the arrow from theta to its entry.
+      // 0: the table (from 360), the update and its tags; the arrow from theta to its entry.
       var g0 = k === 0 && go, t = H ? 900 : 0;
       if (H) handIn(api, P, H);
       if (g0) P.f.classList.add("ob-hide");
       api.show(P.f, true, { delay: g0 ? t + 200 : 0 });
       P.tags.forEach(function (e) { api.show(e, true, { delay: g0 ? t + 1300 : 0 }); });
-      api.show(P.al, true, { delay: g0 ? t + 2200 : 0 });
-      P.route.set(true, api, g0, t + 2800);
+      P.route.set(true, api, g0, t + 2200);
 
-      // 1: the sign, beside weekend 2's.
-      api.show(P.cards, k >= 1, { delay: k === 1 && go ? 300 : 0 });
-      P.plus.classList.toggle("s3d-lit", k >= 1);
+      // 1 to 4: one term per Next, lit in the update, its line under it; alpha = 0.01 comes with the term of alpha,
+      // nabla = 218.5 with the term of nabla, and both stay.
+      var i = k - TERM0, term = i >= 0 && i < TERMS.length ? i : -1, lit = term >= 0 ? TERMS[term].lit : [];
+      Object.keys(P.lit).forEach(function (n) { P.lit[n].classList.toggle("s3d-tlit", lit.indexOf(n) >= 0); });
+      termLine(P, term, api, go);
+      api.show(P.al, k >= TERM0 + 2, { delay: k === TERM0 + 2 && go ? 1100 : 0 });
+      api.show(P.nb, k >= TERM0 + 3, { delay: k === TERM0 + 3 && go ? 1100 : 0 });
 
-      // 2 to 5: why this update, one card per Next, the newest lit.
-      P.whys.forEach(function (c, i) {
-        var at = WHY0 + i, fresh = k === at && go;
-        api.show(c, k >= at, { delay: fresh ? 200 : 0 });
-        c.classList.toggle("s3d-lit", k === at);
-        if (k >= at) drawWhy(api, c, fresh);
-      });
-
-      // 6: the update worked out: nabla comes under the formula, then the box; the preference now flies out of the
-      // table, alpha and nabla out of their line; the room guesses.
-      var g6 = k === WORK && go;
-      api.show(P.nb, k >= WORK, { delay: g6 ? 300 : 0 });
-      api.show(P.work, k >= WORK, { delay: g6 ? 900 : 0 });
-      if (g6) {
-        P.ops2.forEach(function (e) { e.classList.add("ob-hide"); api.show(e, true, { delay: 3300, dur: 600 }); });
-        flyEl(api, P.th.num(D.s, D.a), P.w0, { delay: 1700, dur: 1100, arc: 30 });
-        flyEl(api, P.alN, P.a2, { delay: 2050, dur: 1100, arc: 30 });
-        flyEl(api, P.nbN, P.n2, { delay: 2400, dur: 1100, arc: 30 });
+      // 5: the update worked out takes the place of the line of the terms; the preference now flies out of the table,
+      // alpha and nabla out of their line; the room guesses.
+      var g5 = k === WORK && go;
+      api.show(P.work, k >= WORK, { delay: g5 ? 600 : 0 });
+      if (g5) {
+        P.ops.forEach(function (e) { e.classList.add("ob-hide"); api.show(e, true, { delay: 3000, dur: 600 }); });
+        flyEl(api, P.th.num(D.s, D.a), P.w0, { delay: 1400, dur: 1100, arc: 30 });
+        flyEl(api, P.alN, P.a2, { delay: 1750, dur: 1100, arc: 30 });
+        flyEl(api, P.nbN, P.n2, { delay: 2100, dur: 1100, arc: 30 });
       } else {
-        P.ops2.forEach(function (e) { e.classList.remove("ob-hide"); e.style.opacity = ""; });
+        P.ops.forEach(function (e) { e.classList.remove("ob-hide"); e.style.opacity = ""; });
         [P.w0, P.a2, P.n2].forEach(function (e) { e.style.visibility = ""; });
       }
 
-      // 7, Compute: 0.01 x 218.5 becomes 2.185, then the sum rolls up from the preference now.
+      // 6, Compute: 0.01 x 218.5 becomes 2.185, then the sum rolls up from the preference now.
       P.q.classList.toggle("ob-gone", k >= WORK + 1);
       P.sum.classList.toggle("ob-gone", k < WORK + 1);
       if (k === WORK + 1 && go) P.sum.classList.add("ob-hide");
       if (k >= WORK + 1) api.show(P.sum, true, { delay: k === WORK + 1 && go ? 300 : 0 });
-      api.show(P.r4, k >= WORK + 1, { delay: k === WORK + 1 && go ? 1600 : 0 });
+      api.show(P.r3, k >= WORK + 1, { delay: k === WORK + 1 && go ? 1600 : 0 });
       if (k >= WORK + 1) {
         if (k === WORK + 1 && go) api.roll(P.res, V.wNew, { from: V.w0, fmt: betT, delay: 2000 });
         else { P.res.textContent = OB.texText(T.wNew); P.res.dataset.v = String(V.wNew); }
       }
 
-      // 8: the new preference flies back into the table and takes the place of the preference now, which stays
+      // 7: the new preference flies back into the table and takes the place of the preference now, which stays
       // until the new one is nearly on it.
-      if (k === 8 && go) {
+      if (k === BACK && go) {
         P.th.setCell(D.s, D.a, V.w0, { now: true });
         flyEl(api, P.res, P.th.num(D.s, D.a), { delay: 500, dur: 1400, arc: 60, keep: true,
           land: function () { setEntry(P.th, V.wNew); } });
@@ -8954,7 +9028,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 })();
 </script>
 <script>/* sec3e.js */
-/* sec3e.js: page 3, scene 430 "What we learned" (main session, 2026-11-17), the last scene of the page.
+/* sec3e.js: page 3, scene 430 "What we learned" (main session, 2026-11-17), the last scene of the page, and since
+   2026-12-01 scene 290 "Summary: the policy" (agent PG), in the same form, below.
    Carlos: "Other conclusion slide, summarizing what we learned through all this process."
 
    Six cards, one per Next, the newest lit; each a number, a name, a small picture and a short caption:
@@ -8962,7 +9037,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    1  THE POLICY: the preferences theta, softmax, the probabilities, HEALTHY's roulette (from S3C.W0)
    2  THE FORWARD PASS: the first four of the n episodes of scene 310 (OB.runs.play on S3C's dice), their returns, the
       average G bar 1
-   3  THE BACKWARD PASS: the triangle of the hop (schematic, as the why cards of scene 370), the hop S3C.eps
+   3  THE BACKWARD PASS: the triangle of the hop (schematic, as scene 360 draws it), the hop S3C.eps
    4  THE UPDATE: the table of preferences, its entry lit, and theta + alpha nabla, theta indexed by the icons of the
       worked entry (the van of HEALTHY, the wheel of RUN; sec3c-text.js, TH)
    5  REPEAT: the learning curve of scene 420 (S3C.start and the S3C.rounds updates of S3C.movie), the optimal policy's
@@ -9147,6 +9222,105 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     k.appendChild(p);
     k.appendChild(OB.html("div", "s3e-cap", c.cap));
     return k;
+  }
+
+  /* 290. Summary: the policy (agent PG, 2026-12-01; Carlos: "Then right before proto reinforce include a summary
+     [slide] about this section"), after scene 260 and before the card of proto-REINFORCE (300), in the form of scene
+     430: four cards, one per Next, the newest lit, each with a lead line (S3BT.SUM, sec3b-text.js):
+     0  PREFERENCES: the table of preferences theta, S3B.W
+     1  PROBABILITIES: the probability table, S3B.P, and each row's sum
+     2  BELIEFS: SHAKY's probabilities as percentages (S3BT.SURE): the policy strongly believes in REPLACE
+     3  THE ROULETTE: HEALTHY's roulette (S3BT.SPREAD), the state's probabilities as slots, as scene 260 spins it
+     Every number comes from S3B (sec3b-data.js); none is written here. */
+  var PB = window.S3B, PT = window.S3BT;
+  if (!PB || !PT) console.error("sec3e: sec3b-data.js or sec3b-text.js is missing");
+  else {
+    /* A table of 4 states by 3 actions with its numbers, as the tables write them. */
+    var numGrid = function (svg, x0, y0, cw, ch, rows, kind, ny, cell) {
+      grid(svg, x0, y0, cw, ch, function (g, s, a, x, y, w, h) {
+        svgText(g, x + w / 2, y + ny, PB.show(kind, rows[s][a]), "s3e-num s3e-cn", "middle");
+        if (cell) cell(g, s, a, x, y, w, h);
+      });
+    };
+    var prefPic = function () {
+      var svg = board(212, 136);
+      numGrid(svg, 22, 20, 60, 28, PB.W, "bets", 19);
+      return svg;
+    };
+    /* The probability table, a bar under each number, and a column of the rows' sums, each row as one full bar. */
+    var probPic = function () {
+      var svg = board(232, 140), x0 = 18, y0 = 20, cw = 50, ch = 29, sx = x0 + 3 * cw + 8, P = PB.P;
+      numGrid(svg, x0, y0, cw, ch, P, "prob", 15, function (g, s, a, x, y, w) {
+        add(g, "rect", { "class": "s3e-bar a" + a, x: x + 6, y: y + 20, width: Math.max(0.5, (w - 12) * P[s][a]), height: 4 });
+      });
+      svgText(svg, sx + cw / 2, y0 - 6, "SUM", "s3e-lab", "middle");
+      for (var s = 0; s < 4; s++) {
+        var y = y0 + s * ch, tot = P[s][0] + P[s][1] + P[s][2], bx = sx + 6;
+        add(svg, "rect", { "class": "s3e-cell s3e-sumc", x: sx, y: y, width: cw, height: ch });
+        svgText(svg, sx + cw / 2, y + 15, PB.show("prob", tot), "s3e-num s3e-cn", "middle");
+        for (var a = 0; a < 3; a++) {
+          var w = (cw - 12) * P[s][a] / tot;
+          add(svg, "rect", { "class": "s3e-bar a" + a, x: bx, y: y + 20, width: Math.max(0, w), height: 4 });
+          bx += w;
+        }
+      }
+      return svg;
+    };
+    /* SHAKY's van and its probabilities as percentages, a bar per action. */
+    var beliefPic = function () {
+      var w = el("div", "s3e-bel"), s = PT.SURE, svg = board(156, 104);
+      w.appendChild(art.van(s, { size: 54, gauge: false, label: false }));
+      for (var a = 0; a < 3; a++) {
+        var y = 10 + a * 32;
+        svgText(svg, 0, y + 10, B.ACTIONS[a], "s3e-lab s3e-an a" + a, "start");
+        add(svg, "rect", { "class": "s3e-track", x: 58, y: y, width: 56, height: 13 });
+        add(svg, "rect", { "class": "s3e-bar a" + a, x: 58, y: y, width: 56 * PB.P[s][a], height: 13 });
+        svgText(svg, 120, y + 11, PT.pct(s, a), "s3e-num", "start");
+      }
+      w.appendChild(svg);
+      return w;
+    };
+    /* HEALTHY's van and its roulette: one slot per action, as large as its probability, from the top, clockwise. */
+    var roulettePic = function () {
+      var w = el("div", "s3e-rou"), s = PT.SPREAD, svg = board(112, 118), cx = 56, cy = 64, r = 46, t = -Math.PI / 2;
+      w.appendChild(art.van(s, { size: 54, gauge: false, label: false }));
+      w.appendChild(el("span", "s3e-into"));
+      PB.P[s].forEach(function (p, a) {
+        var t2 = t + p * 2 * Math.PI, big = p > 0.5 ? 1 : 0;
+        add(svg, "path", { "class": "s3e-slot a" + a, d: "M" + cx + " " + cy + " L" + (cx + r * Math.cos(t)).toFixed(2) + " " + (cy + r * Math.sin(t)).toFixed(2) +
+          " A" + r + " " + r + " 0 " + big + " 1 " + (cx + r * Math.cos(t2)).toFixed(2) + " " + (cy + r * Math.sin(t2)).toFixed(2) + " Z" });
+        t = t2;
+      });
+      add(svg, "circle", { "class": "s3e-hub", cx: cx, cy: cy, r: 9 });
+      add(svg, "polygon", { "class": "s3e-arh", points: [cx, cy - r + 6, cx - 7, cy - r - 8, cx + 7, cy - r - 8].join(",") });
+      w.appendChild(svg);
+      return w;
+    };
+
+    OB.scene({
+      page: 3, key: "policy-summary", order: 290, title: PT.SUM.title, beats: PT.SUM.leads.length,
+      build: function (root) {
+        var P = this.parts = {};
+        P.lead = el("p", "ob-say s3e-lead");
+        root.appendChild(P.lead);
+        var g = el("div", "s3e-grid s3e-g4");
+        var pics = [prefPic(), probPic(), beliefPic(), roulettePic()];
+        P.cards = PT.SUM.cards.map(function (c, i) { var k = card(i, c, pics[i]); g.appendChild(k); return k; });
+        root.appendChild(g);
+      },
+      beat: function (k, api) {
+        var P = this.parts, go = api.forward && !api.instant && api.from === k - 1;
+        if (P.lead.dataset.k !== String(k)) {
+          P.lead.dataset.k = String(k);
+          P.lead.innerHTML = "<span>" + OB.texIn(PT.SUM.leads[k]) + "</span>";
+          if (go) api.fade(P.lead, true, { dur: 900 });
+        }
+        P.cards.forEach(function (c, i) {
+          api.show(c, i <= k, { delay: i === k && go ? 250 : 0 });
+          c.classList.toggle("s3e-on", i === k);
+        });
+      }
+    });
   }
 
   OB.scene({
