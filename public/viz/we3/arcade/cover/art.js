@@ -3,8 +3,7 @@
    repair-or-replace/js/art.js; the dog, the ghosts, the bone, the kennel, the trees, bushes and flowers from
    anymal/js/art.js; the plane (with its passengers), the tower and the windsock from last-minute-pricing/js/art.js.
    Changes: text inside a drawing is optional (opts.text false leaves the sign blank), each plane gets ids of its own,
-   the kennel's sign is set larger. New and original: the two creatures of the battle game (a blue chick and a lilac
-   bunny, generic animals), their health bars and the four scenes (CoverArt.scene). */
+   the kennel's sign is set larger. New: the three scenes (CoverArt.scene). */
 (function () {
   "use strict";
   var INK = "#22314D";
@@ -233,68 +232,9 @@
       '</svg>';
   }
 
-  /* ==== the battle game: new, original, generic ==== */
-  /* a round blue chick, facing right, viewBox 120 x 120 */
-  function chick() {
-    return '<svg class="cv-chick" viewBox="0 0 120 120" aria-hidden="true">' +
-      '<ellipse cx="60" cy="113" rx="38" ry="5" fill="' + INK + '" opacity="0.16"/>' +
-      '<path d="M44 104 l-6 8 h12 z M70 104 l-4 8 h12 z" fill="#FF9F2E" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M50 22 q-2 -14 8 -16 q-2 8 4 12 q4 -10 12 -8 q-6 6 -4 14" fill="#2F9BE0" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
-      '<circle cx="60" cy="64" r="44" fill="#53B8F2" stroke="' + INK + '" stroke-width="4"/>' +
-      '<ellipse cx="56" cy="80" rx="27" ry="22" fill="#CDEEFF"/>' +
-      '<path d="M18 64 q-12 6 -8 20 q10 -2 16 -10" fill="#2F9BE0" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
-      '<ellipse cx="42" cy="36" rx="9" ry="5" fill="#FFFFFF" opacity="0.55" transform="rotate(-30 42 36)"/>' +
-      '<ellipse cx="68" cy="56" rx="8" ry="10" fill="#FFFFFF" stroke="' + INK + '" stroke-width="3"/>' +
-      '<ellipse cx="88" cy="56" rx="8" ry="10" fill="#FFFFFF" stroke="' + INK + '" stroke-width="3"/>' +
-      '<circle cx="71" cy="58" r="4.6" fill="' + INK + '"/><circle cx="91" cy="58" r="4.6" fill="' + INK + '"/>' +
-      '<circle cx="72.4" cy="56.2" r="1.5" fill="#FFFFFF"/><circle cx="92.4" cy="56.2" r="1.5" fill="#FFFFFF"/>' +
-      '<path d="M60 43 l14 5 M98 44 l-12 5" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<path d="M96 66 l16 4 l-16 6 z" fill="#FFB43C" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
-      '<ellipse cx="62" cy="72" rx="5" ry="3" fill="#FF8FB8" opacity="0.8"/>' +
-      '</svg>';
-  }
-  /* a round lilac bunny, facing left, viewBox 120 x 120 */
-  function bunny() {
-    return '<svg class="cv-bunny" viewBox="0 0 120 120" aria-hidden="true">' +
-      '<ellipse cx="60" cy="113" rx="38" ry="5" fill="' + INK + '" opacity="0.16"/>' +
-      '<path d="M66 30 C62 4 74 -2 80 6 C86 14 80 28 76 34 Z" fill="#B48CF2" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
-      '<path d="M71 28 C69 12 75 8 78 12 C80 17 78 24 75 30 Z" fill="#FFC2DE"/>' +
-      '<path d="M84 36 C92 12 106 12 106 22 C106 32 96 40 90 42 Z" fill="#B48CF2" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
-      '<path d="M89 36 C95 22 101 21 101 25 C101 30 96 34 92 37 Z" fill="#FFC2DE"/>' +
-      '<circle cx="104" cy="84" r="10" fill="#FFFFFF" stroke="' + INK + '" stroke-width="3"/>' +
-      '<circle cx="62" cy="68" r="42" fill="#C7A4FA" stroke="' + INK + '" stroke-width="4"/>' +
-      '<ellipse cx="66" cy="84" rx="25" ry="19" fill="#F1E6FF"/>' +
-      '<ellipse cx="84" cy="44" rx="8" ry="5" fill="#FFFFFF" opacity="0.5" transform="rotate(30 84 44)"/>' +
-      '<ellipse cx="34" cy="60" rx="8" ry="10" fill="#FFFFFF" stroke="' + INK + '" stroke-width="3"/>' +
-      '<ellipse cx="54" cy="60" rx="8" ry="10" fill="#FFFFFF" stroke="' + INK + '" stroke-width="3"/>' +
-      '<circle cx="31" cy="62" r="4.6" fill="' + INK + '"/><circle cx="51" cy="62" r="4.6" fill="' + INK + '"/>' +
-      '<circle cx="32.4" cy="60.2" r="1.5" fill="#FFFFFF"/><circle cx="52.4" cy="60.2" r="1.5" fill="#FFFFFF"/>' +
-      '<path d="M24 48 l12 4 M62 47 l-13 5" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<path d="M40 74 q3 3 6 0 q3 3 6 0" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
-      '<ellipse cx="26" cy="74" rx="5" ry="3" fill="#FF8FB8" opacity="0.8"/><ellipse cx="62" cy="76" rx="5" ry="3" fill="#FF8FB8" opacity="0.8"/>' +
-      '<path d="M22 100 q8 6 16 0 M70 104 q8 6 16 0" fill="#C7A4FA" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
-      '</svg>';
-  }
-  /* a health bar, viewBox 120 x 22: a heart, a white pill, a fill (0 to 1) */
-  function health(fill, color) {
-    var w = Math.max(0, Math.min(1, fill)) * 84;
-    return '<svg viewBox="0 0 120 22" aria-hidden="true">' +
-      '<rect x="20" y="3" width="96" height="16" rx="8" fill="#FFFFFF" stroke="' + INK + '" stroke-width="3"/>' +
-      '<rect x="26" y="7.5" width="' + w + '" height="7" rx="3.5" fill="' + (color || "#2FB463") + '"/>' +
-      '<path d="M11 19 C3 13 1 10 1 7 C1 4 3 2 6 2 C8 2 10 3.5 11 5 C12 3.5 14 2 16 2 C19 2 21 4 21 7 C21 10 19 13 11 19 z" fill="#FF6B7A" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>' +
-      '</svg>';
-  }
+  /* a spark, viewBox 40 x 40 */
   function spark(color) {
     return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C22 15 25 18 38 20 C25 22 22 25 20 38 C18 25 15 22 2 20 C15 18 18 15 20 2 Z" fill="' + (color || "#FFC531") + '" stroke="' + INK + '" stroke-width="2"/></svg>';
-  }
-  function burst() {
-    var p = "", n = 12;
-    for (var i = 0; i < n * 2; i++) {
-      var r = i % 2 ? 22 : 40, a = Math.PI * i / n;
-      p += (i ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1) + " ";
-    }
-    return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="' + p + 'Z" fill="#FFE14A" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
-      '<path d="M50 30 L56 46 L70 50 L56 54 L50 70 L44 54 L30 50 L44 46 Z" fill="#FFFFFF"/></svg>';
   }
 
   /* ==== sky ==== */
@@ -310,7 +250,7 @@
     return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l4.1 8.4 9.2 1.3-6.7 6.5 1.6 9.2L16 23.6l-8.2 4.3 1.6-9.2-6.7-6.5 9.2-1.3z" fill="' + (on === false ? "#DCE5F1" : "#FFC531") + '" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/></svg>';
   }
 
-  /* ==== the four scenes, viewBox 320 x 220, the ground at y 212 ====
+  /* ==== the three scenes, viewBox 320 x 220, the ground at y 212 ====
      opts.text false: no letters inside the drawings; opts.trim true: the hero alone with a prop or two */
   function g(cls, inner) { return '<g class="cv-h ' + cls + '">' + inner + '</g>'; }
   function scene(name, opts) {
@@ -329,12 +269,6 @@
     } else if (name === "pricing") {
       s += place(tower(), 6, 40, 48, 128) + place(windsock(), 268, 114, 44, 57);
       s += g("cv-h1", place(plane({ pax: [0, 2, 3] }), 18, 92, 300, 129));
-    } else if (name === "battle") {
-      s += '<ellipse cx="160" cy="200" rx="150" ry="20" fill="#FFFFFF" opacity="0.55"/>';
-      s += '<ellipse cx="160" cy="200" rx="122" ry="14" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.9"/>';
-      s += place(health(1), 22, 40, 120, 22) + place(health(0.55, "#FFC531"), 178, 40, 120, 22);
-      s += g("cv-h1", place(chick(), 18, 76, 126, 126)) + g("cv-h2", place(bunny(), 176, 76, 126, 126));
-      s += g("cv-h3", place(burst(), 132, 96, 56, 56));
     }
     return '<svg class="cv-scene cv-' + name + '" viewBox="0 0 320 220" aria-hidden="true" overflow="visible">' + s + '</svg>';
   }
@@ -352,10 +286,6 @@
     } else if (name === "pricing") {
       s += place(cloud(), 4, 120, 80, 35) + place(cloud(), 150, 18, 64, 28);
       s += g("cv-h1", '<g transform="rotate(-11 110 96)">' + place(plane({ pax: [0, 2, 3], shadow: false }), -6, 44, 232, 99) + '</g>');
-    } else if (name === "battle") {
-      s += place(health(1), 2, 14, 104, 19) + place(health(0.55, "#FFC531"), 114, 14, 104, 19);
-      s += g("cv-h1", place(chick(), 0, 56, 116, 116)) + g("cv-h2", place(bunny(), 104, 56, 116, 116));
-      s += g("cv-h3", place(burst(), 86, 76, 48, 48));
     }
     return '<svg class="cv-hero cv-' + name + '" viewBox="0 0 220 180" aria-hidden="true" overflow="visible">' + s + '</svg>';
   }
@@ -380,8 +310,8 @@
 
   window.CoverArt = {
     INK: INK, place: place, van: van, garage: garage, dog: dog, ghost: ghost, bone: bone, kennel: kennel, tree: tree,
-    bush: bush, flower: flower, plane: plane, tower: tower, windsock: windsock, chick: chick, bunny: bunny,
-    health: health, spark: spark, burst: burst, cloud: cloud, hills: hills, star: star, scene: scene,
+    bush: bush, flower: flower, plane: plane, tower: tower, windsock: windsock,
+    spark: spark, cloud: cloud, hills: hills, star: star, scene: scene,
     hero: hero, plant: plant, gamepad: gamepad
   };
 })();

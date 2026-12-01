@@ -711,15 +711,15 @@ export const weekends: Weekend[] = [
         time: '08:15',
         title: 'MDPs',
         type: 'exercise',
-        // "Press Start", four games of the FS26 arcade, played only (Carlos, 2026-11-14: "In the first section, we're
-        // going to show some video games for them to play"): Old Bessie, ANYmal, Last-Minute Pricing, Pokemon. Built
-        // in the private repository eth-ainit-hs26/w3-cx-private, folder 01_arcade, copied here without its tools
-        // and CLAUDE.md files.
+        // "Press Start", games of the FS26 arcade, played only (Carlos, 2026-11-14: "In the first section, we're
+        // going to show some video games for them to play"): Old Bessie, ANYmal, Last-Minute Pricing, and Pokemon until
+        // 2026-12-01, when it was archived at Carlos's request. Built in the private repository
+        // eth-ainit-hs26/w3-cx-private, folder 01_arcade, copied here without its tools and CLAUDE.md files.
         // Then "Old Bessie 1: MDPs", the first page of the visualization (states, actions, transition dynamics), from
         // w3-cx-private 02_old_bessie (Carlos: "I don't want slides. I want a visualization").
         // A lecture until 2026-11-19; the tab's first row is "CX MDPs" since.
         links: [
-          { label: 'Press Start, four games', url: viz(3, 'arcade') },
+          { label: 'Press Start, three games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
         ],
       },

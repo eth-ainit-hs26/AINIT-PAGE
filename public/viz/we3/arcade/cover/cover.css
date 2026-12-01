@@ -1,5 +1,5 @@
 /* Cabinet Row: the cover of PRESS START as a daylight arcade hall (design round of 2026-11-17).
-   A lit sign with bulbs says PRESS START; four arcade cabinets stand on a chequered floor, one per game, each with
+   A lit sign with bulbs says PRESS START; three arcade cabinets stand on a chequered floor, one per game, each with
    its name on a lit marquee, its subtitle over the screen, the game's own scene on the screen, a control panel and
    a card that says how the game goes. The selected cabinet steps out under a warm light, its marquee and its PLAY
    button lit, its screen awake. Bungee for the signs, Rubik for the words (both SIL OFL, fonts/). Words grow by 1.4
@@ -101,7 +101,7 @@ a, button { touch-action: manipulation; }
 /* ==== the row of cabinets ==== */
 .row {
   margin-top: auto;
-  display: grid; grid-template-columns: repeat(4, var(--cw)); column-gap: var(--cgap);
+  display: grid; grid-template-columns: repeat(3, var(--cw)); column-gap: var(--cgap);
   align-items: end;
   padding: 22px 0 calc(var(--fl) - 34px);
 }
@@ -138,7 +138,6 @@ a, button { touch-action: manipulation; }
 .nm .l.s { font-size: calc(12.5px * var(--tx)); margin-bottom: 2px; }
 .nm b { font-weight: 400; color: var(--gold); }
 .nm b.r { color: #FF6A4D; }
-.nm b.p { color: #C7A4FA; }
 .bez {
   position: relative; z-index: 1; width: 94%; margin-top: -3px;
   display: flex; flex-direction: column;
@@ -154,7 +153,6 @@ a, button { touch-action: manipulation; }
   color: #FFFFFF; text-shadow: 0 2px 0 var(--cd);
   padding: 1px 0 7px;
 }
-.sub.dots { background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0 3px, transparent 3.6px) 50% 35% / 17px 17px repeat-x; }
 .scr {
   display: block; position: relative; aspect-ratio: 320 / 220;
   border: 3px solid var(--ink); border-radius: 10px; overflow: hidden;
@@ -211,19 +209,18 @@ a, button { touch-action: manipulation; }
 .cv-h { transform-box: fill-box; transform-origin: 50% 100%; }
 .ready .cart.is-sel .cv-h1 { animation: hop 1.1s ease-in-out infinite; }
 .ready .cart.is-sel .cv-h2 { animation: bob 1.8s ease-in-out infinite alternate; }
-.ready .cart.is-sel .cv-h3 { animation: pulse 0.8s ease-in-out infinite alternate; transform-origin: 50% 50%; }
 .ready .cart.is-sel .stick::after { animation: wiggle 1.6s ease-in-out infinite; }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-7px); } 60% { transform: translateY(-7px); } }
 @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-8px); } }
-@keyframes pulse { from { transform: scale(0.88) rotate(-6deg); } to { transform: scale(1.08) rotate(6deg); } }
 @keyframes wiggle { 0%, 100% { translate: 0 0; } 25% { translate: -3px 0; } 75% { translate: 3px 0; } }
 
-/* ==== tablets: two cabinets a row; phones: one ==== */
+/* ==== tablets: two cabinets a row, the third centred under them; phones: one ==== */
 @media (max-width: 900px) {
   :root { --cw: min(250px, calc((100vw - 52px) / 2)); --cgap: 20px; }
   .floor { display: none; }
   .cover { padding: 24px 16px 30px; }
   .row { margin-top: 18px; grid-template-columns: repeat(2, var(--cw)); row-gap: 34px; padding: 10px 0 0; }
+  .row > .cart:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: var(--cw); }
   .cab::after { bottom: -12px; }
 }
 @media (max-width: 560px) {
@@ -242,5 +239,5 @@ a, button { touch-action: manipulation; }
 
 @media (prefers-reduced-motion: reduce) {
   .cab, .glow, .mq, .scr, .play { transition: none; }
-  .ready .cart.is-sel .cv-h1, .ready .cart.is-sel .cv-h2, .ready .cart.is-sel .cv-h3, .ready .cart.is-sel .stick::after { animation: none; }
+  .ready .cart.is-sel .cv-h1, .ready .cart.is-sel .cv-h2, .ready .cart.is-sel .stick::after { animation: none; }
 }

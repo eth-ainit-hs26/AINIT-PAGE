@@ -1,6 +1,6 @@
 /* kit/music.js: the music of the arcade's redesigned games, a small synthesizer and sequencer in Web Audio.
    No audio files and nothing from the network. Old Bessie, ANYmal and Last-Minute Pricing load it, and each game
-   writes its own songs in its js/tracks.js with Music.define. The battle game keeps rl-arcade's js/music.js.
+   writes its own songs in its js/tracks.js with Music.define.
 
    A song (gain scales the whole song, 1 when left out):
      { bpm: 120, swing: 0.58, intro: 1, gain: 1,

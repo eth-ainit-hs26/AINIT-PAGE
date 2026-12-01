@@ -1,5 +1,5 @@
 /* cover.js: what every concept of the cover does (design round of 2026-11-17).
-   The pictures: an element with data-scene="bessie|anymal|pricing|battle" gets CoverArt.scene, data-hero the same
+   The pictures: an element with data-scene="bessie|anymal|pricing" gets CoverArt.scene, data-hero the same
    names CoverArt.hero (data-text="off" leaves the letters out of the drawings); data-art="cloud" (or "fn:arg") gets CoverArt[fn](arg).
    The selection: the first game is selected at start (class is-sel on its a.cart, data-sel on body), as the cursor
    of a game menu sits on its first item. The arrow keys move the selection and the focus; a pointer over a game

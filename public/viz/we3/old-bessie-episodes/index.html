@@ -2080,7 +2080,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     return c;
   }
 
-  /* The four games of the arcade, as their cartridge sprites (rl-arcade/cartridges.js, palette PX). */
+  /* The three games of the arcade, as their cartridge sprites (rl-arcade/cartridges.js, palette PX). */
   var PX = { ".": null, K: "#0b0b16", W: "#f4f6ff", R: "#ff4d5e", r: "#c0202e", G: "#6be24a", g: "#1f9a52",
     B: "#41a6ff", b: "#9aa7ff", Y: "#ffd23f", O: "#ff9a3c", P: "#b06bff", C: "#5ad0ff", S: "#c9cee6", s: "#6c7194", N: "#9a6a3c" };
   var SPRITES = {
@@ -2089,18 +2089,15 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     robot: [".....R.....", ".....K.....", "..KKKKKKK..", "..KSSSSSK..", "..KSSSSSK..",
       "..KCCSCCK..", "..KSSSSSK..", "..KSKKKSK..", "..KKKKKKK..", "...K...K..."],
     tag: ["..KKKKKKK..", ".KOOOKOOOK.", ".KOOOOOOOK.", ".KOYYYOOOK.", ".KOYOOOOOK.",
-      ".KOYYYOOOK.", ".KOOOYOOOK.", ".KOYYYOOOK.", ".KOOOOOOOK.", "..KKKKKKK.."],
-    pokeball: ["...KKKKK...", ".KKRRRRRKK.", ".KRRRRRRRK.", "KRRRRRRRRRK", "KRRRWWWRRRK",
-      "KKKKWKWKKKK", "KWWWWWWWWWK", "KWWWWWWWWWK", ".KWWWWWWWK.", ".KKWWWWWKK.", "...KKKKK..."]
+      ".KOYYYOOOK.", ".KOOOYOOOK.", ".KOYYYOOOK.", ".KOOOOOOOK.", "..KKKKKKK.."]
   };
   var GAMES = [
     { id: "bessie", sprite: "van", name: "OLD BESSIE" },
     { id: "anymal", sprite: "robot", name: "ANYMAL" },
-    { id: "pricing", sprite: "tag", name: "LAST-MINUTE PRICING" },
-    { id: "pokemon", sprite: "pokeball", name: "POKEMON" }
+    { id: "pricing", sprite: "tag", name: "LAST-MINUTE PRICING" }
   ];
   function sprite(name, px) { return pixels(SPRITES[name], PX, px || 6); }
-  /* A game as an element: its sprite on a cartridge-like tile and its name. id: bessie, anymal, pricing, pokemon. */
+  /* A game as an element: its sprite on a cartridge-like tile and its name. id: bessie, anymal, pricing. */
   function game(id, opts) {
     opts = opts || {};
     var g = GAMES.filter(function (x) { return x.id === id; })[0];
@@ -2333,13 +2330,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       '<rect x="35" y="15.6" width="4.6" height="3" rx="1.2" fill="#7FE7FF"/><circle cx="23" cy="15" r="2.6" fill="#FF4D5E" ' + o2 + '/>',
     tag: '<circle cx="24" cy="24" r="22" fill="#FFE1C7"/>' +
       '<path d="M14 10 H28 L38 24 L28 38 H14 Q11 38 11 35 V13 Q11 10 14 10 Z" fill="#FF8A3C" ' + o2 + '/><circle cx="17" cy="24" r="2.6" fill="#FFFFFF" ' + o2 + '/>' +
-      '<text x="27" y="30.5" text-anchor="middle" font-family="Bungee, sans-serif" font-size="15" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="1" paint-order="stroke">$</text>',
-    pokeball: '<circle cx="24" cy="24" r="22" fill="#CFF3FF"/>' +
-      '<circle cx="14.6" cy="14.6" r="4.6" fill="#19B6E8" ' + o2 + '/><circle cx="33.4" cy="14.6" r="4.6" fill="#19B6E8" ' + o2 + '/>' +
-      '<circle cx="24" cy="26" r="13" fill="#19B6E8" ' + o2 + '/>' +
-      '<circle cx="19" cy="23.6" r="3.3" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="1.4"/><circle cx="29" cy="23.6" r="3.3" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="1.4"/>' +
-      '<circle cx="19.7" cy="24.2" r="1.6" fill="' + NAVY + '"/><circle cx="29.7" cy="24.2" r="1.6" fill="' + NAVY + '"/>' +
-      '<path d="M19.6 29.6 Q24 34.4 28.4 29.6 Z" fill="' + NAVY + '"/><path d="M21.6 29.9 H23.4 L22.5 31.6 Z" fill="#FFFFFF"/>'
+      '<text x="27" y="30.5" text-anchor="middle" font-family="Bungee, sans-serif" font-size="15" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="1" paint-order="stroke">$</text>'
   };
   function icon(name, size) { return S.svg("0 0 48 48", size, size, ICON[name] || ""); }
   function face(size) {
