@@ -886,10 +886,14 @@ sup { top: -0.55em; }
 /* 210 to 230. The line under the table that reads out one entry. */
 .s3b-read { margin-top: 16px; min-height: 1.75em; }
 
-/* 250. The button that opens the aside "How softmax works, and why" (core.js, OB.openAside). */
-.s3b-how { margin-top: calc(22px * var(--tx)); font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
-/* Since 2026-12-01 the button stands in the room of the read line of the board of 240 to 244 (sec3b.js, gentle). */
-.s3b-read2 > .s3b-how { margin-top: 0; }
+/* 240 to 250. The button that opens the aside "How softmax works, and why" (core.js, OB.openAside). Since 2026-12-02
+   it shares the line of the note on rounding on the board of 240 to 250 (sec3b.js, gentle), from the beat of 240
+   that names softmax on; on a narrow screen it wraps under the note. */
+.s3b-how { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
+.s3b-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px calc(20px * var(--tx)); }
+.s3b-howbox { flex: 0 0 auto; }
+/* The arrow's label SOFTMAX before that beat (240, beat 0). */
+.ob-arrow-label.s3b-labx { visibility: hidden; }
 
 /* The ruler of probabilities with a pin, the six draws and the counts of 100: scene 240 "The policy" until 2026-11-16,
    kept for agent V's scene 260 (sec3b-policy.js), which may reuse them. */
@@ -960,8 +964,10 @@ html.fx-still .s3b-rows .tb-c { transition: none; }
 .s3b-sumt .tb-sum .tb-bar { width: calc(var(--tb-sw) - 26px); }
 .s3b-flow.s3b-gentle { gap: 136px; }
 @media (max-width: 1240px) { .s3b-flow.s3b-gentle { gap: 112px; } }
-/* The line that reads out a probability (242, 244) keeps two lines of room; the note under it one. */
-.s3b-read.s3b-read2 { min-height: calc(2 * 1.75em); margin-top: 0; display: flex; align-items: center; justify-content: center; }
+/* The line that reads out a probability (242, 244) keeps two lines of room; the line of the note and the button under
+   it one. Two lines of the skin's height (--lh) since 2026-12-02: the button's line is 20 px taller than the note's,
+   and the board must fit a screen of 1080 x 740. */
+.s3b-read.s3b-read2 { min-height: calc(2 * 1.75em * var(--lh, 1)); margin-top: 0; display: flex; align-items: center; justify-content: center; }
 /* The board is tall (a lead and a read-out of two lines each), so its parts sit a little closer than a scene's. */
 .scene-inner.s3b-groot { gap: calc(10px * var(--tx)); }
 /* A row of 240 that is not yet converted, and the lights of 242 and 244, change smoothly. */
@@ -1104,7 +1110,8 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
 .s3c-hp { display: flex; flex-direction: column; align-items: center; gap: calc(4px * var(--tx)); padding: 8px 16px 10px; }
 .s3c-hphead { display: flex; align-items: center; gap: 8px; }
 .s3c-hphead .ob-chip { font-size: calc(9px * var(--fz, 1)); }
-.s3c-hpgrid { display: grid; grid-template-columns: auto repeat(3, auto); column-gap: 18px; align-items: baseline; }
+/* Two columns of numbers, BEFORE and AFTER (the column CHANGE went on 2026-12-02, with the two lines of arithmetic). */
+.s3c-hpgrid { display: grid; grid-template-columns: auto repeat(2, auto); column-gap: 18px; align-items: baseline; }
 .s3c-hph, .s3c-hpl { font-family: var(--disp); font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
 .s3c-hph { font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); color: var(--ink2); text-align: right; }
 .s3c-hpl { font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); color: var(--ink); }
@@ -1112,7 +1119,6 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
 .s3c-hpn { font-family: var(--px); font-weight: 700; font-size: calc(17px * var(--fz, 1)); line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .s3c-hpn.gain { color: var(--gain); }
 .s3c-hpn.loss { color: var(--loss); }
-.s3c-hpd { color: var(--ink2); }
 .s3c-hpf { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); }
 .s3c-hpf .ob-texn { font-variant-numeric: tabular-nums; }
 .s3c-plotc { justify-self: stretch; align-self: start; gap: 4px; }
@@ -1215,22 +1221,21 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
 .s3d-ut { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); line-height: 1.2; min-height: 1.2em; color: var(--ink2); letter-spacing: 0.06em; white-space: nowrap; }
 .s3d-al { font-size: calc(calc(16px * var(--tx)) * var(--fz, 1)); line-height: calc(1.3 * var(--lh, 1)); }
 
-/* 370's update worked out (scene 390 until 2026-11-17), the equals signs one under the other. */
+/* 370's update worked out (scene 390 until 2026-11-17), since 2026-12-02 on one line under the update:
+   theta = 0.40 + 0.01 x 218.5 = ?, then 2.585 in the place of the ?. */
 .s3d-work {
-  display: flex; flex-direction: column; gap: 12px; padding: 18px 28px 16px;
-  font-size: calc(calc(20px * (1 + (var(--tx) - 1) * 0.923)) * var(--fz, 1)); line-height: calc(1.3 * var(--lh, 1));
+  display: flex; align-items: baseline; justify-content: center; white-space: nowrap;
+  font-size: calc(calc(15px * (1 + (var(--tx) - 1) * 0.67)) * var(--fz, 1)); line-height: calc(1.3 * var(--lh, 1));
 }
-.s3d-wrow { display: flex; align-items: baseline; }
-.s3d-wl { width: 1.4em; text-align: right; flex: 0 0 auto; }
-.s3d-weq { width: 2em; text-align: center; flex: 0 0 auto; }
-.s3d-wr { white-space: nowrap; }
+.s3d-wres { display: inline-grid; justify-items: start; }
+.s3d-wres > * { grid-area: 1 / 1; }
 
 @media (max-width: 560px) {
   .s3d-lead { min-height: calc(3 * 1.75em); }
   .s3d-eq { font-size: calc(15px * var(--fz, 1)); }
   .s3d-us { font-size: calc(30px * var(--fz, 1)); }
   .s3d-al { font-size: calc(13px * var(--fz, 1)); }
-  .s3d-work { font-size: calc(14px * var(--fz, 1)); padding: 12px 14px; }
+  .s3d-work { font-size: calc(14px * var(--fz, 1)); }
 }
 
 /* Letters of formulas inside the SVG plot of 360 (since 2026-11-16), in the faces KaTeX draws formulas with (tex.js):
@@ -1300,35 +1305,30 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
   .s3d-plot { width: 100%; }
 }
 
-/* Since 2026-11-17 (main session): the table of preferences theta, small, on 360 and 370, its entry lit; 360's left
-   column; 370 on one screen: the table on the left; on the right the update, alpha and nabla under it, and under them
-   the line of a term, then the update worked out in its place (2026-12-01); the arrow from theta to its entry
-   (s3d-route, drawn by sec3d.js). */
+/* Since 2026-11-17 (main session): the table of preferences theta, small, on 360 and 370, its entry lit, at the top of
+   the left column. Since 2026-12-02 360 and 370 are one board (s3d-board, sec3d.js board()): under the table one cell
+   (s3d-cell) holds the table of the four numbers (360) and the update (370, s3d-ubox: the update, alpha under it, the
+   update worked out on one line under that) one over the other, so that the cell has one size in both scenes; the
+   plot and nabla in the right column; the arrow from theta to its entry (s3d-route, drawn by sec3d.js). On a desk the
+   two columns stay side by side and the plot gives way (a screen of 1080 px). */
 .s3d-theta { flex: 0 0 auto; }
 .s3d-tcol { display: flex; flex-direction: column; align-items: center; gap: calc(12px * var(--tx)); }
 .s3d-rcol { display: flex; flex-direction: column; align-items: center; gap: calc(4px * var(--tx)); max-width: 100%; }
-.s3d-ugrid {
-  display: grid; width: 100%; padding-top: 20px; box-sizing: border-box;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "th form";
-  column-gap: calc(24px * var(--tx)); row-gap: calc(12px * var(--tx));
-  align-items: start; justify-items: center;
-}
-.s3d-uth { grid-area: th; }
-.s3d-uform { grid-area: form; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 12px; }
-.s3d-uform .s3d-us { font-size: calc(calc(32px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); }
-.s3d-uform .s3d-ut:empty { min-height: 0; }
-.s3d-uform .s3d-upf { gap: calc(10px * var(--tx)); }
+.s3d-cell { display: grid; justify-items: center; align-items: start; }
+.s3d-cell > * { grid-area: 1 / 1; }
+.s3d-ubox { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.s3d-ubox .s3d-us { font-size: calc(calc(32px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); }
+.s3d-ubox .s3d-ut:empty { min-height: 0; }
+.s3d-ubox .s3d-upf { gap: calc(10px * var(--tx)); }
+.s3d-ubox .s3d-al { font-size: calc(calc(15px * (1 + (var(--tx) - 1) * 0.67)) * var(--fz, 1)); }
 .s3d-ual { white-space: nowrap; }
-.s3d-uwork { padding: 12px 22px 10px; gap: 8px;
-  font-size: calc(calc(17px * (1 + (var(--tx) - 1) * 0.923)) * var(--fz, 1)); }
 .s3d-route { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 6; }
-@media (max-width: 999px) {
-  .s3d-ugrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "th" "form"; padding-top: 0; }
+@media (min-width: 1000px) {
+  .s3d-board .s3d-trow { flex-wrap: nowrap; }
+  .s3d-board .s3d-rcol { flex: 0 1 auto; min-width: 0; }
 }
 @media (max-width: 560px) {
-  .s3d-uform .s3d-us { font-size: calc(26px * var(--fz, 1)); }
-  .s3d-uwork { font-size: calc(14px * var(--fz, 1)); padding: 10px 12px; }
+  .s3d-ubox .s3d-us { font-size: calc(26px * var(--fz, 1)); }
   .s3d-rcol { width: 100%; }
 }
 
@@ -1346,37 +1346,46 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
 }
 .ob-ics0, .ob-ics1, .ob-ics2, .ob-ics3 { width: 1.3em; height: 0.72em; vertical-align: -0.08em; }
 .ob-ica0, .ob-ica1, .ob-ica2 { width: 0.8em; height: 0.8em; margin-left: 0.08em; vertical-align: -0.12em; }
-/* 370: the left side of the update worked out holds theta with its icons. */
-.s3d-uwork .s3d-wl { width: 2.3em; }
 /* 370: the update with theta's icons, on a desk. */
 @media (min-width: 1000px) {
-  .s3d-uform .s3d-us { font-size: calc(calc(28px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); padding: 4px 4px 2px; }
-  .s3d-uform .s3d-upf { gap: calc(4px * var(--tx)); }
+  .s3d-ubox .s3d-us { font-size: calc(calc(28px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); padding: 4px 4px 2px; }
+  .s3d-ubox .s3d-upf { gap: calc(4px * var(--tx)); }
 }
 @media (min-width: 1000px) and (max-width: 1279px) {
-  .s3d-uform .s3d-us { font-size: calc(calc(25px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); }
+  .s3d-ubox .s3d-us { font-size: calc(calc(25px * (1 + (var(--tx) - 1) * 0.154)) * var(--fz, 1)); }
 }
 
 /* 370, the terms of the update (agent PG, 2026-12-01): a part of the update lit in yellow while its term is explained
-   (alpha and nabla each alone); under the update, the line of the term with its number in a coin (as the cards of 430),
-   two lines of room, and in the
-   same place the update worked out from beat 5 (the two stacked in one cell, so nothing moves). */
-.s3d-uform .s3d-us, .s3d-tal, .s3d-tnb { transition: background-color 0.35s ease; border-radius: 4px; }
+   (alpha and nabla each alone; with nabla its value under the triangle, s3d-eqv); since 2026-12-02 the line of the
+   term is the lead, its number in a coin (as the cards of 430). */
+.s3d-ubox .s3d-us, .s3d-tal, .s3d-tnb { transition: background-color 0.35s ease; border-radius: 4px; }
 .s3d-tal, .s3d-tnb { display: inline-block; padding: 0 0.06em; }
 .s3d-tpl { display: inline-block; margin-right: 0.22em; }
-.s3d-uform .s3d-tlit { background: var(--yellow); }
-html.fx-still .s3d-uform .s3d-us, html.fx-still .s3d-tal, html.fx-still .s3d-tnb { transition: none; }
-.s3d-ugrid .s3d-uform { justify-self: stretch; }   /* the column's width, whatever the hidden line of a term holds */
-.s3d-uslot { display: grid; justify-items: center; align-items: start; width: 100%; margin-top: calc(6px * var(--tx)); }
-.s3d-uslot > * { grid-area: 1 / 1; }
-.s3d-term { min-height: calc(2 * 1.75em); display: flex; align-items: center; justify-content: center; max-width: 46ch; }
+.s3d-ubox .s3d-tlit, .s3d-nvl { background: var(--yellow); }
+.s3d-nvl { border-radius: 4px; padding: 0 0.06em; }
+html.fx-still .s3d-ubox .s3d-us, html.fx-still .s3d-tal, html.fx-still .s3d-tnb { transition: none; }
 .s3d-tno {
   display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 1.9em; margin-right: 0.7em;
   border-radius: 50%; background: var(--yellow); color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 0 2.5px 0 0 var(--ink);
   font-family: var(--sign, var(--disp)); font-size: 0.62em; line-height: 1; vertical-align: 0.3em; box-sizing: border-box;
 }
+
+/* The board of 360 and 370 on a phone (2026-12-02): either scene on one screen of 390 x 844, nothing to scroll. The
+   chips of the table of the four numbers stand side by side, and the tables, the update and the gaps are a little
+   tighter. */
 @media (max-width: 560px) {
-  .s3d-term { min-height: calc(3 * 1.75em); }
+  .scene-inner.s3d-board { gap: 8px; }
+  .s3d-board .s3d-trow, .s3d-board .s3d-tcol { gap: 8px; }
+  .s3d-board .s3d-theta.tb.tb-s { --tb-rh: 28px; --tb-hh: 28px; }
+  .s3d-board .s3d-tab { padding: 6px 8px; }
+  .s3d-board .s3d-th { padding: 0 8px 4px; }
+  .s3d-board .s3d-trh { flex-direction: row; gap: 4px; padding: 6px 6px 6px 2px; }
+  .s3d-board .s3d-trh .ob-chip { font-size: calc(8px * var(--fz, 1)); }
+  .s3d-board .s3d-td { padding: 6px 6px; }
+  .s3d-board .s3d-tn { font-size: calc(15px * var(--fz, 1)); }
+  .s3d-ubox, .s3d-ubox .s3d-uc { gap: 4px; }
+  .s3d-ubox .s3d-us { font-size: calc(22px * var(--fz, 1)); }
+  .s3d-ubox .s3d-al, .s3d-ubox .s3d-work { font-size: calc(14px * var(--fz, 1)); }
 }
 </style>
 <style>/* sec3e.css */
@@ -2261,7 +2270,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    An aside (2026-11-16) is a run of scenes outside the main flow, marked aside: "<key of its home scene>". Next,
    Back, the pager and Skip of the main flow never enter it; OB.openAside(home) (a button of the home scene) opens it
    and remembers the beat it came from; inside, Next and Back walk its beats; Next on its last beat and Back on its
-   first return to that beat, the buttons then named "Back to <home's title>". Deep links reach every beat. */
+   first return to that beat, the buttons then named "Back to <home's title>". Deep links reach every beat. Since
+   2026-12-02 OB.openAside(home, { here: true }) from another scene of the main flow returns to that scene and beat,
+   the buttons then named after that scene (page 3: the button "How softmax works, and why" of scenes 240 to 250). */
 (function () {
   "use strict";
 
@@ -2554,7 +2565,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   function arrowFor(s, id, from, to, opts) {
     opts = opts || {};
     var ov = overlayOf(s), A = s.arrows[id];
-    if (A) { A.from = from; A.to = to; A.opts = opts; drawArrow(s, A); return Promise.resolve(); }
+    if (A) { A.from = from; A.to = to; A.opts = opts; if (opts.rest) A.p = 1; drawArrow(s, A); return Promise.resolve(); }
     A = { id: id, from: from, to: to, opts: opts, p: 0, color: opts.color || null };
     A.svg = svgEl("svg", { "class": "ob-arrow", "data-id": id, width: "1", height: "1" });
     A.line = svgEl("polyline", {});
@@ -2565,6 +2576,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     if (opts.label) { A.label = el("div", "ob-arrow-label", opts.label); ov.appendChild(A.label); }
     s.arrows[id] = A;
     drawArrow(s, A, 0);
+    /* opts.rest (2026-12-02): the arrow stands at once, drawn, with no motion and no juice, also on a beat entered with
+       Next: an arrow that a scene takes over from the scene before it, at the same place (page 3, scenes 242 to 250). */
+    if (opts.rest) { A.p = 1; drawArrow(s, A, 1); return Promise.resolve(); }
     return later(opts, function () {
       var fx = !quick() ? FX("arrow", A) : null;
       return animate(opts.dur || DUR.arrow, function (p) { drawArrow(s, A, p); if (fx && fx.tick) fx.tick(p); },
@@ -2610,6 +2624,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var scenes = [], cur = -1, curBeat = 0;
   var stage, prevBtn, nextBtn, skipBtn, beatsEl, pagerEl, pagerBtns = [];
   var asideFrom = null;   // { i, k }: the home scene and beat that opened the current aside
+                          // (since 2026-12-02 { i, k, h }: another scene of the main flow and its beat, h the home)
 
   function scene(spec) {
     if (!spec || !spec.key) { console.error("OB.scene: a scene needs a key", spec); return; }
@@ -2680,7 +2695,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     if (!(i >= 0 && i < scenes.length)) return;
     var s = scenes[i];
     k = Math.max(0, Math.min(s.beats - 1, k | 0));
-    if (!s.aside || (asideFrom && asideFrom.i !== s.home)) asideFrom = null;
+    if (!s.aside || (asideFrom && asideFrom.i !== s.home && asideFrom.h !== s.home)) asideFrom = null;
     finishAll(T);
     FX("cut");
     var forward = !!(how && how.forward);
@@ -2739,23 +2754,31 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     go(lastMain(), 0);
   }
   /* The aside of a home scene: OB.openAside(key) opens it on its first beat, with motion, and remembers the beat of the
-     home it came from (the home's last beat, or its asideBeat, when the home is not the current scene). */
+     home it came from (the home's last beat, or its asideBeat, when the home is not the current scene).
+     OB.openAside(key, { here: true }) (2026-12-02), called from another scene of the main flow, remembers that scene
+     and its beat instead: Back on the aside's first beat and Next on its last return there, and the buttons name it.
+     From the home, from an aside or without the option it opens as before. */
   function homeBeat(h) { var hs = scenes[h]; return typeof hs.asideBeat === "number" ? hs.asideBeat : hs.beats - 1; }
-  function openAside(key) {
+  function openAside(key, opts) {
     var h = indexOfKey(key);
     if (h < 0) return;
     for (var j = 0; j < scenes.length; j++) {
       if (scenes[j].aside === scenes[h].key) {
         asideFrom = { i: h, k: cur === h ? curBeat : homeBeat(h) };
+        if (opts && opts.here && cur >= 0 && cur !== h && !scenes[cur].aside) asideFrom = { i: cur, k: curBeat, h: h };
         go(j, 0, { forward: true });
         return;
       }
     }
   }
+  /* The scene and beat that the aside of scene s returns to (2026-12-02: the opener named by asideFrom.h, too). */
+  function returnOf(s) {
+    return asideFrom && (asideFrom.i === s.home || asideFrom.h === s.home) ? asideFrom : { i: s.home, k: homeBeat(s.home) };
+  }
   function closeAside() {
     var s = scenes[cur];
     if (!s || !s.aside) return;
-    var o = asideFrom && asideFrom.i === s.home ? asideFrom : { i: s.home, k: homeBeat(s.home) };
+    var o = returnOf(s);
     asideFrom = null;
     go(o.i, o.k);
   }
@@ -2773,7 +2796,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     pagerBtns.forEach(function (b) { if (b.sceneIndex === m) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     fitPager();
     var first = curBeat === 0 && flowStep(cur, -1) < 0, last = curBeat === s.beats - 1 && flowStep(cur, 1) < 0;
-    var home = s.aside ? "Back to " + (scenes[s.home].title || "the scene") : "";
+    var home = s.aside ? "Back to " + (scenes[returnOf(s).i].title || "the scene") : "";
     prevBtn.textContent = s.aside && first ? home : "Back";
     if (s.aside && last) nextBtn.textContent = home;
     prevBtn.disabled = !s.aside && first;
@@ -6096,15 +6119,21 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     ROWS: ROWS, SURE: SURE, SURE_A: SURE_A, SPREAD: SPREAD,
     prob: prob, pct: pct, ranked: ranked, read: read, belief: belief,
 
-    /* 240, from preferences to probabilities: why, then one row per beat, each its own list that adds up to 1. */
+    /* 240, from preferences to probabilities: why; how, softmax on each row (since 2026-12-02, Carlos: "briefly mention
+       that the conversion is done by applying the softmax operation to each row of the table of preferences"); then
+       one row per beat, each its own list that adds up to 1. */
     L240: [
       "To make the table more interpretable for us humans, we convert it into probabilities over the actions.",
+      "The conversion is done by applying the softmax operation to each row of the table of preferences.",
       "One list of probabilities per state, one row at a time. " + S[ROWS[0]] + "'s list adds up to 1.",
       S[ROWS[1]] + " gets a separate list. It adds up to 1 on its own.",
       S[ROWS[2]] + ": a separate list, adding up to 1.",
       S[ROWS[3]] + ": a separate list. Each state has its own list of probabilities.",
       "The higher the preference, the higher the probability."
     ],
+    /* The beat of 240 that names softmax: the arrow's label SOFTMAX and the button "How softmax works, and why" come in
+       with it and stay to scene 250. The first row converts at the beat after it. */
+    SOFTMAX240: 1, ROW240: 2,
     note: "Probabilities are rounded to two decimals.",
 
     /* 242, what a probability says: the rule, then SHAKY's row. */
@@ -6153,13 +6182,15 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    220 What a preference says (2 beats): the rule; HEALTHY's preference for RUN, 0.40, ringed and read out
    230 Negative preferences (2 beats): the table allows them; HEALTHY's preference for SERVICE, -0.60, ringed and
        read out
-   240 From preferences to probabilities (6 beats): why the table becomes probabilities; one row per Next, each its
-       own list of probabilities adding up to 1 (2026-12-01; cell by cell, each cell lit with its preference, since
-       2026-11-18); the higher the preference, the higher the probability
+   240 From preferences to probabilities (7 beats): why the table becomes probabilities; the conversion applies
+       softmax to each row (2026-12-02: the arrow's label SOFTMAX and the button "How softmax works, and why" come in);
+       one row per Next, each its own list of probabilities adding up to 1 (2026-12-01; cell by cell, each cell lit
+       with its preference, since 2026-11-18); the higher the preference, the higher the probability
    242 What a probability says (2 beats): how much the computer believes in an action; SHAKY's REPLACE, 1.00
    244 What HEALTHY's probabilities say (4 beats): RUN, SERVICE and REPLACE read out one per Next
    250 Softmax (2 beats): softmax turns the table of preferences into the probability table; it is a stochastic policy.
-       A button opens the aside "How softmax works, and why"
+   From the softmax beat of 240 to 250 the button "How softmax works, and why" stands in one place and opens the aside;
+   opened from 240, 242 or 244 the aside returns to that scene and beat (core.js, OB.openAside with { here: true })
    260 is agent V's scene "pick" (sec3b-policy.js): how the policy samples an action, the six draws and the counts of
        100.
    290 "Summary: the policy" is in sec3e.js, in the form of scene 430 (agent PG, 2026-12-01).
@@ -6304,25 +6335,33 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
      244 What HEALTHY's probabilities say (4 beats): HEALTHY's row ringed; RUN, SERVICE and REPLACE lit one per Next,
          each read out as a probability and a percentage and placed among the others.
      The three share one board (gentle below), so the tables stay put from scene to scene; on 242 and 244 the arrow is
-     there at once (drawn in 1 ms). Since 2026-12-01 scene 250 stands on the same board. */
+     there at once. Since 2026-12-01 scene 250 stands on the same board.
+     Since 2026-12-02 (Carlos: "In proto reinforce viz slide 6 put already the link button to the softmaxx explanation
+     there not later and briefly mention that the conversion is done by applying the softmax operation to each row of
+     the table of preferences"): beat 1 of 240 says so; with it the arrow's label SOFTMAX and the button fade in, and
+     both stand at the same place to the end of 250 (the arrow of 242 to 250 at rest from the first frame, core.js
+     opts.rest). The button shares the line of the note on rounding, since the read line holds the read-outs of 242
+     and 244. */
   var X = window.S3BT;
   if (!X) { console.error("sec3b: sec3b-text.js is missing"); return; }
-  var ROWS = X.ROWS;
+  var ROWS = X.ROWS, SMB = X.SOFTMAX240, R0 = X.ROW240;
   /* The motion of a row of 240: the ring, then each cell 1 s after the one before, rolling up in 0.85 s, then the
-     row's sum. */
-  var G = { arrow: 500, table: 900, first: 700, cell: 1000, roll: 850, sum: 300, note: 900 };
+     row's sum. The beat that names softmax: the label fades in from 0.4 s for 0.9 s, the button from 0.9 s (1.2 s). */
+  var G = { arrow: 500, table: 900, first: 700, cell: 1000, roll: 850, sum: 300, note: 900, labelAt: 400, label: 900, how: 900 };
   function pair(P, s, a) {
     [P.W, P.C].forEach(function (T) {
       T.el.querySelectorAll(".s3b-pair").forEach(function (c) { c.classList.remove("s3b-pair"); });
       if (s !== null) { var c = T.cell(s, a); if (c) c.classList.add("s3b-pair"); }
     });
   }
-  /* The board of 240 to 244: the lead; the table of preferences, the arrow, the probability table with the rows' sums;
-     the line that reads out a probability; the note on rounding (the rows of 0.47, 0.17, 0.35 and of 0.52, 0.47, 0.00
-     show 0.99 beside their sum 1.00). Every part keeps its room. */
+  /* The board of 240 to 250: the lead; the table of preferences, the arrow, the probability table with the rows' sums;
+     the line that reads out a probability; one line with the note on rounding (the rows of 0.47, 0.17, 0.35 and of
+     0.52, 0.47, 0.00 show 0.99 beside their sum 1.00) and the button "How softmax works, and why" (2026-12-02). Every
+     part keeps its room. The button sits in a box of its own, which fades in plainly (juice.js pops an .ob-btn). */
   function gentle(root, full) {
     var P = {};
     root.classList.add("s3b-groot");
+    P.root = root;
     P.lead = lead(root);
     var row = el("div", "s3b-flow s3b-wide s3b-rows s3b-gentle");
     P.W = TB.table(D.W, { kind: "bets", size: "m", cap: "PREFERENCES " + OB.tex("\\theta") });
@@ -6334,9 +6373,25 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     root.appendChild(row);
     P.read = el("p", "ob-say s3b-read s3b-read2 ob-hide");
     root.appendChild(P.read);
+    var foot = el("div", "s3b-foot");
     P.note = OB.html("p", "ob-note s3b-note" + (full ? "" : " ob-hide"), X.note);
-    root.appendChild(P.note);
+    foot.appendChild(P.note);
+    P.howBox = el("div", "s3b-howbox" + (full ? "" : " ob-hide"));
+    P.how = el("button", "ob-btn quiet s3b-how", "How softmax works, and why");
+    P.how.type = "button";
+    P.how.addEventListener("click", function () { P.how.blur(); OB.openAside("softmax", { here: true }); });
+    P.howBox.appendChild(P.how);
+    foot.appendChild(P.howBox);
+    root.appendChild(foot);
     return P;
+  }
+  /* The arrow between the two tables and its label SOFTMAX. rest: it stands at once (242 to 250 take it over from the
+     scene before; core.js). Gives the label. */
+  function softArrow(P, api, opts) {
+    var o = { label: "SOFTMAX", labelDy: dy() };
+    for (var n in opts) if (Object.prototype.hasOwnProperty.call(opts, n)) o[n] = opts[n];
+    api.arrow("sm", P.W.el, P.C.el, o);
+    return P.root.querySelector(".ob-overlay .ob-arrow-label");
   }
   /* The line under the tables: its words change with the beat and fade in on Next; empty, it hides and keeps its
      room. */
@@ -6356,14 +6411,26 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var P = this.parts, W = P.W, C = P.C, go = live(api, k), last = X.L240.length - 1;
       say(P.lead, X.L240[k], api);
       pair(P, null);
-      // Beat 0: the arrow draws, then the empty probability table fades in beside it.
-      if (k === 0 && go) { api.unarrow("ch"); C.el.classList.add("ob-hide"); }
-      api.arrow("ch", W.el, C.el, { delay: k === 0 && go ? G.arrow : 0 });
+      // Beat 0: the arrow draws, then the empty probability table fades in beside it. The arrow's label waits for the
+      // beat that names softmax.
+      if (k === 0 && go) { api.unarrow("sm"); C.el.classList.add("ob-hide"); }
+      var lab = softArrow(P, api, { delay: k === 0 && go ? G.arrow : 0 });
       api.show(C.el, true, { delay: k === 0 && go ? G.arrow + G.table : 0 });
-      // Beats 1 to 4: row k - 1 becomes its list of probabilities; the rows before it stay converted.
-      var now = k >= 1 && k <= ROWS.length ? ROWS[k - 1] : null;
+      // Beat 1 (2026-12-02): softmax on each row. The label SOFTMAX fades in on the arrow, then the button; both stay.
+      // The fade of the label is a Web Animation, as it was on 250 (the engine sets a label's opacity on every redraw
+      // of the arrows), finished at once by api.at when the beat is cut short.
+      if (lab) {
+        lab.classList.toggle("s3b-labx", k < SMB);
+        if (k === SMB && go && lab.animate) {
+          var fadeIn = lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: G.label, delay: G.labelAt, easing: "ease-out", fill: "backwards" });
+          api.at(G.labelAt + G.label, function () { fadeIn.finish(); });
+        }
+      }
+      api.show(P.howBox, k >= SMB, { delay: k === SMB && go ? G.how : 0 });
+      // Beats 2 to 5: row k - 2 becomes its list of probabilities; the rows before it stay converted.
+      var now = k >= R0 && k < R0 + ROWS.length ? ROWS[k - R0] : null;
       ROWS.forEach(function (s, r) {
-        if (r + 1 > k) { C.setRow(s, null); C.sum(s, null); return; }
+        if (k < R0 + r) { C.setRow(s, null); C.sum(s, null); return; }
         if (!(go && s === now)) { C.setRow(s, D.P[s]); C.sum(s, 1); return; }
         // The row of this beat: empty, then each cell lit with its preference and rolling up from 0 (a beat finished
         // early runs every callback at once and stands at rest), then its sum.
@@ -6379,7 +6446,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       });
       W.rings(now !== null ? [[now, null]] : []);
       C.rings(now !== null ? [[now, null]] : []);
-      api.show(P.note, k >= 1, { delay: k === 1 && go ? G.first + 3 * G.cell + G.note : 0 });
+      api.show(P.note, k >= R0, { delay: k === R0 && go ? G.first + 3 * G.cell + G.note : 0 });
       // The last beat: the highest preference and the highest probability of each row.
       W.mark(k === last ? ROWS.map(function (s) { return [s, D.TOPW[s]]; }) : []);
       C.mark(k === last ? ROWS.map(function (s) { return [s, D.TOPP[s]]; }) : []);
@@ -6395,7 +6462,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     beat: function (k, api) {
       var P = this.parts;
       say(P.lead, X.L242, api);
-      api.arrow("ch", P.W.el, P.C.el, { dur: 1 });
+      softArrow(P, api, { rest: true });
       readLine(P, k >= 1 ? X.R242 : "", api, 700);
       P.C.rings(k >= 1 ? [[X.SURE, null]] : []);
       P.C.mark(k >= 1 ? [[X.SURE, X.SURE_A]] : []);
@@ -6411,7 +6478,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     beat: function (k, api) {
       var P = this.parts, s = X.SPREAD;
       say(P.lead, X.L244, api);
-      api.arrow("ch", P.W.el, P.C.el, { dur: 1 });
+      softArrow(P, api, { rest: true });
       readLine(P, X.R244[k], api, 500);
       P.C.rings([[s, null]]);
       P.C.mark(k === 0 ? [[s, null]] : [[s, k - 1]]);
@@ -6422,38 +6489,22 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
      explanation, but don't explain it there"). The button opens the aside, scenes 282 to 286.
      Since 2026-12-01 it stands on the board of 240 to 244 (gentle above: the column of sums, the note, the same
      gaps), so the tables stay put from scene 244 to 250; until then a board of its own moved them 40 to 56 px right
-     and 27 px down and dropped the sums. The probabilities are on the board already, so nothing rolls: the arrow is
-     there at once, its label SOFTMAX fades in, and the button sits in the room of the line that reads out a
-     probability, so the board keeps its height. */
+     and 27 px down and dropped the sums. The probabilities are on the board already, so nothing rolls. Since
+     2026-12-02 the arrow with its label SOFTMAX and the button "How softmax works, and why" are there at once, as
+     scene 240 left them (until that day the label and the button faded in here). The lead names softmax again, as a
+     reminder of beat 1 of 240. */
   var L250 = [
     "Softmax turns each row of preferences into probabilities.",
     "The probability table is a stochastic policy: a policy with probabilities."
   ];
   OB.scene({
     page: 3, key: "softmax", order: 250, title: "Softmax", beats: L250.length,
-    build: function (root) {
-      var P = this.parts = gentle(root, true);
-      P.root = root;
-      P.how = el("button", "ob-btn quiet s3b-how", "How softmax works, and why");
-      P.how.type = "button";
-      P.how.addEventListener("click", function () { P.how.blur(); OB.openAside("softmax"); });
-      P.read.appendChild(P.how);
-    },
+    build: function (root) { this.parts = gentle(root, true); },
     beat: function (k, api) {
-      var P = this.parts, T = P.C, go = live(api, k);
+      var P = this.parts, T = P.C;
       say(P.lead, L250[k], api);
-      if (k === 0 && go) { api.unarrow("sm"); P.read.classList.add("ob-hide"); }
-      api.arrow("sm", P.W.el, T.el, { label: "SOFTMAX", labelDy: dy(), dur: 1 });
-      /* The label's fade. The engine sets a label's opacity on every redraw of the arrows (core.js, drawArrow), and it
-         redraws them on every frame of any motion, so the fade is a Web Animation, which wins over that opacity while
-         it runs; api.at finishes it at once when the beat is cut short. */
-      var lab = k === 0 && go ? P.root.querySelector(".ob-arrow-label") : null;
-      if (lab && lab.animate) {
-        var fadeIn = lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 250, easing: "ease-out", fill: "backwards" });
-        api.at(1150, function () { fadeIn.finish(); });
-      }
+      softArrow(P, api, { rest: true });
       T.cap.textContent = k >= 1 ? "PROBABILITY TABLE = POLICY" : "PROBABILITY TABLE";
-      api.show(P.read, true, { delay: k === 0 && go ? 1100 : 0 });
     }
   });
 })();
@@ -7225,6 +7276,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   function TH(s, a) {
     return "\\theta_{\\htmlClass{ob-ics" + s + "}{\\phantom{0}}\\htmlClass{ob-ica" + a + "}{\\phantom{0}}}";
   }
+  /* The update of the entry (s, a), as slides 15 and 16 write it: theta = theta + alpha nabla, theta indexed by icons. */
+  function upd(s, a) { return TH(s, a) + " = " + TH(s, a) + " + \\alpha\\nabla"; }
   /* A formula of a line, and a number or an amount as TeX (OB.texNum of tex.js, repeated for node). */
   function tx(s) { return "\\(" + s + "\\)"; }
   function tn(s) { return String(s).replace(/\$/g, "\\$").replace(/,/g, "{,}"); }
@@ -7247,7 +7300,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var P1H = softmax(D.W1[h1.s]);          // HEALTHY's probabilities after the first update
 
   var T = {
-    num: num, money: money, bet: bet, nab: nab, thou: thou, TH: TH, THW: THW, G1: G1, AVG: AVG, STATES: STATES, ACTIONS: ACTIONS,
+    num: num, money: money, bet: bet, nab: nab, thou: thou, TH: TH, THW: THW, upd: upd, G1: G1, AVG: AVG, STATES: STATES, ACTIONS: ACTIONS,
     card: { kicker: "REINFORCE", title: "proto-REINFORCE",
       line: "Random preferences, many episodes, their average, then one small change at a time." },
 
@@ -7279,7 +7332,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       (h1.upd > h1.before ? "Up" : "Down") + ": from " + money(h1.before) + " to " + money(h1.upd) + "."
     ],
     updLines: [
-      THW + " = " + THW + " + \\alpha\\nabla",
+      upd(h1.s, h1.a),
       THW + " = " + bet(h1.w) + " + " + ALPHA + " \\times " + paren(h1.nabla) + " = " + bet(h1.wNew)
     ],
 
@@ -7297,15 +7350,16 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       "After " + LAST + " updates, the likeliest action in each state is " +
         E.top.map(function (a) { return ACTIONS[a]; }).join(", ") + ": the optimal policy."
     ],
-    /* The numbers of update i (1 to 300) as the movie's panel writes them: its preference, Before and After of the
-       preference and of the average, their changes, nabla and the new preference. r: { s, a, w, wNew, before, after,
-       change, nabla }. */
+    /* The numbers of update i (1 to 300) as the panel of 410 and 420 writes them: its preference, Before and After of
+       the preference and of the average, nabla and the new preference. r: { s, a, w, wNew, before, after, nabla }.
+       Since 2026-12-02 the panel shows no changes and no arithmetic (Carlos: "Drop the rightmost column ... Show the
+       update formula, the value of nabla and the resulting new preference. Don't show the intermediate calcs"). */
     hop: function (r) {
       return {
         state: STATES[r.s], action: ACTIONS[r.a],
-        w: bet(r.w), w1: bet(thou(r.w + D.eps)), dw: EPS,
-        before: money(r.before), after: money(r.after), dg: money(r.change),
-        change: num(r.change, 2), nabla: nab(r.nabla), nablaP: paren(r.nabla), wNew: bet(r.wNew)
+        w: bet(r.w), w1: bet(thou(r.w + D.eps)),
+        before: money(r.before), after: money(r.after),
+        nabla: nab(r.nabla), wNew: bet(r.wNew)
       };
     },
     /* The label of the optimal policy's line in the plot: its average return on the episodes of the last update. */
@@ -7727,10 +7781,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
        of the preferences at random, -$172.24, flies to the first point; the average after update 1, $105.60, to the
        second
    420 Many updates (2 beats): the movie of updates 2 to 300 with the whole diagram, every part set at each update
-       (the preference picked at random, its Before, After and change, nabla, the update, the preferences, the
-       probabilities, the 1,000 episodes of the new policy, their histogram and average, the plot's new point), faster
-       and faster, with Pause and Again; the end: the likeliest actions RUN, SERVICE, REPLACE, REPLACE, the optimal
-       policy
+       (the preference picked at random, its Before and After, the update, nabla and the new preference, the
+       preferences, the probabilities, the 1,000 episodes of the new policy, their histogram and average, the plot's
+       new point), faster and faster, with Pause and Again; the end: the likeliest actions RUN, SERVICE, REPLACE,
+       REPLACE, the optimal policy
    Scene 410 "Again" (a second update shown slowly) went at Carlos's word that evening: "show me only one loop".
 
    The movie runs on its own requestAnimationFrame loop (the engine's motions are for single moves): it is stopped in
@@ -7834,9 +7888,12 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     return SUM[i];
   }
 
-  /* The panel of update i: the preference picked at random (its state and action), Before, After and their change
-     for the preference and for the average return, then nabla and the update. The formulas are drawn once; a frame only
-     writes numbers. */
+  /* The panel of update i: the preference picked at random (its state and action), Before and After of the preference
+     and of the average return, then the update, nabla and the new preference. Since 2026-12-02 no column of changes
+     and no arithmetic (Carlos, of slide 17: "Drop the two lines of calculations below. Drop the rightmost column.
+     Instead. Show the update formula, the value of nabla and the resulting new preference. Don't show the intermediate
+     calcs"): under the grid the update theta = theta + alpha nabla as slides 15 and 16 write it, then nabla and the new
+     preference on one line, so that the panel keeps its height. A frame only writes numbers and the icons of theta. */
   function Panel() {
     var P = { el: el("div", "s3c-hp ob-box white") };
     P.el.appendChild(el("div", "tb-zcap", "BACKWARD PASS AND UPDATE"));
@@ -7845,14 +7902,14 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     P.ca = [0, 1, 2].map(function (a) { var c = OB.art.actionChip(a); c.classList.add("ob-gone"); hd.appendChild(c); return c; });
     P.el.appendChild(hd);
     var g = el("div", "s3c-hpgrid");
-    ["", "BEFORE", "AFTER", "CHANGE"].forEach(function (t) { g.appendChild(el("div", "s3c-hph", t)); });
+    ["", "BEFORE", "AFTER"].forEach(function (t) { g.appendChild(el("div", "s3c-hph", t)); });
     /* A number of the grid: its cell, and in it the number's own span (which a flight carries). */
     function cell(cls) { var c = el("div", "s3c-hpc"), e = el("span", "s3c-hpn" + (cls ? " " + cls : "")); c.appendChild(e); g.appendChild(c); return e; }
     P.thl = OB.html("div", "s3c-hpl", OB.tex(X.THW));
     g.appendChild(P.thl);
-    P.w = cell(); P.w1 = cell(); P.dw = cell("s3c-hpd");
+    P.w = cell(); P.w1 = cell();
     g.appendChild(OB.html("div", "s3c-hpl", "AVERAGE " + OB.texIn(X.AVG)));
-    P.gb = cell(); P.ga = cell(); P.dg = cell("s3c-hpd");
+    P.gb = cell(); P.ga = cell();
     P.el.appendChild(g);
     function line(parts) {
       var l = el("div", "s3c-line s3c-hpf");
@@ -7860,14 +7917,12 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       P.el.appendChild(l);
       return l;
     }
-    P.ch = OB.texNumEl("", "");
+    P.upd = OB.texEl(X.upd(D.hop1.s, D.hop1.a));
+    P.l1 = line([P.upd]);
     P.nab = OB.texNumEl("", "");
-    P.l1 = line([OB.texEl("\\nabla =\\;"), P.ch, OB.texEl("\\;/\\;" + X.num(D.eps, 2) + " =\\;"), P.nab]);
-    P.uw = OB.texNumEl("", "");
-    P.un = OB.texNumEl("", "");
-    P.res = OB.texNumEl("", "s3c-new");
     P.th2 = OB.texEl(X.THW + " =\\;");
-    P.l2 = line([P.th2, P.uw, OB.texEl("\\;+\\;" + X.num(D.alpha, 2) + "\\;\\times\\;"), P.un, OB.texEl("\\;=\\;"), P.res]);
+    P.res = OB.texNumEl("", "s3c-new");
+    P.l2 = line([OB.texEl("\\nabla =\\;"), P.nab, OB.texEl(",\\quad"), P.th2, P.res]);
     function money(e, t, x) {
       var r = +x.toFixed(2);
       e.textContent = t;
@@ -7880,17 +7935,13 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       P.ca.forEach(function (c, a) { c.classList.toggle("ob-gone", a !== r.a); });
       // theta of the entry picked, indexed by the icons of its state and action (Carlos, 2026-11-18).
       P.thl.innerHTML = OB.tex(X.TH(r.s, r.a));
+      P.upd.innerHTML = OB.tex(X.upd(r.s, r.a));
       P.th2.innerHTML = OB.tex(X.TH(r.s, r.a) + " =\\;");
       P.w.textContent = h.w;
       P.w1.textContent = h.w1;
-      P.dw.textContent = h.dw;
       money(P.gb, h.before, r.before);
       money(P.ga, h.after, r.after);
-      money(P.dg, h.dg, r.change);
-      P.ch.textContent = OB.texText(h.change);
       P.nab.textContent = OB.texText(h.nabla);
-      P.uw.textContent = OB.texText(h.w);
-      P.un.textContent = OB.texText(h.nablaP);
       P.res.textContent = OB.texText(h.wNew);
     };
     return P;
@@ -8292,17 +8343,18 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
        flying from the sides (the room guesses); Compute: 218.5. Next from 320's last beat flies 320's table of
        preferences to its place here and 320's four numbers into the table of the four numbers
    370 The update (8 beats; 9 until 2026-12-01, when Carlos found it "too bloated" and the sign beside weekend 2's and
-       the four why cards went): the table of preferences stays at the top left, its entry lit and ringed, the table
-       flying in from 360. 0: theta = theta + alpha nabla with its tags NEW and NOW, theta indexed by icons (the van
-       of the state, the glyph of the action; Carlos, 2026-11-18: "index it by icons"), and an arrow from the symbol
-       theta to its entry; 1 to 4: the terms in Carlos's order, one per Next, each lit in the update with a numbered
-       line under it (the preference now; plus a small fraction of nabla; alpha, usually 0.01, which then stands under
-       the update; nabla, how much a small change in the preference impacts the average return, which then stands
-       beside alpha); 5: the update worked out where the line of the terms stood, theta = 0.40 + 0.01 x 218.5 = ?,
-       the 0.40 flying out of the table, 0.01 and 218.5 out of the line under the update (the room guesses); 6,
-       Compute: 2.585; 7: the new preference, 2.585, flies back into the table. Since 2026-11-18 the hop is 0.02 and
-       alpha 0.01, and the new preference is exact with three decimals (sec3d-data.js). Nothing that comes goes until
-       the scene ends, but the line of the terms, which gives its place to the update worked out. */
+       the four why cards went). Since 2026-12-02 360 and 370 are one board (Carlos, of slide 15: "keep the diagram
+       that shows the triangle of the hop where nabla is calculated. Show the value of nabla"): the table of
+       preferences, its entry lit and ringed, and the triangle with nabla stay where 360 leaves them, and the update
+       comes in the place of the table of the four numbers. 0: theta = theta + alpha nabla with its tags NEW and NOW,
+       theta indexed by icons (the van of the state, the glyph of the action; Carlos, 2026-11-18: "index it by
+       icons"), and an arrow from the symbol theta to its entry; 1 to 4: the terms in Carlos's order, one per Next,
+       each lit in the update, its numbered line in the lead (the preference now; plus a small fraction of nabla;
+       alpha, usually 0.01, which then stands under the update; nabla, lit with its value under the triangle); 5: the
+       update worked out on one line under it, theta = 0.40 + 0.01 x 218.5 = ?, the 0.40 flying out of the table, 0.01
+       out of the line above, 218.5 out of the fraction under the triangle (the room guesses); 6, Compute: 2.585; 7:
+       the new preference, 2.585, flies back into the table. Since 2026-11-18 the hop is 0.02 and alpha 0.01, and the
+       new preference is exact with three decimals (sec3d-data.js). Nothing that comes goes until the scene ends. */
 (function () {
   "use strict";
   var OB = window.OB, art = OB.art, el = OB.el, TB = OB.tables, D = window.S3D;
@@ -8393,8 +8445,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
      picture, the place of its table of preferences and the place of each number that flies on. The first beat of
      the next scene lays that copy over itself where the scene before drew it, flies the table of preferences (a copy
      of its own) from the old place to its new one and the numbers into their new places, and fades the copy out, so
-     nothing jumps and the table never leaves the screen: 320 hands over to 360, 360 to 370. Any other way into a
-     scene shows it at once. */
+     nothing jumps and the table never leaves the screen: 320 hands over to 360 (and 360 to 370 until 2026-12-02, when
+     the two became one board, see board()). Any other way into a scene shows it at once. */
   var HAND = null;
   /* A still copy of the children of root (the line of words aside, it changes as on every Next) on fixed position,
      where they are drawn now. The elements away (the table and the numbers that fly on) are hidden in the copy. */
@@ -8635,54 +8687,163 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     nw(NAB + ",") + " nabla, is the slope of the triangle: up divided by across. Guess it, then press Compute.",
     nw(tx("\\nabla = " + T.nabla) + ":") + " near this preference, the average return " + AVG + " rises by " + T.perUnit + " for each unit of preference."
   ];
+
+  /* 360 and 370 on one board (2026-12-02). Carlos, of slide 15: "keep the diagram that shows the triangle of the hop
+     where nabla is calculated. Show the value of nabla". The lead; on the left the table of preferences, its entry
+     lit and ringed, and under it one cell that holds the table of the four numbers (360) and the update (370) one
+     over the other, so that the cell has one size in both scenes; on the right the plot of the hop and, under it,
+     nabla as a fraction. Both scenes build the board alike, so nothing moves from 360 to 370: 370 shows the plot and
+     nabla as 360 ends them, and the update comes in the place of the table of the four numbers. */
+  function board(root) {
+    var P = hopPlot();
+    P.root = root;
+    root.classList.add("s3d-board");
+    P.lead = lead(root);
+    var row = el("div", "s3d-trow");
+    var col = el("div", "s3d-tcol");
+    P.th = thetaTable();
+    col.appendChild(P.th.el);
+    var cell = el("div", "s3d-cell");
+    P.tab = table4();
+    cell.appendChild(P.tab.el);
+    P.upd = updateBox(P);
+    cell.appendChild(P.upd);
+    col.appendChild(cell);
+    row.appendChild(col);
+    var box = el("div", "s3d-plot");
+    box.appendChild(P.svg);
+    var ov = el("div", "s3d-pov");
+    P.cx = acrossCalc();
+    P.cy = upCalc();
+    ov.appendChild(P.cx.el);
+    ov.appendChild(P.cy.el);
+    box.appendChild(ov);
+    P.box = box;
+    // The plot and, under it, nabla as a fraction (the right column; the tables are the left one).
+    var rc = el("div", "s3d-rcol");
+    rc.appendChild(box);
+    row.appendChild(rc);
+    root.appendChild(row);
+    // nabla as a fraction: up over across; the two numbers fly in from the sides, the result waits for Compute.
+    var eq = el("div", "s3d-eq ob-hide");
+    eq.appendChild(OB.html("span", "s3d-eqf", tx("\\nabla = \\dfrac{\\htmlClass{s3d-fn}{" + T.changeNum + "}}{\\htmlClass{s3d-fd}{" + T.eps + "}} =\\;")));
+    P.nv = el("span", "s3d-eqv s3d-q ob-texn", "?");
+    eq.appendChild(P.nv);
+    P.eq = eq;
+    P.fn = eq.querySelector(".s3d-fn");
+    P.fd = eq.querySelector(".s3d-fd");
+    rc.appendChild(eq);
+    PLOTS.push(P);
+    return P;
+  }
+  /* Shown or hidden at once; or, when go, faded in from delay (api.show). */
+  function put(api, e, on, go, delay) {
+    if (on && go) { api.show(e, true, { delay: delay || 0 }); return; }
+    e.classList.toggle("ob-hide", !on);
+    e.style.opacity = "";
+  }
+
+  /* The plot of 360 at beat k: go, the beat came with Next from the one before; H, the hand-over of 320 (beat 0).
+     Scene 370 calls it with 360's last beat and no motion: the plot and nabla as 360 ends them. */
+  function slope(P, k, api, go, H) {
+    // Beat 0: the tables (from 320, or at once), then before and after come onto the axes, their numbers flying
+    // out of the table.
+    var t = 0;
+    if (k === 0 && go) {
+      if (H) {
+        handIn(api, P, H);
+        [P.tab.w0, P.tab.w1, P.tab.g0, P.tab.g1].forEach(function (c, i) {
+          if (H.nums[i]) flyFrom(api, H.nums[i].html, H.nums[i].r, c.num, { now: true, delay: 120 + i * 90, dur: 1200, arc: 16 });
+        });
+        P.tab.el.classList.add("ob-hide");
+        api.show(P.tab.el, true, { delay: 350, dur: 1000 });
+        t = 1700;
+      } else {
+        P.tab.el.classList.add("ob-hide");
+        api.show(P.tab.el, true, { delay: 100, dur: 1000 });
+        t = 900;
+      }
+      P.box.classList.add("ob-hide");
+      api.show(P.box, true, { delay: t - 600, dur: 900 });
+      [P.B, P.A].forEach(function (pt, i) {
+        var t0 = t + 300 + i * 1200, w = i ? P.tab.w1 : P.tab.w0, g = i ? P.tab.g1 : P.tab.g0;
+        [pt.under, pt.over].forEach(function (gr) { gr.classList.add("ob-hide"); });
+        pt.lab.classList.remove("ob-hide");
+        api.at(t0, function () { w.el.classList.add("s3d-tlit"); g.el.classList.add("s3d-tlit"); });
+        flyEl(api, w.num, pt.xt, { delay: t0 + 200, dur: 1000 });
+        flyEl(api, g.num, pt.yt, { delay: t0 + 320, dur: 1000 });
+        api.show(pt.under, true, { delay: t0 + 1000, dur: 700 });
+        api.show(pt.over, true, { delay: t0 + 1000, dur: 700 });
+        api.at(t0 + 1450, function () { w.el.classList.remove("s3d-tlit"); g.el.classList.remove("s3d-tlit"); });
+      });
+    } else {
+      P.tab.el.classList.remove("ob-hide");
+      P.tab.el.style.opacity = "";
+      P.box.classList.remove("ob-hide");
+      P.box.style.opacity = "";
+      [P.B, P.A].forEach(function (pt) {
+        [pt.under, pt.over, pt.lab].forEach(function (gr) { gr.classList.remove("ob-hide"); gr.style.opacity = ""; });
+        pt.xt.style.visibility = pt.yt.style.visibility = "";
+      });
+      [P.tab.w0, P.tab.w1, P.tab.g0, P.tab.g1].forEach(function (c) { c.num.style.visibility = ""; });
+    }
+
+    // A side of the triangle and its difference: shown from beat n. At beat n the two numbers light up in the
+    // table and on the axis; with motion, the side then draws from its start and the difference appears on it.
+    function side(C, line, n, labels) {
+      var on = k >= n, fresh = k === n && go;
+      labels.forEach(function (t) { litLabel(t, k === n); });
+      if (!on) { C.el.classList.add("ob-hide"); hideLine(line); return; }
+      if (!fresh) {
+        C.el.classList.remove("ob-hide");
+        C.el.style.opacity = "";
+        drawIn(api, line, false);
+        return;
+      }
+      C.el.classList.add("ob-hide");
+      drawIn(api, line, true, 900);
+      api.show(C.el, true, { delay: 2000, dur: 800 });
+    }
+    side(P.cx, P.across, 1, [P.B.xt, P.A.xt]);
+    side(P.cy, P.up, 2, [P.B.yt, P.A.yt]);
+
+    // Beat 3: the slope, its tint, nabla; the fraction, its two numbers flying from the sides.
+    var g3 = k === 3 && go;
+    if (k >= 3) drawIn(api, P.hyp, g3, 300); else hideLine(P.hyp);
+    put(api, P.fill, k >= 3, g3, 1400);
+    put(api, P.nab, k >= 3, g3, 1800);
+    if (g3) api.show(P.eq, true, { delay: 2400, dur: 900 }); else put(api, P.eq, k >= 3, false);
+    if (g3) {
+      flyEl(api, P.cy.r, P.fn, { delay: 3300, dur: 1200, ghost: OB.texNumEl(T.changeNum) });
+      flyEl(api, P.cx.r, P.fd, { delay: 3550, dur: 1200, ghost: OB.texNumEl(T.eps) });
+      [P.cy.r, P.cx.r].forEach(function (e, i) {
+        api.at(3300 + i * 250, function () { e.classList.add("s3d-tlit"); });
+        api.at(4700 + i * 250, function () { e.classList.remove("s3d-tlit"); });
+      });
+    } else {
+      P.fn.style.visibility = P.fd.style.visibility = "";
+      [P.cy.r, P.cx.r].forEach(function (e) { e.classList.remove("s3d-tlit"); });
+    }
+    // Beat 4, Compute: nabla rolls up from 0.
+    if (k >= 4) {
+      P.nv.classList.remove("s3d-q");
+      if (go) api.roll(P.nv, V.nabla, { from: 0, fmt: nabTx, delay: 300 });
+      else { P.nv.textContent = OB.texText(T.nabla); P.nv.dataset.v = String(V.nabla); }
+    } else {
+      P.nv.textContent = "?";
+      delete P.nv.dataset.v;
+      P.nv.classList.add("s3d-q");
+    }
+  }
+
   OB.scene({
     page: 3, key: "closeup-slope", order: 360, title: "The triangle of the hop", beats: L360.length,
-    build: function (root) {
-      var P = this.parts = hopPlot();
-      P.root = root;
-      P.lead = lead(root);
-      var row = el("div", "s3d-trow");
-      var col = el("div", "s3d-tcol");
-      P.th = thetaTable();
-      col.appendChild(P.th.el);
-      P.tab = table4();
-      col.appendChild(P.tab.el);
-      row.appendChild(col);
-      var box = el("div", "s3d-plot");
-      box.appendChild(P.svg);
-      var ov = el("div", "s3d-pov");
-      P.cx = acrossCalc();
-      P.cy = upCalc();
-      ov.appendChild(P.cx.el);
-      ov.appendChild(P.cy.el);
-      box.appendChild(ov);
-      P.box = box;
-      // The plot and, under it, nabla as a fraction (the right column; the tables are the left one).
-      var rc = el("div", "s3d-rcol");
-      rc.appendChild(box);
-      row.appendChild(rc);
-      root.appendChild(row);
-      // nabla as a fraction: up over across; the two numbers fly in from the sides, the result waits for Compute.
-      var eq = el("div", "s3d-eq ob-hide");
-      eq.appendChild(OB.html("span", "s3d-eqf", tx("\\nabla = \\dfrac{\\htmlClass{s3d-fn}{" + T.changeNum + "}}{\\htmlClass{s3d-fd}{" + T.eps + "}} =\\;")));
-      P.nv = el("span", "s3d-eqv s3d-q ob-texn", "?");
-      eq.appendChild(P.nv);
-      P.eq = eq;
-      P.fn = eq.querySelector(".s3d-fn");
-      P.fd = eq.querySelector(".s3d-fd");
-      rc.appendChild(eq);
-      PLOTS.push(P);
-    },
-    /* Leaving: the copy of 320 goes; at the last beat (Next to 370) the table of preferences flies on. */
-    leave: function () {
-      var P = this.parts;
-      handOut(P);
-      if (P && this.k === L360.length - 1) take(P.root, [], P.th.el);
-    },
+    build: function (root) { this.parts = board(root); },
+    /* Leaving: the copy of 320 goes. */
+    leave: function () { handOut(this.parts); },
     beat: function (k, api) {
       var P = this.parts, go = live(api, k), H = k === 0 && go && api.from === -1 ? HAND : null;
       HAND = null;
-      this.k = k;
       say(P.lead, L360[k], api);
       if (k === 3) api.nextLabel("Compute");
       fitK(P);
@@ -8692,95 +8853,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       P.th.el.style.visibility = "";
       // The table: the preferences lit while across is worked out (1), the averages while up is (2).
       P.tab.lit(k === 1 ? "bet" : k === 2 ? "avg" : "");
-
-      // Beat 0: the tables (from 320, or at once), then before and after come onto the axes, their numbers flying
-      // out of the table.
-      var t = 0;
-      if (k === 0 && go) {
-        if (H) {
-          handIn(api, P, H);
-          [P.tab.w0, P.tab.w1, P.tab.g0, P.tab.g1].forEach(function (c, i) {
-            if (H.nums[i]) flyFrom(api, H.nums[i].html, H.nums[i].r, c.num, { now: true, delay: 120 + i * 90, dur: 1200, arc: 16 });
-          });
-          P.tab.el.classList.add("ob-hide");
-          api.show(P.tab.el, true, { delay: 350, dur: 1000 });
-          t = 1700;
-        } else {
-          P.tab.el.classList.add("ob-hide");
-          api.show(P.tab.el, true, { delay: 100, dur: 1000 });
-          t = 900;
-        }
-        P.box.classList.add("ob-hide");
-        api.show(P.box, true, { delay: t - 600, dur: 900 });
-        [P.B, P.A].forEach(function (pt, i) {
-          var t0 = t + 300 + i * 1200, w = i ? P.tab.w1 : P.tab.w0, g = i ? P.tab.g1 : P.tab.g0;
-          [pt.under, pt.over].forEach(function (gr) { gr.classList.add("ob-hide"); });
-          pt.lab.classList.remove("ob-hide");
-          api.at(t0, function () { w.el.classList.add("s3d-tlit"); g.el.classList.add("s3d-tlit"); });
-          flyEl(api, w.num, pt.xt, { delay: t0 + 200, dur: 1000 });
-          flyEl(api, g.num, pt.yt, { delay: t0 + 320, dur: 1000 });
-          api.show(pt.under, true, { delay: t0 + 1000, dur: 700 });
-          api.show(pt.over, true, { delay: t0 + 1000, dur: 700 });
-          api.at(t0 + 1450, function () { w.el.classList.remove("s3d-tlit"); g.el.classList.remove("s3d-tlit"); });
-        });
-      } else {
-        P.tab.el.classList.remove("ob-hide");
-        P.tab.el.style.opacity = "";
-        P.box.classList.remove("ob-hide");
-        P.box.style.opacity = "";
-        [P.B, P.A].forEach(function (pt) {
-          [pt.under, pt.over, pt.lab].forEach(function (gr) { gr.classList.remove("ob-hide"); gr.style.opacity = ""; });
-          pt.xt.style.visibility = pt.yt.style.visibility = "";
-        });
-        [P.tab.w0, P.tab.w1, P.tab.g0, P.tab.g1].forEach(function (c) { c.num.style.visibility = ""; });
-      }
-
-      // A side of the triangle and its difference: shown from beat n. At beat n the two numbers light up in the
-      // table and on the axis; with motion, the side then draws from its start and the difference appears on it.
-      function side(C, line, n, labels) {
-        var on = k >= n, fresh = k === n && go;
-        labels.forEach(function (t) { litLabel(t, k === n); });
-        if (!on) { C.el.classList.add("ob-hide"); hideLine(line); return; }
-        if (!fresh) {
-          C.el.classList.remove("ob-hide");
-          C.el.style.opacity = "";
-          drawIn(api, line, false);
-          return;
-        }
-        C.el.classList.add("ob-hide");
-        drawIn(api, line, true, 900);
-        api.show(C.el, true, { delay: 2000, dur: 800 });
-      }
-      side(P.cx, P.across, 1, [P.B.xt, P.A.xt]);
-      side(P.cy, P.up, 2, [P.B.yt, P.A.yt]);
-
-      // Beat 3: the slope, its tint, nabla; the fraction, its two numbers flying from the sides.
-      var g3 = k === 3 && go;
-      if (k >= 3) drawIn(api, P.hyp, g3, 300); else hideLine(P.hyp);
-      api.show(P.fill, k >= 3, { delay: g3 ? 1400 : 0 });
-      api.show(P.nab, k >= 3, { delay: g3 ? 1800 : 0 });
-      api.show(P.eq, k >= 3, { delay: g3 ? 2400 : 0, dur: 900 });
-      if (g3) {
-        flyEl(api, P.cy.r, P.fn, { delay: 3300, dur: 1200, ghost: OB.texNumEl(T.changeNum) });
-        flyEl(api, P.cx.r, P.fd, { delay: 3550, dur: 1200, ghost: OB.texNumEl(T.eps) });
-        [P.cy.r, P.cx.r].forEach(function (e, i) {
-          api.at(3300 + i * 250, function () { e.classList.add("s3d-tlit"); });
-          api.at(4700 + i * 250, function () { e.classList.remove("s3d-tlit"); });
-        });
-      } else {
-        P.fn.style.visibility = P.fd.style.visibility = "";
-        [P.cy.r, P.cx.r].forEach(function (e) { e.classList.remove("s3d-tlit"); });
-      }
-      // Beat 4, Compute: nabla rolls up from 0.
-      if (k >= 4) {
-        P.nv.classList.remove("s3d-q");
-        if (go) api.roll(P.nv, V.nabla, { from: 0, fmt: nabTx, delay: 300 });
-        else { P.nv.textContent = OB.texText(T.nabla); P.nv.dataset.v = String(V.nabla); }
-      } else {
-        P.nv.textContent = "?";
-        delete P.nv.dataset.v;
-        P.nv.classList.add("s3d-q");
-      }
+      slope(P, k, api, go, H);
     }
   });
 
@@ -8789,40 +8862,73 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
      update appears, explain esch term slowly, 1. the new will be computed from the now, 2. the new is obtained by
      adding a small fraction of the Nabla, this is to avoid drastic changes, 3. in practice alpha defines this small
      fraction and is usually 0.01 4. we use nabla because it tells us how much a small change in the parameter impacts
-     the average return". So the sign and the why cards went, and so did the first line of the update worked out (the
-     update stays on screen above it). Beats:
-     0  the table of preferences (flying in from 360), the update theta = theta + alpha nabla with its tags NEW and NOW,
-        theta indexed by icons, and the arrow from the symbol theta to its entry
-     1 to 4  the terms, one per Next, each lit in the update with its numbered line under it (TERMS): 1 the preference
-        now; 2 plus alpha nabla; 3 alpha, and alpha = 0.01 appears under the update; 4 nabla, and nabla = 218.5 beside
-        it
-     5  the update worked out where the line of the terms stood: theta = 0.40 + 0.01 x 218.5 = ?, the 0.40 flying out of
-        the table, 0.01 and 218.5 out of the line above (the room guesses)
-     6  Compute: 0.40 + 2.185 = 2.585
+     the average return". Since 2026-12-02 on the board of 360 (Carlos: "keep the diagram that shows the triangle of
+     the hop where nabla is calculated. Show the value of nabla"): the table of preferences, the triangle and nabla as
+     360 ends them, the update where the table of the four numbers stood, and one line a beat, the lead. Beats:
+     0  the table of the four numbers fades out and the update theta = theta + alpha nabla comes in its place, with
+        its tags NEW and NOW, theta indexed by icons; the arrow from the symbol theta to its entry
+     1 to 4  the terms, one per Next, each lit in the update, its numbered line in the lead (TERMS): 1 the preference
+        now; 2 plus alpha nabla; 3 alpha, and alpha = 0.01 appears under the update; 4 nabla, lit with its value under
+        the triangle
+     5  the update worked out on one line under it: theta = 0.40 + 0.01 x 218.5 = ?, the 0.40 flying out of the table,
+        0.01 out of the line above, 218.5 out of the fraction under the triangle (the room guesses)
+     6  Compute: the ? becomes 2.585 (the lead works it out)
      7  the new preference flies back into the table.
-     The table, its entry lit and ringed, and the update stay on screen from the first beat to the last. */
+     The table, its entry lit and ringed, the triangle with nabla and the update stay on screen to the last beat. */
   function wCell(markup, tag) {
     var c = el("div", "s3d-uc");
     c.appendChild(OB.html("span", "s3d-us", markup));
     c.appendChild(el("span", "s3d-ut ob-hide", tag || ""));
     return c;
   }
-  /* A line of the update worked out: the left side, the equals sign, the right side (r.right). */
-  function eqRow(left, right) {
-    var r = el("div", "s3d-wrow");
-    r.appendChild(OB.html("span", "s3d-wl", left));
-    r.appendChild(OB.html("span", "s3d-weq", tx("=")));
-    var rt = OB.html("span", "s3d-wr", right);
-    r.appendChild(rt);
-    r.right = rt;
-    return r;
+  /* The update and what comes under it on 370, in the cell of the board (hidden on 360): theta = theta + alpha nabla,
+     each part with its tag, plus alpha nabla in one part with alpha and nabla each in a span of its own, so that each
+     lights alone; under it alpha = 0.01 (from the term of alpha); under that the update worked out on one line, each
+     number an element of its own, for the flights. */
+  function updateBox(P) {
+    var box = el("div", "s3d-ubox ob-hide");
+    var f = el("div", "s3d-upf ob-hide");
+    P.newC = wCell(tx(THS), "NEW");
+    var now = wCell(tx(THS), "NOW");
+    var add = wCell("<span class=\"s3d-tpl\">" + tx("+") + "</span><span class=\"s3d-tal\">" + tx("\\alpha") + "</span><span class=\"s3d-tnb\">" + NAB + "</span>");
+    [P.newC, wCell(tx("=")), now, add].forEach(function (c) { f.appendChild(c); });
+    P.f = f;
+    P.tags = Array.prototype.slice.call(f.querySelectorAll(".s3d-ut"));
+    P.lit = { now: now.querySelector(".s3d-us"), add: add.querySelector(".s3d-us"), al: add.querySelector(".s3d-tal"), nb: add.querySelector(".s3d-tnb") };
+    box.appendChild(f);
+    var vals = el("div", "s3d-al s3d-ual");
+    P.al = el("span", "s3d-uv ob-hide");
+    P.al.appendChild(OB.texEl("\\alpha =\\;"));
+    P.alN = OB.texNumEl(T.alpha, "s3d-anum");
+    P.al.appendChild(P.alN);
+    vals.appendChild(P.al);
+    box.appendChild(vals);
+    var w = el("div", "s3d-work ob-hide");
+    w.appendChild(OB.html("span", "s3d-wl", tx(THS)));
+    w.appendChild(op("=", "s3d-bin"));
+    P.w0 = OB.texNumEl(T.w0, "s3d-cn");
+    P.a2 = OB.texNumEl(T.alpha, "s3d-cn");
+    P.n2 = OB.texNumEl(T.nabla, "s3d-cn");
+    P.ops = [op("+", "s3d-bin"), op("\\times", "s3d-bin")];
+    [P.w0, P.ops[0], P.a2, P.ops[1], P.n2, op("=", "s3d-bin")].forEach(function (e) { w.appendChild(e); });
+    // The ? and the new preference share one place (s3d-wres), so that the line keeps its width at every beat.
+    var r = el("span", "s3d-wres");
+    P.q = el("span", "s3d-q ob-texn", "?");
+    P.res = OB.texNumEl(T.wNew, "s3d-res ob-hide");
+    r.appendChild(P.q);
+    r.appendChild(P.res);
+    w.appendChild(r);
+    P.work = w;
+    box.appendChild(w);
+    return box;
   }
 
-  /* 370's arrow from the symbol theta of the formula to its entry of the table (Carlos: "when the W appears, it
-     would be nice to show an arrow to that entry in the table so it is clear"): up from the symbol, across above the
-     table and down into the entry at the right of its column, so that it passes beside the action's name; at right
-     angles, as the engine draws its arrows (core.js), in the scene's own layer (div.scene-inner is position relative).
-     Only where the formula stands beside the table (the grid of desks, min-width 1000 px). */
+  /* 370's arrow from the symbol theta of the update to its entry of the table (Carlos: "when the W appears, it would
+     be nice to show an arrow to that entry in the table so it is clear"). Since 2026-12-02 the update stands under the
+     table: the arrow leaves the symbol on its left, goes up beside the table, across above it and down into the entry
+     at the right of its column, so that it passes beside the action's name; at right angles, as the engine draws its
+     arrows (core.js), in the scene's own layer (div.scene-inner is position relative). Only where the board has two
+     columns (desks, min-width 1000 px). */
   function wideGrid() { return !window.matchMedia || window.matchMedia("(min-width: 1000px)").matches; }
   var ROUTES = [];
   function Route(root, from, to, over) {
@@ -8839,9 +8945,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var t = R.over.getBoundingClientRect();
       if (!R.on || !wideGrid() || !a.width || !c.width || !t.width) { R.svg.style.display = "none"; return; }
       R.svg.style.display = "";
-      var h = 14, x0 = a.left + a.width / 2 - o.left, y0 = a.top - o.top - 4;
+      var h = 14, ym = a.top + a.height / 2 - o.top, x0 = a.left - o.left - 6, xL = Math.min(a.left, t.left) - o.left - 18;
       var yT = t.top - o.top - 16, x1 = c.right - o.left - 11, y1 = c.top - o.top - 2;
-      var pts = [[x0, y0], [x0, yT], [x1, yT], [x1, y1 - h]];
+      var pts = [[x0, ym], [xL, ym], [xL, yT], [x1, yT], [x1, y1 - h]];
       var len = 0;
       for (var i = 1; i < pts.length; i++) len += Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
       R.line.setAttribute("points", pts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "));
@@ -8862,8 +8968,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   }
   window.addEventListener("resize", function () { ROUTES.forEach(function (R) { R.draw(); }); });
 
-  /* The terms of the update, in Carlos's order and close to his words: the line under the update, and the part of the
-     update each one lights (now: the preference now; add: plus alpha nabla; al: alpha; nb: nabla). */
+  /* The terms of the update, in Carlos's order and close to his words: the lead of beats 1 to 4, with its number in a
+     coin, and the part of the update each one lights (now: the preference now; add: plus alpha nabla; al: alpha; nb:
+     nabla, lit with its value under the triangle). */
   var TERMS = [
     { lit: ["now"], line: "The new preference is computed from the preference now." },
     { lit: ["add"], line: "The new preference is obtained by adding a small fraction of " + nw(NAB + ",") + " to avoid drastic changes." },
@@ -8873,146 +8980,70 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var TERM0 = 1, WORK = TERM0 + TERMS.length, BACK = WORK + 2;   // the beats of the first term, of the update worked out, of the flight back
   var L370 = [
     "Call the preference " + nw(tx(THS) + ":") + " the van is its state, the wheel its action. The update gives it a new value."
-  ].concat(TERMS.map(function () { return "The update, term by term."; })).concat([
+  ].concat(TERMS.map(function (t, i) { return "<span class=\"s3d-tno\">" + (i + 1) + "</span>" + t.line; })).concat([
     "Our preference: " + nw(tx(THS + " = " + T.w0) + ",") + " with " + nw(tx("\\nabla = " + T.nabla) + ".") + " What is the new preference? Guess, then press Compute.",
     nw(tx(OB.texArith(T.alpha + " x " + T.nabla + " = " + T.step)) + ",") + " and " + nw(tx(T.w0 + " + " + T.step + " = " + T.wNew) + ":") + " the new preference.",
     "The new preference, " + T.wNew + ", goes back into the table of preferences."
   ]);
-  /* The line of a term under the update, with its number: i from 0, or -1 for none (it fades out when go). */
-  function termLine(P, i, api, go) {
-    var e = P.term;
-    if (i < 0) {
-      delete e.dataset.i;
-      if (go && !e.classList.contains("ob-hide")) api.fade(e, false, { dur: 500 });
-      else { e.classList.add("ob-hide"); e.style.opacity = ""; }
-      return;
-    }
-    if (e.dataset.i === String(i) && !e.classList.contains("ob-hide")) return;
-    e.dataset.i = String(i);
-    e.innerHTML = "<span><span class=\"s3d-tno\">" + (i + 1) + "</span>" + TERMS[i].line + "</span>";
-    e.classList.add("ob-hide");
-    api.show(e, true, { delay: go ? 500 : 0 });
-  }
   OB.scene({
     page: 3, key: "closeup-update", order: 370, title: "The update", beats: L370.length,
     build: function (root) {
-      var P = this.parts = {};
-      P.root = root;
-      P.lead = lead(root);
-      var g = el("div", "s3d-ugrid");
-      // Left: the table of preferences.
-      var cth = el("div", "s3d-uth");
-      P.th = thetaTable();
-      cth.appendChild(P.th.el);
-      g.appendChild(cth);
-      // Right: the update, each part with its tag; plus alpha nabla in one part, alpha and nabla in it each in a span
-      // of its own, so that each lights alone.
-      var cf = el("div", "s3d-uform");
-      var f = el("div", "s3d-upf");
-      P.newC = wCell(tx(THS), "NEW");
-      var now = wCell(tx(THS), "NOW");
-      var add = wCell("<span class=\"s3d-tpl\">" + tx("+") + "</span><span class=\"s3d-tal\">" + tx("\\alpha") + "</span><span class=\"s3d-tnb\">" + NAB + "</span>");
-      [P.newC, wCell(tx("=")), now, add].forEach(function (c) { f.appendChild(c); });
-      P.f = f;
-      P.tags = Array.prototype.slice.call(f.querySelectorAll(".s3d-ut"));
-      P.lit = { now: now.querySelector(".s3d-us"), add: add.querySelector(".s3d-us"), al: add.querySelector(".s3d-tal"), nb: add.querySelector(".s3d-tnb") };
-      cf.appendChild(f);
-      // Under the update: alpha (from the term of alpha) and nabla (from the term of nabla); the row keeps its room.
-      var vals = el("div", "s3d-al s3d-ual");
-      P.al = el("span", "s3d-uv ob-hide");
-      P.al.appendChild(OB.texEl("\\alpha =\\;"));
-      P.alN = OB.texNumEl(T.alpha, "s3d-anum");
-      P.al.appendChild(P.alN);
-      P.nb = el("span", "s3d-uv ob-hide");
-      P.nb.appendChild(OB.texEl(",\\quad\\nabla =\\;"));
-      P.nbN = OB.texNumEl(T.nabla, "s3d-anum");
-      P.nb.appendChild(P.nbN);
-      vals.appendChild(P.al);
-      vals.appendChild(P.nb);
-      cf.appendChild(vals);
-      // Under them, in one place: the line of a term (beats 1 to 4), then the update worked out (from beat 5); each
-      // number of its first line is an element, for the flights.
-      var slot = el("div", "s3d-uslot");
-      P.term = el("p", "ob-say s3d-term ob-hide");
-      slot.appendChild(P.term);
-      var w = el("div", "s3d-work s3d-uwork ob-box white ob-hide");
-      var r1 = eqRow(tx(THS), "");
-      P.w0 = OB.texNumEl(T.w0, "s3d-cn");
-      P.a2 = OB.texNumEl(T.alpha, "s3d-cn");
-      P.n2 = OB.texNumEl(T.nabla, "s3d-cn");
-      P.ops = [op("+", "s3d-bin"), op("\\times", "s3d-bin")];
-      [P.w0, P.ops[0], P.a2, P.ops[1], P.n2].forEach(function (e) { r1.right.appendChild(e); });
-      w.appendChild(r1);
-      var r2 = eqRow("", "");
-      P.q = el("span", "s3d-q ob-texn", "?");
-      P.sum = OB.html("span", "", tx(T.w0 + " + " + T.step));
-      r2.right.appendChild(P.q);
-      r2.right.appendChild(P.sum);
-      w.appendChild(r2);
-      P.r3 = eqRow("", "");
-      P.res = OB.texNumEl(T.wNew, "s3d-res");
-      P.r3.right.appendChild(P.res);
-      w.appendChild(P.r3);
-      P.work = w;
-      slot.appendChild(w);
-      cf.appendChild(slot);
-      g.appendChild(cf);
-      root.appendChild(g);
+      var P = this.parts = board(root);
       P.route = Route(root, P.newC.querySelector(".s3d-us"), P.th.cell(D.s, D.a), P.th.el);
     },
-    leave: function () { handOut(this.parts); },
     beat: function (k, api) {
-      var P = this.parts, go = live(api, k), H = k === 0 && go && api.from === -1 ? HAND : null;
-      HAND = null;
+      var P = this.parts, go = live(api, k);
       say(P.lead, L370[k], api);
       if (k === WORK) api.nextLabel("Compute");
-      handOut(P);
-      // The table of preferences, its entry in focus: 0.40 until the new preference lands in it (the last beat).
+      fitK(P);
+      // The board as 360 ends it, at once: the table of preferences, its entry in focus (0.40 until the new
+      // preference lands in it, the last beat), the triangle and nabla.
       thetaOn(P.th);
       P.th.el.style.visibility = "";
       if (!(k === BACK && go)) {
         setEntry(P.th, k >= BACK ? V.wNew : V.w0);
         P.th.num(D.s, D.a).style.visibility = "";
       }
+      slope(P, L360.length - 1, api, false, null);
+      P.tab.lit("");
 
-      // 0: the table (from 360), the update and its tags; the arrow from theta to its entry.
-      var g0 = k === 0 && go, t = H ? 900 : 0;
-      if (H) handIn(api, P, H);
+      // 0: the table of the four numbers fades out (with Next from 360), the update and its tags come in its place;
+      // the arrow from theta to its entry.
+      var g0 = k === 0 && go;
+      if (g0) api.fade(P.tab.el, false, { dur: 600 });
+      else { P.tab.el.classList.add("ob-hide"); P.tab.el.style.opacity = ""; }
+      P.upd.classList.remove("ob-hide");
       if (g0) P.f.classList.add("ob-hide");
-      api.show(P.f, true, { delay: g0 ? t + 200 : 0 });
-      P.tags.forEach(function (e) { api.show(e, true, { delay: g0 ? t + 1300 : 0 }); });
-      P.route.set(true, api, g0, t + 2200);
+      put(api, P.f, true, g0, 700);
+      P.tags.forEach(function (e) { put(api, e, true, g0, 1700); });
 
-      // 1 to 4: one term per Next, lit in the update, its line under it; alpha = 0.01 comes with the term of alpha,
-      // nabla = 218.5 with the term of nabla, and both stay.
+      // 1 to 4: one term per Next, lit in the update, its line in the lead; alpha = 0.01 comes with the term of alpha
+      // and stays; with the term of nabla its value under the triangle lights too.
       var i = k - TERM0, term = i >= 0 && i < TERMS.length ? i : -1, lit = term >= 0 ? TERMS[term].lit : [];
       Object.keys(P.lit).forEach(function (n) { P.lit[n].classList.toggle("s3d-tlit", lit.indexOf(n) >= 0); });
-      termLine(P, term, api, go);
-      api.show(P.al, k >= TERM0 + 2, { delay: k === TERM0 + 2 && go ? 1100 : 0 });
-      api.show(P.nb, k >= TERM0 + 3, { delay: k === TERM0 + 3 && go ? 1100 : 0 });
+      // nabla's value lit in its own span (the place of the value keeps the width of 360's ?).
+      if (lit.indexOf("nb") >= 0) P.nv.innerHTML = "<span class=\"s3d-nvl\">" + OB.texText(T.nabla) + "</span>";
+      put(api, P.al, k >= TERM0 + 2, k === TERM0 + 2 && go, 1100);
 
-      // 5: the update worked out takes the place of the line of the terms; the preference now flies out of the table,
-      // alpha and nabla out of their line; the room guesses.
+      // 5: the update worked out on one line under it; the preference now flies out of the table, alpha out of its
+      // line, nabla out of the fraction under the triangle; the room guesses.
       var g5 = k === WORK && go;
-      api.show(P.work, k >= WORK, { delay: g5 ? 600 : 0 });
+      put(api, P.work, k >= WORK, g5, 600);
       if (g5) {
         P.ops.forEach(function (e) { e.classList.add("ob-hide"); api.show(e, true, { delay: 3000, dur: 600 }); });
         flyEl(api, P.th.num(D.s, D.a), P.w0, { delay: 1400, dur: 1100, arc: 30 });
         flyEl(api, P.alN, P.a2, { delay: 1750, dur: 1100, arc: 30 });
-        flyEl(api, P.nbN, P.n2, { delay: 2100, dur: 1100, arc: 30 });
+        flyEl(api, P.nv, P.n2, { delay: 2100, dur: 1100, arc: 30 });
       } else {
         P.ops.forEach(function (e) { e.classList.remove("ob-hide"); e.style.opacity = ""; });
         [P.w0, P.a2, P.n2].forEach(function (e) { e.style.visibility = ""; });
       }
 
-      // 6, Compute: 0.01 x 218.5 becomes 2.185, then the sum rolls up from the preference now.
-      P.q.classList.toggle("ob-gone", k >= WORK + 1);
-      P.sum.classList.toggle("ob-gone", k < WORK + 1);
-      if (k === WORK + 1 && go) P.sum.classList.add("ob-hide");
-      if (k >= WORK + 1) api.show(P.sum, true, { delay: k === WORK + 1 && go ? 300 : 0 });
-      api.show(P.r3, k >= WORK + 1, { delay: k === WORK + 1 && go ? 1600 : 0 });
+      // 6, Compute: the ? gives its place to the new preference, rolling up from the preference now.
+      P.q.classList.toggle("ob-hide", k >= WORK + 1);
+      P.res.classList.toggle("ob-hide", k < WORK + 1);
       if (k >= WORK + 1) {
-        if (k === WORK + 1 && go) api.roll(P.res, V.wNew, { from: V.w0, fmt: betT, delay: 2000 });
+        if (k === WORK + 1 && go) api.roll(P.res, V.wNew, { from: V.w0, fmt: betT, delay: 300 });
         else { P.res.textContent = OB.texText(T.wNew); P.res.dataset.v = String(V.wNew); }
       }
 
@@ -9023,6 +9054,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         flyEl(api, P.res, P.th.num(D.s, D.a), { delay: 500, dur: 1400, arc: 60, keep: true,
           land: function () { setEntry(P.th, V.wNew); } });
       }
+      // The arrow from theta to its entry, drawn once the beat has laid the board out (0: after the update comes in).
+      P.route.set(true, api, g0, 2500);
     }
   });
 })();
