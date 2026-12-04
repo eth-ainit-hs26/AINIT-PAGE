@@ -100,7 +100,7 @@
   function $(id) { return document.getElementById(id); }
   var board = $("am-board"), sprites = $("am-sprites"), dogEl = $("am-dog"), treatEl = $("am-treat");
   var ghostEls = [$("am-g0"), $("am-g1")];
-  var stepsLab = $("am-steps-lab"), stepsNum = $("am-steps-num"), bar = $("am-bar");
+  var stepsPill = $("am-steps"), stepsLab = $("am-steps-lab"), stepsNum = $("am-steps-num"), bar = $("am-bar");
   var pointsPill = $("am-points"), pointsNum = $("am-points-num"), costEl = $("am-cost");
   var treatsPill = $("am-treats"), treatsNum = $("am-treats-num"), msgEl = $("am-msg"), padEl = $("am-pad");
   var titleEl = $("am-title"), goBtn = titleEl.querySelector(".am-go"), howBtn = titleEl.querySelector(".am-how");
@@ -217,6 +217,7 @@
   function showPoints(v) { shown = v; pointsNum.textContent = num(v); }
   function setSteps(n) {
     stepsLab.textContent = practice ? "PRACTICE" : "STEPS";
+    stepsPill.classList.toggle("practice", practice); /* plain PRACTICE, no count of 100 */
     stepsNum.textContent = num(n);
     bar.style.width = (100 * Math.min(n, STEPS) / STEPS) + "%";
   }
@@ -503,7 +504,7 @@
     }
     setPad();
     setMsg(TUT_MSG);
-    coach = K.coach({ root: stage, onSkip: finishTutorial, labels: { next: "NEXT", skip: "SKIP" } });
+    coach = K.coach({ root: stage, onSkip: finishTutorial, labels: { next: "NEXT", skip: "SKIP" }, arrowNext: false });
     if (s <= 1) {
       r = await coach.step({ target: dogEl, text: "Meet ANYMAL, your robot dog!", wait: "next", index: 1, count: TUT_STEPS, pad: 2 });
       if (r !== "next" || my !== gen) return;

@@ -256,6 +256,7 @@
   }
   function renderDay() {
     dayLab.textContent = mode === "tutorial" ? "PRACTICE" : "DAY";
+    dayPill.classList.toggle("practice", mode === "tutorial"); /* plain PRACTICE, no count of 4 */
     dayNum.textContent = String(Math.min(over ? day - 1 : day, DAYS));
     var pips = pipsEl.children;
     for (var i = 0; i < pips.length; i++) {

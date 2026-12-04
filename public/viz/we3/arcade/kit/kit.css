@@ -102,6 +102,8 @@ button, a { touch-action: manipulation; }
 .k-tbtn:hover, .k-top .fullbtn:hover { background: #FFF3CF; border-color: var(--k-gold); }
 .k-tbtn.active { background: var(--k-gold); border-color: var(--k-gold-dark); }
 .k-top .fullbtn { padding: 6px 9px; line-height: 0; }
+#music-toggle { display: inline-flex; align-items: center; gap: 6px; }
+#music-toggle .snd-ic { display: block; flex: none; }
 .fs-host { display: inline-flex; }
 .fs-host:empty { display: none; }
 @media (max-width: 560px) {

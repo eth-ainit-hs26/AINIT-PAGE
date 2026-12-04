@@ -41,6 +41,58 @@
     if ((e.key === "Enter" || e.key === " ") && cur < 0 && free) { e.preventDefault(); carts[sel].click(); }
     else if (e.key === " " && cur >= 0) { e.preventDefault(); carts[cur].click(); }
   });
+  /* The coin (since 2026-11-27, under the sign SELECT A GAME and the pill INSERT A COIN): a click on a game drops a
+     coin into the left slot of its coin door, the slot lights up and the game opens. A click with a modifier key or
+     another mouse button keeps the link's own behaviour (a new tab); reduced motion, or a door out of sight, opens the
+     game at once. One coin at a time; a page brought back by the Back button is reset. */
+  var COIN = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="#FFC736" stroke="#1E1442" stroke-width="3"/>' +
+    '<circle cx="16" cy="16" r="8" fill="none" stroke="#D9A514" stroke-width="2.5"/>' +
+    '<path d="M10.5 11.5a7 7 0 0 1 4-3" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  [].forEach.call(document.querySelectorAll(".tag-coin"), function (el) { el.innerHTML = COIN; });
+  var paying = false;
+  function reducedMotion() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function inView(r) { return r.width > 0 && r.top >= 0 && r.bottom <= window.innerHeight && r.left >= 0 && r.right <= window.innerWidth; }
+  carts.forEach(function (c, k) {
+    c.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (paying) return;
+      paying = true;
+      show(k, false);
+      var href = c.href, slot = c.querySelector(".door i"), r = slot ? slot.getBoundingClientRect() : null;
+      function go() { window.location.href = href; }
+      if (!r || !inView(r) || reducedMotion() || !document.body.animate) { go(); return; }
+      var coin = document.createElement("span");
+      coin.className = "coin";
+      coin.innerHTML = COIN;
+      coin.style.left = (r.left + r.width / 2) + "px";
+      coin.style.top = (r.top + r.height / 2) + "px";
+      document.body.appendChild(coin);
+      var landed = false;
+      function land() {
+        if (landed) return;
+        landed = true;
+        coin.style.opacity = "0";
+        c.classList.add("is-in");
+        setTimeout(go, 300);
+      }
+      var a = coin.animate([
+        { transform: "translate(-50%, -50%) translateY(-84px) scale(1.1)", opacity: 0 },
+        { transform: "translate(-50%, -50%) translateY(-70px) scale(1)", opacity: 1, offset: 0.18 },
+        { transform: "translate(-50%, -50%) translateY(-10px) scaleX(1)", opacity: 1, offset: 0.72 },
+        { transform: "translate(-50%, -50%) translateY(-2px) scaleX(0.25)", opacity: 1, offset: 0.88 },
+        { transform: "translate(-50%, -50%) translateY(6px) scaleX(0.2)", opacity: 0 }
+      ], { duration: 720, easing: "ease-in", fill: "forwards" });
+      a.onfinish = land;
+      setTimeout(land, 1200);
+    });
+  });
+  window.addEventListener("pageshow", function () {
+    paying = false;
+    [].forEach.call(document.querySelectorAll(".coin"), function (n) { n.parentNode.removeChild(n); });
+    carts.forEach(function (c) { c.classList.remove("is-in"); });
+  });
+
   show(0, false);
   requestAnimationFrame(function () { requestAnimationFrame(function () { body.classList.add("ready"); }); });
 })();

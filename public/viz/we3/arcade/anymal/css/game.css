@@ -207,6 +207,7 @@ body.am .k-bubble { max-width: min(var(--am-bubble, 560px), calc(100vw - 24px));
   padding: 8px 14px;
 }
 .am-steps { grid-column: 1 / -1; }
+.am-steps.practice .am-num, .am-steps.practice .am-bar { display: none; } /* the tutorial: plain PRACTICE */
 .am-pill > svg { width: calc(30px * var(--tx)); height: calc(30px * var(--tx)); flex: 0 0 auto; }
 .am-pill-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
 .am-lab { font-family: var(--k-display); font-size: max(13px, calc(11px * var(--tx))); letter-spacing: 0.06em; color: var(--k-ink-2); line-height: 1.1; }

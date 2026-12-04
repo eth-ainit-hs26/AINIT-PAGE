@@ -86,7 +86,7 @@ a, button { touch-action: manipulation; }
 .sign .txt {
   display: block; padding: 9px 8px 13px;
   font-family: var(--sign); font-weight: 400;
-  font-size: min(calc(44px * var(--tx)), 8.4vw, 8.6vh);
+  font-size: min(calc(40px * var(--tx)), 7.6vw, 7.8vh);
   line-height: 1; letter-spacing: 0.02em; white-space: nowrap;
   color: #FFFFFF;
   text-shadow: 0 1px 0 var(--pink), 0 2px 0 var(--pink), 0 3px 0 var(--pink), 0 4px 0 var(--pink), 0 5px 0 var(--pink), 0 7px 0 var(--ink);
@@ -96,7 +96,15 @@ a, button { touch-action: manipulation; }
   font-family: var(--text); font-weight: 800; font-size: calc(14px * var(--tx)); letter-spacing: 0.16em;
   color: var(--ink); background: #FFFFFF; border: 3px solid var(--ink); border-radius: 999px;
   padding: 4px 18px 5px; box-shadow: 0 4px 0 var(--ink);
+  display: inline-flex; align-items: center; gap: 0.5em;
 }
+.tag-coin svg { display: block; width: 1.35em; height: 1.35em; }
+/* the coin a click drops into a cabinet's slot (cover.js), and the slot it lights */
+.coin { position: fixed; z-index: 20; left: 0; top: 0; width: 30px; height: 30px; pointer-events: none; transform: translate(-50%, -50%); }
+.coin svg { display: block; width: 100%; height: 100%; }
+.door i { transition: background 160ms ease, box-shadow 160ms ease; }
+.cart.is-in .door i:first-child { background: #FFFFFF; box-shadow: 0 0 0 3px var(--gold), 0 0 14px 5px rgba(255, 206, 84, 0.95); }
+.cart.is-in .play { transform: scale(0.93); }
 
 /* ==== the row of cabinets ==== */
 .row {
@@ -227,7 +235,7 @@ a, button { touch-action: manipulation; }
   :root { --cw: min(290px, calc(100vw - 84px)); }
   .cover { padding: 20px 14px 30px; }
   .sign { padding: 11px 18px 13px; }
-  .sign .txt { font-size: 9.6vw; padding: 8px 4px 11px; }
+  .sign .txt { font-size: 8.4vw; padding: 8px 4px 11px; }
   .tag { font-size: 15px; }
   .row { grid-template-columns: var(--cw); row-gap: 30px; }
   .nm .l { font-size: 24px; }

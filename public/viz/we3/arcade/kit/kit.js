@@ -62,6 +62,7 @@
     opts = opts || {};
     var root = opts.root || document.body;
     var labels = opts.labels || {};
+    var arrowNext = opts.arrowNext !== false; /* ANYmal turns it off: its arrows move the dog */
     var els = null, cur = null, raf = 0, tapTarget = null, tapFn = null;
 
     function build() {
@@ -104,7 +105,7 @@
     function onKey(e) {
       if (!cur) return;
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); skip(); return; }
-      if (cur.wait === "next" && (e.key === "Enter" || e.key === " " || e.key === "ArrowRight")) {
+      if (cur.wait === "next" && (e.key === "Enter" || e.key === " " || (arrowNext && e.key === "ArrowRight"))) {
         if (document.activeElement === els.skip) return;
         e.preventDefault();
         e.stopPropagation();
@@ -192,6 +193,16 @@
       raf = window.requestAnimationFrame(place);
     }
 
+    /* On a screen too short for the whole game (a phone turned sideways, a small window: Old Bessie and Last-Minute
+       Pricing scroll there by design) the coach brings its target into view, so the ring and the bubble are seen with
+       it (since 2026-11-27; the player had to find the button by scrolling). A jump, not a glide. */
+    function reveal(t) {
+      if (!t || !t.getBoundingClientRect) return;
+      var r = t.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+      try { t.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { /* an old browser: no scroll */ }
+    }
+
     function clearTap() {
       if (tapTarget && tapFn) tapTarget.removeEventListener("click", tapFn, true);
       tapTarget = null;
@@ -243,6 +254,7 @@
           tapFn = function () { finish("tap"); };
           tapTarget.addEventListener("click", tapFn, true);
         }
+        reveal(cur.target);
         show(true);
         place();
         try {

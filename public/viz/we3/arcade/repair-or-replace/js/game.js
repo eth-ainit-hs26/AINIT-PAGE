@@ -9,6 +9,8 @@
      #scene=2   a quarter at once, without the tutorial
      &seed=N    the quarter's dice: week w draws from Van.makeRng((N + w * 0x9E3779B1) >>> 0); PLAY AGAIN replays it
      &run       with scene=2: seed 20260610 and RUN pressed once (week 1 earns $95, she wears down to WORN)
+     #scene=3   BEAT THE ROBOT at once, once it is open (a quarter was finished; the title before); &seed=N fixes the
+                luck of its four quarters
      &instant   no motion and no pauses (checks) */
 (function () {
   "use strict";
@@ -20,6 +22,12 @@
   var BEST_KEY = "old-bessie.best";
   var TUT_KEY = "old-bessie.tutorial-done";
   var TUT_STEPS = 6;
+  /* BEAT THE ROBOT (since 2026-12-04): the robot's call for each condition (HEALTHY, WORN, SHAKY, FAILING) and the
+     quarters of a challenge, both computed and checked by tools/robot.js. The robot plays the player's own luck; the
+     screen shows its money week by week but never its calls or its condition (Carlos's rule of 2026-11-16: no example
+     shows the best policy before page 3 of the Old Bessie pages reveals it). */
+  var ROBOT = ["run", "service", "replace", "replace"];
+  var QUARTERS = 4;
 
   var INSTANT = K.flag("instant") || K.flag("run");
   var REDUCED = K.reduced();
@@ -56,6 +64,12 @@
       '<div class="ob-walk"></div><div class="ob-road"></div>' +
       '<div class="ob-tow" id="ob-tow" hidden>' + ART.tow() + '</div>' +
       '<div class="ob-vanpos" id="ob-vanpos"><div class="ob-van w0" id="ob-van"></div></div>' +
+      '<section class="ob-rival" id="ob-rival" aria-label="The robot\'s quarter">' +
+        '<div class="ob-rival-head">' + ART.robot() + '<span>ROBOT MANAGER</span></div>' +
+        '<div class="ob-rival-town"><div class="ob-rival-van">' + ART.van(0, " ") + '</div>' +
+          '<div class="ob-rival-gear">' + ART.gear() + '</div></div>' +
+        '<div class="ob-rival-foot"><span id="ob-rival-q"></span><span>MONEY <b id="ob-rival-money">?</b></span></div>' +
+      '</section>' +
     '</section>' +
     '<div class="ob-msg" id="ob-msg" aria-live="polite"></div>' +
     '<section class="ob-calls" id="ob-calls" aria-label="Your call this week"></section>' +
@@ -65,6 +79,7 @@
       '<div class="ob-tagline">One old van, ' + WEEKS + ' weeks: make as much money as you can!</div>' +
       '<div class="ob-title-btns"><button type="button" class="k-btn k-btn-big ob-play">▶ PLAY</button>' +
       '<button type="button" class="k-btn k-btn-white k-btn-big ob-how">HOW TO PLAY</button></div>' +
+      '<div class="ob-title-robot" hidden><button type="button" class="k-btn k-btn-gold ob-robot-go">' + ART.robot() + 'BEAT THE ROBOT</button></div>' +
       '<div class="ob-title-best" hidden></div>' +
     '</div>';
 
@@ -76,6 +91,8 @@
   var msgEl = $("ob-msg"), callsEl = $("ob-calls"), titleEl = $("ob-title");
   var playBtn = titleEl.querySelector(".ob-play"), howBtn = titleEl.querySelector(".ob-how");
   var bestEl = titleEl.querySelector(".ob-title-best");
+  var robotRow = titleEl.querySelector(".ob-title-robot"), robotBtn = titleEl.querySelector(".ob-robot-go");
+  var rival = $("ob-rival"), rivalQ = $("ob-rival-q"), rivalMoney = $("ob-rival-money");
 
   var callBtns = {};
   A.ACTIONS.forEach(function (a, i) {
@@ -96,6 +113,7 @@
   /* ====== the state of a quarter ====== */
   var mode = "title", gen = 0, wear = V.HEALTHY, week = 1, bank = 0, busy = false, baseSeed = 0;
   var stats = null, log = [], endCard = null, coach = null, tutCall = null, script = null, weekWaiter = null;
+  var challenge = null, hold = false; /* BEAT THE ROBOT; hold keeps the calls off under its opening bubble */
 
   function setMode(m) {
     mode = m;
@@ -250,6 +268,7 @@
   }
   function renderWeek() {
     weekLab.textContent = mode === "tutorial" ? "PRACTICE" : "WEEK";
+    weekPill.classList.toggle("practice", mode === "tutorial"); /* plain PRACTICE, no count of 13 */
     weekNum.textContent = String(Math.min(week, WEEKS));
     var pips = pipsEl.children;
     for (var i = 0; i < pips.length; i++) {
@@ -260,7 +279,7 @@
   function setMsg(text) { msgEl.textContent = text; }
   function setButtons() {
     A.MOVE_IDS.forEach(function (id) {
-      callBtns[id].disabled = busy || (mode !== "play" && mode !== "tutorial") ||
+      callBtns[id].disabled = busy || hold || (mode !== "play" && mode !== "tutorial") ||
         (mode === "tutorial" && tutCall !== id) || (mode === "play" && week > WEEKS);
     });
   }
@@ -331,13 +350,26 @@
     var from = { wear: wear, terminal: false };
     var out = (mode === "tutorial" && script) ? scripted(wear, call, script.face)
       : V.sample(from, call, V.makeRng((baseSeed + week * 0x9E3779B1) >>> 0));
-    var my = gen;
+    var my = gen, rOut = null;
+    if (mode === "play" && challenge) {
+      rOut = V.sample({ wear: challenge.rWear, terminal: false }, ROBOT[challenge.rWear],
+        V.makeRng((baseSeed + week * 0x9E3779B1) >>> 0));
+      rival.classList.add("busy");
+    }
     setMsg(announce(call));
     var run = call === "run" ? (out.log.breakdown ? animBreakdown : animRun) : call === "service" ? animService : animReplace;
-    run(out, my).then(function () { if (my === gen) book(call, out); });
+    run(out, my).then(function () { if (my === gen) book(call, out, rOut); });
   }
 
-  function book(call, out) {
+  function book(call, out, rOut) {
+    if (rOut && challenge) {
+      challenge.rWear = rOut.sNext.wear;
+      challenge.rBank += rOut.reward;
+      rival.classList.remove("busy");
+      rivalMoney.textContent = money(challenge.rBank);
+      rivalMoney.classList.toggle("neg", challenge.rBank < 0);
+      bump(rivalMoney);
+    }
     stats[call] += 1;
     if (out.log.breakdown) stats.breakdowns += 1;
     log.push({ call: call, bd: out.log.breakdown });
@@ -355,7 +387,7 @@
       setButtons();
       renderWeek();
       var my = gen;
-      wait(D(700)).then(function () { if (my === gen) showEnd(); });
+      wait(D(challenge ? 1000 : 700)).then(function () { if (my === gen) (challenge ? quarterDone() : showEnd()); });
     }
     if (weekWaiter) { var w = weekWaiter; weekWaiter = null; w(out); }
   }
@@ -504,7 +536,7 @@
   function showEnd() {
     var have = STARS.filter(function (t) { return bank >= t; }).length;
     var b = K.best(BEST_KEY, bank);
-    sfx(bank > 0 ? "win" : "loss");
+    sfx(bank < 0 ? "loss" : "win"); /* as the card: $0 is "made $0" */
     if (window.Music && window.Music.setTrack) {
       try { window.Music.setTrack("end", { gap: 1.4 }); } catch (e) { /* no music */ }
     }
@@ -525,6 +557,99 @@
       again: { label: "PLAY AGAIN", onClick: function () { startQuarter(); } },
       arcade: { label: "BACK TO THE ARCADE", href: "../index.html" }
     });
+    var acts = endCard.el.querySelector(".k-end-actions"), go = document.createElement("button");
+    go.type = "button";
+    go.className = "k-btn k-btn-gold ob-robot-go";
+    go.innerHTML = ART.robot() + "BEAT THE ROBOT";
+    go.addEventListener("click", function () { sfx("cursor"); startChallenge(); });
+    acts.insertBefore(go, acts.querySelector(".k-arcade"));
+  }
+
+  /* ====== BEAT THE ROBOT (since 2026-12-04) ======
+     Four quarters against the ROBOT MANAGER (ROBOT, QUARTERS above), the robot on the player's own luck: quarter q
+     draws from the base seed qSeed(q), week w of it from makeRng((base + w * 0x9E3779B1) >>> 0) for both. Its window
+     in the town shows its van (grey, never its condition), a gear while its week plays and its money after each week;
+     its calls never. It exists only once a quarter was played to its end (old-bessie.best is stored then): before,
+     the title has no BEAT THE ROBOT and #scene=3 opens the title. */
+  function unlocked() { return isFinite(parseFloat(K.store.get(BEST_KEY))); }
+  function qSeed(q) { return (challenge.seed + q * 0x85EBCA6B) >>> 0; }
+  function sum(a) { return a.reduce(function (s, x) { return s + x; }, 0); }
+  function leaveChallenge() {
+    challenge = null;
+    hold = false;
+    stage.classList.remove("ob-vs");
+    rival.classList.remove("busy");
+  }
+  function startChallenge() {
+    var p = K.param("seed");
+    challenge = { n: QUARTERS, q: 1, you: [], robot: [], rWear: V.HEALTHY, rBank: 0,
+      seed: p != null && /^\d+$/.test(p) ? Number(p) >>> 0 : (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0 };
+    challengeQuarter();
+  }
+  function challengeQuarter() {
+    closeCoach();
+    setMode("play");
+    resetBoard(qSeed(challenge.q));
+    challenge.rWear = V.HEALTHY;
+    challenge.rBank = 0;
+    stage.classList.add("ob-vs");
+    rival.classList.remove("busy");
+    rivalQ.textContent = "QUARTER " + challenge.q + " / " + challenge.n;
+    rivalMoney.textContent = money(0);
+    rivalMoney.classList.remove("neg");
+    setMsg("Quarter " + challenge.q + " of " + challenge.n + ": beat the robot!");
+    if (challenge.q === 1) openChallenge();
+  }
+  async function openChallenge() {
+    var my = gen;
+    hold = true;
+    setButtons();
+    coach = K.coach({ root: stage, onSkip: letGo, labels: { next: "▶ GO", skip: "SKIP" } });
+    await coach.step({ target: rival, text: "The robot gets the same luck. Make more money in " + QUARTERS + " quarters!",
+      wait: "next", next: "▶ GO", skip: false, pad: 6 });
+    if (my === gen) letGo();
+  }
+  function letGo() {
+    hold = false;
+    if (coach) { coach.close(); coach = null; }
+    setButtons();
+  }
+  /* the scores of the end cards: you and the robot side by side, the one ahead marked in words too */
+  function board(you, bot, mark) {
+    function side(who, ic, m, lead) {
+      return '<div class="ob-vs-side' + (lead ? " lead" : "") + '"><span class="ob-vs-who">' + ic + who + "</span>" +
+        '<span class="ob-vs-money' + (m < 0 ? " neg" : "") + '">' + money(m) + "</span>" +
+        (lead ? '<span class="ob-vs-mark">' + mark + "</span>" : "") + "</div>";
+    }
+    var b = document.createElement("div");
+    b.className = "ob-vs-board";
+    b.innerHTML = side("YOU", "", you, you > bot) + side("ROBOT", ART.robot(), bot, bot > you);
+    return b;
+  }
+  function quarterDone() {
+    var c = challenge;
+    c.you.push(bank);
+    c.robot.push(c.rBank);
+    var you = sum(c.you), bot = sum(c.robot), last = c.q >= c.n;
+    var title = !last ? "QUARTER " + c.q + " OF " + c.n :
+      you > bot ? "YOU BEAT THE ROBOT!" : you < bot ? "THE ROBOT WINS!" : "A DRAW!";
+    if (last) {
+      sfx(you >= bot ? "win" : "loss");
+      if (window.Music && window.Music.setTrack) {
+        try { window.Music.setTrack("end", { gap: 1.4 }); } catch (e) { /* no music */ }
+      }
+    }
+    endCard = K.endScreen(stage, {
+      title: title,
+      line: !last ? "This quarter: you " + money(bank) + ", the robot " + money(c.rBank) + "." :
+        c.n + " quarters with the same luck: you " + money(you) + ", the robot " + money(bot) + ".",
+      chips: !last ? [] : c.you.map(function (y, i) { return "QUARTER " + (i + 1) + ": " + money(y) + " / " + money(c.robot[i]); }),
+      again: !last ? { label: "NEXT QUARTER ▶", onClick: function () { c.q += 1; challengeQuarter(); } } :
+        { label: "PLAY AGAIN", onClick: function () { startChallenge(); } },
+      arcade: { label: "BACK TO THE ARCADE", href: "../index.html" }
+    });
+    var card = endCard.el.querySelector(".k-end-card");
+    card.insertBefore(board(you, bot, last ? "WINNER" : "AHEAD"), card.querySelector(".k-end-line"));
   }
 
   /* ====== the screens ====== */
@@ -536,15 +661,18 @@
   }
   function showTitle() {
     closeCoach();
+    leaveChallenge();
     setMode("title");
     resetBoard(0);
     var b = parseFloat(K.store.get(BEST_KEY));
     bestEl.hidden = !isFinite(b);
     if (isFinite(b)) bestEl.textContent = "BEST: " + money(b);
+    robotRow.hidden = !unlocked(); /* no BEAT THE ROBOT before a quarter was finished */
     try { playBtn.focus({ preventScroll: true }); } catch (e) { /* nicety */ }
   }
   function startQuarter() {
     closeCoach();
+    leaveChallenge();
     setMode("play");
     resetBoard(pinnedSeed());
     setMsg("Week 1 of " + WEEKS + ". Make your call!");
@@ -572,6 +700,7 @@
 
   async function runTutorial(first) {
     closeCoach();
+    leaveChallenge();
     setMode("tutorial");
     resetBoard(0);
     var my = gen;
@@ -621,6 +750,7 @@
     if (K.store.get(TUT_KEY)) startQuarter(); else runTutorial(1);
   });
   howBtn.addEventListener("click", function () { sfx("cursor"); runTutorial(1); });
+  robotBtn.addEventListener("click", function () { if (unlocked()) { sfx("cursor"); startChallenge(); } });
 
   /* keys: 1, 2, 3 press RUN, SERVICE, REPLACE; m the MUSIC button (the coach takes Enter and Escape) */
   document.addEventListener("keydown", function (e) {
@@ -644,13 +774,25 @@
   else if (scene === "2") {
     startQuarter();
     if (K.flag("run")) setTimeout(function () { if (!callBtns.run.disabled) callBtns.run.click(); }, 220);
-  } else showTitle();
+  } else if (scene === "3" && unlocked()) startChallenge();
+  else showTitle();
 
   window.OldBessie = {
     mode: function () { return mode; },
     week: function () { return week; },
     bank: function () { return bank; },
+    /* BEAT THE ROBOT for the check: the quarters' base seeds and the finished quarters' money, nothing of a quarter
+       still playing */
+    challenge: function () {
+      if (!challenge) return null;
+      var seeds = [];
+      for (var q = 1; q <= challenge.n; q++) seeds.push(qSeed(q));
+      return { n: challenge.n, q: challenge.q, seeds: seeds, you: challenge.you.slice(), robot: challenge.robot.slice() };
+    },
+    unlocked: unlocked,
     STARS: STARS,
-    WEEKS: WEEKS
+    WEEKS: WEEKS,
+    ROBOT: ROBOT,
+    QUARTERS: QUARTERS
   };
 })();

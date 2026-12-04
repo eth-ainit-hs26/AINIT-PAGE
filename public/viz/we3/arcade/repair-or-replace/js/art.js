@@ -154,9 +154,27 @@
       '<circle cx="30" cy="44" r="20"/><circle cx="56" cy="30" r="24"/><circle cx="78" cy="46" r="18"/></g></svg>';
   }
 
+  /* BEAT THE ROBOT (since 2026-12-04): the robot's head and the gear that turns while its week plays. */
+  function robot() {
+    return '<svg viewBox="0 0 32 32" aria-hidden="true">' +
+      '<path d="M16 3.5v5" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="16" cy="3.5" r="2.6" fill="#FFC531" stroke="' + INK + '" stroke-width="2"/>' +
+      '<rect x="4.5" y="8.5" width="23" height="18" rx="6" fill="#C9D3E3" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<circle cx="11.5" cy="16.5" r="3" fill="' + INK + '"/><circle cx="20.5" cy="16.5" r="3" fill="' + INK + '"/>' +
+      '<circle cx="12.4" cy="15.6" r="0.9" fill="#FFFFFF"/><circle cx="21.4" cy="15.6" r="0.9" fill="#FFFFFF"/>' +
+      '<rect x="11" y="21.5" width="10" height="2.2" rx="1.1" fill="' + INK + '"/></svg>';
+  }
+  function gear() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="8.2" fill="none" stroke="' + INK + '" stroke-width="4.4" stroke-dasharray="3.2 3.24"/>' +
+      '<circle cx="12" cy="12" r="6" fill="#C9D3E3" stroke="' + INK + '" stroke-width="2.2"/>' +
+      '<circle cx="12" cy="12" r="2" fill="' + INK + '"/></svg>';
+  }
+
   window.OBArt = {
     INK: INK, WEAR: WEAR, WEAR_DARK: WEAR_DARK, WEAR_TEXT: WEAR_TEXT, CALL: CALL,
     van: van, tow: tow, garage: garage, dealer: dealer, cloud: cloud, tree: tree, hills: hills,
-    coin: coin, calendar: calendar, heart: heart, sparkle: sparkle, warn: warn, smoke: smoke
+    coin: coin, calendar: calendar, heart: heart, sparkle: sparkle, warn: warn, smoke: smoke,
+    robot: robot, gear: gear
   };
 })();
