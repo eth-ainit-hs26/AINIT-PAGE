@@ -724,7 +724,11 @@ export const weekends: Weekend[] = [
         // 2026-12-02: "after every visualization in the website, we move to a live coding session"): first the story page
         // (here its opening, then chapter N at #session-N), then session N of the live coding page, which runs Python in
         // the browser (Pyodide). Published at his "Publish its current state to the ainit page" of 2026-12-07.
+        // First chip since 2026-12-07, Carlos: "Afterwards, publish this slide deck in the first slot of the weekend on
+        // the website": the business cases of reinforcement learning, version 3 of the LaTeX deck of w3-cx-private
+        // 07_business_cases (commit 301bde7: 18 cases, the last seven in a part "Appendix"), no handout.
         links: [
+          { label: 'Business cases of RL', url: deck(3, 'ainit-hs26-business-cases.pdf') },
           { label: 'Press Start, three games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
           { label: 'Ship or Fix 1: story', url: viz(3, 'live-coding-story') },
@@ -826,6 +830,7 @@ export const weekends: Weekend[] = [
       { time: '12:00', title: 'Project intro: Reinforcement learning for vehicle routing', type: 'project' },
     ],
     resources: [
+      { group: 'Business cases', label: 'All 18 cases', url: deck(3, 'ainit-hs26-business-cases.pdf') },
       { group: 'Lecture slides', label: 'Reinforcement learning', url: SOON },
       { group: 'Coding exercises', label: 'MDPs', url: SOON },
       { group: 'Coding exercises', label: 'proto-REINFORCE: Old Bessie, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_1a_old_bessie_episodes_and_returns_student.ipynb') },
