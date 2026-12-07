@@ -810,7 +810,14 @@ export const weekends: Weekend[] = [
         // day, where "RL with representations" is Saturday 08:00; until then it was "Preparation for the project".
         links: [{ label: 'Coupon of the Week', url: viz(3, 'coupon-of-the-week') }],
       },
-      { time: '09:00', title: 'Preparation for the project', type: 'exercise' },
+      { 
+        time: '09:00', 
+        title: 'Preparation for the project', 
+        type: 'exercise',
+        links: [
+          { label: 'Project Preparation', url: colab('w3-cx-public', '09_cx_project_prep_student.ipynb') },
+        ],
+      },
       { time: '10:00', title: 'Coffee break outside the classroom, until 10:30', type: 'break' },
       // "Epilogue" since 2026-11-19, from the tab; until then "More preparation for the project".
       { time: '10:30', title: 'Epilogue', type: 'lecture' },
@@ -827,15 +834,16 @@ export const weekends: Weekend[] = [
       { group: 'Coding exercises', label: 'proto-REINFORCE: Last-Minute Pricing, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_2a_last_minute_pricing_episodes_and_returns_student.ipynb') },
       { group: 'Coding exercises', label: 'proto-REINFORCE: Last-Minute Pricing, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2b_last_minute_pricing_forward_pass_student.ipynb') },
       { group: 'Coding exercises', label: 'proto-REINFORCE: Last-Minute Pricing, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2c_last_minute_pricing_backward_pass_student.ipynb') },
+      { group: 'Coding exercises', label: 'Project preparation', url: colab('w3-cx-public', '09_cx_project_prep_student.ipynb') },
       { group: 'Project', label: 'RL vehicle routing: project description', url: SOON },
       { group: 'Project', label: 'RL vehicle routing: Colab notebook', url: SOON },
-      // { group: 'Project', label: 'RL vehicle routing: grading scheme', url: SOON },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_1a_old_bessie_episodes_and_returns_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1b_old_bessie_forward_pass_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1c_old_bessie_backward_pass_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Last-Minute Pricing, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_2a_last_minute_pricing_episodes_and_returns_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Last-Minute Pricing, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2b_last_minute_pricing_forward_pass_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Last-Minute Pricing, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2c_last_minute_pricing_backward_pass_solutions.ipynb') },
+      { group: 'CX solutions', label: 'Project preparation', url: colab('w3-cx-public', '09_cx_project_prep_solutions.ipynb') },
     ],
   },
 ];
