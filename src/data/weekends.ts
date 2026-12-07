@@ -719,9 +719,16 @@ export const weekends: Weekend[] = [
         // w3-cx-private 02_old_bessie (Carlos: "I don't want slides. I want a visualization"). Since 2026-12-01 also those of
         // Last-Minute Pricing and ANYmal, each opened by its game's name and screenshot, then the MDP and a summary.
         // A lecture until 2026-11-19; the tab's first row is "CX MDPs" since.
+        // After each Old Bessie page (this row, 09:00 and 11:00), the live coding of proto-REINFORCE on "Ship or Fix", a
+        // tiny MDP in which a software team ships a feature or fixes bugs, from w3-cx-private 08_live_coding (Carlos,
+        // 2026-12-02: "after every visualization in the website, we move to a live coding session"): first the story page
+        // (here its opening, then chapter N at #session-N), then session N of the live coding page, which runs Python in
+        // the browser (Pyodide). Published at his "Publish its current state to the ainit page" of 2026-12-07.
         links: [
           { label: 'Press Start, three games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
+          { label: 'Ship or Fix 1: story', url: viz(3, 'live-coding-story') },
+          { label: 'Ship or Fix 1: live coding', url: `${viz(3, 'live-coding')}#session-1` },
         ],
       },
       {
@@ -732,7 +739,11 @@ export const weekends: Weekend[] = [
         // return G1, the discounted return, the goal of RL and what we learned (redone on 2026-12-01 at Carlos's request).
         // Its folder was old-bessie-runs until 2026-11-17 (that address redirects here).
         // On the 10:00 row until 2026-11-19.
-        links: [{ label: 'Old Bessie 2: Episodes and returns', url: viz(3, 'old-bessie-episodes') }],
+        links: [
+          { label: 'Old Bessie 2: Episodes and returns', url: viz(3, 'old-bessie-episodes') },
+          { label: 'Ship or Fix 2: story', url: `${viz(3, 'live-coding-story')}#session-2` },
+          { label: 'Ship or Fix 2: live coding', url: `${viz(3, 'live-coding')}#session-2` },
+        ],
       },
       {
         time: '10:00',
@@ -753,7 +764,11 @@ export const weekends: Weekend[] = [
         // The third page of the visualization, from w3-cx-private 02_old_bessie: try a policy, action preferences and softmax,
         // a summary of the policy, the forward and backward pass of proto-REINFORCE, the update up close, and a movie of
         // 300 updates.
-        links: [{ label: 'Old Bessie 3: proto-REINFORCE', url: viz(3, 'old-bessie-proto-reinforce') }],
+        links: [
+          { label: 'Old Bessie 3: proto-REINFORCE', url: viz(3, 'old-bessie-proto-reinforce') },
+          { label: 'Ship or Fix 3: story', url: `${viz(3, 'live-coding-story')}#session-3` },
+          { label: 'Ship or Fix 3: live coding', url: `${viz(3, 'live-coding')}#session-3` },
+        ],
       },
       {
         time: '12:00',
