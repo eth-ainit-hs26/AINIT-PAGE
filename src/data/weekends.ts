@@ -726,9 +726,13 @@ export const weekends: Weekend[] = [
         // the browser (Pyodide). Published at his "Publish its current state to the ainit page" of 2026-12-07.
         // First chip since 2026-12-07, Carlos: "Afterwards, publish this slide deck in the first slot of the weekend on
         // the website": the business cases of reinforcement learning, version 3 of the LaTeX deck of w3-cx-private
-        // 07_business_cases (commit 301bde7: 18 cases, the last seven in a part "Appendix"), no handout.
+        // 07_business_cases (commit 301bde7: 18 cases, the last seven in a part "Appendix"), no handout. Since the same
+        // evening the chip opens one PDF, the cold intro of the weekend, "Groundhog Day" (w3-cx-private 00_cold_intro,
+        // commit fc4bce2), then those cases, merged page by page by 00_cold_intro/merge.py there, as weekend 2's blocks
+        // open since 2026-11-12 (asked whether to publish it so, Carlos: "Publish it"); the cases alone stay in
+        // Materials.
         links: [
-          { label: 'Business cases of RL', url: deck(3, 'ainit-hs26-business-cases.pdf') },
+          { label: 'Groundhog Day and business cases of RL', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
           { label: 'Press Start, three games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
           { label: 'Ship or Fix 1: story', url: viz(3, 'live-coding-story') },
