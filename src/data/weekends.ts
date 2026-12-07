@@ -739,8 +739,11 @@ export const weekends: Weekend[] = [
         time: '09:00',
         title: 'Episodes and returns',
         type: 'lecture',
-        // The second page of the visualization, from w3-cx-private 02_old_bessie: episodes, episodes are random, the
-        // return G1, the discounted return, the goal of RL and what we learned (redone on 2026-12-01 at Carlos's request).
+        // The second page of the visualization, from w3-cx-private 02_old_bessie: an episode of Old Bessie, episodes,
+        // episodes are random, the return G1, the discounted return, the goal of RL, one episode each, the expected
+        // return, two more policies, four policies compared, coming up and what we learned (redone on 2026-12-01 at
+        // Carlos's request; since 2026-12-07, at his "Publish, please.", the episode of Old Bessie first and the ending
+        // on the expected return, w3-cx-private d98335f).
         // Its folder was old-bessie-runs until 2026-11-17 (that address redirects here).
         // On the 10:00 row until 2026-11-19.
         links: [
