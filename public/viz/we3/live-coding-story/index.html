@@ -681,7 +681,8 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
 .lc-callc, .lc-callw { justify-items: start; }
 .lc-callr .lc-rw { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
 
-/* 240 Session 1: thirteen steps since 2026-12-04, one for each step of the live coding page, as tight as scene 440's. */
+/* 240 Session 1: thirteen steps since 2026-12-04, one for each step of the live coding page, tight (scene 440 had the
+   same spacing for its 11 and 10 steps until round 11 of the code, 2026-12-07). */
 .lc-plan.lc-plan1 { gap: calc(2px * var(--tx)); padding-top: calc(9px * var(--tx)); padding-bottom: calc(9px * var(--tx)); }
 .lc-plan1 .lc-step { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); line-height: 1.2; gap: 0.7em; }
 .lc-plan1 .lc-no { width: 1.7em; height: 1.7em; font-size: calc(calc(9.5px * var(--tx)) * var(--fz, 1)); box-shadow: 0 2px 0 0 var(--ink); }
@@ -763,10 +764,6 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
 .lc-stat { font-family: var(--sign); letter-spacing: 0.05em; font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); line-height: 1.1; text-align: center; }
 .lc-stal { display: flex; flex-direction: column; align-items: center; gap: calc(9px * var(--tx)); }
 .lc-staf { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); line-height: 1.3; text-align: center; white-space: nowrap; }
-/* The backward pass as the work of the function slope: its lines in a dashed box, the name slope on the box's top edge. */
-.lc-fn { position: relative; border: 2.5px dashed var(--ink); border-radius: 12px; padding: calc(16px * var(--tx)) calc(12px * var(--tx)) calc(8px * var(--tx));
-  margin-top: calc(6px * var(--tx)); gap: calc(6px * var(--tx)); }
-.lc-fn > .lc-code { position: absolute; left: 50%; top: 0; translate: -50% -55%; font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
 .lc-band { grid-column: 1 / -1; position: relative; height: calc(26px * var(--tx)); margin: 4px calc((100% - 2 * var(--arw) - 4 * var(--gap)) / 6) 0;
   border: 4px solid var(--ink); border-top: 0; border-radius: 0 0 18px 18px; }
 .lc-band::before { content: ""; position: absolute; left: -12px; top: -14px; width: 0; height: 0;
@@ -775,11 +772,9 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
   background: var(--yellow); padding: 5px 10px 4px; font-family: var(--sign); letter-spacing: 0.04em; white-space: nowrap;
   font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); line-height: 1; }
 
-/* 440 Session 3: eleven steps, one for each step of the live coding page, tighter than the seven of session 2. */
-.lc-plan.lc-plan10 { gap: calc(2px * var(--tx)); padding-top: calc(9px * var(--tx)); padding-bottom: calc(9px * var(--tx)); }
-.lc-plan10 .lc-step { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); line-height: 1.2; gap: 0.7em; }
-.lc-plan10 .lc-no { width: 1.7em; height: 1.7em; font-size: calc(calc(9.5px * var(--tx)) * var(--fz, 1)); box-shadow: 0 2px 0 0 var(--ink); }
-.lc-plan10 .lc-gtag { font-size: calc(calc(8.5px * var(--tx)) * var(--fz, 1)); }
+/* 440 Session 3: eight steps since round 11 of the code (2026-12-07), one for each step of the live coding page, spaced
+   as the seven of session 2 (lc-plan7, lc-3s2.css), at the kit's sizes of a step. */
+.lc-plan.lc-plan8 { gap: calc(6px * var(--tx)); padding-top: calc(12px * var(--tx)); padding-bottom: calc(12px * var(--tx)); }
 
 /* 450 The question. The three cards stretch to one height and each title row takes what is left above the table, so
    the three tables start on one line whether or not the title row holds a name in Python. */
@@ -811,8 +806,6 @@ html.fx-still .lc-sta { transition: none; }
   .lc-bandl { position: static; display: inline-block; translate: none; }
   .lc-staf { font-size: 12px; }
   .lc-three { gap: 10px; }
-  .lc-plan10 .lc-step { font-size: 11px; }
-  .lc-plan10 .lc-gtag { font-size: 8px; }
 }
 </style>
 <style>/* skin-base.css */
@@ -3084,8 +3077,6 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       { title: "The roulette", names: ["pick_action"], given: true },
       { title: "An episode with the roulette", names: ["play_episode"] },
       { title: "The hop, the step size, the episodes, the updates", names: ["HOP", "ALPHA", "N", "UPDATES"] },
-      { title: "The forward pass", names: [] },
-      { title: "The slope nabla", names: ["slope"] },
       { title: "proto-REINFORCE", names: [] },
       { title: "The final policy", names: [] }
     ]
@@ -4274,7 +4265,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
 })();
 </script>
 <script>/* lc-4s3.js */
-/* lc-4s3.js: chapter 3 of "Ship or Fix: the story" (2026-12-02; rounds 2 and 3 of the code, 2026-12-03; round 9, 2026-12-07), the opening
+/* lc-4s3.js: chapter 3 of "Ship or Fix: the story" (2026-12-02; rounds 2 and 3 of the code, 2026-12-03; rounds 9 and 11, 2026-12-07), the opening
    of live-coding session 3, after page 3 of Old Bessie (proto-REINFORCE). About 2 minutes. The address #session-3
    opens its card.
 
@@ -4283,12 +4274,14 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
        that participants may also type preferences of their own (session 3's narrator invites them to; since round 6
        of the code, 2026-12-04); softmax turns each row into probabilities, 0.5 each (Compute: each preference flies
        into its probability); the roulette of STABLE samples an action
-   420 One update (4 beats): the forward pass (Before), the backward pass as the work of the function slope (the hop,
-       After, the hop back, the slope), the update, then the loop to the next update; scene 440 follows (430, the
-       learning curve, went with round 6 of the code, 2026-12-04: session 3 draws no learning curve)
-   440 Session 3 (1 beat): the 10 steps of the session (K.PLAN[3]: its titles and numbers, the given steps marked;
-       13 steps until round 6 of the code, 2026-12-04, 11 until round 9, 2026-12-07), titles only: with the names in
-       Python and a line above the list, the 13 steps had 68 words (limit 52)
+   420 One update (4 beats): the forward pass (Before), the backward pass (a state and an action at random, the hop,
+       After, the hop back, the slope), the update, then the loop to the next update, with the line that session 3
+       types all three inside one loop (since round 11 of the code, 2026-12-07; the function slope of rounds 2 to 10
+       went); scene 440 follows (430, the learning curve, went with round 6 of the code, 2026-12-04: session 3 draws
+       no learning curve)
+   440 Session 3 (1 beat): the 8 steps of the session (K.PLAN[3]: its titles and numbers, the given steps marked;
+       13 steps until round 6 of the code, 2026-12-04, 11 until round 9 and 10 until round 11, 2026-12-07), titles
+       only: with the names in Python and a line above the list, the 13 steps had 68 words (limit 52)
    450 The question (1 beat): greedy, always fix and the computer's policy (question marks); can the computer find a
        better policy than greedy? The button to the session.
 
@@ -4399,17 +4392,18 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     }
   });
 
-  /* 420 One update. The backward pass is the work of the function slope of session 3: its station holds slope's box. */
+  /* 420 One update, the three stations of page 3. Since round 11 of the code (2026-12-07) session 3 types all three in
+     the loop of proto-REINFORCE, with no function slope: the backward pass is two plain lines, and beat 4 says so. */
   OB.scene({
     key: "update", order: 420, title: "One update", beats: 4,
     build: function (root) {
       var P = this.parts = {};
       P.lead = K.lead([
         "One update of proto-REINFORCE, as on page 3. The forward pass: the policy plays many episodes. Their average return is Before.",
-        "The backward pass: one preference, picked at random, and the function " + K.codeHtml("slope") + ". It hops the preference by " +
-          tx("\\varepsilon") + ", plays again for After, hops back and gives back the slope " + tx("\\nabla") + ".",
+        "The backward pass: a state and an action, picked at random; their preference hops by " + tx("\\varepsilon") +
+          ". The policy plays again: After. The hop goes back; the slope " + tx("\\nabla") + " is the change divided by " + tx("\\varepsilon") + ".",
         "The update moves the preference by " + tx("\\alpha") + " times the slope: up when the hop raised the average return, down when it lowered it.",
-        "Then the next update starts from the new preferences. Update after update: proto-REINFORCE."
+        "Then the next update starts from the new preferences. Update after update: proto-REINFORCE. In session 3, all three happen inside one loop."
       ], "wide");
       root.appendChild(P.lead.el);
       var g = el("div", "lc-upd");
@@ -4428,10 +4422,8 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       P.st = [];
       P.st.push(station("FORWARD PASS", lines([tx("\\text{Before} = \\bar{G}_1")])));
       g.appendChild(K.arr());
-      var fn = lines([tx("{\\theta_{s,a} + \\varepsilon \\;\\to\\; \\text{After}}"),
-        tx("{\\nabla = \\dfrac{\\text{After} - \\text{Before}}{\\varepsilon}}")], "lc-fn");
-      fn.insertBefore(K.code("slope"), fn.firstChild);
-      P.st.push(station("BACKWARD PASS", fn));
+      P.st.push(station("BACKWARD PASS", lines([tx("{\\theta_{s,a} + \\varepsilon \\;\\to\\; \\text{After}}"),
+        tx("{\\nabla = \\dfrac{\\text{After} - \\text{Before}}{\\varepsilon}}")])));
       g.appendChild(K.arr());
       P.st.push(station("UPDATE", lines([tx("{\\theta_{s,a} = \\theta_{s,a} + \\alpha\\nabla}")])));
       P.band = el("div", "lc-band");
@@ -4449,14 +4441,14 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   });
 
   /* 440 Session 3: the steps, one line for each step of the live coding page's session 3, with its title (the cells of
-     block3_proto_reinforce.py, in their order: 10 steps, 10 lines, the same numbers on the coins), the given steps
+     block3_proto_reinforce.py, in their order: 8 steps, 8 lines, the same numbers on the coins), the given steps
      marked. Titles only, and no line above the list, to stay within 52 words. */
   OB.scene({
     key: "plan-3", order: 440, title: "Session 3",
     build: function (root) {
       var P = this.parts = {};
       P.plan = K.plan(K.PLAN[3], { names: false });
-      P.plan.classList.add("lc-plan10");
+      P.plan.classList.add("lc-plan8");
       root.appendChild(P.plan);
     },
     beat: function (k, api) {
