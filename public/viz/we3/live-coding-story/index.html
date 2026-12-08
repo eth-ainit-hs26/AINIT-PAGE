@@ -287,6 +287,252 @@ sup { top: -0.55em; }
 .ob-sym { display: inline-block; vertical-align: -0.02em; shape-rendering: crispEdges; }
 .ob-symbox { display: inline-block; line-height: 1; }
 </style>
+<style>/* ../shared/sof-notation.css */
+/* sof-notation.css: the base rules of sof-notation.js, ported from Old Bessie's tables.css (tb-), runs.css (runs-),
+   sec2l.css (s2l-: the road and its sum) and sec1.css (s1-: the box of the transition dynamics and its outcome cards),
+   2026-12-08. Load it after core.css and before skin*.css: the skin's rules for these classes then apply as on the Old
+   Bessie pages. Rules of its own start with sof-. */
+
+.sof-scope, .tb, .s2l-strip, .runs-block, .s1-rflow, .sof-hop { --s2-or: #EE8A12; --s2-or-text: #B35A00; }
+
+/* ==== tables.css: the table of preferences, the probability table and a policy's column. */
+.tb {
+  --tb-cw: 128px; --tb-rh: 62px; --tb-hw: 104px; --tb-hh: 56px; --tb-fs: 22px; --tb-sw: 128px; --tb-sg: 14px;
+  --tb-ew: 172px; --tb-bh: 10px; --tb-hf: 11px; --tb-tag: 9px; --tb-van: 64px; --tb-gly: 22px; --tb-chip: 13px;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 8px; flex: 0 0 auto;
+}
+.tb.tb-m {
+  --tb-cw: 106px; --tb-rh: 56px; --tb-hw: 92px; --tb-hh: 50px; --tb-fs: 18px; --tb-sw: 106px; --tb-sg: 12px;
+  --tb-ew: 160px; --tb-bh: 9px; --tb-hf: 10px; --tb-tag: 8px; --tb-van: 54px; --tb-gly: 20px; --tb-chip: 12px;
+}
+.tb.tb-s {
+  --tb-cw: 72px; --tb-rh: 38px; --tb-hw: 54px; --tb-hh: 38px; --tb-fs: 12px; --tb-sw: 72px; --tb-sg: 8px;
+  --tb-ew: 120px; --tb-bh: 6px; --tb-hf: 7px; --tb-tag: 7px; --tb-van: 40px; --tb-gly: 15px; --tb-chip: 9px;
+}
+.tb-grid { display: grid; position: relative; }
+.tb-ah, .tb-sh, .tb-eh {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+  padding-bottom: 7px; font-size: calc(var(--tb-hf) * var(--fz, 1)); line-height: 1; white-space: nowrap;
+}
+.tb-ah .tb-gl { line-height: 0; }
+.tb-ah svg { width: var(--tb-gly); height: var(--tb-gly); }
+.tb-ah.a0 { color: var(--run); }
+.tb-ah.a1 { color: #9A5E00; }
+.tb-sh, .tb-eh { color: var(--ink2); letter-spacing: 0.06em; }
+.tb-sv { display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; min-width: 0; }
+.tb-sv .ob-van { gap: 3px; }
+.tb-sv .ob-van svg { width: var(--tb-van); height: auto; }
+.tb-sv .ob-van .tag { font-size: calc(var(--tb-tag) * var(--fz, 1)); line-height: 1; }
+.tb-c, .tb-e {
+  display: flex; align-items: center; justify-content: center; position: relative; min-width: 0;
+  background: var(--white);
+  border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+}
+.tb-c.fc, .tb-e, .tb-sum { border-left: 3px solid var(--ink); }
+.tb-c.fr, .tb-e.fr { border-top: 3px solid var(--ink); }
+.tb-sum { background: var(--box); }
+.tb-in { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.tb-n { font-size: calc(var(--tb-fs) * var(--fz, 1) * var(--fit, 1)); line-height: 1; white-space: nowrap; }
+.tb-bar {
+  position: relative; width: calc(var(--tb-cw) - 32px); height: var(--tb-bh);
+  border: 2px solid var(--ink); background: var(--box); overflow: hidden;
+}
+.tb-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; }
+.tb-c.a0 .tb-bar i { background: var(--run); }
+.tb-c.a1 .tb-bar i { background: var(--service); }
+.tb-sbar { display: flex; }
+.tb-sbar i { position: static; flex: 0 0 auto; height: 100%; }
+.tb-sbar i.a0 { background: var(--run); }
+.tb-sbar i.a1 { background: var(--service); }
+.tb-e .ob-chip { font-size: calc(var(--tb-chip) * var(--fz, 1)); }
+.tb-e .ob-chip svg { width: calc(var(--tb-chip) * 1.4); height: calc(var(--tb-chip) * 1.4); }
+.tb-rf, .tb-cf { position: relative; z-index: 3; pointer-events: none; }
+.tb-c.lit { background: var(--yellow); }
+.tb-dim .tb-c:not(.lit):not(.tb-sum) .tb-in { opacity: 0.28; }
+.tb-cap { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); line-height: calc(1.5 * var(--lh, 1)); color: var(--ink2); letter-spacing: 0.06em; text-align: center; max-width: 100%; }
+.tb .ob-ring { outline-offset: -2px; z-index: 4; }
+.tb-c.empty .tb-bar { visibility: hidden; }
+.tb .sof-eq, .tb .sof-cq { font-size: calc(var(--tb-fs) * var(--fz, 1) * 1.1); line-height: 1; }
+@media (max-width: 560px) {
+  .tb {
+    --tb-cw: 72px; --tb-rh: 48px; --tb-hw: 62px; --tb-hh: 42px; --tb-fs: 13px; --tb-sw: 72px; --tb-sg: 8px;
+    --tb-ew: 128px; --tb-bh: 7px; --tb-hf: 8px; --tb-tag: 7px; --tb-van: 44px; --tb-gly: 16px; --tb-chip: 10px;
+  }
+  .tb.tb-m {
+    --tb-cw: 66px; --tb-rh: 46px; --tb-hw: 56px; --tb-hh: 40px; --tb-fs: 12px; --tb-sw: 66px; --tb-sg: 6px;
+    --tb-ew: 122px; --tb-bh: 7px; --tb-hf: 7px; --tb-tag: 6px; --tb-van: 40px; --tb-gly: 15px; --tb-chip: 9px;
+  }
+  .tb.tb-s {
+    --tb-cw: 54px; --tb-rh: 32px; --tb-hw: 40px; --tb-hh: 32px; --tb-fs: 9px; --tb-sw: 54px; --tb-sg: 5px;
+    --tb-ew: 100px; --tb-bh: 5px; --tb-hf: 6px; --tb-tag: 6px; --tb-van: 32px; --tb-gly: 12px; --tb-chip: 8px;
+  }
+  .tb-sv { padding-right: 6px; }
+  .tb-bar { width: calc(var(--tb-cw) - 18px); }
+  .tb-in { gap: 5px; }
+}
+
+/* ==== runs.css: episodes, one row each. */
+.runs-block { --rc: calc(18px + 8px * var(--tx)); display: inline-flex; flex-direction: column; gap: 3px; }
+.runs-row { display: flex; align-items: center; gap: calc(6px * var(--tx)); }
+.runs-no { width: 2.4em; text-align: right; font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); line-height: 1; color: var(--ink2); flex: 0 0 auto; }
+.runs-cells { display: inline-flex; border: 2px solid var(--ink); background: var(--ink); gap: 2px; flex: 0 0 auto; }
+.runs-head .runs-cells { border-color: transparent; background: transparent; }
+.runs-wk { width: var(--rc); text-align: center; font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); line-height: 1; color: var(--ink2); }
+.runs-cell {
+  position: relative; width: var(--rc); height: var(--rc);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink); line-height: 0;
+}
+.runs-cell svg { width: 58%; height: 58%; }
+.runs-cell.w0 { background: var(--wear0); }
+.runs-cell.w3 { background: var(--wear3); }
+.runs-g1 { min-width: 6.2em; text-align: right; font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); line-height: 1; white-space: nowrap; flex: 0 0 auto; }
+.runs-g1h { color: var(--ink); }
+@media (max-width: 560px) {
+  .runs-block { --rc: 18px; }
+  .runs-row { gap: 4px; }
+  .runs-cells { gap: 1px; border-width: 1px; }
+  .runs-g1 { min-width: 5.4em; font-size: calc(9px * var(--fz, 1)); }
+  .runs-no { width: 2.2em; font-size: calc(8px * var(--fz, 1)); }
+}
+
+/* The average return of page 3's Try it. */
+.sof-avgw { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+.sof-avg { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: calc(8px * var(--tx)) calc(14px * var(--tx)); min-width: 7.2em; }
+.sof-avgl { font-size: calc(calc(14px * var(--tx)) * var(--fz, 1)); line-height: 1.1; }
+.sof-avgs { font-size: calc(calc(16px * var(--tx)) * var(--fz, 1)); line-height: 1.1; white-space: nowrap; }
+
+/* ==== sec2l.css: an episode as a road, and page 2's sum under it. */
+.s2l-strip {
+  --cw: clamp(40px, calc((100vw - 300px) / 13.6), 84px);
+  display: grid; grid-template-columns: auto repeat(var(--n, 13), var(--cw)); align-items: center; justify-items: center;
+  row-gap: calc(4px * var(--tx)); position: relative;
+}
+.s2l-strip > * { grid-row: var(--r); grid-column: var(--c); }
+.s2l-rname {
+  justify-self: end; padding-right: 12px; font-size: calc(calc(7.4px * var(--tx)) * var(--fz, 1)); line-height: 1.2; font-weight: 700;
+  letter-spacing: 0.06em; color: var(--ink2); white-space: nowrap;
+}
+.s2l-wk { font-family: var(--sign); font-size: clamp(11px, calc(var(--cw) * 0.2), 16px); color: var(--ink2); line-height: 1.1; position: relative; z-index: 1; }
+.s2l-road {
+  justify-self: stretch; align-self: end; height: 15px; margin: 0 -3px 1px; border-radius: 8px; z-index: 0;
+  background: linear-gradient(90deg, #FFD447 0 50%, transparent 50% 100%) 6px 50% / 18px 2.5px repeat-x, #4A4268; border: 2.5px solid var(--ink);
+}
+.s2l-sv { position: relative; z-index: 1; line-height: 0; padding-bottom: 7px; }
+.s2l-sv .ob-van svg { width: calc(var(--cw) - 6px); height: auto; }
+.s2l-sa {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: clamp(26px, calc(var(--cw) * 0.48), 40px); height: clamp(26px, calc(var(--cw) * 0.48), 40px);
+  border-radius: 50%; border: 2.5px solid var(--ink); box-shadow: 0 3px 0 0 var(--ink); color: #FFFFFF; line-height: 0;
+}
+.s2l-sa svg { width: 62%; height: 62%; }
+.s2l-sa.a0 { background: var(--run); } .s2l-sa.a1 { background: var(--service); color: var(--ink); }
+.s2l-cashc { position: relative; z-index: 1; line-height: 0; }
+.s2l-cash {
+  display: inline-block; padding: 4px 6px 3px; border-radius: 999px; border: 2px solid var(--ink); color: #FFFFFF; font-weight: 700;
+  font-size: clamp(12.5px, calc(var(--cw) * 0.215), 17px); line-height: 1.1; white-space: nowrap; background: var(--ink2); letter-spacing: 0;
+}
+.s2l-cash.gain { background: var(--gain); } .s2l-cash.loss { background: var(--loss); }
+.s2l-sw {
+  position: relative; z-index: 1; display: grid; place-items: center; min-width: calc(var(--cw) - 14px); min-height: calc(18px + 6px * var(--tx)); padding: 1px 4px;
+  border-radius: 999px; background: #FFFFFF; border: 2.5px solid #B9B1D3; font-size: clamp(12.5px, calc(var(--cw) * 0.23), 19px); line-height: 1; color: var(--ink);
+}
+.s2l-sw > .s2l-wf { grid-area: 1 / 1; white-space: nowrap; }
+.s2l-sw.s2l-lit { background: var(--yellow); border-color: var(--ink); }
+.s2l-sum .s2l-tie {
+  display: block; width: 3px; height: calc(8px + 9px * var(--tx)); border-radius: 2px; color: var(--ink2);
+  background: repeating-linear-gradient(180deg, currentColor 0 5px, transparent 5px 9px);
+}
+.s2l-sum .s2l-tie.gain { color: var(--gain); } .s2l-sum .s2l-tie.loss { color: var(--loss); }
+.s2l-sum .s2l-term, .s2l-sum .s2l-plus, .s2l-sum .s2l-gname { font-size: clamp(12px, calc(var(--cw) * 0.19), 17px); line-height: 1.2; }
+/* 8 weeks of $r_t terms are wider than page 2's sums: the + sits on the line between two weeks */
+@media (min-width: 561px) {
+  .sof-road.s2l-sum .s2l-plus { margin-left: -0.62em; }
+  .sof-road.s2l-sum .s2l-term { padding: 1px 3px; }
+}
+.s2l-sum .s2l-term { position: relative; z-index: 1; padding: 2px 4px; border-radius: 8px; color: var(--ink2); border: 2px dashed #C9C1DD; background: rgba(255, 255, 255, 0.55); }
+.s2l-sum .s2l-term.s2l-tied { border-style: solid; border-color: currentColor; background: #FFFFFF; }
+.s2l-sum .s2l-term.gain { color: var(--gain); } .s2l-sum .s2l-term.loss { color: var(--loss); }
+.s2l-sum .s2l-plus { justify-self: start; margin-left: -0.42em; color: var(--s2-or-text); position: relative; z-index: 1; }
+.s2l-sum .s2l-gname { justify-self: end; padding-right: 10px; color: var(--s2-or-text); }
+.s2l-total { font-size: calc(calc(21px * var(--tx)) * var(--fz, 1)); white-space: nowrap; }
+.s2l-total .s2l-sumv { font-size: 1.22em; }
+.s2l-q { font-family: var(--sign); color: var(--pink); font-size: 0.95em; }
+.sof-total { display: inline-flex; align-items: baseline; gap: 0.1em; }
+.sof-tslot { display: inline-block; min-width: 1em; }
+/* the road beside a policy's column: 8 weeks share the rest of the width */
+.s2l-strip.sof-side { --cw: clamp(40px, calc((100vw - 560px) / 8.6), 84px); }
+@media (max-width: 560px) {
+  .s2l-strip, .s2l-strip.sof-side { --cw: auto; grid-template-columns: none; column-gap: 8px; row-gap: 2px; }
+  .s2l-strip > * { grid-row: var(--c); grid-column: var(--r); }
+  .s2l-road { grid-row: 2 / span var(--n, 13) !important; justify-self: center; align-self: stretch; width: 15px; height: auto; margin: 0; }
+  .s2l-rname { justify-self: center; padding: 0 0 4px; font-size: 8px; }
+  .s2l-sv .ob-van svg { width: 40px; }
+  .s2l-sv { padding: 0; }
+  .s2l-sa { width: 26px; height: 26px; }
+  .s2l-cash { font-size: 11px; }
+  .s2l-sw { min-width: 40px; font-size: 12px; }
+  .s2l-wk { font-size: 11px; }
+  .s2l-total { font-size: 18px; }
+  .s2l-sum .s2l-term, .s2l-sum .s2l-plus, .s2l-sum .s2l-gname { font-size: 12px; }
+  .s2l-sum .s2l-plus { margin: -1.55em 0 0; justify-self: center; font-size: 10px; }
+  .s2l-sum .s2l-term { padding: 1px 3px; }
+  .s2l-sum .s2l-tie { width: 20px; height: 3px; background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px); }
+}
+
+/* ==== sec1.css: the box of the transition dynamics, its die, its outcome cards. */
+.s1-rflow { display: flex; align-items: center; justify-content: center; gap: calc(34px * var(--tx)); }
+.s1-pair { display: flex; align-items: flex-end; gap: calc(14px * var(--tx)); }
+.s1-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.s1-cap { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); line-height: 1.2; color: var(--ink2); letter-spacing: 0.06em; white-space: nowrap; }
+.s1-td { display: flex; flex-direction: column; align-items: center; gap: calc(10px * var(--tx)); padding: calc(14px * var(--tx)) calc(16px * var(--tx)); text-align: center; }
+.s1-td .name { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); line-height: calc(1.6 * var(--lh, 1)); }
+.s1-out1 { width: calc(132px + 26px * var(--tx)); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; }
+.s1-out1 .ob-money { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); line-height: 1.2; }
+.s1-out1 .count { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); line-height: calc(1.3 * var(--lh, 1)); }
+.s1-out1 .count b { font-weight: 400; font-size: calc(calc(18px * var(--tx)) * var(--fz, 1)); }
+.sof-dslot { min-height: 2em; display: flex; align-items: flex-end; justify-content: center; }
+.sof-dcode { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 600; font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); background: #ECE6FA; border-radius: 6px; padding: 0.1em 0.4em; white-space: nowrap; }
+.sof-die { display: inline-block; line-height: 0; }
+@media (max-width: 760px) {
+  .s1-rflow { flex-direction: column; gap: 18px; }
+  .s1-out1 { width: 132px; }
+}
+
+/* ==== The kit's own pieces: arrows, the state head, the chip, the hop. */
+.sof-arrw { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+.sof-arr { position: relative; display: inline-block; width: calc(46px * var(--tx)); height: 4px; background: var(--ink); border-radius: 2px; margin-right: 10px; }
+.sof-arr::after { content: ""; position: absolute; right: -10px; top: 50%; margin-top: -8px; width: 0; height: 0;
+  border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid var(--ink); }
+.sof-arrw.long .sof-arr { width: calc(70px * var(--tx)); }
+.sof-arrw.short .sof-arr { width: calc(20px * var(--tx)); }
+.ob-arrow-label.sof-alab { position: static; transform: none; }
+.s1-rflow .sof-arrw.sof-darr { align-self: center; }
+@media (max-width: 760px) {
+  .s1-rflow .sof-arr { width: 4px; height: 26px; margin: 0 0 10px; }
+  .s1-rflow .sof-arr::after { right: auto; left: 50%; top: auto; bottom: -10px; margin: 0 0 0 -8px;
+    border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 12px solid var(--ink); border-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .sof-arr { width: 22px; height: 3px; margin-right: 8px; }
+  .sof-arr::after { right: -8px; margin-top: -6px; border-top-width: 6px; border-bottom-width: 6px; border-left-width: 9px; }
+}
+
+.sof-hop { position: relative; display: inline-block; line-height: 0; }
+.sof-hsvg { display: block; overflow: visible; }
+.sof-hax line { stroke: var(--ink); stroke-width: 2.5; }
+.sof-hgd { stroke: #B9B1D3; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sof-htf { fill: rgba(255, 199, 54, 0.32); }
+.sof-hleg { stroke: var(--ink); stroke-width: 3; }
+.sof-hup { stroke: var(--gain); }
+.sof-hhyp { stroke: var(--pink); stroke-width: 3.5; }
+.sof-hpt { fill: var(--ink); }
+.sof-hold { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2.5; }
+.sof-htit { font-family: var(--px); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; fill: var(--ink2); }
+.sof-htag { font-family: var(--sign); font-size: 11px; fill: var(--ink); }
+.sof-hov { position: absolute; transform: translate(-50%, -50%); line-height: 1; white-space: nowrap; font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); }
+.sof-hchg { transform: translate(0, -50%); color: var(--gain); font-weight: 700; font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); }
+.sof-hnab { color: var(--pink); }
+</style>
 <style>/* lc-0kit.css */
 /* lc-0kit.css: the parts shared by the scenes of "Ship or Fix: the story" (2026-12-02). Classes start with lc-. Loaded
    after core.css and before skin*.css (the skin's rules for .ob-box, .ob-chip, .ob-btn and .ob-say come after these).
@@ -347,11 +593,12 @@ sup { top: -0.55em; }
 .lc-rw.zero { background: #FFFFFF; color: var(--ink); }
 .lc-rw.big { font-size: calc(calc(18px * var(--tx)) * var(--fz, 1)); }
 
-/* A question mark in a tile, as on page 1. */
-.lc-q { display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 1.7em; font-family: var(--sign);
-  font-size: calc(calc(16px * var(--tx)) * var(--fz, 1)); line-height: 1; color: var(--pink); background: #FFFFFF;
-  border: 3px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 0 var(--ink); flex: 0 0 auto; }
-.lc-q.small { width: 1.6em; height: 1.6em; font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); border-width: 2.5px; border-radius: 8px; box-shadow: 2px 2px 0 0 var(--ink); }
+/* An unknown number: the plain pink question mark of page 2's formula (s2l-q, sof-notation.css). Until round 14
+   (2026-12-08) a question mark in a white tile, which looks like the die of the transition dynamics (Carlos, 14.4: the
+   die only in the box of the transition dynamics). */
+.lc-q { display: inline-flex; align-items: center; justify-content: center; min-width: 1em; font-family: var(--sign);
+  font-size: calc(calc(20px * var(--tx)) * var(--fz, 1)); line-height: 1; color: var(--pink); flex: 0 0 auto; }
+.lc-q.small { font-size: calc(calc(14px * var(--tx)) * var(--fz, 1)); }
 
 /* An arrow drawn in CSS: a bar and a head, always level. */
 .lc-arr { position: relative; display: inline-block; width: calc(46px * var(--tx)); height: 4px; background: var(--ink);
@@ -362,7 +609,6 @@ sup { top: -0.55em; }
 .lc-arr.long { width: calc(70px * var(--tx)); }
 /* a name over an arrow, such as softmax between the two tables of scene 410 (in lc-1open.css until 2026-12-04, when
    scene 130 stopped using it) */
-.lc-tarr { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
 /* The wheel. */
 .lc-spin { display: inline-block; line-height: 0; flex: 0 0 auto; }
@@ -555,7 +801,6 @@ html.fx-still .lc-mrow, html.fx-still .lc-mdp .lc-mc { transition: none; }
 
 /* 130 What each action does: the play (the picks, the wheel, next week's state and the log), then the table. */
 .lc-play { display: flex; align-items: center; justify-content: center; gap: calc(14px * var(--tx)); }
-.lc-picks { display: flex; align-items: flex-start; gap: calc(14px * var(--tx)); }
 .lc-pcol { display: flex; flex-direction: column; align-items: stretch; gap: calc(8px * var(--tx)); }
 .lc-pcol > .lc-cap { text-align: center; }
 /* a pick: a chip that is a button, raised; the one picked is pressed in and ringed in pink */
@@ -571,19 +816,9 @@ html.fx-still .lc-mrow, html.fx-still .lc-mdp .lc-mc { transition: none; }
 .lc-pick:focus { outline: none; }
 .lc-pick:focus-visible > * { outline: 3px solid var(--ink); outline-offset: 3px; }
 /* the wheels in one place, and SPIN AGAIN under them */
-.lc-wcol { display: flex; flex-direction: column; align-items: center; gap: calc(8px * var(--tx)); }
-.lc-wstack { display: grid; place-items: center; }
-.lc-wstack > * { grid-area: 1 / 1; }
-.lc-wstack .lc-spin text { transition: opacity 0.45s ease; }
-.lc-wstack.lc-nonum .lc-spin:not(.lc-blank) text { opacity: 0; }
-.lc-blank text { font-family: var(--sign); font-weight: 400; font-size: 22px; }
 .lc-spinb { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); padding: calc(6px * var(--tx)) calc(12px * var(--tx)); white-space: nowrap; }
 /* next week's state and the log of the pair's spins: one row of LOG (8, lc-1open.js), centred under next week's state,
    the newest on the right; the older outcomes glide aside as a new one comes in (K.glide) */
-.lc-pout { display: flex; flex-direction: column; align-items: center; gap: calc(7px * var(--tx)); }
-.lc-pres { min-width: calc(130px + 20px * var(--tx)); }
-.lc-plog { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 6px; width: 266px; min-height: 22px; }
-.lc-lnode svg { display: block; }
 /* the table under the play, a little tighter than elsewhere, so that the play and the table fit at 1080 x 740 */
 @media (min-width: 561px) {
   .lc-mdp.lc-tight { row-gap: calc(3px * var(--tx)); padding-bottom: calc(9px * var(--tx)); }
@@ -591,10 +826,32 @@ html.fx-still .lc-mrow, html.fx-still .lc-mdp .lc-mc { transition: none; }
   .lc-mdp.lc-tight .lc-mc .lc-rw { font-size: calc(calc(11.5px * var(--tx)) * var(--fz, 1)); }
 }
 
+/* 130 since round 14 (2026-12-08): the picks in the slots STATE and ACTION of the box TRANSITION DYNAMICS
+   (sof-notation.js, dynamics), the outcomes as the cards of Old Bessie page 1 scene 700. */
+.lc-dplay { gap: calc(18px * var(--tx)); }
+.lc-dplay .s1-rflow { gap: calc(18px * var(--tx)); }
+.lc-dplay .s1-pair { align-items: flex-start; }
+.lc-dplay .lc-pcol { flex-direction: column; align-items: stretch; gap: calc(8px * var(--tx)); }
+.lc-dpick > * { box-shadow: 0 4px 0 0 var(--ink); border-radius: 12px; transition: translate 0.12s ease, box-shadow 0.12s ease, opacity 0.35s ease; }
+.lc-dpick > .ob-van { background: #FFFFFF; border: 2.5px solid var(--ink); padding: 4px 8px 3px; }
+.lc-dpick > .ob-chip { border-radius: 999px; min-width: calc(84px + 14px * var(--tx)); justify-content: center; }
+.lc-dplay .s1-td { gap: calc(8px * var(--tx)); }
+.lc-douts { display: flex; flex-direction: column; align-items: center; gap: calc(6px * var(--tx)); }
+.lc-dcards { display: flex; gap: calc(10px * var(--tx)); align-items: stretch; min-height: calc(124px + 16px * var(--tx)); }
+.lc-dcards .s1-out1 { padding: 6px 6px 8px; gap: 4px; }
+.lc-dcards .s1-out1 .ob-van svg { width: calc(48px + 8px * var(--tx)); height: auto; }
+.lc-dplay .s1-td .ob-die svg { width: calc(44px + 6px * var(--tx)); height: auto; }
+.lc-dplay .lc-dpick .ob-van svg { width: calc(36px + 6px * var(--tx)); height: auto; }
+.lc-dcards .s1-out1 { width: calc(112px + 20px * var(--tx)); }
+.lc-dnone { display: flex; align-items: center; justify-content: center; width: calc(112px + 20px * var(--tx)); }
+.lc-drolls { min-height: 1.3em; }
+
+/* 140 and 320 since round 14: the policy's column beside page 2's road, the discount and the total under them. */
+.lc-board { display: flex; flex-direction: column; align-items: center; gap: calc(8px * var(--tx)); }
+.lc-brow { display: flex; align-items: center; justify-content: center; gap: calc(22px * var(--tx)); }
+.lc-blow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: calc(8px * var(--tx)) calc(30px * var(--tx)); min-height: 2.2em; }
+
 /* 140 Greedy plays 8 weeks. */
-.lc-act.lc-sm { font-size: calc(calc(9.5px * var(--tx)) * var(--fz, 1)); padding: 0.36em 0.6em 0.32em; }
-.lc-wstrip .lc-sc.state { min-height: 44px; }
-.lc-g1row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: calc(10px * var(--tx)) calc(28px * var(--tx)); }
 .lc-gline { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.4em; margin: 0;
   font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); color: var(--ink); }
 .lc-gsep { display: inline-block; width: 2px; height: 1.2em; background: #C9C0DE; margin: 0 0.7em; }
@@ -614,6 +871,26 @@ html.fx-still .lc-mrow, html.fx-still .lc-mdp .lc-mc { transition: none; }
 .lc-sessl { font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); line-height: 1.35; text-align: center; }
 .lc-sessp { color: var(--pink); }
 
+/* 130 and 220 at 1080 x 740 (--tx 1.4): shorter arrows and gaps, so that the box of the transition dynamics, its inputs
+   and its outputs fit in the width, and the table below fits in the height. */
+.lc-dplay, .lc-dplay .s1-rflow, .lc-mach, .lc-mach .s1-rflow { gap: calc(10px + 6px * var(--tx)); }
+.lc-dplay .sof-arr, .lc-mach .sof-arr { width: calc(14px + 16px * var(--tx)); }
+.lc-dplay .s1-td, .lc-mach .s1-td { padding: calc(8px + 4px * var(--tx)) calc(10px + 4px * var(--tx)); }
+.lc-dplay .s1-pair, .lc-mach .s1-pair { gap: calc(6px + 6px * var(--tx)); }
+.lc-dplay .s1-td { gap: calc(4px + 3px * var(--tx)); }
+/* the state picks: the face beside its name, so that the two picks stand no taller than the box */
+.lc-dpick > .ob-van { flex-direction: row; align-items: center; gap: 6px; }
+.lc-dplay .lc-dpick .ob-van svg { width: calc(30px + 6px * var(--tx)); }
+/* the outcome cards one under the other, each in a row (the face and name, the reward, the count), room for both
+   from the start so that nothing moves when the second outcome first comes up */
+.lc-dcards { flex-direction: column; align-items: stretch; justify-content: center; min-height: calc(2 * (56px + 12px * var(--tx)) + 10px * var(--tx)); }
+.lc-dcards .s1-out1 { width: auto; min-width: calc(190px + 30px * var(--tx)); flex-direction: row; justify-content: space-between;
+  gap: calc(10px * var(--tx)); padding: 4px calc(10px * var(--tx)); min-height: calc(56px + 12px * var(--tx)); }
+.lc-dcards .s1-out1 .ob-van { flex-direction: column; gap: 1px; }
+.lc-dcards .s1-out1 .ob-van svg { width: calc(34px + 6px * var(--tx)); }
+.lc-dcards .s1-out1 .ob-van .tag { font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); }
+.lc-dnone { width: auto; min-height: calc(56px + 12px * var(--tx)); }
+
 html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition: none; }
 
 @media (max-width: 560px) {
@@ -629,25 +906,23 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
   .lc-abig svg { width: 48px; height: 48px; }
   /* 130: the picks on one line, the wheel and next week's state on the next */
   .lc-play { flex-wrap: wrap; gap: 8px 10px; }
-  .lc-picks { flex-basis: 100%; justify-content: center; gap: 12px; }
   .lc-pcol { gap: 6px; }
   .lc-play > .lc-pa1 { display: none; }
   .lc-pick > .lc-st { min-width: 118px; }
   .lc-pick > .lc-act { min-width: 92px; }
-  .lc-wstack svg { width: 96px; height: auto; }
-  .lc-pres { min-width: 0; }
-  .lc-pres .lc-prod svg { width: 58px; height: auto; }
-  .lc-pres .lc-tag { font-size: 11px; }
   /* the log in two rows of four */
-  .lc-plog { width: 104px; gap: 4px; min-height: 40px; }
-  .lc-lnode svg { width: 23px; height: auto; }
   .lc-gline { font-size: 11px; }
-  .lc-g1row { gap: 6px 12px; }
-  .lc-wstrip .lc-sc.state { min-height: 30px; }
-  .lc-wstrip .lc-st.bare svg { width: 28px; height: auto; }
-  .lc-wstrip .lc-act { padding: 0.3em 0.35em; }
-  .lc-wstrip .lc-act .lc-an { display: none; }
   .lc-qrow .lc-team svg { width: 120px; height: auto; }
+  .lc-dplay { flex-direction: column; gap: 8px; }
+  .lc-dplay .s1-rflow { flex-direction: column; gap: 4px; }
+  .lc-dplay .s1-rflow .sof-arr { width: 4px; height: 16px; margin: 0 0 12px; }
+  .lc-dcards { min-height: 0; }
+  .lc-dcards .s1-out1 { min-height: 0; min-width: 200px; }
+  .lc-dplay .lc-darr { display: none; }
+  .lc-dplay .s1-td { padding: 8px; }
+  .lc-dplay .s1-td .ob-die svg { width: 40px; height: 40px; }
+  .lc-dpick .ob-van svg { width: 38px; height: auto; }
+  .lc-brow { flex-direction: column; gap: 10px; }
   .lc-sess { width: 100%; max-width: 320px; }
 }
 </style>
@@ -662,12 +937,11 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
 .lc-partc > .lc-code { font-size: calc(calc(14px * var(--tx)) * var(--fz, 1)); }
 .lc-parts .lc-mdp .lc-code { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); }
 
-/* 220 One week: transition: the inputs, the box of transition with SPIN AGAIN under it, the log of calls. */
+/* 220 One week: transition: the box of the transition dynamics (sof-notation.js) named transition in Python, with
+   REWARD and CALL AGAIN in it, the log of calls. */
+.lc-mach .s1-td { gap: calc(7px * var(--tx)); }
+.lc-mach .sof-dcode .lc-code { background: none; padding: 0; border: 0; box-shadow: none; }
 .lc-mach { display: flex; align-items: center; justify-content: center; gap: calc(16px * var(--tx)); }
-.lc-ins { display: flex; flex-direction: column; align-items: center; gap: calc(6px * var(--tx)); }
-.lc-machc { display: flex; flex-direction: column; align-items: center; gap: calc(9px * var(--tx)); }
-.lc-machb { display: flex; flex-direction: column; align-items: center; gap: calc(8px * var(--tx)); padding: calc(10px * var(--tx)) calc(14px * var(--tx)); }
-.lc-machb > .lc-code { font-size: calc(calc(14px * var(--tx)) * var(--fz, 1)); }
 .lc-machr { display: flex; align-items: center; gap: 0.55em; }
 .lc-machr .lc-code { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
 /* The log of calls: a row per call (its number, next week's state, the reward) under the captions; room for
@@ -681,8 +955,8 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
 .lc-callc, .lc-callw { justify-items: start; }
 .lc-callr .lc-rw { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
 
-/* 240 Session 1: thirteen steps since 2026-12-04, one for each step of the live coding page, tight (scene 440 had the
-   same spacing for its 11 and 10 steps until round 11 of the code, 2026-12-07). */
+/* 240 Session 1: six steps since round 15 of 2026-12-08 (thirteen from 2026-12-04, one for each step of the live coding page, tight (scene 440 had the
+   same spacing for its 11 and 10 steps until round 11 of the code, 2026-12-07)). */
 .lc-plan.lc-plan1 { gap: calc(2px * var(--tx)); padding-top: calc(9px * var(--tx)); padding-bottom: calc(9px * var(--tx)); }
 .lc-plan1 .lc-step { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); line-height: 1.2; gap: 0.7em; }
 .lc-plan1 .lc-no { width: 1.7em; height: 1.7em; font-size: calc(calc(9.5px * var(--tx)) * var(--fz, 1)); box-shadow: 0 2px 0 0 var(--ink); }
@@ -694,11 +968,11 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
   .lc-parts { gap: 10px; }
   .lc-partcol { flex-direction: row; align-items: flex-start; gap: 10px; }
   .lc-mach { flex-direction: column; gap: 6px; }
-  .lc-mach > .lc-arr { width: 22px; rotate: 90deg; margin: 10px 0; }
-  .lc-ins { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
-  .lc-machc { gap: 6px; }
-  .lc-machb { flex-direction: row; gap: 10px; padding: 6px 10px; }
-  .lc-machb .lc-spin svg { width: 96px; height: auto; }
+  .lc-mach > .sof-arrw { rotate: 90deg; margin: 8px 0; }
+  .lc-mach .s1-rflow { flex-direction: row; gap: 8px; }
+  .lc-mach .s1-rflow > .sof-arrw { display: none; }
+  .lc-mach .s1-td { padding: 8px; }
+  .lc-mach .s1-td .ob-die svg { width: 40px; height: 40px; }
   .lc-machr { flex-direction: column; gap: 4px; }
   /* three rows on a phone (LOG_PHONE in lc-2s1.js) */
   .lc-calls { --lc-ch: 32px; --lc-cg: 4px; }
@@ -709,39 +983,26 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
 <style>/* lc-3s2.css */
 /* lc-3s2.css: chapter 2, scenes 300 to 340 (lc-3s2.js). */
 
-/* 310 Two policies. */
-.lc-pols { display: flex; justify-content: center; align-items: flex-start; gap: calc(30px * var(--tx)); flex-wrap: wrap; }
+/* 310 Two policies: two columns in Old Bessie's notation (round 14). */
+.lc-pols { display: flex; justify-content: center; align-items: flex-start; gap: calc(40px * var(--tx)); flex-wrap: wrap; }
 
-/* 320 An episode of greedy. */
-.lc-estrip .lc-sc.state { min-height: 44px; }
-.lc-g1 { display: flex; align-items: center; gap: 0.6em; padding: calc(8px * var(--tx)) calc(18px * var(--tx)); }
-.lc-g1l { font-size: calc(calc(16px * var(--tx)) * var(--fz, 1)); }
-.lc-g1v { font-family: var(--px); font-weight: 800; font-size: calc(calc(18px * var(--tx)) * var(--fz, 1)); line-height: 1;
-  font-variant-numeric: tabular-nums lining-nums; min-width: 5.4em; text-align: center; }
+/* 320 An episode of greedy: the board of lc-1open.css (.lc-board), as scene 140. */
 
-/* 330 The average return. */
-.lc-eps { display: flex; flex-direction: column; align-items: center; gap: calc(7px * var(--tx)); padding: calc(10px * var(--tx)) calc(18px * var(--tx)); }
-.lc-epl { display: flex; align-items: center; gap: 0.8em; }
-.lc-epg { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); white-space: nowrap; }
-.lc-epv { font-family: var(--px); font-weight: 800; font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); min-width: 5em; text-align: right;
-  font-variant-numeric: tabular-nums lining-nums; }
-.lc-vs { display: flex; align-items: center; justify-content: center; gap: calc(16px * var(--tx)); flex-wrap: wrap; }
-.lc-vsc { display: flex; flex-direction: column; align-items: center; gap: calc(6px * var(--tx)); padding: calc(8px * var(--tx)) calc(16px * var(--tx)); }
-.lc-vsf { display: flex; align-items: center; gap: 0.5em; }
+/* 330 The average return since round 14: a lane per policy as page 3's Try it, its column, its episodes as runs.js
+   rows with G1 at the end, its average. */
+.lc-lanes { display: flex; flex-direction: column; align-items: center; gap: calc(14px * var(--tx)); }
+.lc-lane { display: flex; align-items: center; justify-content: center; gap: calc(12px * var(--tx)); }
+.lc-lempty { display: flex; align-items: center; justify-content: center; min-width: calc(300px + 70px * var(--tx)); min-height: 3em;
+  border: 2.5px dashed #B9B1D3; border-radius: 12px; }
 
 /* 340 Session 2: seven steps, a little tighter than the four of session 1. */
 .lc-plan.lc-plan7 { gap: calc(6px * var(--tx)); padding-top: calc(12px * var(--tx)); padding-bottom: calc(12px * var(--tx)); }
 
 @media (max-width: 560px) {
   .lc-pols { gap: 12px; }
-  .lc-estrip .lc-sc.state { min-height: 30px; }
-  .lc-estrip .lc-st.bare svg { width: 28px; height: auto; }
-  .lc-estrip .lc-act { padding: 0.3em 0.35em; }
-  .lc-g1v { font-size: 15px; }
-  .lc-epl { gap: 6px; }
-  .lc-epv, .lc-epg { font-size: 11px; }
-  /* 330: the two cards one above the other, "or" between them */
-  .lc-vs { flex-direction: column; gap: 4px; }
+  .lc-lane { flex-direction: column; gap: 4px; }
+  .lc-lane .lc-larr { rotate: 90deg; margin: 6px 0; }
+  .lc-lempty { min-width: 220px; }
 }
 </style>
 <style>/* lc-4s3.css */
@@ -749,7 +1010,8 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
 
 /* 410 Preferences, softmax, roulette. */
 .lc-sfrow { display: flex; align-items: center; justify-content: center; gap: calc(14px * var(--tx)); flex-wrap: wrap; }
-.lc-sfrow .lc-tarr > .lc-code { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); }
+.lc-sfrow .tb-bar i { transition: width 0.5s ease; }
+html.fx-still .lc-sfrow .tb-bar i { transition: none; }
 .lc-roul { display: flex; flex-direction: column; align-items: center; gap: calc(6px * var(--tx)); }
 .lc-roulw { display: flex; align-items: center; gap: calc(14px * var(--tx)); }
 
@@ -764,6 +1026,7 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
 .lc-stat { font-family: var(--sign); letter-spacing: 0.05em; font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); line-height: 1.1; text-align: center; }
 .lc-stal { display: flex; flex-direction: column; align-items: center; gap: calc(9px * var(--tx)); }
 .lc-staf { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); line-height: 1.3; text-align: center; white-space: nowrap; }
+.lc-sta .sof-hop { margin: 0 auto; }
 .lc-band { grid-column: 1 / -1; position: relative; height: calc(26px * var(--tx)); margin: 4px calc((100% - 2 * var(--arw) - 4 * var(--gap)) / 6) 0;
   border: 4px solid var(--ink); border-top: 0; border-radius: 0 0 18px 18px; }
 .lc-band::before { content: ""; position: absolute; left: -12px; top: -14px; width: 0; height: 0;
@@ -778,27 +1041,18 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
 
 /* 450 The question. The three cards stretch to one height and each title row takes what is left above the table, so
    the three tables start on one line whether or not the title row holds a name in Python. */
-.lc-three { display: flex; justify-content: center; align-items: stretch; gap: calc(20px * var(--tx)); flex-wrap: wrap; }
+.lc-three { display: flex; justify-content: center; align-items: flex-end; gap: calc(26px * var(--tx)); flex-wrap: wrap; }
 /* the title row takes what is left at the top of its card; its pill and name stay centred on one line */
 .lc-three .lc-polh { flex: 1 0 auto; flex-wrap: wrap; align-content: flex-start; align-items: center; }
 /* Greedy and always fix, one action for each state: their rows end level with the computer's rows of STABLE and BUGGY. */
-.lc-pol.lc-tiny { gap: calc(6px * var(--tx)); padding: calc(8px * var(--tx)) calc(12px * var(--tx)); }
-.lc-pol.lc-tiny .lc-polr { gap: 9px; }
-.lc-comp { border-style: dashed; box-shadow: none; }
-.lc-ppol.lc-tiny { gap: calc(6px * var(--tx)); padding: calc(8px * var(--tx)) calc(12px * var(--tx)); }
-.lc-tiny .lc-polh { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); }
-.lc-tiny .lc-polh .lc-code { font-size: calc(calc(9.5px * var(--tx)) * var(--fz, 1)); }
-.lc-tiny .lc-pgrid { gap: calc(5px * var(--tx)) calc(9px * var(--tx)); }
-.lc-tiny .lc-act { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); padding: 0.36em 0.6em 0.32em; }
-.lc-tiny .lc-stn { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); }
-.lc-tiny .lc-pn { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); }
-.lc-tiny .lc-q.small { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); }
 .lc-bigq.ob-big { max-width: 34ch; font-size: calc(calc(19px * var(--tx)) * var(--fz, 1)); line-height: 1.25; }
 
 html.fx-still .lc-sta { transition: none; }
 
 @media (max-width: 560px) {
-  .lc-sfrow .lc-tarr .lc-arr { width: 18px; }
+  .lc-sfrow { flex-direction: column; gap: 6px; }
+  .lc-sfrow > .sof-arrw .sof-arr { rotate: 90deg; margin: 8px 0; }
+  .lc-sta .sof-hsvg { width: 150px; height: auto; }
   .lc-upd { grid-template-columns: 1fr; }
   .lc-upd > .lc-arr { justify-self: center; rotate: 90deg; margin: 8px 0; }
   .lc-band { margin: 4px 0 0; height: auto; border: 0; justify-self: center; }
@@ -2485,6 +2739,615 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   art.TEX = GREEK;
 })();
 </script>
+<script>/* ../shared/sof-notation.js */
+/* sof-notation.js: Ship or Fix drawn in the notation of the Old Bessie pages (02_old_bessie), for the story page
+   (../story/) and the live coding page (../interface/). Round 14 of REQUESTS.md (2026-12-08; Carlos: "Policies should
+   be displayed in the exact same format ... use the notation from the old BESI ... to display episodes").
+
+   Plain DOM and CSS (sof-notation.css): no engine, no motion. It needs the skin's stylesheets (core.css, skin*.css of
+   Old Bessie, which both pages carry) for its colours and fonts, and draws formulas with OB.tex when tex.js is loaded
+   (KaTeX); without it a formula is its TeX source as text. The parts carry Old Bessie's own class names (tb- for the
+   tables of tables.js, runs- for the episodes of runs.js, s2l- for the road of sec2-kit.js, s1- for the box of the
+   transition dynamics of sec1.js), so the skin's rules for them apply as on Old Bessie; sof-notation.css holds the
+   base rules ported from tables.css, runs.css, sec2l.css and sec1.css. Load it after core.css and before skin*.css.
+   Ship or Fix keeps its own pictures (the window faces of the story), colours (STABLE turquoise and BUGGY raspberry,
+   the van's HEALTHY and FAILING: classes w0 and w3; SHIP blue and FIX orange, the actions RUN and SERVICE: classes a0
+   and a1) and names.
+
+   A scene moves the parts with its own engine (OB's api on the story page, LC.Ctx on the live coding page): every
+   function here builds or sets at once.
+
+   window.SOF
+     STATES, ACTIONS, COL       the names and colours of Ship or Fix (COLOR.md, row "Ship or Fix")
+     W[state], A[action]        the class index of a state (STABLE 0, BUGGY 3: w0, w3) and of an action (SHIP 0, FIX 1)
+     tex(src)                   OB.tex(src), or the source escaped
+     money(x, places)           "$100", "-$30", "$303.86" (places default: 2 when x has cents, else 0)
+     fmt(kind, x)               a table's number: "bets" signed with 2 decimals ("0.00", "-1.20"), "prob" 2 decimals
+     wfmt(x)                    a weight as page 2 writes it: 1, 0.9, 0.81, 0.73
+     face(state, w, opts)       the window face, an SVG string (w px wide; opts.mini: fewer details, for w under 60)
+     glyph(action, px)          the line glyph of an action, an SVG string (SHIP a rocket, FIX the wrench of SERVICE)
+     die(px)                    the die with a question mark of the transition dynamics, an SVG string; dieEl(px) an
+                                element span.ob-art.ob-die (a class "tumble" on it tosses it: core.css, juice.css).
+                                Used ONLY in the box of the transition dynamics (Carlos, 14.4)
+     q(cls)                     the plain pink question mark of page 2's formula (span.s2l-q): an unknown number
+     stateHead(state, opts)     the face with the state's name under it, as Old Bessie's van (span.ob-van.w0 / .w3,
+                                its .tag): opts.size (px, default 64), opts.label (false: no name)
+     actionChip(action, opts)   the action's pill as art.actionChip (span.ob-chip.a0 / .a1): opts.glyph (px), opts.text
+     actionButton(action)       the round arcade button of page 2's road (div.s2l-sa.a0 / .a1), the glyph in it
+     arrow(label, cls)          an arrow (span.sof-arr), with label: the yellow pill over it as the engine draws one
+                                ("SOFTMAX"); returns the element (its .lab the pill)
+     column(map, opts) -> C     a deterministic policy as tables.column: map { STABLE: "SHIP", BUGGY: "SHIP" }; a
+                                state missing from map shows a question mark (q). opts.top the head over the column
+                                (default "ACTION"; Old Bessie writes the policy's name there, "OLD BESSIE"), opts.cap
+                                the caption under it (default "POLICY"; "" none), opts.size "l", "m" or "s".
+                                C.el, C.entry(s), C.chip(s), C.side(s), C.head, C.cap, C.set(s, a)
+     table(values, opts) -> T   the table of preferences or the probability table as tables.table: values
+                                { STABLE: [SHIP, FIX], BUGGY: [...] } or null (empty cells). opts.kind "bets" or "prob"
+                                (each cell's probability also as a bar), opts.size "l", "m", "s", opts.sum (a column SUM,
+                                empty until T.sum fills it), opts.cap (a caption under it, HTML), opts.q (empty cells
+                                show the plain question mark). T.el, T.cell(s, a), T.num(s, a), T.side(s), T.top(a),
+                                T.rowFrame(s), T.sumCell(s), T.sumNum(s), T.set(values), T.setCell(s, a, v), T.sum(s, v),
+                                T.sums() (every row's sum), T.get(s, a), T.mark(list) (lit cells [s, a] or rows [s, null])
+     runs(eps, opts) -> B       episodes as runs.js draws them: one row each, one cell a week coloured by its state with
+                                the action's glyph in it, the return G1 at the end. eps: [{ states, actions, G1 }].
+                                opts.head (week numbers and G1 over the slots, default true), opts.label (the episode's
+                                number, default true), opts.g1 (default true), opts.places (decimals of G1, default 2).
+                                B.el, B.rows[i], B.cells[i][t], B.g1s[i], B.g1head
+     avgBox(value, opts) -> V   the box of the average return of page 3's Try it: G1 bar over its value (value null:
+                                the plain question mark), opts.cap (default "AVERAGE"). V.el, V.num, V.q, V.set(value)
+     road(ep, opts) -> S        an episode as page 2's road: the rows WEEK, STATE (the faces on an asphalt band), ACTION
+                                (round buttons), REWARD (pills), WEIGHT, and on request page 2's sum (scenes 500 and
+                                600): a dotted tie under each week, the term of the week (gamma^(t-1) $r_t) in a box,
+                                + between them and "G1 =" at the left; then a line "G1 = $..." under it (the total).
+                                opts.rows from "head", "state", "act", "cash", "w", "tie", "term" (default the first
+                                five); opts.total (true: the line of the total, its value hidden behind q until
+                                S.reveal(true)); opts.places of the total (2). S.el, S.names{row}, S.head[t], S.st[t]
+                                (the cells), S.faces[t], S.act[t], S.cash[t] (cells), S.pill[t], S.w[t], S.tie[t],
+                                S.term[t], S.plus[t], S.gname, S.total, S.tv (the total's value), S.tq (its "?"),
+                                S.reveal(on), S.weeks(t) (the elements of week t)
+     dynamics(opts) -> X        the box TRANSITION DYNAMICS of page 1 (scene 700): the state (caption STATE) and the
+                                action (caption ACTION) on the left, an arrow, the box with its name and the die.
+                                opts.state, opts.action (default STABLE, SHIP; null: an empty slot), opts.code (HTML put
+                                under the box's name, for the function transition), opts.size (the face, px).
+                                X.el, X.pair, X.stateSlot, X.actionSlot, X.box, X.die, X.code
+     outcome(next, reward, n)   an outcome card of scene 700: the face and name of next week's state, the reward, and
+                                "n rolls" (n null: no count). Returns { el, count (the b), set(n) }
+     hop(opts) -> H             page 3's triangle of the hop (scene 360) in small, without numbers: the preference
+                                across, the average return up, BEFORE and AFTER, the hop epsilon across, the change up,
+                                the slope nabla. H.el (div.sof-hop holding the SVG)
+     weights(T, gamma)          the weights 1, gamma, gamma^2, ... of T weeks */
+(function () {
+  "use strict";
+  var D = document, NAVY = "#1E1442", PINK = "#F2386F";
+  var STATES = ["STABLE", "BUGGY"], ACTIONS = ["SHIP", "FIX"];
+  var W = { STABLE: 0, BUGGY: 3 }, A = { SHIP: 0, FIX: 1 };
+  var COL = {
+    STABLE: { fill: "#2EC4B6", soft: "#D2F4F0", ink: "#0B776D" },
+    BUGGY: { fill: "#D81B60", soft: "#FBD3E1", ink: "#B3124E" },
+    SHIP: { fill: "#2F6BFF", soft: "#E1E9FF", ink: "#2456D6" },
+    FIX: { fill: "#FF9E1B", soft: "#FFEFD6", ink: "#A35F00" }
+  };
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function tex(src) { return window.OB && window.OB.tex ? window.OB.tex(src) : esc(src); }
+  function el(tag, cls, text) {
+    var e = D.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function html(tag, cls, h) { var e = el(tag, cls); e.innerHTML = h; return e; }
+  function place(e, r, c) { e.style.gridRow = String(r); e.style.gridColumn = String(c); return e; }
+  /* The road places its parts by --r and --c, as sec2-kit.js does, so that a phone turns it (rows become columns). */
+  function at(e, r, c) { e.style.setProperty("--r", String(r)); e.style.setProperty("--c", String(c)); return e; }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  /* Numbers as Old Bessie writes them (OB.num): fixed decimals, a comma every three digits, a hyphen for minus (the
+     skin's fonts draw it; KaTeX turns it into the minus sign). */
+  function num(x, d) {
+    var s = Math.abs(x).toFixed(d), p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (x < 0 && Number(s) !== 0 ? "-" : "") + p.join(".");
+  }
+  function money(x, places) {
+    var d = places === undefined ? (Math.round(x * 100) % 100 ? 2 : 0) : places;
+    var s = num(x, d);
+    return s.charAt(0) === "-" ? "-$" + s.slice(1) : "$" + s;
+  }
+  function fmt(kind, x) { return num(x, 2); }
+  function wfmt(x) { return x === 1 ? "1" : num(x, 2).replace(/0$/, ""); }
+  function weights(T, gamma) { var w = [], x = 1; for (var t = 0; t < T; t++) { w.push(x); x *= gamma; } return w; }
+  /* A number in the face of the formulas (OB.texText when tex.js is there: the minus sign of KaTeX). */
+  function texText(s) { return window.OB && window.OB.texText ? window.OB.texText(s) : s; }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The pictures. The window faces are the story's (08_live_coding/source/story, 2026-12-02): an app window, its
+     title bar in the state's colour; STABLE smiles with rosy cheeks and sparkles; BUGGY has crossed eyes, a wavy
+     mouth, a drop of sweat, a crack and bugs on its screen. viewBox 132 x 102. */
+  function svg(vb, w, h, body, cls) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="' + w + '" height="' + h + '" class="smooth' +
+      (cls ? " " + cls : "") + '" aria-hidden="true">' + body + "</svg>";
+  }
+  function star(x, y, r, fill) {
+    return '<path d="M' + x + " " + (y - r) + " Q" + x + " " + y + " " + (x + r) + " " + y + " Q" + x + " " + y + " " + x + " " + (y + r) +
+      " Q" + x + " " + y + " " + (x - r) + " " + y + " Q" + x + " " + y + " " + x + " " + (y - r) + ' Z" fill="' + (fill || "#FFC736") +
+      '" stroke="' + NAVY + '" stroke-width="1.4" stroke-linejoin="round"/>';
+  }
+  function bug(x, y, sc, rot) {
+    var st = 'stroke="' + NAVY + '"';
+    return '<g transform="translate(' + x + " " + y + ") rotate(" + rot + ") scale(" + sc + ')">' +
+      '<path d="M-5 -2 L-11 -6 M-6 3 L-12 3.5 M-5 7.5 L-10 11.5 M5 -2 L11 -6 M6 3 L12 3.5 M5 7.5 L10 11.5" ' + st +
+      ' stroke-width="2" stroke-linecap="round" fill="none"/>' +
+      '<path d="M-1.6 -11 Q-4 -16 -7 -16.4 M1.6 -11 Q4 -16 7 -16.4" ' + st + ' stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="-7" cy="-16.4" r="1.4" fill="' + NAVY + '"/><circle cx="7" cy="-16.4" r="1.4" fill="' + NAVY + '"/>' +
+      '<circle cx="0" cy="-8" r="4.8" fill="' + NAVY + '"/>' +
+      '<ellipse cx="0" cy="3.2" rx="7.6" ry="9" fill="' + COL.BUGGY.fill + '" ' + st + ' stroke-width="2"/>' +
+      '<path d="M0 -5.6 V12" ' + st + ' stroke-width="1.6"/>' +
+      '<circle cx="-3.5" cy="1.4" r="1.7" fill="' + NAVY + '"/><circle cx="3.6" cy="5.8" r="1.5" fill="' + NAVY + '"/>' +
+      '<circle cx="-2.9" cy="7.6" r="1.2" fill="' + NAVY + '"/><circle cx="3.1" cy="-0.2" r="1.1" fill="' + NAVY + '"/>' +
+      '<circle cx="-1.8" cy="-8.9" r="1.35" fill="#FFFFFF"/><circle cx="1.8" cy="-8.9" r="1.35" fill="#FFFFFF"/>' +
+      "</g>";
+  }
+  function face(state, w, opts) {
+    opts = opts || {};
+    var mini = !!opts.mini, c = COL[state] || COL.STABLE;
+    var o = 'stroke="' + NAVY + '" stroke-width="3" stroke-linejoin="round"';
+    var s = [];
+    s.push('<rect x="6" y="6" width="116" height="86" rx="13" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>');
+    s.push('<rect x="10" y="10" width="116" height="86" rx="13" fill="' + NAVY + '"/>');
+    s.push('<rect x="6" y="6" width="116" height="86" rx="13" fill="#FFFFFF" ' + o + "/>");
+    s.push('<path d="M6 19 Q6 6 19 6 H109 Q122 6 122 19 V26 H6 Z" fill="' + c.fill + '" ' + o + "/>");
+    [18, 29, 40].forEach(function (x) { s.push('<circle cx="' + x + '" cy="16" r="3.3" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="1.7"/>'); });
+    if (state === "BUGGY") {
+      s.push('<path d="M47 47 L56 56 M56 47 L47 56 M72 47 L81 56 M81 47 L72 56" stroke="' + NAVY + '" stroke-width="3.2" stroke-linecap="round"/>');
+      s.push('<path d="M50 70 Q53.5 65.5 57 70 T64 70 T71 70 T78 70" fill="none" stroke="' + NAVY + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>');
+      s.push('<path d="M89 41 Q94 49 89 53 Q84 49 89 41 Z" fill="#8FD8FF" stroke="' + NAVY + '" stroke-width="1.7" stroke-linejoin="round"/>');
+      if (!mini) s.push('<path d="M114 27 L106 41 L113 50 L105 63" fill="none" stroke="' + NAVY + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+      if (mini) s.push(bug(101, 73, 1.05, 24));
+      else s.push(bug(101, 75, 0.95, 24), bug(24, 52, 0.82, -32));
+    } else {
+      s.push('<ellipse cx="52" cy="51" rx="3.8" ry="5.4" fill="' + NAVY + '"/><ellipse cx="76" cy="51" rx="3.8" ry="5.4" fill="' + NAVY + '"/>');
+      s.push('<circle cx="53.4" cy="48.5" r="1.4" fill="#FFFFFF"/><circle cx="77.4" cy="48.5" r="1.4" fill="#FFFFFF"/>');
+      s.push('<path d="M50 63 Q64 77 78 63" fill="none" stroke="' + NAVY + '" stroke-width="3.4" stroke-linecap="round"/>');
+      s.push('<ellipse cx="41" cy="62" rx="5.2" ry="3.1" fill="#FF8FB1" opacity="0.8"/><ellipse cx="87" cy="62" rx="5.2" ry="3.1" fill="#FF8FB1" opacity="0.8"/>');
+      if (!mini) s.push(star(103, 44, 6.5), star(26, 76, 5), star(108, 78, 3.6, "#FFFFFF"));
+    }
+    return svg("0 0 132 102", w, Math.round(w * 102 / 132), s.join(""), "lc-psvg");
+  }
+  /* The line glyphs: SHIP a rocket (the story's), FIX the wrench of Old Bessie's SERVICE (art.js). */
+  var GLYPH = {
+    SHIP: '<g transform="rotate(40 12 12)" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' +
+      '<path d="M12 2.4 C15.5 5 16.8 9.3 15.9 15 H8.1 C7.2 9.3 8.5 5 12 2.4 Z"/><circle cx="12" cy="9.4" r="1.9"/>' +
+      '<path d="M8.4 12.2 L5.4 16.8 L8.2 16.4 M15.6 12.2 L18.6 16.8 L15.8 16.4"/><path d="M10.2 18 L12 21.6 L13.8 18"/></g>',
+    FIX: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"' +
+      ' fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+  };
+  function glyph(a, px) {
+    var s = px || 20;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" class="smooth" aria-hidden="true">' + GLYPH[a] + "</svg>";
+  }
+  /* The die of the transition dynamics with its question mark: the Arcade Marquee skin's (skin.js). */
+  function die(px) {
+    var s = '<rect x="4" y="4" width="24" height="24" rx="5" fill="' + NAVY + '"/><rect x="2" y="2" width="24" height="24" rx="5" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="2.4"/>' +
+      '<text x="14" y="20.5" text-anchor="middle" font-family="Bungee, sans-serif" font-size="15" fill="' + PINK + '">?</text>';
+    return svg("0 0 30 30", px || 60, px || 60, s);
+  }
+  function dieEl(px) { var e = el("span", "ob-art ob-die sof-die"); e.innerHTML = die(px); return e; }
+  function q(cls) { return el("span", "s2l-q sof-q" + (cls ? " " + cls : ""), "?"); }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     Heads, chips, buttons, arrows. */
+  function stateHead(s, opts) {
+    opts = opts || {};
+    var v = el("span", "ob-van sof-face w" + W[s] + " " + s);
+    var a = el("span", "ob-art");
+    a.innerHTML = face(s, opts.size || 64, { mini: (opts.size || 64) < 60 });
+    v.appendChild(a);
+    if (opts.label !== false) v.appendChild(el("span", "tag", s));
+    v.title = s;
+    return v;
+  }
+  function actionChip(a, opts) {
+    opts = opts || {};
+    var c = el("span", "ob-chip sof-chip a" + A[a]);
+    c.innerHTML = glyph(a, opts.glyph || 18);
+    c.appendChild(D.createTextNode(opts.text || a));
+    return c;
+  }
+  function actionButton(a) {
+    var b = el("div", "s2l-sa sof-sa a" + A[a]);
+    b.innerHTML = glyph(a, 17);
+    b.title = a;
+    return b;
+  }
+  function arrow(label, cls) {
+    var w = el("span", "sof-arrw" + (cls ? " " + cls : ""));
+    if (label) { w.lab = el("span", "ob-arrow-label sof-alab", label); w.appendChild(w.lab); }
+    w.appendChild(el("span", "sof-arr"));
+    w.setAttribute("aria-hidden", "true");
+    return w;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     A deterministic policy as a column (tables.js, column): the faces on the left, one action per state. */
+  function column(map, opts) {
+    opts = opts || {};
+    var size = opts.size || "l", rows = opts.rows || STATES;
+    var C = { size: size };
+    var root = el("div", "tb tb-col tb-" + size + " sof-col");
+    var grid = el("div", "tb-grid");
+    grid.style.gridTemplateColumns = "var(--tb-hw) var(--tb-ew)";
+    grid.style.gridTemplateRows = "var(--tb-hh) repeat(" + rows.length + ", var(--tb-rh))";
+    C.head = place(el("div", "tb-eh", opts.top === undefined ? "ACTION" : opts.top), 1, 2);
+    grid.appendChild(C.head);
+    var entries = {}, chips = {}, sides = {};
+    rows.forEach(function (s, r) {
+      var sv = place(el("div", "tb-sv"), 2 + r, 1);
+      sv.appendChild(stateHead(s, { size: VAN[size], label: size !== "s" }));
+      grid.appendChild(sv);
+      sides[s] = sv;
+      var e = place(el("div", "tb-e" + (r === 0 ? " fr" : "")), 2 + r, 2);
+      grid.appendChild(e);
+      entries[s] = e;
+    });
+    root.appendChild(grid);
+    C.cap = html("div", "tb-cap", opts.cap === undefined ? "POLICY" : opts.cap);
+    if (opts.cap !== "") root.appendChild(C.cap);
+    C.el = root;
+    C.set = function (s, a) {
+      var e = entries[s];
+      e.textContent = "";
+      chips[s] = a ? actionChip(a) : q("sof-eq");
+      e.appendChild(chips[s]);
+      return chips[s];
+    };
+    C.entry = function (s) { return entries[s]; };
+    C.chip = function (s) { return chips[s]; };
+    C.side = function (s) { return sides[s]; };
+    rows.forEach(function (s) { C.set(s, map ? map[s] : null); });
+    return C;
+  }
+  var VAN = { l: 64, m: 54, s: 40 };
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The table of preferences and the probability table (tables.js, table): faces on the left, actions on top. */
+  function actionHead(a, size) {
+    var h = el("div", "tb-ah a" + A[a]);
+    h.appendChild(html("span", "tb-gl", glyph(a, { l: 22, m: 20, s: 15 }[size] || 22)));
+    h.appendChild(el("span", "tb-an", a));
+    return h;
+  }
+  function table(values, opts) {
+    opts = opts || {};
+    var kind = opts.kind || "bets", size = opts.size || "l", rows = opts.rows || STATES;
+    var T = { kind: kind, size: size };
+    var root = el("div", "tb tb-" + kind + " tb-" + size + " sof-tb");
+    var grid = el("div", "tb-grid");
+    grid.style.gridTemplateColumns = "var(--tb-hw) repeat(2, var(--tb-cw))" + (opts.sum ? " var(--tb-sg) var(--tb-sw)" : "");
+    grid.style.gridTemplateRows = "var(--tb-hh) repeat(" + rows.length + ", var(--tb-rh))";
+    var cells = {}, vals = {}, sides = {}, tops = {}, rframes = {}, sums = {}, sumv = {};
+    ACTIONS.forEach(function (a, i) { var h = place(actionHead(a, size), 1, 2 + i); grid.appendChild(h); tops[a] = h; });
+    if (opts.sum) grid.appendChild(place(el("div", "tb-sh", "SUM"), 1, 5));
+    rows.forEach(function (s, r) {
+      var sv = place(el("div", "tb-sv"), 2 + r, 1);
+      sv.appendChild(stateHead(s, { size: VAN[size], label: size !== "s" }));
+      grid.appendChild(sv);
+      sides[s] = sv;
+      cells[s] = {}; vals[s] = {};
+      ACTIONS.forEach(function (a, i) {
+        var c = place(el("div", "tb-c a" + A[a] + (i === 0 ? " fc" : "") + (r === 0 ? " fr" : "")), 2 + r, 2 + i);
+        var inn = el("div", "tb-in"), n = el("span", "tb-n"), qq = opts.q ? q("sof-cq") : null, bar = null;
+        inn.appendChild(n);
+        if (qq) inn.appendChild(qq);
+        if (kind === "prob") { bar = el("div", "tb-bar"); bar.appendChild(el("i")); inn.appendChild(bar); }
+        c.appendChild(inn);
+        grid.appendChild(c);
+        cells[s][a] = { el: c, n: n, q: qq, bar: bar };
+        vals[s][a] = null;
+      });
+      var rf = el("div", "tb-rf");
+      rf.style.gridRow = String(2 + r);
+      rf.style.gridColumn = "2 / 4";
+      grid.appendChild(rf);
+      rframes[s] = rf;
+      if (opts.sum) {
+        var sc = place(el("div", "tb-c tb-sum" + (r === 0 ? " fr" : "")), 2 + r, 5);
+        var si = el("div", "tb-in"), sn = el("span", "tb-n"), sb = null;
+        si.appendChild(sn);
+        if (kind === "prob") {
+          sb = el("div", "tb-bar tb-sbar");
+          sb.appendChild(el("i", "a0"));
+          sb.appendChild(el("i", "a1"));
+          si.appendChild(sb);
+        }
+        sc.appendChild(si);
+        grid.appendChild(sc);
+        sums[s] = { el: sc, inn: si, n: sn, bar: sb };
+        sumv[s] = null;
+      }
+    });
+    root.appendChild(grid);
+    if (opts.cap) { T.cap = html("div", "tb-cap", opts.cap); root.appendChild(T.cap); }
+    T.el = root;
+    function barTo(c, p) { if (c.bar) c.bar.firstChild.style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(2) + "%"; }
+    T.setCell = function (s, a, v) {
+      var c = cells[s][a];
+      vals[s][a] = isNum(v) ? v : null;
+      c.n.textContent = isNum(v) ? fmt(kind, v) : "";
+      c.el.classList.toggle("empty", !isNum(v));
+      if (c.q) c.q.style.display = isNum(v) ? "none" : "";
+      c.n.style.display = isNum(v) || !c.q ? "" : "none";
+      barTo(c, isNum(v) ? v : 0);
+    };
+    T.set = function (v) { rows.forEach(function (s) { ACTIONS.forEach(function (a, i) { T.setCell(s, a, v && v[s] ? v[s][i] : null); }); }); };
+    T.sum = function (s, v) {
+      var c = sums[s];
+      if (!c) return;
+      sumv[s] = isNum(v) ? v : null;
+      c.n.textContent = isNum(v) ? fmt(kind, v) : "";
+      c.inn.style.visibility = isNum(v) ? "" : "hidden";
+      if (c.bar) {
+        var tot = 0;
+        ACTIONS.forEach(function (a) { tot += vals[s][a] || 0; });
+        ACTIONS.forEach(function (a, i) { c.bar.children[i].style.width = (tot > 0 && isNum(v) ? (vals[s][a] || 0) / tot * 100 : 0).toFixed(2) + "%"; });
+      }
+    };
+    T.sums = function () { rows.forEach(function (s) { var t = 0; ACTIONS.forEach(function (a) { t += vals[s][a] || 0; }); T.sum(s, t); }); };
+    T.get = function (s, a) { return vals[s][a]; };
+    T.cell = function (s, a) { return cells[s][a].el; };
+    T.num = function (s, a) { return cells[s][a].n; };
+    T.side = function (s) { return sides[s]; };
+    T.top = function (a) { return tops[a]; };
+    T.rowFrame = function (s) { return rframes[s]; };
+    T.sumCell = function (s) { return sums[s] ? sums[s].el : null; };
+    T.sumNum = function (s) { return sums[s] ? sums[s].n : null; };
+    T.mark = function (list) {
+      list = list || [];
+      rows.forEach(function (s) { ACTIONS.forEach(function (a) { cells[s][a].el.classList.remove("lit"); }); });
+      list.forEach(function (p) {
+        ACTIONS.forEach(function (a) { if (p[1] === null || p[1] === undefined || p[1] === a) cells[p[0]][a].el.classList.add("lit"); });
+      });
+      root.classList.toggle("tb-dim", list.length > 0);
+    };
+    rows.forEach(function (s) { T.sum(s, null); });
+    T.set(values || null);
+    return T;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     Episodes as runs.js draws them. */
+  function runCell(s, a) {
+    var c = el("span", "runs-cell w" + W[s]);
+    c.innerHTML = glyph(a, 16);
+    c.title = s + ", " + a;
+    return c;
+  }
+  function runs(eps, opts) {
+    opts = opts || {};
+    var b = el("div", "runs-block rows sof-runs"), B = { el: b, rows: [], cells: [], g1s: [], g1head: null };
+    var weeks = eps.length ? eps[0].actions.length : 8, places = opts.places === undefined ? 2 : opts.places;
+    if (opts.head !== false) {
+      var h = el("div", "runs-row runs-head");
+      if (opts.label !== false) h.appendChild(el("span", "runs-no", ""));
+      var hs = el("span", "runs-cells");
+      for (var t = 0; t < weeks; t++) hs.appendChild(el("span", "runs-wk", String(t + 1)));
+      h.appendChild(hs);
+      if (opts.g1 !== false) { B.g1head = html("span", "runs-g1 runs-g1h", tex("G_1")); h.appendChild(B.g1head); }
+      b.appendChild(h);
+    }
+    eps.forEach(function (ep, i) {
+      var r = el("div", "runs-row");
+      if (opts.label !== false) r.appendChild(el("span", "runs-no", String(i + 1)));
+      var cs = el("span", "runs-cells"), cells = [];
+      for (var t = 0; t < ep.actions.length; t++) { var c = runCell(ep.states[t], ep.actions[t]); cs.appendChild(c); cells.push(c); }
+      r.appendChild(cs);
+      if (opts.g1 !== false) {
+        var g = el("span", "ob-money runs-g1 " + (ep.G1 > 0 ? "gain" : ep.G1 < 0 ? "loss" : ""), money(ep.G1, places));
+        r.appendChild(g);
+        B.g1s.push(g);
+      }
+      b.appendChild(r);
+      B.rows.push(r);
+      B.cells.push(cells);
+    });
+    return B;
+  }
+  function avgBox(value, opts) {
+    opts = opts || {};
+    var w = el("div", "sof-avgw");
+    var box = el("div", "ob-box white sof-avg");
+    box.appendChild(html("div", "sof-avgl", tex("\\bar{G}_1")));
+    var slot = el("div", "sof-avgs");
+    var n = el("span", "ob-money sof-avgv"), qq = q("sof-avgq");
+    slot.appendChild(n);
+    slot.appendChild(qq);
+    box.appendChild(slot);
+    w.appendChild(box);
+    if (opts.cap !== "") w.appendChild(el("div", "tb-cap sof-avgc", opts.cap || "AVERAGE"));
+    var V = { el: w, box: box, num: n, q: qq };
+    V.set = function (v) {
+      var on = isNum(v);
+      n.textContent = on ? money(v, opts.places === undefined ? 2 : opts.places) : "";
+      n.classList.toggle("gain", on && v > 0);
+      n.classList.toggle("loss", on && v < 0);
+      n.style.display = on ? "" : "none";
+      qq.style.display = on ? "none" : "";
+    };
+    V.set(value);
+    return V;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     An episode as page 2's road (sec2-kit.js, strip), with page 2's sum under it (sec2b.js, scenes 500 and 600). */
+  var NAMES = { head: "WEEK", state: "STATE", act: "ACTION", cash: "REWARD", w: "WEIGHT" };
+  function road(ep, opts) {
+    opts = opts || {};
+    var n = ep.actions.length, rows = opts.rows || ["head", "state", "act", "cash", "w"];
+    var gamma = opts.gamma === undefined ? 0.9 : opts.gamma, ws = weights(n, gamma);
+    var g = el("div", "s2l-strip sof-road" + (rows.indexOf("term") >= 0 ? " s2l-sum" : "") + (opts.cls ? " " + opts.cls : ""));
+    g.style.setProperty("--n", String(n));
+    var S = { el: g, rows: {}, names: {}, head: [], st: [], faces: [], act: [], cash: [], pill: [], w: [], tie: [], term: [], plus: [], n: n };
+    rows.forEach(function (k, i) { S.rows[k] = i + 1; });
+    if (S.rows.state) { S.road = at(el("div", "s2l-road"), S.rows.state, "2 / span " + n); g.appendChild(S.road); }
+    rows.forEach(function (k) {
+      if (!NAMES[k]) return;
+      var nm = at(el("div", "s2l-rname", NAMES[k]), S.rows[k], 1);
+      g.appendChild(nm);
+      S.names[k] = nm;
+    });
+    if (S.rows.term) { S.gname = at(html("div", "s2l-gname", tex("G_1 =")), S.rows.term, 1); g.appendChild(S.gname); }
+    for (var t = 0; t < n; t++) {
+      var c = 2 + t, m = ep.rewards ? ep.rewards[t] : null, sg = m > 0 ? "gain" : m < 0 ? "loss" : "";
+      if (S.rows.head) S.head.push(g.appendChild(at(el("div", "s2l-wk", String(t + 1)), S.rows.head, c)));
+      if (S.rows.state) {
+        var sc = at(el("div", "s2l-sv"), S.rows.state, c);
+        var f = stateHead(ep.states[t], { size: 56, label: false });
+        sc.appendChild(f);
+        g.appendChild(sc);
+        S.st.push(sc);
+        S.faces.push(f);
+      }
+      if (S.rows.act) S.act.push(g.appendChild(at(actionButton(ep.actions[t]), S.rows.act, c)));
+      if (S.rows.cash) {
+        var cc = at(el("div", "s2l-cashc"), S.rows.cash, c);
+        var pill = el("span", "s2l-cash " + sg, money(m));
+        cc.appendChild(pill);
+        g.appendChild(cc);
+        S.cash.push(cc);
+        S.pill.push(pill);
+      }
+      if (S.rows.w) {
+        var wc = at(el("div", "s2l-sw f-num"), S.rows.w, c);
+        wc.appendChild(html("span", "s2l-wf num", tex(wfmt(ws[t]))));
+        g.appendChild(wc);
+        S.w.push(wc);
+      }
+      if (S.rows.tie) S.tie.push(g.appendChild(at(el("i", "s2l-tie " + sg), S.rows.tie, c)));
+      if (S.rows.term) {
+        var src = (t === 0 ? "" : t === 1 ? "\\gamma\\," : "\\gamma^{" + t + "}") + "\\$r_{" + (t + 1) + "}";
+        S.term.push(g.appendChild(at(html("span", "s2l-term s2l-tied " + sg, tex(src)), S.rows.term, c)));
+        if (t > 0) S.plus.push(g.appendChild(at(html("span", "s2l-plus", tex("+")), S.rows.term, c)));
+      }
+    }
+    if (opts.total) {
+      var tot = S.total = el("div", "s2-formula s2l-total sof-total");
+      tot.appendChild(html("span", "", tex("G_1 =\\;")));
+      var slot = el("span", "sof-tslot");
+      S.tv = el("span", "ob-money ob-texn gain s2l-sumv", texText(money(ep.G1, opts.places === undefined ? 2 : opts.places)));
+      S.tq = q();
+      slot.appendChild(S.tv);
+      slot.appendChild(S.tq);
+      tot.appendChild(slot);
+      S.reveal = function (on) { S.tv.style.display = on ? "" : "none"; S.tq.style.display = on ? "none" : ""; };
+      S.reveal(false);
+    }
+    S.weeks = function (t) { return [S.head[t], S.st[t], S.act[t], S.cash[t], S.w[t], S.tie[t], S.term[t]].filter(Boolean); };
+    return S;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The box of the transition dynamics (sec1.js, scene 700) and its outcome cards. */
+  function dynamics(opts) {
+    opts = opts || {};
+    var X = {};
+    var f = el("div", "s1-rflow sof-dyn");
+    var pair = el("div", "s1-pair");
+    var s1 = el("div", "s1-slot");
+    s1.appendChild(el("span", "s1-cap", "STATE"));
+    X.stateSlot = el("div", "sof-dslot");
+    s1.appendChild(X.stateSlot);
+    pair.appendChild(s1);
+    var s2 = el("div", "s1-slot");
+    s2.appendChild(el("span", "s1-cap", "ACTION"));
+    X.actionSlot = el("div", "sof-dslot");
+    s2.appendChild(X.actionSlot);
+    pair.appendChild(s2);
+    f.appendChild(pair);
+    X.arrow = arrow(null, "sof-darr");
+    f.appendChild(X.arrow);
+    var td = el("div", "s1-td ob-box white");
+    td.appendChild(el("div", "name", "TRANSITION DYNAMICS"));
+    if (opts.code) { X.code = html("div", "sof-dcode", opts.code); td.appendChild(X.code); }
+    X.die = dieEl(opts.die || 60);
+    td.appendChild(X.die);
+    f.appendChild(td);
+    X.el = f; X.pair = pair; X.box = td;
+    X.setState = function (s) { X.stateSlot.textContent = ""; if (s) X.stateSlot.appendChild(stateHead(s, { size: opts.size || 96 })); };
+    X.setAction = function (a) { X.actionSlot.textContent = ""; if (a) X.actionSlot.appendChild(actionChip(a, { glyph: 20 })); };
+    X.setState(opts.state === undefined ? "STABLE" : opts.state);
+    X.setAction(opts.action === undefined ? "SHIP" : opts.action);
+    return X;
+  }
+  function outcome(next, reward, n) {
+    var c = el("div", "s1-out1 ob-box sof-out");
+    c.appendChild(stateHead(next, { size: 72 }));
+    c.appendChild(el("span", "ob-money " + (reward > 0 ? "gain" : reward < 0 ? "loss" : ""), money(reward)));
+    var cnt = el("div", "count"), b = el("b", "", "");
+    cnt.appendChild(b);
+    var word = D.createTextNode("");
+    cnt.appendChild(word);
+    c.appendChild(cnt);
+    var O = { el: c, count: b, face: c.firstChild };
+    O.set = function (k) {
+      cnt.style.visibility = k === null || k === undefined ? "hidden" : "";
+      b.textContent = k === null || k === undefined ? "" : String(k);
+      word.textContent = k === 1 ? " roll" : " rolls";
+    };
+    O.set(n);
+    return O;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     Page 3's triangle of the hop (sec3d.js, hopPlot), small and without numbers. */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function sv(tag, attrs, parent) {
+    var e = D.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function hop(opts) {
+    opts = opts || {};
+    var H = { el: el("div", "sof-hop") };
+    var s = sv("svg", { viewBox: "0 0 300 190", width: opts.width || 240, height: Math.round((opts.width || 240) * 190 / 300), "class": "sof-hsvg", "aria-hidden": "true" });
+    var AX = { x: 40, y: 160, top: 14, right: 290 }, PB = { x: 100, y: 128 }, PA = { x: 220, y: 46 };
+    var ax = sv("g", { "class": "sof-hax" }, s);
+    sv("line", { x1: AX.x, y1: AX.y, x2: AX.right, y2: AX.y }, ax);
+    sv("line", { x1: AX.x, y1: AX.top, x2: AX.x, y2: AX.y }, ax);
+    function txt(x, y, t, cls, anchor) { var e = sv("text", { x: x, y: y, "class": cls, "text-anchor": anchor || "middle" }, s); e.textContent = t; return e; }
+    txt(AX.right, AX.y + 24, "THE PREFERENCE", "sof-htit", "end");
+    txt(AX.x - 8, AX.top + 2, "AVERAGE RETURN", "sof-htit sof-hvert", "end").setAttribute("transform", "rotate(-90 " + (AX.x - 8) + " " + (AX.top + 2) + ")");
+    [PB, PA].forEach(function (p) {
+      sv("line", { "class": "sof-hgd", x1: p.x, y1: p.y + 8, x2: p.x, y2: AX.y }, s);
+      sv("line", { "class": "sof-hgd", x1: AX.x, y1: p.y, x2: p.x - 8, y2: p.y }, s);
+    });
+    H.fill = sv("polygon", { "class": "sof-htf", points: [PB.x, PB.y, PA.x, PB.y, PA.x, PA.y].join(",") }, s);
+    H.across = sv("line", { "class": "sof-hleg", x1: PB.x, y1: PB.y, x2: PA.x, y2: PB.y }, s);
+    H.up = sv("line", { "class": "sof-hleg sof-hup", x1: PA.x, y1: PB.y, x2: PA.x, y2: PA.y }, s);
+    H.hyp = sv("line", { "class": "sof-hhyp", x1: PB.x, y1: PB.y, x2: PA.x, y2: PA.y }, s);
+    sv("rect", { "class": "sof-hpt sof-hold", x: PB.x - 7, y: PB.y - 7, width: 14, height: 14 }, s);
+    sv("rect", { "class": "sof-hpt", x: PA.x - 7, y: PA.y - 7, width: 14, height: 14 }, s);
+    txt(PB.x - 12, PB.y - 10, "BEFORE", "sof-htag", "end");
+    txt(PA.x - 12, PA.y - 8, "AFTER", "sof-htag", "end");
+    H.el.appendChild(s);
+    /* the words on the sides, HTML over the SVG in the face of the formulas (KaTeX) */
+    function over(cls, x, y, h) { var o = html("span", "sof-hov " + cls, h); o.style.left = (x / 300 * 100).toFixed(2) + "%"; o.style.top = (y / 190 * 100).toFixed(2) + "%"; H.el.appendChild(o); return o; }
+    H.eps = over("sof-heps", (PB.x + PA.x) / 2, PB.y + 14, tex("\\varepsilon"));
+    H.chg = over("sof-hchg", PA.x + 10, (PB.y + PA.y) / 2, "change");
+    H.nab = over("sof-hnab", (PB.x + PA.x) / 2 - 22, (PB.y + PA.y) / 2 - 14, tex("\\nabla"));
+    H.svg = s;
+    return H;
+  }
+
+  window.SOF = {
+    STATES: STATES, ACTIONS: ACTIONS, COL: COL, W: W, A: A, NAVY: NAVY,
+    tex: tex, money: money, num: num, fmt: fmt, wfmt: wfmt, weights: weights,
+    face: face, glyph: glyph, die: die, dieEl: dieEl, q: q,
+    stateHead: stateHead, actionChip: actionChip, actionButton: actionButton, arrow: arrow,
+    column: column, table: table, runs: runs, runCell: runCell, avgBox: avgBox, road: road,
+    dynamics: dynamics, outcome: outcome, hop: hop
+  };
+})();
+</script>
 <script>/* links.js */
 /* links.js, written by tools/build.py --site: the course site's addresses. */
 window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
@@ -2738,7 +3601,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   function cap(text, cls) { return el("span", "lc-cap" + (cls ? " " + cls : ""), text); }
   function code(name) { return el("span", "lc-code", name); }
   function codeHtml(name) { return '<span class="lc-code">' + name + "</span>"; }
-  function q(cls) { return el("span", "lc-q" + (cls ? " " + cls : ""), "?"); }
+  function q(cls) { return el("span", "s2l-q lc-q" + (cls ? " " + cls : ""), "?"); }
   function arr(cls) {
     var a = el("span", "lc-arr" + (cls ? " " + cls : ""));
     a.setAttribute("aria-hidden", "true");
@@ -3049,16 +3912,9 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     1: [
       { title: "The states", names: ["STATES"] },
       { title: "The actions", names: ["ACTIONS"] },
+      { title: "From the table to a dictionary", names: [] },
       { title: "The transition dynamics", names: ["P"] },
-      { title: "Probabilities: SHIP in STABLE", names: ["P"] },
-      { title: "Probabilities: FIX in STABLE", names: ["P"] },
-      { title: "Probabilities: SHIP in BUGGY", names: ["P"] },
-      { title: "Probabilities: FIX in BUGGY", names: ["P"] },
       { title: "The rewards", names: ["REWARD"] },
-      { title: "Reward: SHIP in STABLE", names: ["REWARD"] },
-      { title: "Reward: FIX in STABLE", names: ["REWARD"] },
-      { title: "Reward: SHIP in BUGGY", names: ["REWARD"] },
-      { title: "Reward: FIX in BUGGY", names: ["REWARD"] },
       { title: "The function transition", names: ["transition"], given: true }
     ],
     2: [
@@ -3073,12 +3929,12 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     3: [
       { title: "The table of preferences", names: ["theta"] },
       { title: "Softmax", names: ["softmax"], given: true },
-      { title: "The policy of the preferences", names: ["policy_of"] },
+      { title: "The policy of the preferences", names: ["policy_of"], given: true },
       { title: "The roulette", names: ["pick_action"], given: true },
-      { title: "An episode with the roulette", names: ["play_episode"] },
+      { title: "An episode with the roulette", names: ["play_episode"], given: true },
       { title: "The hop, the step size, the episodes, the updates", names: ["HOP", "ALPHA", "N", "UPDATES"] },
       { title: "proto-REINFORCE", names: [] },
-      { title: "The final policy", names: [] }
+      { title: "The final policy", names: [], given: true }
     ]
   };
   /* The lines of a session's steps: a numbered coin, the title (its words theta, G1 and nabla as symbols), the names.
@@ -3160,6 +4016,103 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   function wfmt(x) { return x === 1 ? "1" : OB.num(x, 2).replace(/0$/, ""); }
 
   /* ---------------------------------------------------------------------------------------------------------------
+     An episode in the notation of Old Bessie page 2 (Round 14, 2026-12-08; Carlos: "use the notation from the old
+     BESI ... to display episodes"), for scenes 140 and 320. K.epBoard(ep, map, opts): the policy as Old Bessie's column
+     (opts.top its name, cap POLICY) on the left, the episode as page 2's road on the right (WEEK, STATE, ACTION,
+     REWARD, WEIGHT, then the sum of scenes 500 and 600: a tie under each week, the term of the week, + between, G1 =),
+     and under them the discount and the line of the total. K.epShow(B, st, prev, api) shows stage st = { play, cash, w,
+     terms, total: false, "q" or "v" }; the parts that are on in st and off in prev come in with motion when api moves
+     forward (the actions fly from the column, the weights each from the one before, the total tallied from the terms).
+     Built by window.SOF (../../shared/sof-notation.js) at the scene's build, never at load. */
+  var STAGE0 = { play: false, cash: false, w: false, terms: false, total: false };
+  function epBoard(ep, map, opts) {
+    opts = opts || {};
+    var SOF = window.SOF, B = { ep: ep };
+    B.el = el("div", "lc-board");
+    var row = el("div", "lc-brow");
+    B.col = SOF.column(map, { top: opts.top || "GREEDY", cap: "POLICY", size: "m" });
+    row.appendChild(B.col.el);
+    B.road = SOF.road(ep, { rows: ["head", "state", "act", "cash", "w", "tie", "term"], total: true, cls: "sof-side" });
+    row.appendChild(B.road.el);
+    B.el.appendChild(row);
+    var low = el("div", "lc-blow");
+    B.gamma = OB.html("p", "lc-gline", OB.tex("\\gamma = " + M.GAMMA) + '<span class="lc-gsep"></span>' + "each week: the week before " +
+      OB.tex("\\times\\," + M.GAMMA));
+    low.appendChild(B.gamma);
+    low.appendChild(B.road.total);
+    B.el.appendChild(low);
+    return B;
+  }
+  function epShow(B, st, prev, api) {
+    var S = B.road, ep = B.ep, fwd = !api.instant && api.from >= 0 && !!prev;
+    var WEEK = 620, STAG = 520;
+    prev = prev || STAGE0;
+    function off(e) { e.classList.add("ob-hide"); e.style.opacity = ""; e.style.visibility = ""; }
+    function on(e, delay, dur) {
+      e.style.visibility = "";
+      if (delay !== undefined) { e.classList.add("ob-hide"); api.show(e, true, { delay: delay, dur: dur || 420 }); }
+      else api.show(e, true);
+    }
+    var nw = function (key) { return fwd && st[key] && !prev[key]; };
+    /* the names of the rows come with their rows */
+    [["act", "play"], ["cash", "cash"], ["w", "w"]].forEach(function (d) { if (st[d[1]]) on(S.names[d[0]]); else off(S.names[d[0]]); });
+    /* the play: each week's action flies from the policy's entry of the week's state, then next week's state comes */
+    var playNew = nw("play");
+    S.st.forEach(function (c, t) {
+      if (t === 0) { on(c); return; }
+      if (!st.play) off(c);
+      else if (playNew) on(c, 200 + WEEK * (t - 1) + 470, 380);
+      else on(c);
+    });
+    S.act.forEach(function (c, t) {
+      c.style.visibility = "";
+      if (!st.play) { off(c); return; }
+      c.classList.remove("ob-hide");
+      c.style.opacity = "";
+      if (playNew) api.fly(B.col.chip(ep.states[t]), c, { delay: 200 + WEEK * t, dur: 460, arc: 28 });
+    });
+    /* the rewards: with the play, each after its action; else one after the other */
+    S.cash.forEach(function (c, t) {
+      if (!st.cash) off(c);
+      else if (playNew) on(c, 200 + WEEK * t + 260);
+      else if (nw("cash")) on(c, 150 + 120 * t);
+      else on(c);
+    });
+    /* the weights: week 1's 1, then each flies from the one before */
+    if (st.w) on(B.gamma, nw("w") ? 250 : undefined); else off(B.gamma);
+    S.w.forEach(function (e, t) {
+      e.style.visibility = "";
+      if (!st.w) { off(e); return; }
+      if (!nw("w")) { e.classList.remove("ob-hide"); e.style.opacity = ""; return; }
+      if (t === 0) on(e, 150);
+      else { e.classList.remove("ob-hide"); e.style.opacity = ""; api.fly(S.w[t - 1], e, { delay: 350 + STAG * (t - 1), dur: 480, arc: 24 }); }
+    });
+    /* the sum: a tie and a term under each week, + between them, G1 = at the left */
+    var tNew = nw("terms"), t0 = tNew && nw("w") ? 350 + STAG * 7 + 300 : 100;
+    [S.gname].concat(S.tie, S.term, S.plus).forEach(function (e) { if (!st.terms) off(e); });
+    if (st.terms) {
+      on(S.gname, tNew ? t0 : undefined);
+      S.tie.forEach(function (e, t) { on(e, tNew ? t0 + 90 * t : undefined); });
+      S.term.forEach(function (e, t) { on(e, tNew ? t0 + 120 + 90 * t : undefined); });
+      S.plus.forEach(function (e, t) { on(e, tNew ? t0 + 120 + 90 * (t + 1) : undefined); });
+    }
+    /* the total: a question mark to guess, then the sum (Compute: each term flies into it as it is added) */
+    if (!st.total) { off(S.total); return; }
+    on(S.total, fwd && !prev.total ? (tNew ? t0 + 900 : 300) : undefined);
+    var fmt = function (x) { return OB.money(x, 2); };
+    S.reveal(st.total === "v");
+    S.tv.textContent = fmt(ep.G1);
+    if (st.total === "v" && fwd && prev.total !== "v") {
+      var w = weights(), vals = ep.rewards.map(function (x, t) { return x * w[t]; });
+      S.tv.textContent = fmt(0);
+      api.at(400, function () {
+        var ok = OB.fx && OB.fx.tally && OB.fx.tally(S.term, vals, S.tv, ep.G1, fmt, { stagger: 260, dur: 700 });
+        if (!ok) api.roll(S.tv, ep.G1, { from: 0, fmt: fmt });
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
      The address: #session-N opens the card of chapter N (its scene key is session-N). The engine reads #s=<key>, so
      the address is rewritten before OB.start reads it, and a later change of the address (a link inside the page) goes
      there by OB.go. */
@@ -3182,6 +4135,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     strip: strip, fill: fill, policy: policy, ppol: ppol, ptable: ptable, light: light, tint: tint, rects: rects, glide: glide,
     leave: leave, unfocus: unfocus,
     ROWS: ROWS, mini8: mini8, PLAN: PLAN, plan: plan, go: go, pfmt: pfmt,
+    epBoard: epBoard, epShow: epShow,
     rng: rng, draw: draw, landing: landing, softmax: softmax, weights: weights, G1: G1, episode: episode, POL: POL, wfmt: wfmt
   };
 })();
@@ -3193,11 +4147,12 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
    100 Every Monday (2 beats): the team, the product, SHIP or FIX; the trade-off
    110 The states (2 beats): STABLE, then BUGGY
    120 The actions (1 beat): SHIP and FIX
-   130 What each action does (6 beats, 2026-12-04): the room picks a state and an action and spins their wheel, again
-       and again, without numbers (the play); Reveal: the table of Ship or Fix below the play, its boxes P and REWARD;
-       then four rows of it, one a beat, lit and told in words
-   140 Greedy plays 8 weeks (6 beats, 2026-12-04): a policy, greedy; its episode of 8 weeks from STABLE (Play); the
-       rewards; the weights, each 0.9 times the one before; the return G1, guessed, then added up (Compute)
+   130 What each action does (6 beats, 2026-12-04; round 14 2026-12-08): the room picks a state and an action, the box
+       TRANSITION DYNAMICS rolls its die, again and again, and the outcomes are counted as cards (the play); Reveal: the
+       table of Ship or Fix below the play, its boxes P and REWARD; then four rows of it, one a beat, lit and told
+   140 Greedy plays 8 weeks (6 beats, 2026-12-04; round 14 2026-12-08 in Old Bessie's notation): greedy as a policy
+       column; its episode of 8 weeks from STABLE as page 2's road (Play); the rewards; the weights, each 0.9 times the
+       one before; the terms of G1 and its guess; G1 added up term by term (Compute)
    150 The question (1 beat): greedy is one policy; which action in which state earns the most
    160 Three live-coding sessions (3 beats): one card per session, each a link to its chapter */
 (function () {
@@ -3300,14 +4255,14 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
      transition dynamics to show what happens. Don't introduce numbers yet. Let them try on multiple times on the same
      state and the same action to see what are the differences and changes. Then after that, reveal the table and
      explain it. The table should be below. Don't do it one by one."). 6 beats.
-     Beat 0, the play: STABLE is picked; a click on SHIP or FIX picks the action and spins the wheel of that state and
-     action, which stops on next week's state, shown on its right; SPIN AGAIN spins it again, as often as the room likes;
-     the last LOG outcomes of the pair stay in a log under it, the newest on the right. Picking a state clears the
-     action. No number on screen: the wheels' numbers are hidden and nothing is counted. Beat 1 (Reveal): the whole
-     table below the play, its boxes P and REWARD named. Beats 2 to 5: one row of the table at a time, lit, in the
-     table's order (K.ROWS), and its words; the play shows that row's wheel, now with its numbers, and the outcomes the
-     room drew for it; a pair the room never spun spins once as its beat comes in (the first draw of its stream, which
-     a click at beat 0 would give too), so that no row is told beside a question mark.
+     Beat 0, the play: STABLE is picked; a click on SHIP or FIX picks the action and rolls the die of the box
+     TRANSITION DYNAMICS; next week's state comes out on its right as a card that counts the rolls that gave it (since
+     round 14, 2026-12-08, as Old Bessie page 1 scene 700; a wheel and a log of 8 before). ROLL AGAIN rolls it again, as
+     often as the room likes. Picking a state clears the action. No money on screen at beat 0: the cards' rewards come
+     with the table. Beat 1 (Reveal): the whole table below the play, its boxes P and REWARD named. Beats 2 to 5: one
+     row of the table at a time, lit, in the table's order (K.ROWS), and its words; the play shows that row's pair and
+     the outcomes the room rolled for it; a pair the room never rolled rolls once as its beat comes in (the first draw
+     of its stream, which a click at beat 0 would give too), so that no row is told beside a question mark.
      The play lives on the scene (this.S: the state, the action, the number of spins of each pair), so Back and the pager
      keep it; a click redraws the beat with OB.go(index, 0, { forward: true }), and this.fx moves the change in, as the
      Coupon's scene 130 does (06_coupon_of_the_week, cw-1play.js). beat() never changes this.S.
@@ -3317,7 +4272,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
      times the probability of STABLE for every n from 2 to 10, so that a pair's log looks like its row of the table
      wherever the room stops. It is 37: STABLE with SHIP gives S B S B S S S B B S, BUGGY with FIX S B S S S B S S S B.
      The page's draws are not the code's. */
-  var ROWS = K.ROWS, LOG = 8, PINK = "#F2386F";
+  var ROWS = K.ROWS;
   function probsOf(r) { return M.P[ROWS[r][0]][ROWS[r][1]]; }
   function rowOf(s, a) { for (var r = 0; r < ROWS.length; r++) if (ROWS[r][0] === s && ROWS[r][1] === a) return r; return -1; }
   var SEED_PLAY = 1;
@@ -3358,77 +4313,66 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     "BUGGY and FIX: with probability " + K.pfmt(PM.BUGGY.FIX[0]) + ", " + pct(PM.BUGGY.FIX[0]) + " of the time, the product is STABLE again. With " +
       K.pfmt(PM.BUGGY.FIX[1]) + " it stays BUGGY. The reward is " + K.money(RM.BUGGY.FIX) + "."
   ];
-  /* A node of the log: the product in the state of spin i of pair r, small, kept, so that it glides as the log moves. */
-  function logNode(P, r, i) {
-    var key = r + ":" + i;
-    if (!P.nodes[key]) {
-      var s = M.STATES[spinOf(r, i).k];
-      P.nodes[key] = K.art.wrap(K.art.product(s, 28), "lc-lnode " + s);
-      P.nodes[key].title = s;
-    }
-    return P.nodes[key];
-  }
+  /* Round 14 (2026-12-08, REQUESTS.md 14.6): the play in the form of Old Bessie page 1, scene 700. The picks are the
+     STATE and the ACTION of the box TRANSITION DYNAMICS (window.SOF.dynamics); a pick, or ROLL AGAIN, tosses its die
+     and next week's state comes out as a card of scene 700: the face, the reward of the state and the action, and how
+     many of the pair's rolls gave it; a card comes in when its outcome first comes up, and its count rises with each
+     roll. The die with its question mark is in that box alone (14.4). Until round 14 a wheel, next week's state and a
+     log of 8. Roll i of pair r is spinOf(r, i) (above); its slot k is next week's state. */
+  var ROLL = 1500;
+  function counts(r, n) { var c = [0, 0]; for (var i = 0; i < n; i++) c[spinOf(r, i).k] += 1; return c; }
+  function toss(die) { die.classList.remove("tumble"); void die.offsetWidth; die.classList.add("tumble"); }
   OB.scene({
     key: "dynamics", order: 130, title: "What each action does", beats: 6,
     build: function (root) {
-      var self = this, P = this.parts = {};
+      var self = this, P = this.parts = {}, SOF = window.SOF;
       this.S = { s: M.START, a: null, n: ROWS.map(function () { return 0; }) };
       this.fx = null;
       this.shown = -2;
       P.lead = K.lead([
-        "Pick a state, then an action: the wheel spins and stops on next week's state. Spin again with the same choice: what changes?",
+        "Pick a state, then an action: the transition dynamics roll their die and give next week's state. Roll again with the same choice: what changes?",
         "The table of Ship or Fix: " + K.codeHtml("P") + " holds the probabilities of next week's state, " + K.codeHtml("REWARD") + " the money of this week."
       ].concat(ROWSAY), "wide");
       root.appendChild(P.lead.el);
-      var play = P.play = el("div", "lc-play");
-      /* the picks: the states, then the actions, each a button */
-      var picks = el("div", "lc-picks");
+      var play = P.play = el("div", "lc-play lc-dplay");
+      var X = P.X = SOF.dynamics({ state: null, action: null, die: 64 });
       P.pick = {};
-      [["STATE", M.STATES, "s"], ["ACTION", M.ACTIONS, "a"]].forEach(function (d) {
-        var col = el("div", "lc-pcol");
-        col.appendChild(K.cap(d[0]));
+      [[X.stateSlot, M.STATES, "s"], [X.actionSlot, M.ACTIONS, "a"]].forEach(function (d) {
+        d[0].classList.add("lc-pcol");
         d[1].forEach(function (x) {
-          var b = el("button", "lc-pick");
+          var b = el("button", "lc-pick lc-dpick");
           b.type = "button";
-          b.appendChild(d[2] === "s" ? K.st(x, { w: 34 }) : K.act(x, { glyph: 18 }));
+          b.appendChild(d[2] === "s" ? SOF.stateHead(x, { size: 50 }) : SOF.actionChip(x, { glyph: 18 }));
           b.setAttribute("aria-pressed", "false");
           b.setAttribute("aria-label", (d[2] === "s" ? "State " : "Action ") + x);
           b.addEventListener("click", function (ev) { self.pick(d[2], x, ev); });
-          col.appendChild(b);
+          d[0].appendChild(b);
           P.pick[x] = b;
         });
-        picks.appendChild(col);
       });
-      play.appendChild(picks);
-      play.appendChild(K.arr("lc-pa1"));
-      /* the wheels in one place: a blank one until an action is picked, then the pair's */
-      var wc = el("div", "lc-wcol");
-      P.stack = el("div", "lc-wstack lc-nonum");
-      P.blank = K.spinner([1], { colors: ["#F4F0FF"], inks: [PINK], labels: ["?"], size: 104 });
-      P.blank.el.classList.add("lc-blank");
-      P.stack.appendChild(P.blank.el);
-      P.wheels = ROWS.map(function (pr, r) { var sp = K.spinner(probsOf(r), { size: 104 }); P.stack.appendChild(sp.el); return sp; });
-      wc.appendChild(P.stack);
-      P.again = el("button", "ob-btn lc-spinb", "SPIN AGAIN");
+      P.again = el("button", "ob-btn lc-spinb", "ROLL AGAIN");
       P.again.type = "button";
       P.again.addEventListener("click", function (ev) { self.again(ev); });
-      wc.appendChild(P.again);
-      play.appendChild(wc);
-      play.appendChild(K.arr("lc-pa2"));
-      /* next week's state, then the log of the pair's spins */
-      var oc = el("div", "lc-pout");
+      X.box.appendChild(P.again);
+      play.appendChild(X.el);
+      play.appendChild(SOF.arrow(null, "lc-darr"));
+      /* the outcomes, counted as cards (scene 700) */
+      var oc = el("div", "lc-douts");
       oc.appendChild(K.cap("NEXT WEEK"));
-      var slot = el("span", "lc-slot lc-pres");
-      P.q = K.q();
-      slot.appendChild(P.q);
-      P.res = {};
-      M.STATES.forEach(function (s) { P.res[s] = K.prod(s, 70); slot.appendChild(P.res[s]); });
-      oc.appendChild(slot);
-      P.log = el("div", "lc-plog");
-      oc.appendChild(P.log);
+      var cards = el("div", "lc-dcards");
+      P.out = {};
+      M.STATES.forEach(function (x) {
+        var O = SOF.outcome(x, 0, 0);
+        O.money = O.el.querySelector(".ob-money");
+        cards.appendChild(O.el);
+        P.out[x] = O;
+      });
+      oc.appendChild(cards);
+      P.none = el("div", "lc-dnone");
+      P.none.appendChild(K.q());
+      cards.insertBefore(P.none, cards.firstChild);
       play.appendChild(oc);
       root.appendChild(play);
-      P.nodes = {};
       /* the table, below the play from beat 1 */
       P.tab = K.ptable({ cls: "lc-tight" });
       P.tab.el.classList.add("lc-gone");
@@ -3464,15 +4408,14 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       var lit = k >= 2 ? k - 2 : -1;
       var r = lit >= 0 ? lit : (S.a ? rowOf(S.s, S.a) : -1);
       var s = r >= 0 ? ROWS[r][0] : S.s, a = r >= 0 ? ROWS[r][1] : null, n = r >= 0 ? S.n[r] : 0;
-      /* a row told in words (beats 2 to 5) shows at least one spin of its wheel: a pair the room never spun spins once
-         as its beat comes in, the first draw of its stream, the one a click would give */
+      /* a row told in words (beats 2 to 5) shows at least one roll: a pair the room never rolled rolls once as its beat
+         comes in, the first draw of its stream, the one a click would give */
       var auto = lit >= 0 && n === 0;
       if (auto) n = 1;
       var prev = this.shown;
       this.shown = r;
-      /* motion: a click on this beat, or Next from the beat before; Back, the pager and the entrance show the beat at rest */
       var anim = !api.instant && api.from >= 0 && (!!fx || api.from === k - 1);
-      var spinning = anim && n > 0 && ((!!fx && fx.spin) || (auto && api.from === k - 1));
+      var rolling = anim && n > 0 && ((!!fx && fx.spin) || (auto && api.from === k - 1));
       var changed = anim && prev !== r && prev !== -2;
       P.lead.set(k, api);
       api.nextLabel(k === 0 ? "Reveal" : "Next");
@@ -3483,68 +4426,43 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
         b.setAttribute("aria-pressed", x === s || x === a ? "true" : "false");
         b.disabled = k > 0;
       });
-      /* SPIN AGAIN, at beat 0 once an action is picked */
+      /* ROLL AGAIN, at beat 0 once an action is picked */
       if (k === 0 && S.a) api.show(P.again, true);
       else if (anim && !P.again.classList.contains("ob-hide")) api.fade(P.again, false, { dur: 350 });
       else hide(P.again);
 
-      /* the wheel of the pair, at rest where its last spin stopped; its numbers from beat 1 */
-      var cur = r >= 0 ? P.wheels[r] : P.blank, old = prev >= 0 ? P.wheels[prev] : P.blank;
-      [P.blank].concat(P.wheels).forEach(function (sp) { if (sp !== cur) hide(sp.el); });
-      if (changed && old !== cur) {
-        old.el.classList.remove("ob-hide");
-        api.fade(old.el, false, { dur: 360 });
-        cur.el.classList.add("ob-hide");
-        api.show(cur.el, true, { dur: 360 });
-      } else api.show(cur.el, true);
-      P.stack.classList.toggle("lc-nonum", k === 0);
-      var last = n > 0 ? spinOf(r, n - 1) : null, T1 = 0;
-      if (spinning) {
-        var t0 = changed ? 260 : 0;
-        api.at(t0, function () { K.spin(cur, last.k, api, { at: last.at, dur: 1700 }); });
-        T1 = t0 + 1700;
-      } else K.setAngle(cur, last ? K.rest(cur, last.k, last.at) : 0);
+      /* the die tosses; the outcome lands when it stops */
+      var last = n > 0 ? spinOf(r, n - 1) : null, T1 = rolling ? (changed ? 260 : 0) + ROLL : 0;
+      P.X.die.classList.remove("tumble");
+      if (rolling) api.at(T1 - ROLL, function () { toss(P.X.die); });
 
-      /* next week's state: the last spin's (a question mark while the wheel turns), or a question mark */
-      var resS = last ? M.STATES[last.k] : null, res = resS ? P.res[resS] : P.q;
-      [P.q, P.res.STABLE, P.res.BUGGY].forEach(function (e) { if (e !== res) hide(e); });
-      if (spinning) {
-        hide(res);
-        P.q.classList.remove("ob-hide");
-        api.at(T1, function () { hide(P.q); });
-        api.show(res, true, { delay: T1, dur: 380 });
-      } else if (changed) { hide(res); api.show(res, true, { dur: 380 }); }
-      else api.show(res, true);
-
-      /* the log: the pair's last LOG outcomes, the newest on the right; a new one flies in from next week's state, the
-         others glide one place on, and one that no longer fits fades */
-      var before = anim ? K.rects(Array.prototype.slice.call(P.log.children)) : null;
-      P.log.textContent = "";
-      var nodes = [];
-      for (var i = Math.max(0, n - LOG); i < n; i++) {
-        var nd = logNode(P, r, i);
-        nd.classList.remove("ob-hide");
-        nd.style.opacity = "";
-        nd.style.visibility = "";
-        nd.style.translate = "";
-        P.log.appendChild(nd);
-        nodes.push(nd);
-      }
-      if (anim) {
-        var tl = spinning ? T1 + 300 : 0, newest = spinning ? nodes[nodes.length - 1] : null;
-        /* the same pair spun again: the log moves when the new outcome lands; another pair: the old pair's log leaves at
-           once and the new pair's earlier outcomes come at once, so no outcome of one pair stands in the other's log */
-        var tm = changed ? 0 : tl;
-        var had = before.map(function (b) { return b.n; });
-        K.glide(before, api, { delay: tm, dur: 620 });
-        K.leave(before, P.log, api, { delay: tm, dur: 420 });
-        nodes.forEach(function (e) {
-          if (e === newest || had.indexOf(e) >= 0) return;
-          e.classList.add("ob-hide");
-          api.show(e, true, { delay: tm, dur: 420 });
-        });
-        if (newest) api.fly(res.firstChild, newest, { delay: tl, dur: 720, arc: 34 });
-      }
+      /* the cards: one per next week's state that came up, the reward of the pair, the count of the pair's rolls */
+      var c = r >= 0 ? counts(r, n) : [0, 0], cBefore = c.slice();
+      if (rolling) cBefore[last.k] -= 1;
+      var rew = a ? M.REWARD[s][a] : 0;
+      M.STATES.forEach(function (x, j) {
+        var O = P.out[x];
+        O.money.textContent = K.money(rew);
+        O.money.classList.toggle("gain", rew > 0);
+        /* the money is the table's: it comes with the table at Reveal (Carlos, 2026-12-04: "Don't introduce numbers yet") */
+        O.money.style.visibility = k === 0 ? "hidden" : "";
+        OB.ring(O.el, false);
+        /* a card not yet come up takes no space: the column keeps room for two (lc-1open.css) */
+        O.el.style.display = c[j] === 0 ? "none" : "";
+        if (c[j] === 0) { hide(O.el); return; }
+        if (cBefore[j] === 0) {
+          O.set(c[j]);
+          hide(O.el);
+          api.show(O.el, true, { delay: T1, dur: 420 });
+        } else {
+          O.set(cBefore[j]);
+          if (changed) { hide(O.el); api.show(O.el, true, { dur: 380 }); } else api.show(O.el, true);
+          if (rolling && j === last.k) api.at(T1, function () { O.set(c[j]); bump(O.count); });
+        }
+      });
+      /* the question mark stands where the first card will come, before any roll (no space of its own after) */
+      P.none.style.display = n === 0 ? "" : "none";
+      if (last) api.at(T1, function () { OB.ring(P.out[M.STATES[last.k]].el, true); });
 
       /* the table: below the play from beat 1 (Reveal: it comes in while the play glides up); the lit row */
       if (k === 0) P.tab.el.classList.add("lc-gone");
@@ -3582,9 +4500,16 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     EPW = K.episode(K.POL.greedy, K.rng(SEED_WEEKS));
     if (EPW.states.filter(function (x) { return x === "STABLE"; }).length === 2) break;
   }
-  /* the action chips of the card and of the episode are equal, so that one flies onto the other */
-  var ACT_SM = { glyph: 14, cls: "lc-sm" };
-  function g1(x) { return OB.money(x, 2); }
+  /* Round 14 (2026-12-08, REQUESTS.md 14.1 and 14.3): the policy as Old Bessie's column, the episode as page 2's road,
+     the weights and the return as page 2's scenes 600 and 500 (K.epBoard, K.epShow). Stage of each beat: */
+  var ST140 = [
+    { play: false, cash: false, w: false, terms: false, total: false },
+    { play: true, cash: false, w: false, terms: false, total: false },
+    { play: true, cash: true, w: false, terms: false, total: false },
+    { play: true, cash: true, w: true, terms: false, total: false },
+    { play: true, cash: true, w: true, terms: true, total: "q" },
+    { play: true, cash: true, w: true, terms: true, total: "v" }
+  ];
   OB.scene({
     key: "weeks", order: 140, title: "Greedy plays 8 weeks", beats: 6,
     build: function (root) {
@@ -3599,91 +4524,14 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
         "Each week's reward times its weight, added up week by week: the return " + OB.tex("G_1") + " of this episode."
       ], "wide");
       root.appendChild(P.lead.el);
-      P.pol = K.policy("GREEDY", null, K.POL.greedy, { pill: "greedy", row: true, act: ACT_SM, cls: "lc-wpol" });
-      root.appendChild(P.pol.el);
-      var S = P.strip = K.strip({ rows: ["WEEK", "STATE", "ACTION", "REWARD", "WEIGHT"] });
-      S.el.classList.add("lc-wstrip");
-      P.st = EPW.states.map(function (x, t) { return K.fill(S.rows.STATE[t], K.st(x, { w: 46, name: false, cls: "bare" })); });
-      P.ac = EPW.actions.map(function (x, t) { return K.fill(S.rows.ACTION[t], K.act(x, ACT_SM)); });
-      P.rw = EPW.rewards.map(function (x, t) { return K.fill(S.rows.REWARD[t], K.rw(x)); });
-      P.w = K.weights().map(function (x, t) { return K.fill(S.rows.WEIGHT[t], el("span", "lc-wt", K.wfmt(x))); });
-      root.appendChild(S.el);
-      /* the discount and the return in one row under the episode */
-      var row = el("div", "lc-g1row");
-      P.gamma = OB.html("p", "lc-gline", OB.tex("\\gamma = " + M.GAMMA) + '<span class="lc-gsep"></span>' + "each week: the week before " +
-        OB.tex("\\times\\," + M.GAMMA));
-      row.appendChild(P.gamma);
-      var gb = P.g1box = el("div", "ob-box lc-g1");
-      gb.appendChild(OB.html("span", "lc-g1l", OB.tex("G_1 =")));
-      var slot = el("span", "lc-slot");
-      P.g1 = el("span", "ob-money lc-g1v", g1(EPW.G1));
-      P.g1q = K.q();
-      slot.appendChild(P.g1);
-      slot.appendChild(P.g1q);
-      gb.appendChild(slot);
-      row.appendChild(gb);
-      root.appendChild(row);
+      P.board = K.epBoard(EPW, K.POL.greedy, { top: "GREEDY" });
+      root.appendChild(P.board.el);
     },
     beat: function (k, api) {
-      var P = this.parts, S = P.strip, fwd = api.from === k - 1 && !api.instant;
-      var WEEK = 620, STAG = 560, DUR = 500;
+      var P = this.parts;
       P.lead.set(k, api);
       api.nextLabel(k === 0 ? "Play" : k === 4 ? "Compute" : "Next");
-      [["ACTION", 1], ["REWARD", 2], ["WEIGHT", 3]].forEach(function (d) { api.show(S.caps[d[0]], k >= d[1]); });
-      /* the weeks: week 1's state is given; Play: each week's action flies from the policy's row of the week's state,
-         then next week's state comes */
-      P.st.forEach(function (c, t) {
-        if (t === 0) return;
-        if (k < 1) { hide(c); return; }
-        if (k === 1 && fwd) { c.classList.add("ob-hide"); api.show(c, true, { delay: 200 + WEEK * (t - 1) + 470, dur: 380 }); }
-        else api.show(c, true);
-      });
-      P.ac.forEach(function (c, t) {
-        c.style.visibility = "";
-        if (k < 1) { hide(c); return; }
-        c.classList.remove("ob-hide");
-        c.style.opacity = "";
-        if (k === 1 && fwd) api.fly(P.pol.rows[EPW.states[t]].act, c, { delay: 200 + WEEK * t, dur: 460, arc: 28 });
-      });
-      /* the rewards */
-      P.rw.forEach(function (c, t) {
-        if (k < 2) { hide(c); return; }
-        if (k === 2 && fwd) { c.classList.add("ob-hide"); api.show(c, true, { delay: 150 + 120 * t, dur: 420 }); }
-        else api.show(c, true);
-      });
-      /* the weights: week 1's 1, then each flies from the one before; the discount factor beside the return */
-      api.show(P.gamma, k >= 3, { delay: k === 3 && fwd ? 250 : 0 });
-      P.w.forEach(function (e, t) {
-        e.style.visibility = "";
-        if (k < 3) { hide(e); return; }
-        if (k === 3 && fwd) {
-          if (t === 0) { e.classList.add("ob-hide"); api.show(e, true, { delay: 150 }); }
-          else { e.classList.remove("ob-hide"); e.style.opacity = ""; api.fly(P.w[t - 1], e, { delay: 350 + STAG * (t - 1), dur: DUR, arc: 26 }); }
-        } else { e.classList.remove("ob-hide"); e.style.opacity = ""; }
-      });
-      /* the return: a question mark at beat 4, added up at beat 5 (Compute) */
-      api.show(P.g1box, k >= 4);
-      if (k < 5) {
-        hide(P.g1);
-        P.g1.classList.remove("gain");
-        P.g1q.classList.remove("ob-hide");
-        P.g1q.style.opacity = "";
-        return;
-      }
-      hide(P.g1q);
-      P.g1.classList.remove("ob-hide");
-      P.g1.style.opacity = "";
-      /* money won in the colour of money won; the tally sets it as the sum grows */
-      P.g1.classList.toggle("gain", !fwd);
-      P.g1.textContent = g1(EPW.G1);
-      if (fwd) {
-        var w = K.weights(), vals = EPW.rewards.map(function (x, t) { return x * w[t]; });
-        P.g1.textContent = g1(0);
-        api.at(500, function () {
-          var ok = OB.fx && OB.fx.tally && OB.fx.tally(P.rw, vals, P.g1, EPW.G1, g1, { stagger: 260, dur: 700 });
-          if (!ok) { P.g1.classList.add("gain"); api.roll(P.g1, EPW.G1, { from: 0, fmt: g1 }); }
-        });
-      }
+      K.epShow(P.board, ST140[k], api.from === k - 1 ? ST140[k - 1] : null, api);
     }
   });
 
@@ -3694,7 +4542,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       root.appendChild(OB.html("p", "ob-say", "Greedy is one policy. Which action, in which state, earns the most over the " + M.T + " weeks?"));
       var row = el("div", "lc-qrow");
       row.appendChild(K.art.wrap(K.art.team(170), "lc-team"));
-      row.appendChild(K.policy("POLICY", null, null, { cls: "lc-qpol" }).el);
+      row.appendChild(window.SOF.column(null, { top: "ACTION", cap: "POLICY", size: "m" }).el);
       root.appendChild(row);
     }
   });
@@ -3712,7 +4560,9 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       p.appendChild(K.arr("short"));
       p.appendChild(K.art.wrap(K.art.product("BUGGY", 54, { mini: true })));
     } else if (n === 2) {
-      p.appendChild(K.mini8(["STABLE", "STABLE", "STABLE", "BUGGY", "BUGGY", "BUGGY", "BUGGY", "BUGGY"]));
+      /* an episode as runs.js draws it: one cell a week in the colour of its state, the action's glyph in it */
+      var sts = ["STABLE", "STABLE", "STABLE", "BUGGY", "BUGGY", "BUGGY", "BUGGY", "BUGGY"];
+      p.appendChild(window.SOF.runs([{ states: sts, actions: sts.map(function () { return "SHIP"; }), G1: 0 }], { head: false, label: false, g1: false }).el);
     } else {
       p.appendChild(K.spinner([0.5, 0.5], { size: 54, colors: [K.COL.SHIP.fill, K.COL.FIX.fill], labels: ["", ""] }).el);
       p.appendChild(K.art.wrap(K.art.loop(46), "lc-loopic"));
@@ -3755,10 +4605,11 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
    200 card "The MDP" (key session-1)
    210 Three parts, four names (2 beats): the states, the actions and the transition dynamics of Ship or Fix; their
        names in Python, STATES, ACTIONS, and P and REWARD for the transition dynamics
-   220 One week: transition (3 beats, 2026-12-04): transition takes a state and an action, spins the wheel of P and
-       gives back next week's state and the week's reward from REWARD; Spin, then SPIN AGAIN as often as the room
-       likes, each call a row of the log of calls (next week's state, the reward): the state changes, $100 stays
-   240 Session 1 (1 beat): the 13 steps of the session (K.PLAN[1], the given function transition marked), titles only,
+   220 One week: transition (3 beats, 2026-12-04; round 14 2026-12-08): the box TRANSITION DYNAMICS of scene 130 named
+       transition(state, action) in Python; STABLE and SHIP go in, its die rolls, next week's state and the week's
+       reward from REWARD come out; Call, then CALL AGAIN as often as the room likes, each call a row of the log of
+       calls (next week's state, the reward): the state changes, $100 stays
+   240 Session 1 (1 beat): the 6 steps of the session (K.PLAN[1], the given function transition marked), titles only,
        and the button
 
    The calls are the page's own draws (K.rng): SEED_SPIN is the first seed from 1 whose two first draws from STABLE with
@@ -3804,7 +4655,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       if (!road) return;
       road.classList.add("lc-road");
       road.appendChild(K.art.wrap(K.art.product("STABLE", 96)));
-      road.appendChild(K.spinner(PROBS, { size: 96 }).el);
+      road.appendChild(window.SOF.dieEl(84));
       road.appendChild(K.art.wrap(K.art.product("BUGGY", 96)));
     }
   });
@@ -3854,8 +4705,10 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   });
 
   /* 220 One week: transition (2026-12-04; Carlos: "For the part of 1 week transition, I want you to include more spins,
-     not only 2."). 3 beats. Beat 0: the function transition with its inputs STABLE and SHIP, its wheel of P, its REWARD,
-     and the log of calls with call 1 still to come. Spin (beat 1): call 1. From beat 1 on, SPIN AGAIN under the box
+     not only 2."). 3 beats. Beat 0: the box TRANSITION DYNAMICS of scene 130 and of Old Bessie page 1 (scene 700) with its
+     die, named transition(state, action), its inputs STABLE and SHIP, its REWARD, and the log of calls with call 1 still
+     to come (since round 14, 2026-12-08; a wheel of P before). Call (beat 1): call 1, the die tosses. From beat 1 on,
+     CALL AGAIN in the box
      calls transition again, as often as the room likes; Next at beat 1 makes call 2 when the room has made only one, so
      beat 2 always shows at least two calls. Each call is a row of the log: its number, next week's state, the reward,
      which flies from REWARD; the newest at the bottom, the last LOG_CALLS kept (LOG_PHONE on a phone), the older
@@ -3889,45 +4742,33 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   OB.scene({
     key: "transition", order: 220, title: "One week: transition", beats: 3,
     build: function (root) {
-      var self = this, P = this.parts = {};
+      var self = this, P = this.parts = {}, SOF = window.SOF;
       this.S = { n: 0 };
       this.fx = false;
       this.shown = 0;
       this.k = 0;
       P.lead = K.lead([
-        "The function " + K.codeHtml("transition") + " takes a state and an action. It spins their wheel of " + K.codeHtml("P") +
-          ", then gives back next week's state and the week's reward.",
-        "The wheel of STABLE with SHIP: STABLE with probability " + K.pfmt(PROBS[0]) + ", BUGGY with " + K.pfmt(PROBS[1]) +
-          ". SPIN AGAIN calls " + K.codeHtml("transition") + " again, as often as you like.",
+        "In Python the transition dynamics are the function " + K.codeHtml("transition") + ": a state and an action go in, next week's state and the week's reward come out.",
+        "STABLE and SHIP: " + K.codeHtml("transition") + " draws next week's state with the probabilities of " + K.codeHtml("P") +
+          ". CALL AGAIN calls it again, as often as you like.",
         "Next week's state changes from call to call: " + K.codeHtml("transition") + " draws it. The reward stays " + K.money(RW) + ": " +
           K.codeHtml("REWARD") + " holds one for each state and action."
       ], "wide");
       root.appendChild(P.lead.el);
       var row = el("div", "lc-mach");
-      var ins = el("div", "lc-ins");
-      ins.appendChild(K.cap("STATE"));
-      ins.appendChild(K.st("STABLE", { w: 34 }));
-      ins.appendChild(K.cap("ACTION"));
-      ins.appendChild(K.act("SHIP", { glyph: 17 }));
-      row.appendChild(ins);
-      row.appendChild(K.arr());
-      var mc = el("div", "lc-machc");
-      var box = el("div", "ob-box lc-machb");
-      box.appendChild(K.code("transition"));
-      P.sp = K.spinner(PROBS, { size: 150 });
-      box.appendChild(P.sp.el);
+      /* the box of page 1 with its die, and its name in Python (round 14, 2026-12-08: until then a wheel) */
+      var X = P.X = SOF.dynamics({ state: "STABLE", action: "SHIP", size: 64, die: 58, code: '<span class="lc-code">transition(state, action)</span>' });
       var rr = el("div", "lc-machr");
       rr.appendChild(K.code("REWARD"));
       P.rw = K.rw(RW);
       rr.appendChild(P.rw);
-      box.appendChild(rr);
-      mc.appendChild(box);
-      P.again = el("button", "ob-btn lc-spinb", "SPIN AGAIN");
+      X.box.appendChild(rr);
+      P.again = el("button", "ob-btn lc-spinb", "CALL AGAIN");
       P.again.type = "button";
       P.again.addEventListener("click", function (ev) { self.again(ev); });
-      mc.appendChild(P.again);
-      row.appendChild(mc);
-      row.appendChild(K.arr());
+      X.box.appendChild(P.again);
+      row.appendChild(X.el);
+      row.appendChild(SOF.arrow(null, "lc-marr"));
       var calls = el("div", "lc-calls");
       var head = el("div", "lc-callr lc-callh");
       head.appendChild(K.cap("CALL"));
@@ -3956,18 +4797,16 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       this.k = k;
       var n = this.calls(k), had = this.shown;
       this.shown = n;
-      /* motion: a click on this beat, or Next from the beat before; Back, the pager and the entrance show the beat at rest */
       var anim = !api.instant && api.from >= 0 && (fx || api.from === k - 1);
-      var spinning = anim && n > had, T1 = spinning ? 1900 : 0;
+      var spinning = anim && n > had, T1 = spinning ? 1500 : 0;
       P.lead.set(k, api);
-      api.nextLabel(k === 0 ? "Spin" : k === 1 && this.calls(2) > n ? "Spin again" : "Next");
+      api.nextLabel(k === 0 ? "Call" : k === 1 && this.calls(2) > n ? "Call again" : "Next");
 
-      /* the wheel: at rest where the last call stopped it, or turning to the newest call */
-      var last = n > 0 ? callOf(n - 1) : null;
-      if (spinning) K.spin(P.sp, last.k, api, { at: last.at, dur: T1 });
-      else K.setAngle(P.sp, last ? K.rest(P.sp, last.k, last.at) : 0);
+      /* the die tosses for each new call */
+      P.X.die.classList.remove("tumble");
+      if (spinning) api.at(0, function () { P.X.die.classList.remove("tumble"); void P.X.die.offsetWidth; P.X.die.classList.add("tumble"); });
 
-      /* SPIN AGAIN, from beat 1 on; it comes in when the first call has landed */
+      /* CALL AGAIN, from beat 1 on; it comes in when the first call has landed */
       if (k === 0) hide2(P.again);
       else if (spinning && P.again.classList.contains("ob-hide")) api.show(P.again, true, { delay: T1 + 300 });
       else api.show(P.again, true);
@@ -4020,7 +4859,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   });
 
   /* 240 Session 1: the steps and the button. One line for each step of the live coding page's session 1 (the cells of
-     block1_mdp.py since 2026-12-04: 13 steps, P and REWARD one pair a step), the given step marked. Titles only, and
+     block1_mdp.py: 13 steps from 2026-12-04, 6 since round 15 of 2026-12-08, P keyed by triples), the given step marked. Titles only, and
      no line above the list, as scene 440, to stay within 52 words; tight lines of its own (lc-plan1, lc-2s1.css). */
   OB.scene({
     key: "plan-1", order: 240, title: "Session 1",
@@ -4050,19 +4889,20 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
    opens its card.
 
    300 card "Episodes and returns" (key session-2)
-   310 Two policies (2 beats): greedy, then always fix, each a deterministic policy, one action for each state, with
-       its name in Python (K.POL: the policies of block 2)
-   320 An episode of greedy (3 beats): play_episode, the 8 weeks played one after the other (Play); guess G1; the
-       weights and G1 added up week by week (Compute)
-   330 The average return (2 beats): five episodes of greedy, five returns, because transition draws each next state;
-       then the question of the session: greedy or always fix, which has the larger average return? Nothing answers
-       it here.
+   310 Two policies (2 beats): greedy, then always fix, each a deterministic policy as Old Bessie's column (round 14),
+       its name in Python in the words (K.POL: the policies of block 2)
+   320 An episode of greedy (3 beats): play_episode, the 8 weeks on page 2's road (Play); guess G1; the weights, the
+       terms of G1 and the sum term by term (Compute)
+   330 The average return (2 beats): five episodes of greedy as runs.js rows, five returns, because transition draws
+       each next state, and their average as in page 3's Try it; then the question of the session: always fix's
+       average return, a question mark. Nothing answers it here.
    340 Session 2 (1 beat): the 7 steps of the session (K.PLAN[2]) and the button to it
 
    The episodes are the page's own draws: SEED_EP is the first seed from 1 whose episode of greedy (K.episode, one
    draw a week for next week's state) has exactly 3 weeks STABLE, so that both states and both rewards of SHIP are on
    screen, and whose five episodes (the first and the four more of scene 330, one stream) have five different returns.
-   The averages of the session are its own and are not shown here. */
+   The averages of the session are its own and are not shown here; scene 330 shows the average of the page's five
+   episodes of greedy (check_story.js, check 8). */
 (function () {
   "use strict";
   var OB = window.OB, K = OB.lc, el = OB.el;
@@ -4078,7 +4918,6 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     if (nst === 3 && Object.keys(seen).length === 5) { EPS = list; break; }
   }
   var EP = EPS[0];
-  function g1(x) { return OB.money(x, 2); }
 
   /* 300 The card. */
   OB.scene({
@@ -4089,24 +4928,25 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       if (!road) return;
       road.classList.add("lc-road");
       road.appendChild(K.art.wrap(K.art.rocket(64), "lc-crk"));
-      road.appendChild(K.mini8(EP.states, "big"));
+      road.appendChild(window.SOF.runs([EP], { head: false, label: false, g1: false }).el);
       road.appendChild(K.art.wrap(K.art.wrench(58), "lc-cwr"));
     }
   });
 
-  /* 310 Two policies. */
+  /* 310 Two policies, each as Old Bessie's column (round 14, 2026-12-08, REQUESTS.md 14.1): the policy's name over its
+     actions, POLICY under them; the names in Python in the words. */
   OB.scene({
     key: "policies", order: 310, title: "Two policies", beats: 2,
     build: function (root) {
-      var P = this.parts = {};
+      var P = this.parts = {}, SOF = window.SOF;
       P.lead = K.lead([
-        "Page 2: a deterministic policy gives one action for each state. Greedy takes the largest reward of the week: it always ships.",
-        "Always fix fixes in every state."
+        "Page 2: a deterministic policy gives one action for each state. Greedy, " + K.codeHtml("greedy") + " in Python, takes the largest reward of the week: it always ships.",
+        "Always fix, " + K.codeHtml("always_fix") + " in Python, fixes in every state."
       ], "wide");
       root.appendChild(P.lead.el);
       var row = el("div", "lc-pols");
-      P.greedy = K.policy("GREEDY", "greedy", K.POL.greedy, { pill: "greedy" });
-      P.fix = K.policy("ALWAYS FIX", "always_fix", K.POL.always_fix, { pill: "always" });
+      P.greedy = SOF.column(K.POL.greedy, { top: "GREEDY", cap: "POLICY" });
+      P.fix = SOF.column(K.POL.always_fix, { top: "ALWAYS FIX", cap: "POLICY" });
       row.appendChild(P.greedy.el);
       row.appendChild(P.fix.el);
       root.appendChild(row);
@@ -4118,7 +4958,15 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     }
   });
 
-  /* 320 An episode of greedy. */
+  /* 320 An episode of greedy, in the notation of Old Bessie page 2 (round 14, 2026-12-08, REQUESTS.md 14.2): greedy's
+     column, the road (Play: the actions fly from the column, the rewards come with them), the return G1 to guess (the
+     plain question mark, no die: 14.4); Compute: the weights, the terms of G1 under the weeks, and the sum term by
+     term. */
+  var ST320 = [
+    { play: false, cash: false, w: false, terms: false, total: false },
+    { play: true, cash: true, w: false, terms: false, total: "q" },
+    { play: true, cash: true, w: true, terms: true, total: "v" }
+  ];
   OB.scene({
     key: "episode", order: 320, title: "An episode of greedy", beats: 3,
     build: function (root) {
@@ -4130,114 +4978,61 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
         "The return " + OB.tex("G_1") + ": each week's reward times its weight, added up."
       ], "wide");
       root.appendChild(P.lead.el);
-      var S = P.strip = K.strip({ rows: ["WEEK", "STATE", "ACTION", "REWARD", "WEIGHT"] });
-      S.el.classList.add("lc-estrip");
-      P.st = EP.states.map(function (s, t) { return K.fill(S.rows.STATE[t], K.st(s, { w: 46, name: false, cls: "bare" })); });
-      P.ac = EP.actions.map(function (a, t) { return K.fill(S.rows.ACTION[t], K.act(a, { glyph: 15, name: false })); });
-      P.rw = EP.rewards.map(function (x, t) { return K.fill(S.rows.REWARD[t], K.rw(x)); });
-      P.wt = K.weights().map(function (x, t) { return K.fill(S.rows.WEIGHT[t], el("span", "lc-wt", K.wfmt(x))); });
-      root.appendChild(S.el);
-      var gb = el("div", "ob-box lc-g1");
-      gb.appendChild(OB.html("span", "lc-g1l", OB.tex("G_1 =")));
-      var slot = el("span", "lc-slot");
-      P.g1 = el("span", "ob-money lc-g1v", g1(EP.G1));
-      P.g1q = K.q();
-      slot.appendChild(P.g1);
-      slot.appendChild(P.g1q);
-      gb.appendChild(slot);
-      P.g1box = gb;
-      root.appendChild(gb);
+      P.board = K.epBoard(EP, K.POL.greedy, { top: "GREEDY" });
+      root.appendChild(P.board.el);
     },
     beat: function (k, api) {
-      var P = this.parts, S = P.strip, fwd = api.from === k - 1 && !api.instant;
-      var WEEK = 620;
+      var P = this.parts;
       P.lead.set(k, api);
       api.nextLabel(k === 0 ? "Play" : k === 1 ? "Compute" : "Next");
-      /* the weeks: week 1's state is given; the rest is played at beat 1 */
-      P.st.forEach(function (c, t) {
-        if (t === 0) return;
-        if (k < 1) { c.classList.add("ob-hide"); c.style.opacity = ""; return; }
-        if (k === 1 && fwd) { c.classList.add("ob-hide"); api.show(c, true, { delay: 200 + WEEK * (t - 1) + 420 }); }
-        else api.show(c, true);
-      });
-      [P.ac, P.rw].forEach(function (row, j) {
-        row.forEach(function (c, t) {
-          if (k < 1) { c.classList.add("ob-hide"); c.style.opacity = ""; return; }
-          if (k === 1 && fwd) { c.classList.add("ob-hide"); api.show(c, true, { delay: 200 + WEEK * t + 200 * j }); }
-          else api.show(c, true);
-        });
-      });
-      S.caps.WEIGHT.classList.toggle("ob-hide", k < 2);
-      P.wt.forEach(function (c, t) {
-        if (k < 2) { c.classList.add("ob-hide"); c.style.opacity = ""; return; }
-        if (fwd) { c.classList.add("ob-hide"); api.show(c, true, { delay: 100 + 90 * t }); }
-        else api.show(c, true);
-      });
-      api.show(P.g1box, k >= 1, { delay: k === 1 && fwd ? 200 + WEEK * 8 : 0 });
-      if (k < 2) { P.g1.classList.add("ob-hide"); P.g1.classList.remove("gain"); P.g1q.classList.remove("ob-hide"); P.g1q.style.opacity = ""; return; }
-      P.g1q.classList.add("ob-hide");
-      P.g1.classList.remove("ob-hide");
-      /* money won in the colour of money won, as on Old Bessie page 2; the tally sets it as the sum grows */
-      P.g1.classList.toggle("gain", !fwd);
-      var w = K.weights(), vals = EP.rewards.map(function (x, t) { return x * w[t]; });
-      P.g1.textContent = g1(EP.G1);
-      if (fwd) {
-        P.g1.textContent = g1(0);
-        api.at(1100, function () {
-          var ok = OB.fx && OB.fx.tally && OB.fx.tally(P.rw, vals, P.g1, EP.G1, g1, { stagger: 260, dur: 700 });
-          if (!ok) { P.g1.classList.add("gain"); api.roll(P.g1, EP.G1, { from: 0, fmt: g1 }); }
-        });
-      }
+      K.epShow(P.board, ST320[k], api.from === k - 1 ? ST320[k - 1] : null, api);
     }
   });
 
-  /* 330 The average return: episodes of one deterministic policy differ, so session 2 averages them. */
+  /* 330 The average return: episodes of one deterministic policy differ, so session 2 averages them. Since round 14
+     (2026-12-08, REQUESTS.md 14.2) as page 3's Try it: a lane per policy, its column, an arrow, its episodes as runs.js
+     draws them with G1 at the end, an arrow, the average return. Greedy's five episodes and their average are the
+     page's own draws (AVG5); always fix's average is the question of the session (the plain question mark). */
+  var AVG5 = EPS.reduce(function (a, e) { return a + e.G1; }, 0) / EPS.length;
   OB.scene({
     key: "average", order: 330, title: "The average return", beats: 2,
     build: function (root) {
-      var P = this.parts = {};
+      var P = this.parts = {}, SOF = window.SOF;
       P.lead = K.lead([
         "Episodes of the same deterministic policy differ: " + K.codeHtml("transition") + " draws each next state. The average return " +
           OB.tex("\\bar{G}_1") + " over many episodes is the fair score of a policy.",
-        "Greedy or always fix: which has the larger average return? Guess. Session 2 computes both."
+        "Greedy or always fix: which has the larger average return? Guess. Session 2 computes both with " + K.codeHtml("average_return") + "."
       ], "wide");
       root.appendChild(P.lead.el);
-      var box = el("div", "ob-box lc-eps");
-      box.appendChild(K.cap("FIVE EPISODES OF GREEDY"));
-      P.rows = EPS.map(function (e) {
-        var ln = el("div", "lc-epl");
-        ln.appendChild(K.mini8(e.states));
-        ln.appendChild(OB.html("span", "lc-epg", OB.tex("G_1 =")));
-        ln.appendChild(el("span", "ob-money gain lc-epv", g1(e.G1)));
+      var box = el("div", "lc-lanes");
+      function lane(map, top, eps, avg) {
+        var ln = el("div", "lc-lane");
+        var C = SOF.column(map, { top: top, cap: "POLICY", size: "m" });
+        ln.appendChild(C.el);
+        ln.appendChild(SOF.arrow(null, "lc-larr"));
+        var R = eps ? SOF.runs(eps, { places: 2 }) : null;
+        if (R) ln.appendChild(R.el);
+        else { var e = el("div", "lc-lempty"); e.appendChild(K.cap("ITS EPISODES")); ln.appendChild(e); }
+        ln.appendChild(SOF.arrow(null, "lc-larr"));
+        var V = SOF.avgBox(avg, { cap: "AVERAGE RETURN" });
+        ln.appendChild(V.el);
         box.appendChild(ln);
-        return ln;
-      });
+        return { el: ln, runs: R, avg: V };
+      }
+      P.g = lane(K.POL.greedy, "GREEDY", EPS, AVG5);
+      P.f = lane(K.POL.always_fix, "ALWAYS FIX", null, null);
       root.appendChild(box);
-      var vs = el("div", "lc-vs");
-      P.vs = vs;
-      [["GREEDY", "greedy", "greedy"], ["ALWAYS FIX", "always_fix", "always"]].forEach(function (d, i) {
-        var c = el("div", "ob-box lc-vsc");
-        var h = el("div", "lc-polh");
-        h.appendChild(el("span", "lc-polt lc-pill " + d[2], d[0]));
-        h.appendChild(K.code(d[1]));
-        c.appendChild(h);
-        var f = el("div", "lc-vsf");
-        f.appendChild(OB.html("span", "lc-epg", OB.tex("\\bar{G}_1 =")));
-        f.appendChild(K.q());
-        c.appendChild(f);
-        vs.appendChild(c);
-        if (i === 0) vs.appendChild(el("span", "lc-or", "or"));
-      });
-      root.appendChild(vs);
     },
     beat: function (k, api) {
       var P = this.parts, fwd = api.from < 0 && !api.instant;
       P.lead.set(k, api);
-      P.rows.forEach(function (ln, i) {
-        if (k === 0 && fwd && i > 0) { ln.classList.add("ob-hide"); api.show(ln, true, { delay: 300 + 380 * i }); }
+      P.g.runs.rows.forEach(function (ln, i) {
+        if (k === 0 && fwd) { ln.classList.add("ob-hide"); api.show(ln, true, { delay: 300 + 380 * i }); }
         else api.show(ln, true);
       });
-      api.show(P.vs, k >= 1);
+      if (k === 0 && fwd) { P.g.avg.el.classList.add("ob-hide"); api.show(P.g.avg.el, true, { delay: 300 + 380 * EPS.length + 200 }); }
+      else api.show(P.g.avg.el, true);
+      api.show(P.f.el, k >= 1);
     }
   });
 
@@ -4270,19 +5065,21 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
    opens its card.
 
    400 card "proto-REINFORCE" (key session-3)
-   410 Preferences, softmax, roulette (3 beats): the preferences theta, all 0 as session 3 starts them, and the line
+   410 Preferences, softmax, roulette (3 beats; round 14, 2026-12-08, as Old Bessie page 3 scene 250: the table of
+       preferences, the arrow SOFTMAX, the probability table with bars and SUM): the preferences theta, all 0 as session 3 starts them, and the line
        that participants may also type preferences of their own (session 3's narrator invites them to; since round 6
        of the code, 2026-12-04); softmax turns each row into probabilities, 0.5 each (Compute: each preference flies
        into its probability); the roulette of STABLE samples an action
    420 One update (4 beats): the forward pass (Before), the backward pass (a state and an action at random, the hop,
-       After, the hop back, the slope), the update, then the loop to the next update, with the line that session 3
+       After, the hop back, the slope; since round 14 with page 3's triangle of the hop, small), the update, then the loop to the next update, with the line that session 3
        types all three inside one loop (since round 11 of the code, 2026-12-07; the function slope of rounds 2 to 10
        went); scene 440 follows (430, the learning curve, went with round 6 of the code, 2026-12-04: session 3 draws
        no learning curve)
    440 Session 3 (1 beat): the 8 steps of the session (K.PLAN[3]: its titles and numbers, the given steps marked;
        13 steps until round 6 of the code, 2026-12-04, 11 until round 9 and 10 until round 11, 2026-12-07), titles
        only: with the names in Python and a line above the list, the 13 steps had 68 words (limit 52)
-   450 The question (1 beat): greedy, always fix and the computer's policy (question marks); can the computer find a
+   450 The question (1 beat): greedy and always fix as Old Bessie's columns, the computer's policy as a probability
+       table of question marks (round 14); can the computer find a
        better policy than greedy? The button to the session.
 
    THETA is the code's start, every preference 0: its probabilities, 0.5 each, are not the optimal policy (Carlos,
@@ -4301,6 +5098,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   var SEED_SPIN = 1, SPIN = K.landing(SHOWN.STABLE, K.rng(SEED_SPIN)());
   var WHEEL = { colors: [K.COL.SHIP.fill, K.COL.FIX.fill], inks: ["#FFFFFF", K.NAVY] };
   function tx(s) { return OB.tex(s); }
+  function bump(e) { if (e && OB.fx && OB.fx.bump) OB.fx.bump(e, 0.3, 460); }
 
   /* 400 The card. */
   OB.scene({
@@ -4316,35 +5114,25 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     }
   });
 
-  /* 410 Preferences, softmax, roulette. */
+  /* 410 Preferences, softmax, roulette. Since round 14 (2026-12-08, REQUESTS.md 14.5) exactly as Old Bessie page 3
+     scene 250: the table of preferences, caption PREFERENCES theta, the arrow SOFTMAX, the probability table with its
+     bars and SUM, caption PROBABILITY TABLE = POLICY (window.SOF.table). Compute: each preference flies into its
+     probability, then each row's SUM fills. */
   OB.scene({
     key: "softmax", order: 410, title: "Preferences, softmax, roulette", beats: 3,
     build: function (root) {
-      var P = this.parts = {};
+      var P = this.parts = {}, SOF = window.SOF;
       P.lead = K.lead([
         "Page 3: a policy from preferences " + tx("\\theta") + ", one number for each state and action. Session 3 starts them all at 0. You may also type preferences of your own.",
-        "Softmax turns each row of preferences into probabilities. Equal preferences give equal probabilities.",
+        "Softmax, " + K.codeHtml("softmax") + " in Python, turns each row of preferences into probabilities. Equal preferences give equal probabilities.",
         "The roulette samples an action with the probabilities of the state. In STABLE: SHIP or FIX, half the time each."
       ], "wide");
       root.appendChild(P.lead.el);
       var row = el("div", "lc-sfrow");
-      P.th = K.ppol("PREFERENCES", "theta", THETA, { cls: "lc-th" });
+      P.th = SOF.table(THETA, { kind: "bets", size: "m", cap: "PREFERENCES " + tx("\\theta") });
       row.appendChild(P.th.el);
-      var ar = el("div", "lc-tarr");
-      ar.appendChild(K.code("softmax"));
-      ar.appendChild(K.arr("long"));
-      row.appendChild(ar);
-      P.pr = K.ppol("PROBABILITIES", null, SHOWN, { cls: "lc-pr" });
-      P.prq = {};
-      M.STATES.forEach(function (s) {
-        P.prq[s] = P.pr.cells[s].map(function (v) {
-          var slot = el("span", "lc-slot"), q = K.q("small");
-          v.parentNode.replaceChild(slot, v);
-          slot.appendChild(v);
-          slot.appendChild(q);
-          return q;
-        });
-      });
+      row.appendChild(SOF.arrow("SOFTMAX", "long"));
+      P.pr = SOF.table(null, { kind: "prob", size: "m", sum: true, q: true, cap: "PROBABILITY TABLE = POLICY" });
       row.appendChild(P.pr.el);
       root.appendChild(row);
       var rl = el("div", "lc-roul");
@@ -4353,31 +5141,41 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       P.sp = K.spinner(SHOWN.STABLE, { size: 118, colors: WHEEL.colors, inks: WHEEL.inks });
       wr.appendChild(P.sp.el);
       wr.appendChild(K.arr());
-      P.out = K.act(M.ACTIONS[SPIN.k], { glyph: 17 });
+      P.out = window.SOF.actionChip(M.ACTIONS[SPIN.k], { glyph: 17 });
       wr.appendChild(P.out);
       rl.appendChild(wr);
       P.roul = rl;
       root.appendChild(rl);
     },
     beat: function (k, api) {
-      var P = this.parts, fwd = api.from === k - 1 && !api.instant;
+      var P = this.parts, T = P.pr, fwd = api.from === k - 1 && !api.instant;
       P.lead.set(k, api);
       api.nextLabel(k === 0 ? "Compute" : "Next");
-      M.STATES.forEach(function (s, r) {
-        P.pr.cells[s].forEach(function (v, i) {
-          var q = P.prq[s][i];
-          if (k < 1) { v.classList.add("ob-hide"); v.style.visibility = ""; q.classList.remove("ob-hide"); q.style.opacity = ""; return; }
-          q.classList.add("ob-hide");
-          v.classList.remove("ob-hide");
-          if (k === 1 && fwd) api.fly(P.th.cells[s][i], v, { delay: 300 + 450 * (2 * r + i), dur: 1100 });
-          else v.style.visibility = "";
-        });
-      });
+      if (k < 1) { T.set(null); M.STATES.forEach(function (s) { T.sum(s, null); }); }
+      else {
+        T.set(SHOWN);
+        if (k === 1 && fwd) {
+          var tEnd = 0;
+          M.STATES.forEach(function (s, r) {
+            M.ACTIONS.forEach(function (a, i) {
+              var d = 300 + 450 * (2 * r + i), bar = T.cell(s, a).querySelector(".tb-bar i");
+              if (bar) bar.style.width = "0%";
+              api.fly(P.th.num(s, a), T.num(s, a), { delay: d, dur: 1100 });
+              api.at(d + 1100, function () { T.setCell(s, a, SHOWN[s][i]); });
+              tEnd = d + 1100;
+            });
+          });
+          M.STATES.forEach(function (s) { T.sum(s, null); });
+          M.STATES.forEach(function (s, r) {
+            api.at(tEnd + 250 + 300 * r, function () { T.sums(); M.STATES.forEach(function (x, j) { if (j > r) T.sum(x, null); }); bump(T.sumNum(s)); });
+          });
+        } else T.sums();
+      }
       api.show(P.roul, k >= 2);
-      P.pr.cells.STABLE.forEach(function (v) { OB.ring(v, false); });
+      OB.ring(T.rowFrame("STABLE"), false);
       OB.ring(P.out, false);
       if (k < 2) { K.setAngle(P.sp, 0); P.out.classList.add("ob-hide"); P.out.style.opacity = ""; return; }
-      P.pr.cells.STABLE.forEach(function (v) { OB.ring(v, true); });
+      OB.ring(T.rowFrame("STABLE"), true);
       if (fwd) {
         K.setAngle(P.sp, 0);
         P.out.classList.add("ob-hide");
@@ -4422,8 +5220,12 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       P.st = [];
       P.st.push(station("FORWARD PASS", lines([tx("\\text{Before} = \\bar{G}_1")])));
       g.appendChild(K.arr());
-      P.st.push(station("BACKWARD PASS", lines([tx("{\\theta_{s,a} + \\varepsilon \\;\\to\\; \\text{After}}"),
-        tx("{\\nabla = \\dfrac{\\text{After} - \\text{Before}}{\\varepsilon}}")])));
+      /* the backward pass recalls page 3's triangle of the hop (scene 360), small and without numbers (round 14, 14.7) */
+      var bw = lines([tx("{\\theta_{s,a} + \\varepsilon \\;\\to\\; \\text{After}}")]);
+      P.hop = window.SOF.hop({ width: 190 });
+      bw.appendChild(P.hop.el);
+      bw.appendChild(OB.html("div", "lc-staf", tx("{\\nabla = \\dfrac{\\text{After} - \\text{Before}}{\\varepsilon}}")));
+      P.st.push(station("BACKWARD PASS", bw));
       g.appendChild(K.arr());
       P.st.push(station("UPDATE", lines([tx("{\\theta_{s,a} = \\theta_{s,a} + \\alpha\\nabla}")])));
       P.band = el("div", "lc-band");
@@ -4465,10 +5267,10 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     key: "better", order: 450, title: "The question",
     build: function (root) {
       var P = this.parts = {};
-      var row = el("div", "lc-three");
-      row.appendChild(K.policy("GREEDY", "greedy", K.POL.greedy, { cls: "lc-tiny", pill: "greedy" }).el);
-      row.appendChild(K.policy("ALWAYS FIX", "always_fix", K.POL.always_fix, { cls: "lc-tiny", pill: "always" }).el);
-      P.comp = K.ppol("THE COMPUTER'S", null, null, { cls: "lc-tiny lc-comp", pill: "comp" });
+      var row = el("div", "lc-three"), SOF = window.SOF;
+      row.appendChild(SOF.column(K.POL.greedy, { top: "GREEDY", cap: "POLICY", size: "s" }).el);
+      row.appendChild(SOF.column(K.POL.always_fix, { top: "ALWAYS FIX", cap: "POLICY", size: "s" }).el);
+      P.comp = SOF.table(null, { kind: "prob", size: "s", q: true, cap: "THE COMPUTER'S POLICY" });
       row.appendChild(P.comp.el);
       root.appendChild(row);
       P.q = OB.html("p", "ob-say ob-big lc-bigq", "Can the computer find a better policy than greedy?");
