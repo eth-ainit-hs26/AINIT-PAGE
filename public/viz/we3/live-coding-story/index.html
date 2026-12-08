@@ -3918,12 +3918,12 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       { title: "The function transition", names: ["transition"], given: true }
     ],
     2: [
-      { title: "The start, the length and the discount", names: ["START", "T", "GAMMA"] },
       { title: "The greedy policy", names: ["greedy"] },
       { title: "The always fix policy", names: ["always_fix"] },
       { title: "An episode", names: ["play_episode"] },
-      { title: "The return G1", names: ["episode_return"] },
-      { title: "The average return", names: ["average_return"] },
+      { title: "The return G1", names: ["GAMMA", "episode_return"] },
+      { title: "The idea of the average return", names: [] },
+      { title: "The average return", names: ["average_return"], given: true },
       { title: "Greedy against always fix", names: [] }
     ],
     3: [
@@ -3932,8 +3932,8 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       { title: "The policy of the preferences", names: ["policy_of"], given: true },
       { title: "The roulette", names: ["pick_action"], given: true },
       { title: "An episode with the roulette", names: ["play_episode"], given: true },
-      { title: "The hop, the step size, the episodes, the updates", names: ["HOP", "ALPHA", "N", "UPDATES"] },
-      { title: "proto-REINFORCE", names: [] },
+      { title: "The strategy of proto-REINFORCE", names: [] },
+      { title: "proto-REINFORCE", names: ["HOP", "ALPHA", "N", "UPDATES"] },
       { title: "The final policy", names: [], given: true }
     ]
   };
@@ -5066,9 +5066,9 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
 
    400 card "proto-REINFORCE" (key session-3)
    410 Preferences, softmax, roulette (3 beats; round 14, 2026-12-08, as Old Bessie page 3 scene 250: the table of
-       preferences, the arrow SOFTMAX, the probability table with bars and SUM): the preferences theta, all 0 as session 3 starts them, and the line
+       preferences, the arrow SOFTMAX, the probability table with bars and SUM): the preferences theta, 0 and 1 as session 3 starts them (round 17), and the line
        that participants may also type preferences of their own (session 3's narrator invites them to; since round 6
-       of the code, 2026-12-04); softmax turns each row into probabilities, 0.5 each (Compute: each preference flies
+       of the code, 2026-12-04); softmax turns each row into probabilities, 0.27 and 0.73 (Compute: each preference flies
        into its probability); the roulette of STABLE samples an action
    420 One update (4 beats): the forward pass (Before), the backward pass (a state and an action at random, the hop,
        After, the hop back, the slope; since round 14 with page 3's triangle of the hop, small), the update, then the loop to the next update, with the line that session 3
@@ -5082,7 +5082,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
        table of question marks (round 14); can the computer find a
        better policy than greedy? The button to the session.
 
-   THETA is the code's start, every preference 0: its probabilities, 0.5 each, are not the optimal policy (Carlos,
+   THETA is the code's start since round 17 (STABLE: SHIP 0, FIX 1; BUGGY: SHIP 1, FIX 0): its likelier actions are the opposite of the optimal policy (Carlos,
    2026-11-16: an example policy never shows the optimal one). The spin of scene 410 is the page's own draw,
    K.rng(SEED_SPIN). No number of a run of the code and no value of its constants (the hop, the step size, the
    episodes, the updates) is shown: the hop is 0.5 since round 2, so the words say "half" where a probability is 0.5. */
@@ -5092,7 +5092,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   if (!K) { console.error("lc-4s3: lc-0kit.js is missing"); return; }
   var M = K.M;
 
-  var THETA = { STABLE: [0, 0], BUGGY: [0, 0] };
+  var THETA = { STABLE: [0, 1], BUGGY: [1, 0] };
   var PROB = { STABLE: K.softmax(THETA.STABLE), BUGGY: K.softmax(THETA.BUGGY) };
   var SHOWN = { STABLE: PROB.STABLE.map(function (p) { return +p.toFixed(2); }), BUGGY: PROB.BUGGY.map(function (p) { return +p.toFixed(2); }) };
   var SEED_SPIN = 1, SPIN = K.landing(SHOWN.STABLE, K.rng(SEED_SPIN)());
@@ -5108,7 +5108,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       var road = root.querySelector(".road");
       if (!road) return;
       road.classList.add("lc-road");
-      road.appendChild(K.spinner([0.5, 0.5], { size: 92, colors: WHEEL.colors, labels: ["", ""] }).el);
+      road.appendChild(K.spinner(SHOWN.STABLE, { size: 92, colors: WHEEL.colors, labels: ["", ""] }).el);
       road.appendChild(K.art.wrap(K.art.loop(70), "lc-loopic"));
       road.appendChild(K.art.wrap(K.art.product("STABLE", 96)));
     }
@@ -5123,9 +5123,9 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     build: function (root) {
       var P = this.parts = {}, SOF = window.SOF;
       P.lead = K.lead([
-        "Page 3: a policy from preferences " + tx("\\theta") + ", one number for each state and action. Session 3 starts them all at 0. You may also type preferences of your own.",
-        "Softmax, " + K.codeHtml("softmax") + " in Python, turns each row of preferences into probabilities. Equal preferences give equal probabilities.",
-        "The roulette samples an action with the probabilities of the state. In STABLE: SHIP or FIX, half the time each."
+        "Page 3: a policy from preferences " + tx("\\theta") + ", one number for each state and action. Session 3 starts them at 0 and 1. You may also type preferences of your own.",
+        "Softmax, " + K.codeHtml("softmax") + " in Python, turns each row of preferences into probabilities. The higher preference gets the higher probability.",
+        "The roulette samples an action with the probabilities of the state. In STABLE: FIX about 3 times in 4, SHIP about 1 time in 4."
       ], "wide");
       root.appendChild(P.lead.el);
       var row = el("div", "lc-sfrow");
