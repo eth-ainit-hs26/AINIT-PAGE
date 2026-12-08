@@ -489,14 +489,16 @@ sup { top: -0.55em; }
 </style>
 <style>/* sec3a.css */
 /* sec3a.css: page 3, "Try it", scenes 100 to 199 (agent A4a, 2026-11-14; the what-if of beat 5 by agent U,
-   2026-11-16; the fan and the two histograms by agent TRY, 2026-11-18); sec3a.js has the scenes. Classes s3a-.
+   2026-11-16; the fan and the two histograms by agent TRY, 2026-11-18; beat 5 in the order of the computation by
+   agent R11, 2026-12-07); sec3a.js has the scenes. Classes s3a-.
    Beats 1 to 4 on a desk: the sketch's row, the column, its episodes, their average; Done under the column. A phone
    stacks them.
    The fan (beats 1 and 5): three round glyph buttons on curved connectors out of the tapped entry, laid over the
    scene (.s3a-root is its containing block); sec3a.js places it right of the entry, left of it or under it.
-   Beat 5 on a desk: the column with Keep and Leave under it, the chart of BEFORE and AFTER, the ten episodes of each
-   stacked on the right. Below 1040 px the episodes go under the chart; on a phone everything stacks (the page
-   scrolls). The chart's inner geometry is set in px by sec3a.js from its size here. */
+   Beat 5 on a desk, left to right: the policies, BEFORE above AFTER, each with an arrow to its ten episodes; an arrow;
+   the chart of BEFORE and AFTER with Keep and Leave under it. Below 1040 px the chart goes under the two bands; on a
+   phone everything stacks (the page scrolls). The chart's inner geometry is set in px by sec3a.js from its size
+   here. */
 
 .s3a-lead { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); line-height: calc(1.6 * var(--lh, 1)); max-width: 64ch; min-height: 2.5em; }
 
@@ -600,26 +602,41 @@ sup { top: -0.55em; }
 .s3a-fk:focus-visible .s3a-fdisc { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (hover: hover) {
   .s3a-fk:not(:disabled):hover .s3a-fdisc { transform: scale(1.08); }
-  .s3a-edit .tb-e:hover { background: var(--yellow); }
+  .s3a-colw.s3a-edit .tb-e:hover, .s3a-wi.s3a-edit .s3a-wpol.bef .tb-e:hover { background: var(--yellow); }
 }
-.s3a-edit .tb-e { cursor: pointer; }
+.s3a-colw.s3a-edit .tb-e, .s3a-wi.s3a-edit .s3a-wpol.bef .tb-e { cursor: pointer; }
 .s3a-edit .tb-e:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; }
 
-/* Beat 5, the what-if. */
+/* Beat 5, the what-if, in the order of the computation (2026-12-07): two bands, BEFORE above AFTER, each the policy,
+   an arrow and the episodes; an arrow; the chart with Keep and Leave under it. */
 .s3a-wi {
   display: grid;
-  grid-template-columns: auto auto auto;
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "col chart eps" "ctl chart eps";
-  column-gap: calc(12px * var(--tx)); row-gap: 14px;
-  justify-content: center; align-items: start; padding-top: 4px;
+  grid-template-columns: repeat(5, auto);
+  grid-template-areas: "pb ab eb ac cw" "pa aa ea ac cw";
+  column-gap: calc(6px * var(--tx)); row-gap: 12px;
+  justify-content: center; align-items: center; padding-top: 2px;
 }
-.s3a-wcol { grid-area: col; display: flex; flex-direction: column; align-items: center; }
-.s3a-wctl { grid-area: ctl; display: flex; justify-content: center; gap: 12px; }
-.s3a-eps { grid-area: eps; display: flex; flex-direction: column; gap: 10px; }
+.s3a-wi .s3a-arr { width: calc(14px + 8px * var(--tx)); }
+.s3a-wpol { position: relative; display: flex; justify-content: center; }
+.s3a-wpol.bef { grid-area: pb; }
+.s3a-wpol.aft { grid-area: pa; }
+.s3a-wa.bef { grid-area: ab; }
+.s3a-wa.aft { grid-area: aa; }
+.s3a-wa.ch { grid-area: ac; }
+.s3a-side.bef { grid-area: eb; }
+.s3a-side.aft { grid-area: ea; }
+.s3a-cwrap { grid-area: cw; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.s3a-wctl { display: flex; justify-content: center; gap: 12px; }
+.s3a-wi .s3a-arr::after { background-color: transparent; }
+/* The entry of the policy AFTER that the what-if changes: lit, and outlined (a second cue besides the colour). Only the
+   policy BEFORE takes taps. */
+.s3a-wpol .tb-e.s3a-chg { background: var(--yellow); box-shadow: inset 0 0 0 3px var(--ink); }
+.s3a-wpol.aft .tb-e { cursor: default; }
+/* What glides (the policy AFTER out of BEFORE, the kept policy and its episodes up into BEFORE) passes over the rest. */
+.s3a-gliding { position: relative; z-index: 8; }
 
 /* The chart. */
-.s3a-chart { grid-area: chart; position: relative; width: calc(470px + 60px * var(--tx)); height: calc(330px + 60px * var(--tx)); }
+.s3a-chart { position: relative; flex: 0 0 auto; width: calc(470px + 60px * var(--tx)); height: calc(330px + 60px * var(--tx)); }
 .s3a-chart > * { position: absolute; }
 .s3a-pan { background: #FFFFFF; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 0 var(--ink); box-sizing: border-box; }
 .s3a-gsvg, .s3a-asvg { left: 0; top: 0; overflow: visible; pointer-events: none; }
@@ -682,6 +699,7 @@ sup { top: -0.55em; }
 .s3a-small .s3a-gn, .s3a-small .s3a-mlab { font-size: 10px; }
 .s3a-small .s3a-ccap { font-size: 10px; }
 .s3a-small .s3a-chd { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; }
+.s3a-mid .s3a-chd { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
 .s3a-small .s3a-chips .ob-chip { font-size: 8px; }
 
 /* The episodes of BEFORE and AFTER, small. */
@@ -696,18 +714,46 @@ sup { top: -0.55em; }
 .s3a-slot .runs-g1 { min-width: 3.9em; font-size: calc(7.5px * var(--fz, 1)); }
 .s3a-slot .runs-cell.s3a-use { box-shadow: inset 0 0 0 2px var(--ink); }
 .s3a-slot .runs-row.s3a-lit { outline: 2.5px solid var(--ink); outline-offset: 1px; background: var(--yellow); border-radius: 3px; }
+/* An episode whose return G1 is on its way into the histogram. */
+.s3a-slot .runs-row.s3a-send { outline: 2.5px solid var(--ink); outline-offset: 1px; background: var(--yellow); border-radius: 3px; }
+/* The cards of the weeks wait while a mouse opened the fan, and after a choice until it moves (sec3a.js, hush). */
+.s3a-wi.s3a-hush .s3a-slot { pointer-events: none; }
+/* The answer of the what-if, on the line under its question in the words above (its place is kept while it waits, so
+   the question does not move when it comes). */
+.s3a-ans { display: block; }
+/* Beat 5's words keep the height of the question and its answer on a desk (sec3a.js sets s3a-two in beat 5): 2.645em
+   is the measured height of the two lines with the formula of the average (59.66 px at a font of 22.57 px), so the
+   bands and the chart stay put when a choice brings the answer's line or Keep and a new state take it away (they
+   moved by 1 to 2 px). */
+.s3a-lead.s3a-two { min-height: 2.645em; }
 
-/* Below 1040 px: the episodes under the chart, side by side. */
+/* Up to 1150 px (1080 x 740, an iPad in full screen): a narrower chart, its chips without their numbers, the action in
+   each head under BEFORE or AFTER (s3a-mid, sec3a.js). */
+@media (max-width: 1150px) {
+  .s3a-chart { width: calc(396px + 60px * var(--tx)); }
+}
+/* Up to 760 px high on a desk (1080 x 740; an iPad's browser with its toolbar): the two bands closer, their boxes
+   tighter and their cells a pixel smaller, so that beat 5 needs no scrolling (it needed 8 px at 1080 x 740). */
+@media (min-width: 1041px) and (max-height: 760px) {
+  .s3a-wi { row-gap: 6px; }
+  .s3a-side { padding: 4px 10px 5px; }
+  .s3a-slot .runs-block { --rc: calc(4px + 6px * var(--tx)); }
+}
+/* Below 1040 px: the chart under the two bands, the arrow turned down. */
 @media (max-width: 1040px) {
-  .s3a-wi { grid-template-columns: auto auto; grid-template-areas: "col chart" "ctl chart" "eps eps"; }
-  .s3a-eps { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .s3a-wi { grid-template-columns: repeat(3, auto); grid-template-areas: "pb ab eb" "pa aa ea" "ac ac ac" "cw cw cw"; }
+  .s3a-wa.ch { justify-self: center; width: 5px; height: 18px; margin: 0 0 12px; }
+  .s3a-wa.ch::after {
+    right: auto; left: 50%; top: auto; bottom: -12px; transform: translateX(-50%);
+    border-top: 12px solid var(--ink); border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 0;
+  }
 }
 @media (max-width: 560px) {
-  .s3a-wi { grid-template-columns: auto 1fr; grid-template-areas: "col ctl" "chart chart" "eps eps"; column-gap: 8px; justify-content: stretch; }
-  .s3a-wcol { justify-self: start; }
-  .s3a-wctl { flex-direction: column; align-self: center; }
-  .s3a-chart { width: 100%; height: 330px; justify-self: center; }
-  .s3a-eps { flex-direction: column; align-items: center; }
+  .s3a-lead.s3a-two { min-height: 0; }
+  .s3a-wi { grid-template-columns: auto; grid-template-areas: "pb" "ab" "eb" "pa" "aa" "ea" "ac" "cw"; justify-content: stretch; justify-items: center; row-gap: 8px; }
+  .s3a-wi .s3a-arr { width: 5px; height: 18px; margin: 0 0 12px; }
+  .s3a-cwrap { width: 100%; }
+  .s3a-chart { width: 100%; height: 330px; }
   .s3a-slot .runs-block { --rc: 14px; }
   .s3a-fdisc { width: 46px; height: 46px; }
   .s3a-fdisc svg { width: 22px; height: 22px; }
@@ -1164,6 +1210,110 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
   .s3c-hpc { min-width: 4.4em; }
   .s3c-hpgrid { column-gap: 10px; }
   .s3c-hp { padding: 6px 8px 8px; }
+}
+</style>
+<style>/* sec3c3.css */
+/* sec3c3.css: page 3, the board of proto-REINFORCE with a twin (main session, 2026-12-07; round 12 of PLAN.md,
+   REQUESTS.md 12.1), scenes 310, 320, 400, 410 and 420 of sec3c3.js. Classes start with s3w-.
+
+   The lead stands in the scene's head, right of the title, two lines high. The board is two halves side by side,
+   each the grid of OB.s3c.Dia (sec3c.js) in another order: the band (the box of a preference; the update on the
+   right), the table of preferences and the probability table, the episodes and the histogram of their returns, then
+   the learning curve under the episodes and the average return under the histogram. Every part exists in every scene,
+   hidden until used, so both halves and every board have one size; the update cell, the captions and the movie's bar
+   take no width, so that a word or a number that changes never moves a column. --k (fit() in sec3c3.js, on the board
+   and on the scene's root) scales the board to the stage: the words through --fz, the boxes through the sizes below.
+   Up to 899 px wide the halves stack (k = 1, the stage scrolls); up to 560 px each half is one column. */
+
+/* The lead, beside the title. */
+.s3w-sec .scene-head { align-items: center; }
+.s3w-sec .scene-head h2 { flex: 0 0 auto; }
+.s3w-lead.ob-say {
+  flex: 1 1 0; min-width: 0; max-width: none; margin: 0 0 0 calc(10px * var(--tx));
+  display: flex; align-items: center; height: calc(2 * 1.3em + 4px);
+  text-align: left; text-wrap: pretty; line-height: 1.3;
+  font-size: calc(calc(11px * var(--tx)) * var(--fz, 1));
+}
+
+/* The scale. */
+.s3w-root, .s3w-board { --fz: calc(1.24 * var(--k, 1)); }
+
+/* The board and its halves. */
+.s3w-board { position: relative; display: flex; justify-content: center; align-items: flex-start; column-gap: calc(36px * var(--k, 1)); }
+.s3c-wrap.s3w-half { width: auto; flex: 0 0 auto; }
+.s3w-off { visibility: hidden; }
+.s3c-dia.s3w-dia {
+  --s3c-cw: calc(62px * var(--k, 1)); --s3c-rh: calc(36px * var(--k, 1)); --s3c-h: calc(150px * var(--k, 1));
+  grid-template-columns: auto auto; grid-template-rows: auto auto auto auto;
+  grid-template-areas: "zb upd" "bets prob" "runs g1" "aa ab";
+  column-gap: calc(64px * var(--k, 1)); row-gap: calc(18px * var(--k, 1));
+  align-items: start; justify-items: center; padding: 0;
+}
+.s3w-dia > .s3c-za { display: none; }
+.s3w-dia > .s3c-cell { gap: calc(6px * var(--k, 1)); }
+.s3w-dia > .s3c-zb, .s3w-dia > .s3w-updc { align-self: end; height: auto; justify-content: flex-end; }
+.s3w-dia > .s3w-updc { width: 0; }
+.s3w-dia > .s3c-ab, .s3w-dia > .s3c-aa { height: auto; justify-content: flex-start; }
+.s3w-dia > .s3c-ab { position: relative; }
+.s3w-dia > .s3w-plotc { justify-self: stretch; align-items: stretch; }
+.s3w-dia > .s3w-gac { justify-self: start; }
+.s3w-spacer { visibility: hidden; }
+
+/* The tables and the boxes of numbers. */
+.s3w-dia .tb.tb-s { --tb-hw: calc(50px * var(--k, 1)); --tb-van: calc(38px * var(--k, 1)); --tb-gly: calc(15px * var(--k, 1)); --tb-bh: calc(6px * var(--k, 1)); }
+.s3w-dia .tb .tb-cap, .s3w-dia .s3c-cell > .s3c-cap {
+  width: 0; max-width: none; display: flex; align-items: baseline; justify-content: center; column-gap: 0.32em; white-space: nowrap;
+}
+.s3w-dia .tb-zoom { padding: calc(6px * var(--k, 1)) calc(10px * var(--k, 1)) calc(8px * var(--k, 1)); gap: calc(5px * var(--k, 1)); }
+.s3w-dia .s3c-hp { padding: calc(6px * var(--k, 1)) calc(12px * var(--k, 1)) calc(8px * var(--k, 1)); gap: calc(3px * var(--tx) * var(--k, 1)); }
+
+/* The words CHANGED and NEW: grown in by their width (sec3c3.js, Word), clipped without overflow so that they keep
+   their baseline. */
+.s3w-w { display: inline-block; white-space: pre; clip-path: inset(-30% 0 -30% 0); }
+.s3w-w:empty { display: none; }
+.s3w-dia .s3w-w { white-space: nowrap; }
+
+/* The episodes and the histogram, scaled. */
+.s3w-dia .s3c-face .runs-block { --rc: calc(13px * var(--k, 1)); }
+.s3w-dia .s3c-face .runs-row { gap: calc(5px * var(--k, 1)); }
+.s3w-dia .s3c-face .runs-bolt svg { width: calc(6px * var(--k, 1)); }
+.s3w-dia .s3c-brace { width: calc(14px * var(--k, 1)); height: calc(140px * var(--k, 1) + 2px); }
+.s3w-dia .s3c-hist { width: calc(180px * var(--k, 1)); height: calc(158px * var(--k, 1)); }
+.s3w-dia .s3c-hsvg { width: 100%; height: 100%; }
+/* The average's number over the histogram: a flex box, so that the line of the box's own (larger) font does not push
+   the number down onto the top of the mark. */
+.s3w-dia .s3c-mtag { display: flex; }
+
+/* The learning curve, under the episodes of the left half. */
+.s3w-dia .s3w-plot { width: 100%; height: calc(132px * var(--k, 1)); }
+
+/* The movie's bar, over the empty box under the right histogram (visible when the right half is off). */
+.s3w-bar {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 3; visibility: visible;
+  flex-direction: column; gap: calc(6px * var(--k, 1)); min-height: 0;
+}
+.s3w-barrow { display: flex; gap: calc(8px * var(--k, 1)); }
+.s3w-bar .s3c-count { min-width: 0; font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); }
+.s3w-bar .s3c-btn { font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); padding: calc(6px * var(--tx) * var(--k, 1)) calc(10px * var(--tx) * var(--k, 1)); }
+
+/* Narrow screens: the halves one below the other, the lead under the title. */
+@media (max-width: 899px) {
+  .s3w-sec .scene-head { flex-wrap: wrap; }
+  .s3w-lead.ob-say { flex: 1 1 100%; margin: 6px 0 0; height: auto; min-height: calc(2 * 1.3em); }
+  .s3w-board { flex-direction: column; align-items: center; row-gap: 34px; }
+  /* A half that is off takes no room here: below the other, it would leave a blank stretch to scroll through. */
+  .s3w-off { display: none; }
+}
+@media (max-width: 560px) {
+  .s3c-dia.s3w-dia {
+    --s3c-cw: 54px; --s3c-rh: 30px;
+    grid-template-columns: auto; grid-template-areas: "zb" "upd" "bets" "prob" "runs" "g1" "ab" "aa"; row-gap: 40px;
+  }
+  .s3w-dia .tb.tb-s { --tb-hw: 40px; }
+  .s3w-dia > .s3w-updc { width: auto; }
+  .s3w-dia > .s3w-gac { justify-self: center; }
+  .s3w-spacer { display: none; }
+  .s3w-dia .s3w-plot { width: 300px; }
 }
 </style>
 <style>/* sec3d.css */
@@ -2527,7 +2677,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     }
     var pts = [[x1, y1]];
     if (A.opts.elbow && x1 !== x2 && y1 !== y2) {
-      if (fs === "left" || fs === "right") pts.push([(x1 + x2) / 2, y1], [(x1 + x2) / 2, y2]);
+      // Since 2026-12-07 an elbow from a side across to a side up or down (or the other way) turns once, an L.
+      if (lr(fs) !== lr(ts)) pts.push(lr(fs) ? [x2, y1] : [x1, y2]);
+      else if (lr(fs)) pts.push([(x1 + x2) / 2, y1], [(x1 + x2) / 2, y2]);
       else pts.push([x1, (y1 + y2) / 2], [x2, (y1 + y2) / 2]);
     }
     pts.push([x2, y2]);
@@ -4354,7 +4506,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   }
 
   /* The words of the what-if, beat 5. pick: no state picked (o.kept: the change kept last, { s, a }, or null);
-     menu: state o.s picked, taking o.a; shown: the what-if o, a result of compare(). */
+     menu: state o.s picked, taking o.a; shown: the what-if o, a result of compare(), which is ask, a space and answer
+     (since 2026-12-07 the scene shows ask while it produces the what-if, and answer when the change is drawn). */
   function wiWords(step, o, money) {
     var S = B.STATES, A = B.ACTIONS;
     if (step === "pick") {
@@ -4362,10 +4515,13 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       return "What if one state took another action? Tap a state.";
     }
     if (step === "menu") return S[o.s] + " takes " + A[o.a] + ". What if it took another action? Choose one.";
-    var head = "What if " + S[o.s] + " takes " + A[o.to] + " in place of " + A[o.from] + "? ";
-    if (o.kind === "same-runs") return head + "No episode is " + S[o.s] + " in any week: the same episodes, the same " + GBAR + ".";
-    if (o.kind === "equal") return head + "Other episodes, the same " + GBAR + " to the dollar.";
-    return head + "On the same luck, " + GBAR + " goes " + (o.kind === "higher" ? "up" : "down") + " by " + money(Math.abs(o.delta)) + ".";
+    var head = "What if " + S[o.s] + " takes " + A[o.to] + " in place of " + A[o.from] + "?";
+    if (step === "ask") return head;
+    var tail = o.kind === "same-runs" ? "No episode is " + S[o.s] + " in any week: the same episodes, the same " + GBAR + "."
+      : o.kind === "equal" ? "Other episodes, the same " + GBAR + " to the dollar."
+      : "On the same luck, " + GBAR + " goes " + (o.kind === "higher" ? "up" : "down") + " by " + money(Math.abs(o.delta)) + ".";
+    if (step === "answer") return tail;
+    return head + " " + tail;
   }
 
   /* The histogram of a what-if's returns G1, BEFORE and AFTER on one scale for every policy: $200 bins from -$1,400 to
@@ -4391,10 +4547,14 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 </script>
 <script>/* sec3a.js */
 /* sec3a.js: page 3, "Try it", scenes 100 to 199 (agent A4a, 2026-11-14; the what-if of beat 5 by agent U,
-   2026-11-16; the fan of actions and the two histograms by agent TRY, 2026-11-18), from Carlos's sketch page 24 and
-   his words of 2026-11-16 ("what if I change a particular action for a particular state?") and 2026-11-18 ("When I
-   click on a possible action to state, I want the three options to pop up so I can see the connection"; "the before,
-   we show the nice distribution of rewards ... and then the after ... as a new distribution ... side to side").
+   2026-11-16; the fan of actions and the two histograms by agent TRY, 2026-11-18; beat 5 in the order of the
+   computation by agent R11, 2026-12-07), from Carlos's sketch page 24 and his words of 2026-11-16 ("what if I change a
+   particular action for a particular state?"), 2026-11-18 ("When I click on a possible action to state, I want the
+   three options to pop up so I can see the connection"; "the before, we show the nice distribution of rewards ... and
+   then the after ... as a new distribution ... side to side") and 2026-12-07 ("let's follow the natural order from
+   policies to episodes to G1s to averages ... whenever I do a change to the policy, I see the after episodes are
+   produced as soon as I do the change, and then from the before episodes we produce the histogram of G1s, and then
+   from the episodes after we produce the histogram of after").
 
    100 try-card  the card of this part.
    110 try       5 beats (counted from 0 here; the deep link counts from 1):
@@ -4403,18 +4563,22 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
                    current action marked NOW); a press sets the entry and the fan folds back into it; Done (or Next,
                    "Play") plays the column;
                  1 its ten episodes on the dice of sec3a-data.js; 2 each episode's return G1; 3 their average;
-                 4 the what-if. The column holds the policy of beats 1 to 4 (the base). A tap on a state rings it and
-                   fans its actions out of it, the current one marked NOW and disabled. A choice folds the fan and
-                   draws the change: the returns G1 of BEFORE and AFTER as two histograms side by side on one scale
-                   (money upwards, $200 bins, each episode a numbered chip stacked in its bin), each with a line at its
-                   average and its amount; BEFORE's line runs on dashed across AFTER, and an arrow between the two
-                   lines carries the change of the average, green upwards, pink downwards, with its amount and UP or
-                   DOWN. With motion, each episode's chip flies from BEFORE to its bin in AFTER, then AFTER's line
-                   slides from BEFORE's level to its own and the arrow grows. The ten episodes of both stay on screen
-                   beside the chart (a chip under the pointer lights its row); the cells of the picked state are
-                   marked. Keep makes the changed policy the base (its chips slide into BEFORE); Leave, Escape or a
-                   tap on the ringed state while the fan is open drops it; a tap on the ringed state after a choice
-                   opens the fan again. One change at a time. Next goes on to the next scene.
+                 4 the what-if, laid out in the order of the computation, left to right: the policies, their episodes
+                   with each episode's return G1, the histograms of the returns G1 with their averages. Two bands, BEFORE
+                   above AFTER: in each the policy (a column) and its ten episodes; on the right the chart of BEFORE
+                   and AFTER with Keep and Leave under it, two histograms side by side on one scale (money upwards,
+                   $200 bins, each episode a numbered chip stacked in its bin), each with a line at its average and its
+                   amount; BEFORE's line runs on dashed across AFTER, and an arrow between the two lines carries the
+                   change of the average, green upwards, pink downwards, with its amount and UP, DOWN or SAME. The
+                   policy BEFORE holds the policy of beats 1 to 4 (the base). A tap on a state rings it and fans its
+                   actions out of it, the current one marked NOW and disabled. Until a choice, the policy AFTER, its
+                   episodes and both histograms are dashed frames. A choice draws the change (see Motion): the policy
+                   AFTER, the policy BEFORE with the chosen action in the lit entry, its ten episodes, both histograms,
+                   their averages and the change. A chip under the pointer lights its episode's row; the cells of the
+                   picked state are marked. Keep makes the changed policy the base (it glides up into BEFORE with its
+                   episodes); Leave, Escape or a tap on the ringed state while the fan is open drops it; a tap on the
+                   ringed state after a choice opens the fan again. One change at a time. Next goes on to the next
+                   scene.
 
    The scene keeps its state on the spec (S), so Back, the pager and a deep link show their beat as the room left it:
    S.col is the policy of beats 1 to 4, S.wi the what-if (its base, the state picked, the action chosen, whether the fan
@@ -4422,9 +4586,18 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    A deep link to beat 5 on a fresh page shows the fixed what-if D.FIX: RUN everywhere, FAILING taking REPLACE. Every
    number and every sentence with a number comes from sec3a-data.js, which tools/check_try.js asserts.
 
-   Motion: a tap redraws the beat at once (OB.go, no engine motion); the fan and the histograms then move by the Web
-   Animations API, only when motion is allowed (no &instant, no reduced motion, no html.fx-still). Nothing waits on
-   them: the state is drawn at rest first, the motion only plays into it. */
+   Motion. A tap redraws the beat at rest at once (OB.go). The fan pops and folds by the Web Animations API. A choice and
+   Keep redraw the beat with { forward: true }, so that their motion runs on the engine's timeline (api.at,
+   api.animate, the bursts of juice.js): Next, Back, the pager, a deep link and the next tap end it at once, in the state
+   drawn at rest, and &instant, reduced motion and html.fx-still show that state without motion. After a choice
+   (produce, times in PT, about 6 s): the words ask the question of the what-if; the chosen action flies from the fan
+   into the policy AFTER, which glides down out of the policy BEFORE, and lands in its entry; the ten episodes AFTER
+   play, each row week 1 to week 13, each with its return G1 at its end; then each return G1 BEFORE leaves its row (the
+   row lit) and flies into its bin of the histogram BEFORE, whose line and amount follow; then the returns G1 AFTER into
+   the histogram AFTER; then BEFORE's line comes dashed across AFTER, AFTER's line rises or falls from BEFORE's level to
+   its own, its amount counting, while the arrow of the change grows, and the change pops with coins (up), sparks (down)
+   or a sparkle (the same), while the answer comes on the line under the question. Keep and Leave stand from the
+   choice on. */
 (function () {
   "use strict";
   var OB = window.OB, B = window.B, el = OB.el, D = OB.s3a;
@@ -4433,6 +4606,17 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var SVGNS = "http://www.w3.org/2000/svg";
   var SPRING = "cubic-bezier(0.34, 1.45, 0.64, 1)", GLIDE = "cubic-bezier(0.55, 0, 0.25, 1)", OUT = "cubic-bezier(0.2, 0.7, 0.3, 1)";
   var H = D.HIST;
+  /* The production of a what-if after a choice, in ms (produce): the policy AFTER glides down (col) while the chosen
+     action flies into it and lands (land); its episodes start at rows, one every rowGap, each row 13 weeks in row ms,
+     its return G1 popping in g1 ms; after a pause the returns G1 BEFORE fly into their bins, one every flyGap, each in
+     fly ms, a row lit for flash ms while its return leaves; BEFORE's line is drawn in line ms and its amount pops in
+     tag ms; after a pause the same flights for AFTER; then BEFORE's line comes across AFTER in ghost ms, AFTER's line
+     moves from BEFORE's level to its own in rise ms with the arrow, and the change pops in change ms. About 6 s in all.
+     keep: the policy kept and its episodes glide up into BEFORE. */
+  var PT = { col: 420, land: 400, rows: 520, rowGap: 60, row: 520, g1: 240, pause: 180, fly: 520, flyGap: 50,
+    flash: 460, line: 320, tag: 340, ghost: 260, rise: 820, change: 420, keep: 620 };
+  /* An overshoot, for the pops of the production. */
+  function backOut(t) { var s = 2.2; t -= 1; return t * t * ((s + 1) * t + s) + 1; }
 
   function vis(e, on) { if (!e) return; e.classList.toggle("ob-hide", !on); e.style.opacity = ""; }
   function gone(e, on) { if (e) e.classList.toggle("ob-gone", !!on); }
@@ -4466,6 +4650,68 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     if (!e || !e.animate) return null;
     return e.animate(frames, { duration: o.dur, delay: o.delay || 0, easing: o.ease || GLIDE, fill: "backwards" });
   }
+
+  /* The motions of beat 5 on the engine's timeline (api.at, api.animate): a cut ends each in its state at rest. The
+     devices of juice.js (bumps, bursts, its flight path) only when it is live. */
+  function juicy() { return !!(OB.fx && OB.fx.live && OB.fx.live()); }
+  function bump(e, amp, dur) { if (juicy() && OB.fx.bump) OB.fx.bump(e, amp, dur); }
+  function burst(e, kind) { if (juicy() && OB.fx.burst) OB.fx.burst(e, kind); }
+  /* An element glides from the offset (dx, dy) back to its place in dur ms, above its neighbours. */
+  function glide(api, e, dx, dy, dur) {
+    if (!e || (Math.abs(dx) < 1 && Math.abs(dy) < 1)) return;
+    e.classList.add("s3a-gliding");
+    e.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+    api.animate(dur, function (q) { e.style.transform = "translate(" + (dx * (1 - q)).toFixed(1) + "px," + (dy * (1 - q)).toFixed(1) + "px)"; },
+      function () { e.style.transform = ""; e.classList.remove("s3a-gliding"); });
+  }
+  /* An element pops into view in dur ms (it overshoots a little). */
+  function pop(api, e, dur) {
+    e.classList.remove("ob-hide");
+    api.animate(dur, function (q) { e.style.scale = (0.3 + 0.7 * backOut(q)).toFixed(3); e.style.opacity = String(Math.min(1, q * 2.5)); },
+      function () { e.style.scale = ""; e.style.opacity = ""; });
+  }
+  /* A copy of from flies to the centre of to in o.dur ms after o.delay ms and fades as it lands, on the path of juice.js
+     when it is live (the wind-up, the arc, the squash, the sparks), else on a plain arc; o.land() runs when it lands,
+     at once when motion is off, and when the beat is cut. */
+  function send(api, from, to, o) {
+    api.at(o.delay || 0, function () {
+      var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+      if (!moving() || !a.width || !b.width) { o.land(); return; }
+      var g = from.cloneNode(true), cs = window.getComputedStyle(from);
+      g.removeAttribute("id");
+      g.classList.remove("ob-hide", "ob-ring");
+      g.classList.add("ob-ghost");
+      ["fontSize", "fontFamily", "fontWeight", "color", "letterSpacing", "lineHeight", "whiteSpace", "textAlign"].forEach(function (k) { g.style[k] = cs[k]; });
+      g.style.left = a.left + "px";
+      g.style.top = a.top + "px";
+      g.style.width = a.width + "px";
+      g.style.height = a.height + "px";
+      g.style.visibility = "visible";
+      document.body.appendChild(g);
+      var dx = b.left + b.width / 2 - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.height / 2, arc = o.arc === undefined ? 34 : o.arc;
+      var path = juicy() && OB.fx.flight ? OB.fx.flight(g, { dx: dx, dy: dy, sx: 1, sy: 1, arc: arc, w: a.width, h: a.height, from: from, to: to, opts: {}, fade: true }) : null;
+      api.animate(o.dur, function (q) {
+        if (path) { path(q); return; }
+        g.style.transform = "translate(" + (dx * q).toFixed(1) + "px," + (dy * q - Math.sin(Math.PI * q) * arc).toFixed(1) + "px)";
+        g.style.opacity = q > 0.8 ? String(Math.max(0, 1 - (q - 0.8) / 0.2)) : "";
+      }, function () { if (g.parentNode) g.parentNode.removeChild(g); o.land(); });
+    });
+  }
+
+  /* The cards of the weeks (runs_tip.js) wait in beat 5 while a mouse opened the fan, and after a choice until the
+     mouse moves: the fan opens over the episodes BEFORE, and when it folds, a card under the mouse that has not moved
+     would cover the words and the production. PTR is where a mouse was last seen and what pressed last; HUSH the
+     what-if that waits (its root, whether its fan is open, where the mouse stood). A touch never hushes: it has no
+     hover, and a tap shows a card. */
+  var PTR = { x: -1, y: -1, type: "" }, HUSH = null;
+  function unhush() { if (HUSH) HUSH.root.classList.remove("s3a-hush"); HUSH = null; }
+  document.addEventListener("pointerdown", function (e) { PTR.type = e.pointerType || "mouse"; }, true);
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    PTR.x = e.clientX;
+    PTR.y = e.clientY;
+    if (HUSH && !HUSH.open && Math.abs(e.clientX - HUSH.x) + Math.abs(e.clientY - HUSH.y) > 8) unhush();
+  }, true);
 
   /* The fan: the three actions of an entry of a column, popped out of it on curved connectors. One layer in the
      scene, laid over it at the scene's top left corner; it goes to the right of the entry when there is room, else to
@@ -4584,20 +4830,25 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       });
       anim(F.dot, [{ transform: "scale(0)" }, { transform: "scale(1)" }], { dur: 300, ease: SPRING });
     };
-    /* Closes the fan; with fold, the chosen button flies into the entry and the others shrink back along their
-       connectors. */
-    F.hide = function (fold, chosen) {
+    /* Closes the fan; with fold, the chosen button flies into the entry (or into the element dest, beat 5's policy
+       AFTER) and the others shrink back along their connectors. */
+    F.hide = function (fold, chosen, dest) {
       if (!F.open) return;
       F.open = false;
       layer.classList.add("s3a-closing");
       var g = F.geo;
       if (!fold || !g || !moving()) { layer.classList.add("ob-gone"); return; }
-      var done = null;
+      var done = null, into = g.cell;
+      if (dest) {
+        var R = root.getBoundingClientRect(), d = dest.getBoundingClientRect();
+        if (d.width) into = { x: d.left - R.left + d.width / 2, y: d.top - R.top + d.height / 2 };
+      }
       F.keys.forEach(function (b, i) {
-        var c = g.C[i], to = i === chosen ? g.cell : g.A;
-        var a = b.animate([{ transform: "none", opacity: 1 },
-          { transform: "translate(" + (to.x - c.x).toFixed(1) + "px," + (to.y - c.y).toFixed(1) + "px) scale(" + (i === chosen ? 0.6 : 0.2) + ")", opacity: 0 }],
-          { duration: i === chosen ? 380 : 260, easing: GLIDE, fill: "forwards" });
+        var c = g.C[i], to = i === chosen ? into : g.A;
+        var end = { transform: "translate(" + (to.x - c.x).toFixed(1) + "px," + (to.y - c.y).toFixed(1) + "px) scale(" + (i === chosen ? 0.6 : 0.2) + ")", opacity: 0 };
+        // the chosen action on its way to the policy AFTER stays solid until it lands
+        var frames = i === chosen && dest ? [{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.8 }, end] : [{ transform: "none", opacity: 1 }, end];
+        var a = b.animate(frames, { duration: i === chosen ? (dest ? PT.land : 380) : 260, easing: GLIDE, fill: "forwards" });
         if (!done || i === chosen) done = a;
       });
       F.lines.forEach(function (p) { p.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }], { duration: 240, easing: GLIDE, fill: "forwards" }); });
@@ -4643,9 +4894,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       });
       this.ensureBlock(this.tryOf(D.START));
 
-      // A tap outside the fan and the column closes the fan.
+      // A tap outside the fan and the column that takes taps closes the fan (the policy AFTER of beat 5 takes none).
       root.addEventListener("click", function (ev) {
-        if (!self.fan.open || self.fan.el.contains(ev.target) || (ev.target.closest && ev.target.closest(".tb-e"))) return;
+        var entry = ev.target.closest && ev.target.closest(".tb-e");
+        if (!self.fan.open || self.fan.el.contains(ev.target) || (entry && !entry.closest(".s3a-wpol.aft"))) return;
         if (self.k === 0) self.closePad(true);
         else if (self.k === 4) self.dismiss();
       });
@@ -4706,14 +4958,24 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       root.appendChild(dia);
     },
 
-    /* Beat 5: the column, Keep and Leave under it; the chart of BEFORE and AFTER; the ten episodes of each. */
+    /* Beat 5, in the order of the computation: two bands, BEFORE above AFTER, each a policy, an arrow and its ten
+       episodes (the cells of the picked state marked, each episode's return G1 at the end of its row); an arrow; the
+       chart of BEFORE and AFTER, with Keep and Leave under it. The grid of sec3a.css places them. */
     buildWhatIf: function (root) {
       var self = this, W = this.W;
       var wi = W.root = el("div", "s3a-wi ob-gone");
+      function side(cls) {
+        var o = { el: el("div", "ob-box white s3a-side " + cls) };
+        o.el.appendChild(el("div", "s3a-scap", "EPISODES"));
+        o.slot = el("div", "s3a-slot");
+        o.el.appendChild(o.slot);
+        return o;
+      }
 
-      var colW = el("div", "s3a-wcol");
-      var C = W.C = OB.tables.column(D.START, { size: "m", top: "OLD BESSIE" });
-      colW.appendChild(C.el);
+      // BEFORE: the policy the room tries (its states take taps) and its episodes.
+      W.pb = el("div", "s3a-wpol bef");
+      var C = W.C = OB.tables.column(D.START, { size: "s", top: "BEFORE", cap: "" });
+      W.pb.appendChild(C.el);
       STATES.forEach(function (s) {
         var e = C.entry(s);
         e.addEventListener("click", function (ev) { unfocus(ev); self.pick(s, ev); });
@@ -4721,9 +4983,28 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
           if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); self.pick(s, ev); }
         });
       });
-      wi.appendChild(colW);
+      wi.appendChild(W.pb);
+      wi.appendChild(el("span", "s3a-arr s3a-wa bef"));
+      W.bef = side("bef");
+      wi.appendChild(W.bef.el);
 
-      // Keep and Leave, under the column.
+      // AFTER: the policy BEFORE with the change, its changed entry lit, and its episodes; dashed frames until a
+      // choice (the frames lie over hidden copies of the same size).
+      W.pa = el("div", "s3a-wpol aft");
+      var CA = W.CA = OB.tables.column(D.START, { size: "s", top: "AFTER", cap: "" });
+      CA.el.classList.add("ob-hide");
+      W.pa.appendChild(CA.el);
+      W.pph = el("div", "s3a-ph", "?");
+      W.pa.appendChild(W.pph);
+      wi.appendChild(W.pa);
+      wi.appendChild(el("span", "s3a-arr s3a-wa aft"));
+      W.aft = side("aft");
+      wi.appendChild(W.aft.el);
+      W.sizer = OB.runs.block(D.play(D.START).runs, { label: true, head: true, g1: true });
+      W.sizer.classList.add("ob-hide", "s3a-sizer");
+      W.aph = el("div", "s3a-ph", "?");
+
+      // Keep and Leave, under the chart.
       W.ctl = el("div", "s3a-wctl ob-hide");
       W.keep = el("button", "ob-btn s3a-keep", "Keep");
       W.keep.type = "button";
@@ -4733,33 +5014,19 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       W.leave.addEventListener("click", function (e) { unfocus(e); self.drop(); });
       W.ctl.appendChild(W.keep);
       W.ctl.appendChild(W.leave);
-      wi.appendChild(W.ctl);
 
-      wi.appendChild(this.buildChart());
-
-      // The episodes of BEFORE and AFTER, small, the cells of the picked state marked.
-      var eps = el("div", "s3a-eps");
-      function side(cls, cap) {
-        var o = { el: el("div", "ob-box white s3a-side " + cls) };
-        o.el.appendChild(el("div", "s3a-scap", cap));
-        o.slot = el("div", "s3a-slot");
-        o.el.appendChild(o.slot);
-        eps.appendChild(o.el);
-        return o;
-      }
-      W.bef = side("bef", "BEFORE");
-      W.aft = side("aft", "AFTER");
-      // The empty AFTER: a hidden block of the same size under a dashed frame.
-      W.sizer = OB.runs.block(D.play(D.START).runs, { label: true, head: true, g1: true });
-      W.sizer.classList.add("ob-hide", "s3a-sizer");
-      W.aph = el("div", "s3a-ph", "?");
-      wi.appendChild(eps);
+      wi.appendChild(el("span", "s3a-arr s3a-wa ch"));
+      var cw = el("div", "s3a-cwrap");
+      cw.appendChild(this.buildChart());
+      cw.appendChild(W.ctl);
+      wi.appendChild(cw);
       root.appendChild(wi);
     },
 
     /* The chart: the axis of G1 ($200 bins, every $400 labelled), two panels BEFORE and AFTER with their heads, ten
        chips each, a line at each average with its amount, BEFORE's line dashed across AFTER, the arrow of the change
-       with its tag. Laid out in px by layoutChart from the chart's size (sec3a.css sets it). */
+       with its tag; a dashed frame in each panel until a choice. Laid out in px by layoutChart from the chart's size
+       (sec3a.css sets it). */
     buildChart: function () {
       var self = this, W = this.W, X = W.ch = {};
       X.el = el("div", "s3a-chart");
@@ -4790,8 +5057,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         X.el.appendChild(h);
         return h;
       });
-      X.cph = el("div", "s3a-cph", "?");
-      X.el.appendChild(X.cph);
+      X.cph = ["bef", "aft"].map(function (c) { var p = el("div", "s3a-cph " + c, "?"); X.el.appendChild(p); return p; });
       X.chips = [0, 1].map(function (k) {
         var row = [];
         for (var i = 0; i < D.N; i++) {
@@ -4837,6 +5103,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var live = api.forward && !api.instant && api.from === k - 1;
       gone(P.dia, k === 4);
       gone(this.W.root, k !== 4);
+      // Beat 5's words keep the height of two lines on a desk (sec3a.css, s3a-two): a choice brings the answer's line
+      // and Keep or a new state takes it away, and the bands and the chart under the words must not move then.
+      P.lead.classList.toggle("s3a-two", k === 4);
+      if (k !== 4) unhush();
       this.setEditing(k === 0);
       this.setPicking(k === 4);
       if (k === 4) {
@@ -4898,7 +5168,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       if (this.k === 4 && this.S && this.S.wi && this.S.wi.pick >= 0) { this.drop(); return true; }
       return false;
     },
-    leave: function () { this.closePad(false); },
+    leave: function () { this.closePad(false); unhush(); },
 
     /* The try of a column, computed once. */
     tryOf: function (col) {
@@ -5012,14 +5282,14 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       this.fx = { pop: true, focus: !!(ev && ev.detail === 0) };
       this.redraw();
     },
-    /* A press in the fan: another action folds the fan and shows the what-if (the current one, NOW, is disabled). */
+    /* A press in the fan: another action folds the fan and produces the what-if (the current one, NOW, is disabled). */
     choose: function (a) {
       var wi = this.S.wi;
       if (!this.picking || !wi || wi.pick < 0 || a === wi.base[wi.pick]) return;
       wi.alt = a;
       wi.open = false;
       this.fx = { fold: a, after: true };
-      this.redraw();
+      this.redraw(true);
     },
     /* A tap outside the open fan: it closes; with nothing chosen the what-if is dropped. */
     dismiss: function () {
@@ -5031,15 +5301,18 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       this.redraw();
     },
     keep: function () {
-      var wi = this.S.wi;
+      var wi = this.S.wi, W = this.W;
       if (!wi || wi.pick < 0 || wi.alt < 0) return;
+      // where the policy AFTER and its episodes stand now, for their glide up into BEFORE (playKept)
+      var ab = this.blk && this.blk[1];
+      var flip = { col: W.CA.el.getBoundingClientRect(), block: ab ? ab.getBoundingClientRect() : null };
       wi.base = D.change(wi.base, wi.pick, wi.alt);
       wi.kept = { s: wi.pick, a: wi.alt };
       wi.pick = -1;
       wi.alt = -1;
       wi.open = false;
-      this.fx = { kept: true, fold: -1 };
-      this.redraw();
+      this.fx = { kept: flip, fold: -1 };
+      this.redraw(true);
     },
     drop: function () {
       var wi = this.S.wi;
@@ -5051,9 +5324,11 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       this.fx = { fold: -1 };
       this.redraw();
     },
-    /* A change of the what-if is drawn at once: the beat plays again without motion, which also ends any motion still
-       running (the fade-in of beat 5); the fan and the chart then move (this.fx) by the Web Animations API. */
-    redraw: function () { OB.go(this.index, 4); },
+    /* A change of the what-if is drawn at once: the beat plays again, which first ends any motion still running (the
+       fade-in of beat 5, the production of the change before). The fan moves by the Web Animations API. A choice and
+       Keep (motion true) play the beat forward, so that their motion runs on the engine's timeline (produce,
+       playKept); the beat's own fade-in does not play again (it plays only when the beat comes after beat 4). */
+    redraw: function (motion) { OB.go(this.index, 4, motion ? { forward: true } : undefined); },
     /* The episodes of a try for the what-if, built once per policy, with their returns G1. */
     wiBlock: function (tr) {
       var k = keyOf(tr.col);
@@ -5065,6 +5340,13 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         this.wblocks[k] = b;
       }
       return this.wblocks[k];
+    },
+    /* The cards of the weeks wait (PTR, HUSH above): on while the fan is open (open) or after a choice. */
+    hush: function (on, open) {
+      unhush();
+      if (!on || PTR.type !== "mouse") return;
+      this.W.root.classList.add("s3a-hush");
+      HUSH = { root: this.W.root, open: !!open, x: PTR.x, y: PTR.y };
     },
     /* The cells of state s (none for -1) marked in a block. */
     mark: function (b, s) {
@@ -5084,29 +5366,45 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       if (b && b.rows[i]) b.rows[i].classList.toggle("s3a-lit", on);
     },
 
-    /* Beat 5 drawn at once from S.wi, then the motion of this.fx. */
+    /* Beat 5 drawn at once from S.wi (the state at rest), then the motion of this.fx: produce after a choice, playKept
+       after Keep. */
     render: function () {
       var W = this.W, wi = this.S.wi, base = wi.base, p = wi.pick, art = OB.art, fx = this.fx || {};
       this.fx = null;
       var bef = this.tryOf(base);
       var aft = p >= 0 && wi.alt >= 0 ? this.tryOf(D.change(base, p, wi.alt)) : null;
       var c = aft ? D.compare(bef, aft, p) : null;
+      var api = this.api, still = !api || api.instant || !moving();
+      var play = !!(fx.after && aft && !still);
       this.cur = { bef: bef, aft: aft, c: c };
 
+      // The policy BEFORE: the base, the picked state ringed; its states take taps.
       STATES.forEach(function (s) {
         W.C.set(s, base[s]);
         W.C.entry(s).setAttribute("aria-label", B.STATES[s] + ": " + B.ACTIONS[base[s]] + (s === p ? ", picked" : ""));
       });
       W.C.rings(p >= 0 ? [p] : []);
+
+      // The policy AFTER: the base with the change, the changed entry lit; a dashed frame until a choice. While the
+      // what-if is produced, the changed entry takes its action when the chosen action lands (produce).
+      STATES.forEach(function (s) {
+        var a = aft ? aft.col[s] : base[s], e = W.CA.entry(s);
+        W.CA.set(s, play && s === p ? base[s] : a);
+        e.classList.toggle("s3a-chg", !!aft && s === p && !play);
+        e.setAttribute("aria-label", B.STATES[s] + ": " + B.ACTIONS[a] + (aft && s === p ? ", changed" : ""));
+      });
+      vis(W.CA.el, !!aft);
+      vis(W.pph, !aft);
       vis(W.ctl, !!aft);
 
-      // The fan of the picked state.
+      // The fan of the picked state; after a choice it folds, the chosen action flying into the policy AFTER.
       if (p >= 0 && wi.open) {
         this.fan.show(W.C.entry(p), base[p], wi.alt, { lockNow: true, animate: !!fx.pop });
         if (fx.focus) this.fan.focusFirst();
-      } else this.fan.hide(fx.fold !== undefined, fx.fold);
+      } else this.fan.hide(fx.fold !== undefined, fx.fold, play ? W.CA.entry(p) : null);
+      this.hush(p >= 0 && (wi.open || !!fx.after), p >= 0 && wi.open);
 
-      // The heads: the picked state's action before and after (the column rings the state) ("?" until one is chosen).
+      // The heads of the chart: the picked state's action before and after ("?" until one is chosen).
       var X = W.ch;
       X.heads.forEach(function (h) { h.chips.textContent = ""; });
       if (p >= 0) {
@@ -5114,7 +5412,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         X.heads[1].chips.appendChild(aft ? art.actionChip(wi.alt) : el("span", "ob-chip s3a-qchip", "?"));
       }
 
-      // The episodes, the cells of the picked state marked.
+      // The episodes, the cells of the picked state marked; AFTER's a dashed frame until a choice.
       var bb = this.wiBlock(bef), ab = null;
       this.put(W.bef.slot, bb);
       this.mark(bb, p);
@@ -5127,26 +5425,36 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         W.aft.slot.appendChild(W.sizer);
         W.aft.slot.appendChild(W.aph);
       }
+      vis(W.aph, !aft);
       this.blk = [bb, ab];
+      this.blk.forEach(function (b) {
+        if (!b) return;
+        b.rows.forEach(function (r) { r.classList.remove("s3a-send"); r.style.clipPath = ""; });
+        b.g1s.forEach(function (g) { g.classList.remove("ob-hide"); });
+      });
 
-      // The chart's words and numbers: the averages, the change.
-      X.mk[0].num.textContent = OB.money(bef.avg);
-      X.mk[0].num.className = "s3a-gn ob-money " + sign(bef.avg);
-      X.mk[1].num.textContent = aft ? OB.money(aft.avg) : "?";
-      X.mk[1].num.className = "s3a-gn ob-money " + (aft ? sign(aft.avg) : "");
+      // The chart: two dashed frames until a choice; then the returns G1 of BEFORE and AFTER as chips in their bins, a
+      // line at each average with its amount, BEFORE's line across AFTER, the arrow of the change and its tag.
       [0, 1].forEach(function (k) {
-        var t = k ? aft : bef;
+        var t = aft ? (k ? aft : bef) : null, m = X.mk[k];
         X.chips[k].forEach(function (e, i) {
           e.className = "s3a-ep" + (t ? " " + (sign(t.g1[i]) || "zero") : "");
           e.title = t ? "Episode " + (i + 1) + ": " + OB.money(t.g1[i]) : "";
+          e.style.visibility = "";
           vis(e, !!t);
         });
+        m.num.textContent = t ? OB.money(t.avg) : "?";
+        m.num.className = "s3a-gn ob-money " + (t ? sign(t.avg) : "");
+        m.line.style.transform = "";
+        m.tag.style.transform = "";
+        vis(m.line, !!t);
+        vis(m.tag, !!t);
+        vis(X.cph[k], !t);
       });
-      vis(X.cph, !aft);
-      vis(X.mk[1].line, !!aft);
-      vis(X.mk[1].tag, !!aft);
       X.atag.className = "s3a-atag " + (c ? c.kind : "");
       X.asvg.setAttribute("class", "s3a-asvg " + (c ? c.kind : ""));
+      X.ghost.style.opacity = "";
+      X.head.style.opacity = "";
       vis(X.atag, !!c);
       vis(X.asvg, !!c);
       if (c) {
@@ -5154,14 +5462,21 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         W.mword.textContent = D.word(c);
       }
       this.layoutChart();
-      if (fx.after && aft && moving()) this.playAfter();
-      if (fx.kept && moving()) this.playKept();
 
-      var words = c ? D.wiWords("shown", c, OB.money)
-        : p >= 0 ? D.wiWords("menu", { s: p, a: base[p] }, OB.money)
-        : D.wiWords("pick", { kept: wi.kept }, OB.money);
-      this.P.lead.innerHTML = OB.texIn(words);
-      this.P.lead.style.opacity = "";
+      // The words: a what-if's question, then its answer (while it is produced, the answer waits for the change).
+      var lead = this.P.lead;
+      W.ans = null;
+      if (c) {
+        lead.innerHTML = OB.texIn(D.wiWords("ask", c, OB.money)) + " ";
+        W.ans = OB.html("span", "s3a-ans", OB.texIn(D.wiWords("answer", c, OB.money)));
+        lead.appendChild(W.ans);
+      } else {
+        lead.innerHTML = OB.texIn(p >= 0 ? D.wiWords("menu", { s: p, a: base[p] }, OB.money) : D.wiWords("pick", { kept: wi.kept }, OB.money));
+      }
+      lead.style.opacity = "";
+
+      if (play) this.produce(api);
+      else if (fx.kept && !still) this.playKept(api, fx.kept);
     },
 
     /* The chart in px from its size. */
@@ -5170,18 +5485,20 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       if (!cur) return;
       var w = X.el.clientWidth, h = X.el.clientHeight;
       if (!w || !h) return;
-      var small = w < 420, AX = small ? 50 : 66, GAP = small ? 64 : 96, HEAD = small ? 44 : 40, PAD = small ? 6 : 8;
+      // small: a phone; mid: the narrower chart up to 1150 px, whose heads put the action under BEFORE and AFTER
+      var small = w < 420, mid = !small && w < 540, AX = small ? 50 : 66, GAP = small ? 64 : 96, HEAD = small ? 44 : mid ? 52 : 40, PAD = small ? 6 : 8;
       var PW = (w - AX - GAP) / 2, XS = [AX, AX + PW + GAP], PT = HEAD + 4, PB = h - 2;
       var BH = (PB - PT - 2 * PAD) / H.n, base = PB - PAD, CW = (PW - 2 * PAD - (D.N - 1) * 2) / D.N;
       function yOf(v) { return base - (v - H.lo) / H.bin * BH; }
       var G = X.geo = { AX: AX, GAP: GAP, PW: PW, XS: XS, PT: PT, PB: PB, BH: BH, CW: CW, PAD: PAD, yOf: yOf, small: small };
       X.el.classList.toggle("s3a-small", small);
+      X.el.classList.toggle("s3a-mid", mid);
       X.el.classList.toggle("s3a-tiny", CW < 15);
       X.el.style.setProperty("--chip-fs", Math.max(8, Math.min(12, BH * 0.42, CW * 0.6)).toFixed(1) + "px");
 
       X.pan.forEach(function (p, k) { px(p, XS[k], PT, PW, PB - PT); });
       X.heads.forEach(function (hd, k) { px(hd, XS[k], 0, PW, HEAD); });
-      px(X.cph, XS[1] + PAD, PT + PAD, PW - 2 * PAD, PB - PT - 2 * PAD);
+      X.cph.forEach(function (e, k) { px(e, XS[k] + PAD, PT + PAD, PW - 2 * PAD, PB - PT - 2 * PAD); });
       X.gsvg.setAttribute("width", w);
       X.gsvg.setAttribute("height", h);
       X.asvg.setAttribute("width", w);
@@ -5244,22 +5561,18 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       // BEFORE's line dashed across AFTER, the arrow of the change between the two lines, its tag on it.
       var c = cur.c;
       if (!c) return;
-      var ax = XS[0] + PW + GAP / 2, y0 = ys[0], y1 = ys[1], dy = y1 - y0, hl = small ? 9 : 12, hw = small ? 7 : 9;
+      var ax = XS[0] + PW + GAP / 2, y0 = ys[0], y1 = ys[1], dy = y1 - y0, hl = small ? 9 : 12;
+      G.ax = ax;
+      G.hl = hl;
+      G.hw = small ? 7 : 9;
       X.ghost.setAttribute("x1", XS[0] + PW + 4);
       X.ghost.setAttribute("x2", XS[1] + PW + 4);
       X.ghost.setAttribute("y1", y0.toFixed(1));
       X.ghost.setAttribute("y2", y0.toFixed(1));
-      var moved = c.kind !== "same-runs" && Math.abs(dy) >= 1;
+      var moved = G.moved = c.kind !== "same-runs" && Math.abs(dy) >= 1;
       vis(X.arr, moved);
       vis(X.head, moved);
-      if (moved) {
-        var dir = dy < 0 ? -1 : 1, tip = y1, stem = Math.abs(dy) > hl ? tip - dir * hl : y0;
-        X.arr.setAttribute("x1", ax);
-        X.arr.setAttribute("x2", ax);
-        X.arr.setAttribute("y1", y0.toFixed(1));
-        X.arr.setAttribute("y2", stem.toFixed(1));
-        X.head.setAttribute("d", "M" + (ax - hw) + " " + (tip - dir * hl).toFixed(1) + " L" + (ax + hw) + " " + (tip - dir * hl).toFixed(1) + " L" + ax + " " + tip.toFixed(1) + " Z");
-      }
+      if (moved) this.arrowTo(y1);
       var tw2 = X.atag.offsetWidth || 60, th2 = X.atag.offsetHeight || 34;
       var my = moved ? (y0 + y1) / 2 : y0;
       // a short arrow: the tag beside the head, on the side the arrow points to, so the arrow stays visible
@@ -5267,35 +5580,138 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       my = Math.max(PT + th2 / 2, Math.min(PB - th2 / 2, my));
       px(X.atag, ax - tw2 / 2, my - th2 / 2);
     },
-
-    /* Motion after a choice: each episode's chip flies from BEFORE into its bin in AFTER, then AFTER's line slides from
-       BEFORE's level to its own, then the arrow grows and its tag pops. */
-    playAfter: function () {
-      var X = this.W.ch, G = X.geo, P = X.pos, ys = X.ys;
-      if (!P[0] || !P[1]) return;
-      X.chips[1].forEach(function (e, i) {
-        anim(e, [{ transform: "translate(" + (P[0][i].x - P[1][i].x).toFixed(1) + "px," + (P[0][i].y - P[1][i].y).toFixed(1) + "px)" },
-          { transform: "none" }], { dur: 650, delay: 120 + i * 70, ease: GLIDE });
-      });
-      var t0 = 120 + D.N * 70 + 500, dy = ys[0] - ys[1];
-      anim(X.mk[1].line, [{ transform: "translateY(" + dy.toFixed(1) + "px)", opacity: 0.3 }, { transform: "none", opacity: 1 }], { dur: 700, delay: t0 });
-      anim(X.mk[1].tag, [{ transform: "translateY(" + dy.toFixed(1) + "px)", opacity: 0 }, { transform: "none", opacity: 1 }], { dur: 700, delay: t0 });
-      anim(X.ghost, [{ opacity: 0 }, { opacity: 1 }], { dur: 400, delay: t0 });
-      anim(X.arr, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { dur: 600, delay: t0 + 650, ease: OUT });
-      anim(X.head, [{ opacity: 0 }, { opacity: 1 }], { dur: 200, delay: t0 + 1150 });
-      anim(X.atag, [{ transform: "scale(0.3)", opacity: 0 }, { transform: "none", opacity: 1 }], { dur: 480, delay: t0 + 1150, ease: SPRING });
-      anim(X.heads[1].chips, [{ opacity: 0 }, { opacity: 1 }], { dur: 400 });
-      void G;
+    /* The arrow of the change from BEFORE's line to the level y (AFTER's line at rest, or a level on its way there).
+       Its head shows once the arrow is longer than the head. */
+    arrowTo: function (y) {
+      var X = this.W.ch, G = X.geo, y0 = X.ys[0], ax = G.ax, hl = G.hl, hw = G.hw;
+      var d = y - y0, dir = d < 0 ? -1 : 1, stem = Math.abs(d) > hl ? y - dir * hl : y0;
+      X.arr.setAttribute("x1", ax);
+      X.arr.setAttribute("x2", ax);
+      X.arr.setAttribute("y1", y0.toFixed(1));
+      X.arr.setAttribute("y2", stem.toFixed(1));
+      X.head.setAttribute("d", "M" + (ax - hw) + " " + (y - dir * hl).toFixed(1) + " L" + (ax + hw) + " " + (y - dir * hl).toFixed(1) + " L" + ax + " " + y.toFixed(1) + " Z");
     },
-    /* Motion after Keep: the kept policy's chips and line slide from AFTER into BEFORE. */
-    playKept: function () {
-      var X = this.W.ch, G = X.geo, dx = (G.XS[1] - G.XS[0]).toFixed(1);
-      X.chips[0].forEach(function (e, i) {
-        anim(e, [{ transform: "translateX(" + dx + "px)" }, { transform: "none" }], { dur: 700, delay: i * 30, ease: GLIDE });
+
+    /* The production of a what-if after a choice, on the engine's timeline (times in PT; Motion at the top of this
+       file). It hides what it is about to produce and shows each part again by a call on the timeline, so a cut (Next,
+       Back, the pager, a tap) ends in the state that render drew at rest. */
+    produce: function (api) {
+      var W = this.W, wi = this.S.wi, p = wi.pick, bb = this.blk[0], ab = this.blk[1], CA = W.CA, ent = CA.entry(p);
+
+      // 1. The policy AFTER glides down out of the policy BEFORE; the chosen action lands in its entry.
+      var rb = W.C.el.getBoundingClientRect(), ra = CA.el.getBoundingClientRect();
+      glide(api, CA.el, rb.left - ra.left, rb.top - ra.top, PT.col);
+      api.at(PT.land, function () {
+        CA.set(p, wi.alt);
+        ent.classList.add("s3a-chg");
+        burst(ent, "sparkle");
       });
-      anim(X.mk[0].line, [{ transform: "translateX(" + dx + "px)" }, { transform: "none" }], { dur: 700, ease: GLIDE });
-      anim(X.mk[0].tag, [{ transform: "translateX(" + dx + "px)" }, { transform: "none" }], { dur: 700, ease: GLIDE });
-      anim(X.cph, [{ opacity: 0 }, { opacity: 1 }], { dur: 500, delay: 500 });
+
+      // 2. The episodes AFTER, row after row, each from week 1 to week 13, its return G1 popping at the end of its row.
+      ab.rows.forEach(function (r, i) {
+        var t0 = PT.rows + i * PT.rowGap, g = ab.g1s[i];
+        r.style.clipPath = "inset(0 100% 0 0)";
+        g.classList.add("ob-hide");
+        api.at(t0, function () {
+          api.animate(PT.row, function (q) { r.style.clipPath = "inset(0 " + (100 - 100 * q).toFixed(2) + "% 0 0)"; },
+            function () { r.style.clipPath = ""; });
+        });
+        api.at(t0 + PT.row, function () { api.show(g, true, { dur: PT.g1 }); });
+      });
+      var t1 = PT.rows + (D.N - 1) * PT.rowGap + PT.row + PT.g1 + PT.pause;
+
+      // 3. The returns G1 BEFORE fly into the histogram BEFORE, then its line and amount; 4. the returns G1 AFTER into
+      // the histogram AFTER; 5. AFTER's line moves from BEFORE's level to its own, and the change.
+      var t2 = this.flyInto(api, 0, bb, t1);
+      this.drawLine(api, 0, t2);
+      var t3 = this.flyInto(api, 1, ab, t2 + PT.line + PT.pause);
+      this.rise(api, t3);
+    },
+    /* The returns G1 of side k (0 BEFORE, 1 AFTER) fly out of the rows of blk into their chips from t0 ms on, one every
+       PT.flyGap ms, each row lit while its return leaves; gives the time the last one lands. */
+    flyInto: function (api, k, blk, t0) {
+      var X = this.W.ch;
+      X.chips[k].forEach(function (e, i) {
+        var t = t0 + i * PT.flyGap, row = blk.rows[i];
+        e.style.visibility = "hidden";
+        api.at(t, function () { row.classList.add("s3a-send"); });
+        api.at(t + PT.flash, function () { row.classList.remove("s3a-send"); });
+        send(api, blk.g1s[i], e, { delay: t, dur: PT.fly, land: function () { e.style.visibility = ""; bump(e, 0.3, 380); } });
+      });
+      return t0 + (D.N - 1) * PT.flyGap + PT.fly;
+    },
+    /* The line at the average of side k sweeps in from the left at t ms, then its amount pops. */
+    drawLine: function (api, k, t) {
+      var m = this.W.ch.mk[k];
+      m.line.classList.add("ob-hide");
+      m.tag.classList.add("ob-hide");
+      api.at(t, function () {
+        m.line.classList.remove("ob-hide");
+        m.line.style.transformOrigin = "0 50%";
+        api.animate(PT.line, function (q) { m.line.style.transform = "scaleX(" + q.toFixed(3) + ")"; },
+          function () { m.line.style.transform = ""; m.line.style.transformOrigin = ""; });
+      });
+      api.at(t + Math.round(PT.line * 0.6), function () { pop(api, m.tag, PT.tag); });
+    },
+    /* AFTER's average from t ms on: BEFORE's line comes dashed across the panel AFTER, AFTER's line stands on it with
+       BEFORE's amount, then moves to its own level in PT.rise ms, its amount counting, while the arrow of the change
+       grows from BEFORE's line; then the change pops, with coins (up), sparks (down) or a sparkle (the same), and the
+       answer comes on the line under the question. */
+    rise: function (api, t) {
+      var self = this, W = this.W, X = W.ch, cur = this.cur, c = cur.c, m = X.mk[1], G = X.geo;
+      var y0 = X.ys[0], y1 = X.ys[1], b = cur.bef.avg, a = cur.aft.avg, moved = !!(G && G.moved);
+      function level(v, d) {
+        m.line.style.transform = m.tag.style.transform = "translateY(" + d.toFixed(1) + "px)";
+        m.num.textContent = OB.money(v);
+        m.num.className = "s3a-gn ob-money " + sign(v);
+      }
+      m.line.classList.add("ob-hide");
+      m.tag.classList.add("ob-hide");
+      X.asvg.classList.add("ob-hide");
+      X.atag.classList.add("ob-hide");
+      if (W.ans) W.ans.classList.add("ob-hide");
+      api.at(t, function () {
+        X.asvg.classList.remove("ob-hide");
+        X.arr.classList.add("ob-hide");
+        X.head.classList.add("ob-hide");
+        api.animate(PT.ghost, function (q) { X.ghost.style.opacity = (0.55 * q).toFixed(3); }, function () { X.ghost.style.opacity = ""; });
+        level(b, y0 - y1);
+        m.line.classList.remove("ob-hide");
+        pop(api, m.tag, PT.tag);
+      });
+      api.at(t + PT.ghost, function () {
+        X.arr.classList.toggle("ob-hide", !moved);
+        X.head.classList.toggle("ob-hide", !moved);
+        api.animate(PT.rise, function (q) {
+          level(b + (a - b) * q, (y0 - y1) * (1 - q));
+          if (moved) {
+            var y = y0 + (y1 - y0) * q;
+            self.arrowTo(y);
+            X.head.style.opacity = Math.abs(y - y0) > G.hl ? "" : "0";
+          }
+        }, function () {
+          level(a, 0);
+          m.line.style.transform = m.tag.style.transform = "";
+          X.head.style.opacity = "";
+          if (moved) self.arrowTo(y1);
+        });
+      });
+      api.at(t + PT.ghost + PT.rise, function () {
+        pop(api, X.atag, PT.change);
+        burst(X.atag, c.kind === "higher" ? "coins" : c.kind === "lower" ? "zap" : "sparkle");
+        if (W.ans) api.fade(W.ans, true, { dur: 600 });
+      });
+    },
+    /* Motion after Keep: the policy kept glides up from AFTER into BEFORE with its episodes; the frames of AFTER and of
+       the chart come back. */
+    playKept: function (api, flip) {
+      var W = this.W, X = W.ch, bb = this.blk[0];
+      [[W.C.el, flip.col], [bb, flip.block]].forEach(function (g) {
+        if (!g[0] || !g[1] || !g[1].width) return;
+        var r = g[0].getBoundingClientRect();
+        glide(api, g[0], g[1].left - r.left, g[1].top - r.top, PT.keep);
+      });
+      [W.pph, W.aph, X.cph[0], X.cph[1]].forEach(function (e) { api.fade(e, true, { dur: 480, delay: Math.round(PT.keep * 0.5) }); });
     }
   });
 })();
@@ -6691,7 +7107,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    dice B.dice(12, 1000) for rounds 1 and 2, B.dice(12000 + round, 1000) for rounds 3 to 300. */
 (function (root) {
   "use strict";
-  var S3C = {"seeds":{"bets":17,"betsX":68,"pick":134623,"dice":12,"movieDiceBase":12000},"n":1000,"eps":0.02,"alpha":0.01,"rounds":300,"W0":[[0.4,-0.6,0.1],[-0.7,-0.8,-6.9],[-0.4,0.1,10],[0.4,0.6,-0.4]],"start":-172.24,"hop1":{"s":0,"a":0,"w":0.4,"before":-172.24,"after":-167.87,"change":4.37,"nabla":218.5,"wNew":2.585,"upd":105.6},"W1":[[2.585,-0.6,0.1],[-0.7,-0.8,-6.9],[-0.4,0.1,10],[0.4,0.6,-0.4]],"g1":{"lo":-1200,"hi":800},"ten":{"W0":[-350,322,-313,-91,-74,-500,146,-222,-93,-230],"W0h":[-350,322,-313,-91,-74,-278,146,-222,-93,-230],"W1":[91,10,-229,236,340,-671,117,370,58,177]},"hist":{"bin":100,"max":413},"movie":[[0,0,218.5,105.6,-172.24,-167.87],[0,2,-50,123.99,105.6,104.6],[2,2,0,134.28,134.28,134.28],[0,0,11.5,132.11,129.52,129.75],[3,0,-15,134.68,131.61,131.31],[2,1,0,145.61,145.61,145.61],[2,1,0,135.46,135.46,135.46],[2,1,0,140.46,140.46,140.46],[3,1,-8.5,140.62,142.25,142.08],[3,0,-7,145.87,144.58,144.44],[3,2,22,150.35,146.21,146.65],[0,1,-21,141.04,139.94,139.52],[3,0,-7.5,145.48,143.96,143.81],[0,2,-40.5,164.46,155.04,154.23],[2,0,0,153.78,153.78,153.78],[1,1,49,173.48,163.25,164.23],[1,1,-12.5,173.21,176.84,176.59],[2,1,0,161.2,161.2,161.2],[0,1,-19,166,164.49,164.11],[3,1,-14.5,163.58,164.46,164.17],[2,0,0,155.39,155.39,155.39],[0,1,-8.5,165.24,164.7,164.53],[0,0,14.5,161.46,159.17,159.46],[3,1,-21.5,170.14,171.19,170.76],[2,1,0,174.93,174.93,174.93],[3,0,-11.5,169.06,166.53,166.3],[0,1,23.5,166.26,166.59,167.06],[1,1,24,160.65,157.33,157.81],[1,2,0,179.02,179.02,179.02],[1,1,11.5,180.03,175.7,175.93],[0,2,-11,171.83,169.38,169.16],[0,1,-9.5,188.56,187.51,187.32],[1,0,-2,172.53,172.29,172.25],[1,2,0,170.53,170.53,170.53],[0,2,-22,184.44,181.33,180.89],[0,0,3,182.65,182.42,182.48],[3,0,-44,177.48,172.03,171.15],[1,2,0,182.42,182.42,182.42],[2,2,0,190.94,190.94,190.94],[2,0,0,188.41,188.41,188.41],[1,2,0,183.63,183.63,183.63],[1,2,0,187.27,187.27,187.27],[0,0,9.5,191,189.38,189.57],[0,0,28,188.63,184.74,185.3],[1,0,-65.5,211.14,202.34,201.03],[1,0,0.5,204.46,204.24,204.25],[2,0,0,198.66,198.66,198.66],[0,2,-4.5,198.38,197.65,197.56],[0,0,1,200.44,200.42,200.44],[2,1,0,197.15,197.15,197.15],[2,2,0,197.14,197.14,197.14],[0,0,9,197.2,196.63,196.81],[3,2,11,201.75,200.68,200.9],[3,2,25,201.92,200.07,200.57],[0,2,-15.5,216.37,215,214.69],[3,1,11,211.64,211.78,212],[2,1,0,208.62,208.62,208.62],[1,1,38.5,209.7,205.55,206.32],[2,1,0,221.64,221.64,221.64],[3,0,-0.5,215.98,215.98,215.97],[0,0,10.5,210.43,208.85,209.06],[1,2,0,222.13,222.13,222.13],[0,2,-1.5,209.43,209.43,209.4],[1,2,0,215.41,215.41,215.41],[0,0,15.5,216.64,215.04,215.35],[1,1,17.5,212.38,211.18,211.53],[3,0,-5,221.15,220.74,220.64],[0,0,16,218.14,216.33,216.65],[3,1,-2,212.1,212.4,212.36],[1,1,4,223.9,223.52,223.6],[1,0,-33.5,220.15,217.71,217.04],[0,1,-6,224.85,225.05,224.93],[3,0,0,219.46,219.46,219.46],[2,0,0,215.65,215.65,215.65],[2,0,0,219.67,219.67,219.67],[1,2,0,226.45,226.45,226.45],[1,2,-3,229.65,229.65,229.59],[3,1,-3,216.81,216.48,216.42],[3,0,-9,211.1,210.88,210.7],[1,2,0,221.95,221.95,221.95],[1,0,4.5,216.19,216.28,216.37],[1,1,0,222.39,222.39,222.39],[2,1,0,215.78,215.78,215.78],[0,2,-3.5,222.54,222.46,222.39],[0,2,0,215.7,215.7,215.7],[2,2,0,225.33,225.33,225.33],[2,2,0,217.05,217.05,217.05],[0,1,0,226.35,226.35,226.35],[2,0,0,227.79,227.79,227.79],[3,2,14,216.81,215.99,216.27],[0,0,15,222.78,221.23,221.53],[2,1,0,215.76,215.76,215.76],[1,2,0,224.02,224.02,224.02],[2,1,0,219.64,219.64,219.64],[0,1,0,215.78,215.78,215.78],[1,1,-8.5,215.5,216.1,215.93],[0,1,-13.5,224.55,224.3,224.03],[2,2,0,227.42,227.42,227.42],[3,2,3.5,225.86,225.73,225.8],[1,1,3.5,226.14,225.89,225.96],[1,2,0,219.36,219.36,219.36],[1,2,0,230.83,230.83,230.83],[1,0,3,228.07,228.16,228.22],[1,1,4.5,220.21,220.31,220.4],[0,0,16,222.01,220.78,221.1],[3,2,2,228.59,228.55,228.59],[0,2,-5,234.68,234.49,234.39],[0,2,-1,225.14,225.09,225.07],[1,2,0,223.33,223.33,223.33],[3,1,-5,225.01,224.84,224.74],[2,2,0,221.39,221.39,221.39],[3,1,-6.5,226.97,226.72,226.59],[2,0,0,230.45,230.45,230.45],[3,1,0,232.62,232.62,232.62],[3,1,-5,219.66,219.68,219.58],[0,0,13,218.77,218.17,218.43],[3,1,-4.5,218.17,217.85,217.76],[2,0,0,221.7,221.7,221.7],[2,1,0,224.26,224.26,224.26],[2,0,0,215.59,215.59,215.59],[3,1,0,223.09,223.09,223.09],[2,0,0,215.26,215.26,215.26],[2,1,0,235.12,235.12,235.12],[2,2,0,228.25,228.25,228.25],[3,0,-4.5,231.57,231.42,231.33],[2,2,0,226.08,226.08,226.08],[0,1,0,228.69,228.69,228.69],[1,2,0,222.14,222.14,222.14],[0,2,-1.5,226.02,226.02,225.99],[1,2,0,219.52,219.52,219.52],[2,0,0,229.02,229.02,229.02],[0,1,3,219.74,219.68,219.74],[1,2,0,228.44,228.44,228.44],[2,2,0,221.12,221.12,221.12],[3,0,-11,226.54,225.58,225.36],[2,1,0,234.23,234.23,234.23],[3,1,-5,223.79,223.55,223.45],[2,2,0,221.94,221.94,221.94],[0,0,5,223.88,223.7,223.8],[1,2,0,222.39,222.39,222.39],[1,2,0,233.5,233.5,233.5],[0,0,10.5,222.75,221.99,222.2],[1,2,0,223.22,223.22,223.22],[3,2,4,228.29,228.11,228.19],[3,1,0,227.5,227.5,227.5],[1,1,5,229.11,228.88,228.98],[0,1,0,235.07,235.07,235.07],[0,1,0,235.91,235.91,235.91],[0,0,6,219.69,219.62,219.74],[0,0,-2,222.38,222.51,222.47],[0,1,-2,227.59,227.44,227.4],[0,2,0,219.14,219.14,219.14],[0,1,0,233.09,233.09,233.09],[1,0,-8,229.77,229.58,229.42],[2,0,0,233.99,233.99,233.99],[3,1,-4,220.78,220.78,220.7],[2,1,0,226.54,226.54,226.54],[1,2,0,222.98,222.98,222.98],[2,0,0,228.06,228.06,228.06],[0,2,0.5,225.43,225.43,225.44],[3,2,4,221.81,221.64,221.72],[1,1,-5.5,229.89,230.23,230.12],[1,1,11.5,220.92,220.12,220.35],[1,0,-9,233.3,232.15,231.97],[0,1,0,229.97,229.97,229.97],[0,2,0,231.53,231.53,231.53],[2,2,0,231.08,231.08,231.08],[0,0,0,216.37,216.37,216.37],[2,0,0,230.6,230.6,230.6],[1,0,0,231.84,231.84,231.84],[2,1,0,227.11,227.11,227.11],[1,1,-6.5,231.8,232.17,232.04],[1,2,0,213.86,213.86,213.86],[0,2,0.5,231.64,231.63,231.64],[1,2,0,223.7,223.7,223.7],[3,1,0,230.85,230.85,230.85],[0,2,0,229.23,229.23,229.23],[3,2,-0.5,230.81,230.95,230.94],[2,1,0,231.32,231.32,231.32],[2,1,0,234.18,234.18,234.18],[0,2,0,228.52,228.52,228.52],[1,0,-28,232.67,230.83,230.27],[1,2,0,228.51,228.51,228.51],[0,1,0,234.46,234.46,234.46],[3,2,27,230.62,229.49,230.03],[2,2,0,226.44,226.44,226.44],[1,2,0,229.99,229.99,229.99],[2,1,0,228.45,228.45,228.45],[1,2,0,228.59,228.59,228.59],[1,0,1,228.46,228.48,228.5],[1,2,0,232.89,232.89,232.89],[0,2,-3,228.3,228.29,228.23],[3,0,1,223.64,223.62,223.64],[1,0,-10,232.02,232.01,231.81],[3,1,-5.5,236.86,237,236.89],[1,1,3.5,233.97,233.93,234],[0,1,-7,230.4,230.2,230.06],[1,1,5.5,232.49,232.14,232.25],[0,0,2.5,230.94,230.89,230.94],[1,0,-4,230.45,230.36,230.28],[0,0,0,227.19,227.19,227.19],[2,2,0,233.73,233.73,233.73],[0,2,-2.5,236.11,236.03,235.98],[2,0,0,238.01,238.01,238.01],[1,0,-9,236.96,236.4,236.22],[2,0,0,234.72,234.72,234.72],[0,0,3.5,228.58,228.51,228.58],[3,1,0,223.15,223.15,223.15],[3,0,0,235.27,235.27,235.27],[2,0,0,232.58,232.58,232.58],[3,1,0,234.38,234.38,234.38],[3,0,0,238.53,238.53,238.53],[0,2,0,234.19,234.19,234.19],[1,2,0,238.74,238.74,238.74],[2,2,0,229.97,229.97,229.97],[3,2,0,225.54,225.54,225.54],[3,2,29.5,230.19,229.5,230.09],[1,2,0,229.19,229.19,229.19],[2,2,0,227.37,227.37,227.37],[0,0,8,232.53,231.91,232.07],[0,2,0,236.87,236.87,236.87],[2,1,0,235.59,235.59,235.59],[3,2,5.5,239.42,239.26,239.37],[0,0,4,231.47,231.39,231.47],[0,0,-10,232.75,233.04,232.84],[1,0,-6.5,236.5,236.39,236.26],[2,1,0,233.58,233.58,233.58],[0,1,-3,226.82,226.78,226.72],[2,2,0,229.01,229.01,229.01],[3,2,0,233.84,233.84,233.84],[1,2,0,233.42,233.42,233.42],[0,0,4.5,233.56,233.43,233.52],[0,0,7,230.7,230.31,230.45],[1,1,6.5,236.58,236.46,236.59],[3,1,-4,233.08,233.11,233.03],[2,2,0,232.86,232.86,232.86],[0,2,0,232.27,232.27,232.27],[2,0,0,238.42,238.42,238.42],[3,1,-6.5,238.98,238.92,238.79],[0,0,4,239.83,239.67,239.75],[1,1,12,238.66,238.45,238.69],[0,0,0,237.33,237.33,237.33],[2,0,0,228.41,228.41,228.41],[2,2,0,231.52,231.52,231.52],[0,2,0,234.59,234.59,234.59],[3,0,-5,228.09,227.99,227.89],[1,1,-1,228.34,228.39,228.37],[2,1,0,229.25,229.25,229.25],[2,0,0,238.95,238.95,238.95],[1,2,0,233.86,233.86,233.86],[1,1,7,235.69,235.67,235.81],[3,0,-3,235.99,236.02,235.96],[3,1,-1,238.33,238.33,238.31],[3,0,2,236.74,236.7,236.74],[2,0,0,232.6,232.6,232.6],[1,1,-3,231.74,232.04,231.98],[0,2,0,243.97,243.97,243.97],[0,0,10.5,232.3,231.82,232.03],[2,2,0,238.07,238.07,238.07],[0,1,0,239.27,239.27,239.27],[0,1,0,228,228,228],[1,2,0,238.93,238.93,238.93],[1,2,0,233.69,233.69,233.69],[2,0,0,236.8,236.8,236.8],[1,0,-5.5,236.61,236.55,236.44],[3,1,0,236.06,236.06,236.06],[3,0,-2,234.92,234.92,234.88],[1,0,2,232.37,232.33,232.37],[2,2,0,236.14,236.14,236.14],[0,0,0,226.77,226.77,226.77],[3,1,-3.5,230.64,230.65,230.58],[1,2,0,229.62,229.62,229.62],[3,1,0,226.1,226.1,226.1],[3,0,0,233.69,233.69,233.69],[0,0,6.5,236.67,236.4,236.53],[2,2,0,234.02,234.02,234.02],[2,1,0,237.17,237.17,237.17],[1,0,0.5,241.25,241.29,241.3],[3,2,12.5,236.87,236.68,236.93],[3,2,-1,240.02,240,239.98],[0,0,2.5,227.8,227.75,227.8],[3,2,0,230.91,230.91,230.91],[3,2,0,230.27,230.27,230.27],[3,2,0,244.12,244.12,244.12],[3,2,-1.5,233.45,233.45,233.42],[0,1,0,241.44,241.44,241.44],[2,2,0,229.74,229.74,229.74],[3,2,2,235.23,235.19,235.23],[3,1,-9.5,236.93,236.84,236.65],[2,0,0,241.5,241.5,241.5],[2,2,0,228.68,228.68,228.68],[1,0,-14,236.12,235.96,235.68],[1,0,-7.5,240.03,240.12,239.97],[2,1,0,231.33,231.33,231.33],[1,2,0,234.17,234.17,234.17],[2,0,0,233.5,233.5,233.5],[3,0,1.5,234.88,234.88,234.91],[1,2,0,234.2,234.2,234.2],[1,0,1.5,238.89,238.86,238.89],[3,2,5,234.57,234.47,234.57]],"chart":{"lo":-300,"hi":300},"end":{"W":[[4.835,-1.23,-1.505],[-2.595,0.865,-6.93],[-0.4,0.1,10],[-0.805,-0.385,1.24]],"top":[0,1,2,2],"upd":234.57,"best":242.18}};
+  var S3C = {"seeds":{"bets":17,"betsX":68,"pick":134623,"dice":12,"movieDiceBase":12000},"n":1000,"eps":0.02,"alpha":0.01,"rounds":300,"W0":[[0.4,-0.6,0.1],[-0.7,-0.8,-6.9],[-0.4,0.1,10],[0.4,0.6,-0.4]],"start":-172.24,"hop1":{"s":0,"a":0,"w":0.4,"before":-172.24,"after":-167.87,"change":4.37,"nabla":218.5,"wNew":2.585,"upd":105.6},"hop2":{"s":0,"a":2,"w":0.1,"before":105.6,"after":104.6,"change":-1,"nabla":-50,"wNew":-0.4,"upd":123.99},"before3":134.28,"W1":[[2.585,-0.6,0.1],[-0.7,-0.8,-6.9],[-0.4,0.1,10],[0.4,0.6,-0.4]],"W2":[[2.585,-0.6,-0.4],[-0.7,-0.8,-6.9],[-0.4,0.1,10],[0.4,0.6,-0.4]],"g1":{"lo":-1200,"hi":800},"ten":{"W0":[-350,322,-313,-91,-74,-500,146,-222,-93,-230],"W0h":[-350,322,-313,-91,-74,-278,146,-222,-93,-230],"W1":[91,10,-229,236,340,-671,117,370,58,177],"W1h":[91,10,-229,236,340,-671,117,370,58,177],"W2":[-151,204,-60,-164,-206,235,173,57,70,231]},"hist":{"bin":100,"max":413},"movie":[[0,0,218.5,105.6,-172.24,-167.87],[0,2,-50,123.99,105.6,104.6],[2,2,0,134.28,134.28,134.28],[0,0,11.5,132.11,129.52,129.75],[3,0,-15,134.68,131.61,131.31],[2,1,0,145.61,145.61,145.61],[2,1,0,135.46,135.46,135.46],[2,1,0,140.46,140.46,140.46],[3,1,-8.5,140.62,142.25,142.08],[3,0,-7,145.87,144.58,144.44],[3,2,22,150.35,146.21,146.65],[0,1,-21,141.04,139.94,139.52],[3,0,-7.5,145.48,143.96,143.81],[0,2,-40.5,164.46,155.04,154.23],[2,0,0,153.78,153.78,153.78],[1,1,49,173.48,163.25,164.23],[1,1,-12.5,173.21,176.84,176.59],[2,1,0,161.2,161.2,161.2],[0,1,-19,166,164.49,164.11],[3,1,-14.5,163.58,164.46,164.17],[2,0,0,155.39,155.39,155.39],[0,1,-8.5,165.24,164.7,164.53],[0,0,14.5,161.46,159.17,159.46],[3,1,-21.5,170.14,171.19,170.76],[2,1,0,174.93,174.93,174.93],[3,0,-11.5,169.06,166.53,166.3],[0,1,23.5,166.26,166.59,167.06],[1,1,24,160.65,157.33,157.81],[1,2,0,179.02,179.02,179.02],[1,1,11.5,180.03,175.7,175.93],[0,2,-11,171.83,169.38,169.16],[0,1,-9.5,188.56,187.51,187.32],[1,0,-2,172.53,172.29,172.25],[1,2,0,170.53,170.53,170.53],[0,2,-22,184.44,181.33,180.89],[0,0,3,182.65,182.42,182.48],[3,0,-44,177.48,172.03,171.15],[1,2,0,182.42,182.42,182.42],[2,2,0,190.94,190.94,190.94],[2,0,0,188.41,188.41,188.41],[1,2,0,183.63,183.63,183.63],[1,2,0,187.27,187.27,187.27],[0,0,9.5,191,189.38,189.57],[0,0,28,188.63,184.74,185.3],[1,0,-65.5,211.14,202.34,201.03],[1,0,0.5,204.46,204.24,204.25],[2,0,0,198.66,198.66,198.66],[0,2,-4.5,198.38,197.65,197.56],[0,0,1,200.44,200.42,200.44],[2,1,0,197.15,197.15,197.15],[2,2,0,197.14,197.14,197.14],[0,0,9,197.2,196.63,196.81],[3,2,11,201.75,200.68,200.9],[3,2,25,201.92,200.07,200.57],[0,2,-15.5,216.37,215,214.69],[3,1,11,211.64,211.78,212],[2,1,0,208.62,208.62,208.62],[1,1,38.5,209.7,205.55,206.32],[2,1,0,221.64,221.64,221.64],[3,0,-0.5,215.98,215.98,215.97],[0,0,10.5,210.43,208.85,209.06],[1,2,0,222.13,222.13,222.13],[0,2,-1.5,209.43,209.43,209.4],[1,2,0,215.41,215.41,215.41],[0,0,15.5,216.64,215.04,215.35],[1,1,17.5,212.38,211.18,211.53],[3,0,-5,221.15,220.74,220.64],[0,0,16,218.14,216.33,216.65],[3,1,-2,212.1,212.4,212.36],[1,1,4,223.9,223.52,223.6],[1,0,-33.5,220.15,217.71,217.04],[0,1,-6,224.85,225.05,224.93],[3,0,0,219.46,219.46,219.46],[2,0,0,215.65,215.65,215.65],[2,0,0,219.67,219.67,219.67],[1,2,0,226.45,226.45,226.45],[1,2,-3,229.65,229.65,229.59],[3,1,-3,216.81,216.48,216.42],[3,0,-9,211.1,210.88,210.7],[1,2,0,221.95,221.95,221.95],[1,0,4.5,216.19,216.28,216.37],[1,1,0,222.39,222.39,222.39],[2,1,0,215.78,215.78,215.78],[0,2,-3.5,222.54,222.46,222.39],[0,2,0,215.7,215.7,215.7],[2,2,0,225.33,225.33,225.33],[2,2,0,217.05,217.05,217.05],[0,1,0,226.35,226.35,226.35],[2,0,0,227.79,227.79,227.79],[3,2,14,216.81,215.99,216.27],[0,0,15,222.78,221.23,221.53],[2,1,0,215.76,215.76,215.76],[1,2,0,224.02,224.02,224.02],[2,1,0,219.64,219.64,219.64],[0,1,0,215.78,215.78,215.78],[1,1,-8.5,215.5,216.1,215.93],[0,1,-13.5,224.55,224.3,224.03],[2,2,0,227.42,227.42,227.42],[3,2,3.5,225.86,225.73,225.8],[1,1,3.5,226.14,225.89,225.96],[1,2,0,219.36,219.36,219.36],[1,2,0,230.83,230.83,230.83],[1,0,3,228.07,228.16,228.22],[1,1,4.5,220.21,220.31,220.4],[0,0,16,222.01,220.78,221.1],[3,2,2,228.59,228.55,228.59],[0,2,-5,234.68,234.49,234.39],[0,2,-1,225.14,225.09,225.07],[1,2,0,223.33,223.33,223.33],[3,1,-5,225.01,224.84,224.74],[2,2,0,221.39,221.39,221.39],[3,1,-6.5,226.97,226.72,226.59],[2,0,0,230.45,230.45,230.45],[3,1,0,232.62,232.62,232.62],[3,1,-5,219.66,219.68,219.58],[0,0,13,218.77,218.17,218.43],[3,1,-4.5,218.17,217.85,217.76],[2,0,0,221.7,221.7,221.7],[2,1,0,224.26,224.26,224.26],[2,0,0,215.59,215.59,215.59],[3,1,0,223.09,223.09,223.09],[2,0,0,215.26,215.26,215.26],[2,1,0,235.12,235.12,235.12],[2,2,0,228.25,228.25,228.25],[3,0,-4.5,231.57,231.42,231.33],[2,2,0,226.08,226.08,226.08],[0,1,0,228.69,228.69,228.69],[1,2,0,222.14,222.14,222.14],[0,2,-1.5,226.02,226.02,225.99],[1,2,0,219.52,219.52,219.52],[2,0,0,229.02,229.02,229.02],[0,1,3,219.74,219.68,219.74],[1,2,0,228.44,228.44,228.44],[2,2,0,221.12,221.12,221.12],[3,0,-11,226.54,225.58,225.36],[2,1,0,234.23,234.23,234.23],[3,1,-5,223.79,223.55,223.45],[2,2,0,221.94,221.94,221.94],[0,0,5,223.88,223.7,223.8],[1,2,0,222.39,222.39,222.39],[1,2,0,233.5,233.5,233.5],[0,0,10.5,222.75,221.99,222.2],[1,2,0,223.22,223.22,223.22],[3,2,4,228.29,228.11,228.19],[3,1,0,227.5,227.5,227.5],[1,1,5,229.11,228.88,228.98],[0,1,0,235.07,235.07,235.07],[0,1,0,235.91,235.91,235.91],[0,0,6,219.69,219.62,219.74],[0,0,-2,222.38,222.51,222.47],[0,1,-2,227.59,227.44,227.4],[0,2,0,219.14,219.14,219.14],[0,1,0,233.09,233.09,233.09],[1,0,-8,229.77,229.58,229.42],[2,0,0,233.99,233.99,233.99],[3,1,-4,220.78,220.78,220.7],[2,1,0,226.54,226.54,226.54],[1,2,0,222.98,222.98,222.98],[2,0,0,228.06,228.06,228.06],[0,2,0.5,225.43,225.43,225.44],[3,2,4,221.81,221.64,221.72],[1,1,-5.5,229.89,230.23,230.12],[1,1,11.5,220.92,220.12,220.35],[1,0,-9,233.3,232.15,231.97],[0,1,0,229.97,229.97,229.97],[0,2,0,231.53,231.53,231.53],[2,2,0,231.08,231.08,231.08],[0,0,0,216.37,216.37,216.37],[2,0,0,230.6,230.6,230.6],[1,0,0,231.84,231.84,231.84],[2,1,0,227.11,227.11,227.11],[1,1,-6.5,231.8,232.17,232.04],[1,2,0,213.86,213.86,213.86],[0,2,0.5,231.64,231.63,231.64],[1,2,0,223.7,223.7,223.7],[3,1,0,230.85,230.85,230.85],[0,2,0,229.23,229.23,229.23],[3,2,-0.5,230.81,230.95,230.94],[2,1,0,231.32,231.32,231.32],[2,1,0,234.18,234.18,234.18],[0,2,0,228.52,228.52,228.52],[1,0,-28,232.67,230.83,230.27],[1,2,0,228.51,228.51,228.51],[0,1,0,234.46,234.46,234.46],[3,2,27,230.62,229.49,230.03],[2,2,0,226.44,226.44,226.44],[1,2,0,229.99,229.99,229.99],[2,1,0,228.45,228.45,228.45],[1,2,0,228.59,228.59,228.59],[1,0,1,228.46,228.48,228.5],[1,2,0,232.89,232.89,232.89],[0,2,-3,228.3,228.29,228.23],[3,0,1,223.64,223.62,223.64],[1,0,-10,232.02,232.01,231.81],[3,1,-5.5,236.86,237,236.89],[1,1,3.5,233.97,233.93,234],[0,1,-7,230.4,230.2,230.06],[1,1,5.5,232.49,232.14,232.25],[0,0,2.5,230.94,230.89,230.94],[1,0,-4,230.45,230.36,230.28],[0,0,0,227.19,227.19,227.19],[2,2,0,233.73,233.73,233.73],[0,2,-2.5,236.11,236.03,235.98],[2,0,0,238.01,238.01,238.01],[1,0,-9,236.96,236.4,236.22],[2,0,0,234.72,234.72,234.72],[0,0,3.5,228.58,228.51,228.58],[3,1,0,223.15,223.15,223.15],[3,0,0,235.27,235.27,235.27],[2,0,0,232.58,232.58,232.58],[3,1,0,234.38,234.38,234.38],[3,0,0,238.53,238.53,238.53],[0,2,0,234.19,234.19,234.19],[1,2,0,238.74,238.74,238.74],[2,2,0,229.97,229.97,229.97],[3,2,0,225.54,225.54,225.54],[3,2,29.5,230.19,229.5,230.09],[1,2,0,229.19,229.19,229.19],[2,2,0,227.37,227.37,227.37],[0,0,8,232.53,231.91,232.07],[0,2,0,236.87,236.87,236.87],[2,1,0,235.59,235.59,235.59],[3,2,5.5,239.42,239.26,239.37],[0,0,4,231.47,231.39,231.47],[0,0,-10,232.75,233.04,232.84],[1,0,-6.5,236.5,236.39,236.26],[2,1,0,233.58,233.58,233.58],[0,1,-3,226.82,226.78,226.72],[2,2,0,229.01,229.01,229.01],[3,2,0,233.84,233.84,233.84],[1,2,0,233.42,233.42,233.42],[0,0,4.5,233.56,233.43,233.52],[0,0,7,230.7,230.31,230.45],[1,1,6.5,236.58,236.46,236.59],[3,1,-4,233.08,233.11,233.03],[2,2,0,232.86,232.86,232.86],[0,2,0,232.27,232.27,232.27],[2,0,0,238.42,238.42,238.42],[3,1,-6.5,238.98,238.92,238.79],[0,0,4,239.83,239.67,239.75],[1,1,12,238.66,238.45,238.69],[0,0,0,237.33,237.33,237.33],[2,0,0,228.41,228.41,228.41],[2,2,0,231.52,231.52,231.52],[0,2,0,234.59,234.59,234.59],[3,0,-5,228.09,227.99,227.89],[1,1,-1,228.34,228.39,228.37],[2,1,0,229.25,229.25,229.25],[2,0,0,238.95,238.95,238.95],[1,2,0,233.86,233.86,233.86],[1,1,7,235.69,235.67,235.81],[3,0,-3,235.99,236.02,235.96],[3,1,-1,238.33,238.33,238.31],[3,0,2,236.74,236.7,236.74],[2,0,0,232.6,232.6,232.6],[1,1,-3,231.74,232.04,231.98],[0,2,0,243.97,243.97,243.97],[0,0,10.5,232.3,231.82,232.03],[2,2,0,238.07,238.07,238.07],[0,1,0,239.27,239.27,239.27],[0,1,0,228,228,228],[1,2,0,238.93,238.93,238.93],[1,2,0,233.69,233.69,233.69],[2,0,0,236.8,236.8,236.8],[1,0,-5.5,236.61,236.55,236.44],[3,1,0,236.06,236.06,236.06],[3,0,-2,234.92,234.92,234.88],[1,0,2,232.37,232.33,232.37],[2,2,0,236.14,236.14,236.14],[0,0,0,226.77,226.77,226.77],[3,1,-3.5,230.64,230.65,230.58],[1,2,0,229.62,229.62,229.62],[3,1,0,226.1,226.1,226.1],[3,0,0,233.69,233.69,233.69],[0,0,6.5,236.67,236.4,236.53],[2,2,0,234.02,234.02,234.02],[2,1,0,237.17,237.17,237.17],[1,0,0.5,241.25,241.29,241.3],[3,2,12.5,236.87,236.68,236.93],[3,2,-1,240.02,240,239.98],[0,0,2.5,227.8,227.75,227.8],[3,2,0,230.91,230.91,230.91],[3,2,0,230.27,230.27,230.27],[3,2,0,244.12,244.12,244.12],[3,2,-1.5,233.45,233.45,233.42],[0,1,0,241.44,241.44,241.44],[2,2,0,229.74,229.74,229.74],[3,2,2,235.23,235.19,235.23],[3,1,-9.5,236.93,236.84,236.65],[2,0,0,241.5,241.5,241.5],[2,2,0,228.68,228.68,228.68],[1,0,-14,236.12,235.96,235.68],[1,0,-7.5,240.03,240.12,239.97],[2,1,0,231.33,231.33,231.33],[1,2,0,234.17,234.17,234.17],[2,0,0,233.5,233.5,233.5],[3,0,1.5,234.88,234.88,234.91],[1,2,0,234.2,234.2,234.2],[1,0,1.5,238.89,238.86,238.89],[3,2,5,234.57,234.47,234.57]],"chart":{"lo":-300,"hi":300},"end":{"W":[[4.835,-1.23,-1.505],[-2.595,0.865,-6.93],[-0.4,0.1,10],[-0.805,-0.385,1.24]],"top":[0,1,2,2],"upd":234.57,"best":242.18}};
   if (typeof module !== "undefined" && module.exports) module.exports = S3C;
   else root.S3C = S3C;
 })(typeof window !== "undefined" ? window : this);
@@ -6715,9 +7131,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    R = OB.s3cRuns.View()        R.box (the episodes: the sheet of ten and its stack), R.face (the sheet, the arrows'
                                 end), R.hist (the histogram's box), R.count (the number of the caption n = 1,000)
    R.src = element              where the stream starts (the probability table)
-   R.layer(V, key, mean)        the episodes of the preferences V on the dice of the diagram; key names V in S3C.ten
-                                (W0, W0h, W1), mean is the average return the scenes say; both are checked against the
-                                episodes (console.error when they differ). Returns the layer's index.
+   R.layer(V, key, mean, dk)    the episodes of the preferences V on the dice of the diagram (or on the dice dk, a round
+                                of the movie: sec3c3.js); key names V in S3C.ten (W0, W0h, W1), mean is the average
+                                return the scenes say; both are checked against the episodes (console.error when they
+                                differ). Returns the layer's index.
    R.runsOn(i, api, go, o)      shows layer i's episodes (-1: none). go: the motion of Next. From none: the ten rows
                                 play one after another, then the stream and the count. From another layer: the ten rows
                                 are played again under a playhead, then the stream.
@@ -6864,8 +7281,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     }
 
     /* A layer: the episodes of the preferences V, their returns and bins, the average. */
-    R.layer = function (V, key, mean) {
-      var runs = OB.runs.play(B.softmaxTable(V), dice(), D.n);
+    R.layer = function (V, key, mean, dk) {
+      var runs = OB.runs.play(B.softmaxTable(V), dk || dice(), D.n);
       var L = { runs: runs, key: key, mean: mean, bins: [], g1: runs.map(function (q) { return q.G1; }) };
       for (var b2 = 0; b2 < NB; b2 += 1) L.bins.push(0);
       var sum = 0;
@@ -6974,9 +7391,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       o = o || {};
       var d0 = o.delay || 0, prev = R.cur.runs;
       if (i < 0) {
+        // Since 2026-12-07 (round 12, the board of sec3c3.js) the rows stay in their place, hidden, so that the board
+        // keeps one size; with none yet, the rows of the first layer hold the place.
         R.cur.runs = -1;
-        if (R.block && R.block.parentNode) R.block.parentNode.removeChild(R.block);
-        R.block = null;
+        if (!R.block && R.layers.length) setBlock(0);
         R.face.classList.add("ob-hide");
         R.head.classList.add("ob-hide");
         deckAt(0);
@@ -7133,7 +7551,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     function placeMark(x, v) {
       R.mline.setAttribute("x1", x.toFixed(2));
       R.mline.setAttribute("x2", x.toFixed(2));
-      R.mtag.style.left = x.toFixed(2) + "px";
+      R.mtag.style.left = (100 * x / HW).toFixed(3) + "%";   // in % of the box: the histogram may be drawn smaller (sec3c3.css)
       R.mnum.textContent = money2(v);
       var r = +v.toFixed(2);
       R.mnum.classList.toggle("gain", r > 0);
@@ -7285,7 +7703,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var G1 = tx("G_1");
   var AVG = tx("\\bar{G}_1");
   var N = num(D.n, 0), EPS = num(D.eps, 2), ALPHA = num(D.alpha, 2);
-  var h1 = D.hop1;
+  var h1 = D.hop1, h2 = D.hop2;
   var THW = TH(h1.s, h1.a);              // theta of the worked entry, HEALTHY and RUN
   var E = D.end, LAST = D.rounds;
   function sa(h) { return STATES[h.s] + " and " + ACTIONS[h.a]; }
@@ -7314,42 +7732,56 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       "Change the preferences to raise this number."
     ],
 
-    /* 320, the backward pass: one small change of one preference (in the manner of weekend 2's nudge). */
+    /* 320, the backward pass on the board (round 12 of PLAN.md, 2026-12-07): one preference picked at random, its
+       Before above the table, the hop to After at the top of the right half, a copy of the table that takes it (the
+       changed preferences), the twin of the forward pass on the right, the average return After next to Before. */
     backward: [
       "Which preference should change? One preference, picked at random.",
       sa(h1) + ". Its preference, " + bet(h1.w) + ", is Before.",
-      "Add a little, " + EPS + ": After is " + bet(thou(h1.w + D.eps)) + ".",
-      "With " + bet(thou(h1.w + D.eps)) + " in the table, softmax gives " + STATES[h1.s] + " new probabilities.",
-      "The " + N + " episodes again, with the same luck: the average return " + AVG + " After is " + money(h1.after) + ".",
+      "Add a little, " + EPS + ": After is " + bet(thou(h1.w + D.eps)) + ". A copy of the table takes it: the changed preferences.",
+      "With " + bet(thou(h1.w + D.eps)) + " in the changed preferences, softmax gives the changed probability table.",
+      "Its policy is followed for " + N + " episodes, with the same luck as on the left.",
+      "Each episode has its return " + G1 + ".",
+      "The average return " + AVG + " After is " + money(h1.after) + ". It goes next to Before.",
       "Before and after, side by side: the preference and the average return " + AVG + "."
     ],
 
-    /* 400, the update applied in the diagram. */
+    /* 400, the new preferences on the board: the table of slide 15 on the right, the preferences before the update on
+       the left, the forward pass of the new preferences on the right, the first point of the learning curve, and the
+       right half moves onto the left one (Carlos, 2026-12-07: "Everything vanishes except the new table of
+       preferences ... we collect the before and we put it on the histogram, and then everything shifts smoothly"). */
     update: [
-      "The update puts the new preference into the table: " + bet(h1.wNew) + ".",
-      "Softmax gives " + STATES[h1.s] + " new probabilities: " + ACTIONS[h1.a] + " is now " + num(P1H[h1.a], 2) + ".",
-      "The " + N + " episodes again, with the same luck. Will the average return " + AVG + " go up or down?",
-      (h1.upd > h1.before ? "Up" : "Down") + ": from " + money(h1.before) + " to " + money(h1.upd) + "."
-    ],
-    updLines: [
-      upd(h1.s, h1.a),
-      THW + " = " + bet(h1.w) + " + " + ALPHA + " \\times " + paren(h1.nabla) + " = " + bet(h1.wNew)
-    ],
-
-    /* 410, the learning curve: how its points are made (main session, 2026-11-16, evening; scene 410 "Again" went at
-       Carlos's word: "show me only one loop"). */
-    plot: [
-      "The learning curve: across, the number of updates; up, the average return " + AVG + " after them.",
-      "No update yet: the preferences picked at random give " + money(D.start) + ". The first point.",
-      "After update 1: " + money(h1.upd) + ". The second point. Every update adds one."
+      "On the right, the new preferences: " + tx(THW + " = " + bet(h1.wNew)) + ". On the left, the preferences before the update.",
+      "Softmax gives the new probability table: " + ACTIONS[h1.a] + " is now " + num(P1H[h1.a], 2) + " in " + STATES[h1.s] + ".",
+      "The new policy is followed for " + N + " new episodes.",
+      "Each new episode has its return " + G1 + ". Will the average return " + AVG + " go up or down?",
+      (h1.upd > h1.before ? "Up" : "Down") + ": from " + money(h1.before) + " to " + money(h1.upd) + ".",
+      "The learning curve: across, the updates; up, the average return " + AVG + ". Its first point: Before, " + money(h1.before) + ".",
+      "The new preferences are now the preferences. Back to the start, with one point on the learning curve."
     ],
 
-    /* 420, the movie: every update with the whole diagram, its backward pass, its update and its point. */
+    /* 410, the same loop again: round 2 on the board, played through with its update (Carlos: "reproduce exactly the
+       same loop again"). */
+    loop: [
+      "The same loop again. One preference, picked at random: " + sa(h2) + ", " + bet(h2.w) + ", is Before.",
+      "Add " + EPS + ": After is " + bet(thou(h2.w + D.eps)) + ". A copy of the table takes it: the changed preferences.",
+      "The changed probability table, and its " + N + " episodes with the same luck.",
+      "The average return " + AVG + " After is " + money(h2.after) + ", next to Before, " + money(h2.before) + ".",
+      (h2.after > h2.before ? "Up" : "Down") + " by " + money(Math.abs(h2.change)) + ": " + tx("\\nabla = " + tn(nab(h2.nabla))) +
+        ". The update makes the preference " + bet(h2.wNew) + ": the new preferences.",
+      "The new preferences are followed for " + N + " new episodes: the average return " + AVG + " is " + money(D.before3) + ".",
+      "Before, " + money(h2.before) + ", goes onto the learning curve: its second point. Back to the start."
+    ],
+
+    /* 420, the movie: every update in full on the board, one more point each. */
     movie: [
-      "Each update in full: a preference picked at random, its " + tx("\\nabla") + " and its update, " + N + " new episodes, one more point.",
+      "Each update in full: a preference picked at random, Before and After, " + tx("\\nabla") + " and the update, one more point.",
       "After " + LAST + " updates, the likeliest action in each state is " +
         E.top.map(function (a) { return ACTIONS[a]; }).join(", ") + ": the optimal policy."
     ],
+    /* The captions of the right half (sec3c3.js): the twin of 320 and 410, then the new preferences of 400 and 410,
+       whose word NEW fades when they become the preferences. */
+    capChanged: "CHANGED", capNew: "NEW",
     /* The numbers of update i (1 to 300) as the panel of 410 and 420 writes them: its preference, Before and After of
        the preference and of the average, nabla and the new preference. r: { s, a, w, wNew, before, after, nabla }.
        Since 2026-12-02 the panel shows no changes and no arithmetic (Carlos: "Drop the rightmost column ... Show the
@@ -7400,6 +7832,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    2026-11-16): the first ten in detail, the other 990 as a stream into a stack, the returns G1 as ten numbers and a
    histogram, the average as a mark on it; the tables with OB.tables (tables.js).
 
+   Since 2026-12-07 (round 12 of PLAN.md, REQUESTS.md 12.1) the scenes 310 and 320 are drawn on the board of
+   sec3c3.js, two halves of this diagram side by side; this file keeps the card 300 and the kit. Until then:
    300 card "proto-REINFORCE"
    310 The forward pass (6 beats): the preferences picked at random; softmax and the probability table; the policy
        is followed for the episodes: ten episodes week by week, then the stream of the other 990, counted from 10 to
@@ -7541,7 +7975,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   window.addEventListener("resize", function () { requestAnimationFrame(redrawLoops); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawLoops);
 
-  /* The diagram of sketch page 25 for the preferences W: the table of preferences, softmax, the probability table,
+  /* The diagram of sketch page 25 for the preferences W (since 2026-12-07 one half of the board of sec3c3.js): the table of preferences, softmax, the probability table,
      the episodes (one layer per policy, added with d.layer), their returns G1, the average return (d.A); the cells
      zb, za (a preference before and after) and aa (the average after), filled by the scenes; the loop from the
      average back to the preferences. */
@@ -7587,8 +8021,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     d.c.ab.appendChild(d.A.el);
     R.src = d.Q.el;
     /* A layer of episodes and returns for the preferences V, named key in S3C.ten, whose average return the scenes
-       say is mean. */
-    d.layer = function (V, key, mean) { return R.layer(V, key, mean); };
+       say is mean, on the dice dk (default B.dice(12), sec3c-runs.js). */
+    d.layer = function (V, key, mean, dk) { return R.layer(V, key, mean, dk); };
     d.runsOn = function (i, api, go, o2) { R.runsOn(i, api, go, o2); };
     d.g1On = function (i, api, go, o2) { R.g1On(i, api, go, o2); };
     d.markOn = function (i, api, go, o2) { R.markOn(i, api, go, o2); };
@@ -7625,7 +8059,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var f = d.loop.p, R = d.el.getBoundingClientRect(), a = d.A.el.getBoundingClientRect(), t = d.T.grid.getBoundingClientRect();
       if (!R.width || !a.width || !t.width) return;
       var h = 14, x1 = a.right - R.left + 8, y1 = a.top + a.height / 2 - R.top;
-      var xr = R.width - 14, yt = 12, xb = t.left + t.width / 2 - R.left, yb = t.top - R.top - 5;
+      // d.loopRight() (the board of sec3c3.js): the x, in client coordinates, of the loop's way up (between the halves)
+      var xr = d.loopRight ? d.loopRight() - R.left : R.width - 14, yt = d.loopTop ? d.loopTop() - R.top : 12;
+      var xb = t.left + t.width / 2 - R.left, yb = t.top - R.top - 5;
       var pts = [[x1, y1], [xr, y1], [xr, yt], [xb, yt], [xb, yb - h]];
       var len = 0;
       for (var i = 1; i < pts.length; i++) len += Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
@@ -7657,260 +8093,79 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   /* 300. The card. */
   OB.scene({ page: 3, key: "proto-card", order: 300, title: X.card.title, card: X.card });
 
-  /* 310. The forward pass, one box of the diagram per Next. */
-  OB.scene({
-    page: 3, key: "proto-forward", order: 310, title: "The forward pass", beats: X.forward.length,
-    build: function (root) {
-      root.classList.add("s3c-root");
-      var P = this.parts = {};
-      P.lead = lead(root);
-      P.d = Dia(D.W0, { empty: true, avg: D.start });
-      P.d.layer(D.W0, "W0", D.start);
-      root.appendChild(P.d.wrap);
-    },
-    beat: function (k, api) {
-      var P = this.parts, d = P.d, go = live(api, k);
-      say(P.lead, X.forward[k], api);
-      // 0: the preferences, picked at random, cell by cell.
-      d.T.set(D.W0, go && k === 0 ? { delay: 500, cstagger: 110 } : undefined);
-      // 1: softmax, then the probability table.
-      api.show(d.Q.el, k >= 1, opt(go && k === 1, 1300));
-      // 2: the policy is followed for the episodes: ten week by week, then the other 990, counted.
-      [d.n, d.brace, d.rcap].forEach(function (e) { api.show(e, k >= 2, opt(go && k === 2, 900)); });
-      d.runsOn(k >= 2 ? 0 : -1, api, go && k === 2, { delay: 900 });
-      // 3: each episode's return G1: the ten as numbers, then the histogram of the 1,000.
-      api.show(d.gcap, k >= 3, opt(go && k === 3, 3300));
-      d.g1On(k >= 3 ? 0 : -1, api, go && k === 3, { delay: 200 });
-      // 4: their average: its mark on the histogram, and its number flies into the box.
-      d.markOn(k >= 4 ? 0 : -1, api, go && k === 4, { delay: 300 });
-      api.show(d.A.el, k >= 4, opt(go && k === 4, 700));
-      d.A.set(D.start);
-      if (go && k === 4) d.flyAvg(api, d.A.num, { delay: 1500 });
-      var ids = ["sm", "play", "g1", "avg"].slice(0, Math.max(0, k));
-      var draw = {};
-      if (go && k >= 1) draw[ids[k - 1]] = 0;
-      d.arrows(api, ids, { draw: draw });
-      // 5: the loop, and the number to raise.
-      d.A.el.classList.toggle("s3c-lit", k >= 5);
-      d.loopOn(k >= 5, api, go && k === 5, { delay: 300 });
-    }
-  });
-
-  /* 320. The backward pass: one preference, a little more, and the average return that comes of it. */
-  OB.scene({
-    page: 3, key: "proto-backward", order: 320, title: "The backward pass", beats: X.backward.length,
-    build: function (root) {
-      root.classList.add("s3c-root");
-      var P = this.parts = {}, h = D.hop1;
-      P.root = root;
-      P.lead = lead(root);
-      var d = P.d = Dia(D.W0, { avg: D.start, avgCap: "BEFORE" });
-      d.A.capOn(false);
-      d.layer(D.W0, "W0", h.before);
-      d.layer(hopW(D.W0, h.s, h.a), "W0h", h.after);
-      P.zb = d.T.zoom(h.s, h.a, { cap: "BEFORE", value: h.w });
-      P.za = d.T.zoom(h.s, h.a, { cap: "AFTER", value: h.w + EPS });
-      d.c.zb.appendChild(P.zb.el);
-      d.c.za.appendChild(P.za.el);
-      P.ga = avgBox(h.after, "AFTER");
-      d.c.aa.appendChild(P.ga.el);
-      [P.zb.el, P.za.el, P.ga.el].forEach(function (e) { e.classList.add("ob-hide"); });
-      root.appendChild(d.wrap);
-    },
-    /* Leaving at the last beat (Next to 360): the scene keeps a still copy of its picture, the place of its table of
-       preferences and the places of the four numbers, which scene 360 flies into its own tables (sec3d.js). */
-    leave: function () {
-      var P = this.parts;
-      if (P && this.k === X.backward.length - 1 && OB.s3dTake) OB.s3dTake(P.root, [P.zb.num, P.za.num, P.d.A.num, P.ga.num], P.d.T.el);
-    },
-    beat: function (k, api) {
-      var P = this.parts, d = P.d, h = D.hop1, go = live(api, k);
-      var cell = [h.s, h.a], W1 = hopW(D.W0, h.s, h.a);
-      this.k = k;
-      say(P.lead, X.backward[k], api);
-      // The episodes and their returns of the preferences Before; at 4 of the preferences After, generated again
-      // with the same luck.
-      d.runsOn(k >= 4 ? 1 : 0, api, go && k === 4, { delay: 600 });
-      d.g1On(k >= 4 ? 1 : 0, api, go && k === 4, { delay: 2300 });
-      d.markOn(k >= 4 ? 1 : 0, api, go && k === 4, { delay: 2500 });
-      // 0: the twelve preferences light up; one is picked at random and ringed.
-      if (go && k === 0) {
-        d.T.mark(ALL12);
-        api.at(1600, function () { d.T.mark([cell]); d.T.rings([cell]); });
-      } else { d.T.mark([cell]); d.T.rings([cell]); }
-      // 1: its preference taken apart: Before. The average return of these preferences is its Before too.
-      if (k >= 1) {
-        if (go && k === 1) d.T.lift(h.s, h.a, P.zb, { delay: 300 });
-        else { P.zb.el.classList.remove("ob-hide"); P.zb.el.style.visibility = ""; }
-      } else api.show(P.zb.el, false);
-      d.A.capOn(k >= 1, api, opt(go && k === 1, 1900));
-      // 2: a little more, After.
-      if (k >= 2) api.arrow("hop", P.zb.el, P.za.el, { label: "+" + OB.num(EPS, 2), labelDy: -22, delay: go && k === 2 ? 200 : 0, dur: go && k === 2 ? undefined : 1 });
-      else api.unarrow("hop");
-      api.show(P.za.el, k >= 2, opt(go && k === 2, 1400));
-      // 3: the After goes into the table; softmax gives HEALTHY new probabilities.
-      d.T.setCell(h.s, h.a, k >= 3 ? W1[h.s][h.a] : h.w, go && k === 3 ? { delay: 300 } : undefined);
-      d.Q.setRow(h.s, B.softmax(k >= 3 ? W1[h.s] : D.W0[h.s]), go && k === 3 ? { delay: 1500 } : undefined);
-      d.Q.rings(k === 3 ? [[h.s, null]] : []);
-      // 4: the same episodes again, and the average return After: its number flies from the mark into the box.
-      api.show(P.ga.el, k >= 4, opt(go && k === 4, 3000));
-      P.ga.set(h.after);
-      if (go && k === 4) d.flyAvg(api, P.ga.num, { delay: 3800, dur: 1100, arc: 56 });   // high, over the box Before
-      if (k >= 4) api.arrow("flow", P.za.el, P.ga.el, { delay: go && k === 4 ? 3000 : 0, dur: go && k === 4 ? undefined : 1 });
-      else api.unarrow("flow");
-      // 5: the four boxes together.
-      [P.zb.el, P.za.el, d.A.el, P.ga.el].forEach(function (e) { e.classList.toggle("s3c-lit", k === 5); });
-      // The forward arrows stand from the start.
-      d.arrows(api, ["sm", "play", "g1", "avg"]);
-    }
-  });
+  /* 310 and 320: since 2026-12-07 on the board of sec3c3.js. */
 })();
 </script>
 <script>/* sec3c2.js */
-/* sec3c2.js: page 3, proto-REINFORCE after agent A6's close-up (agent A5, 2026-11-14), scenes 400 to 499. The kit
-   of the diagram is OB.s3c (sec3c.js); every number comes from sec3c-data.js and every line from sec3c-text.js.
+/* sec3c2.js: page 3, the kit of the learning curve, the update panel and the frames of the 300 updates (agent A5,
+   2026-11-14; main session, 2026-11-16). Until 2026-12-07 this file also held the scenes 400 (the update), 410 (the
+   learning curve) and 420 (many updates); since round 12 of PLAN.md (REQUESTS.md 12.1, one board with a twin) the
+   scenes 310 to 420 are drawn on the board of sec3c3.js, which takes from here:
 
-   400 The update (4 beats): the new preference 2.585 flies from the update into the table; softmax gives HEALTHY
-       new probabilities; the same 1,000 episodes again (the ten played again under a playhead, the stream, the
-       histogram moves right), the mark of the average goes and the room guesses (Compute); the mark at $105.60 and
-       its number flies into the box: up, from -$172.24 to $105.60 (hop 0.02, alpha 0.01 since 2026-11-18)
-   The episodes are drawn by OB.s3cRuns (sec3c-runs.js, agent W, 2026-11-16) through the diagram's d.layer, d.runsOn,
-   d.g1On, d.markOn and d.flyAvg.
-   410 The learning curve (3 beats, main session, 2026-11-16, evening): the whole diagram after update 1, the panel of
-       its backward pass and its update, and an empty plot (across the updates, up the average return); the average
-       of the preferences at random, -$172.24, flies to the first point; the average after update 1, $105.60, to the
-       second
-   420 Many updates (2 beats): the movie of updates 2 to 300 with the whole diagram, every part set at each update
-       (the preference picked at random, its Before and After, the update, nabla and the new preference, the
-       preferences, the probabilities, the 1,000 episodes of the new policy, their histogram and average, the plot's
-       new point), faster and faster, with Pause and Again; the end: the likeliest actions RUN, SERVICE, REPLACE,
-       REPLACE, the optimal policy
-   Scene 410 "Again" (a second update shown slowly) went at Carlos's word that evening: "show me only one loop".
-
-   The movie runs on its own requestAnimationFrame loop (the engine's motions are for single moves): it is stopped in
-   beat() and leave(), and an instant visit shows its end at once. */
+   OB.s3c2 = { FR, N, point, Plot, Panel, roundOf }
+   FR[i]        the preferences after update i (FR[0] the preferences at random) and update i itself: its preference
+                (s, a), w before it, wNew after it, nabla, the average returns Before and After of the hop (on round i's
+                dice), W, P (the probability table); rebuilt from the rows of D.movie in hundredths (a step alpha x
+                nabla is a multiple of half a hundredth since 2026-11-18; halves are exact in floating point, so the
+                sums are exact). tools/check_proto.js checks that the rebuilt preferences end on D.end.W.
+   point(j)     the learning curve's point j since round 12: the average return Before of round j + 1 (the preferences
+                after update j on the dice of round j + 1, the number the board shows when they are the preferences
+                now); point 300 is the average after update 300 on the last round's dice (D.end.upd).
+   Plot()       the learning curve, small, under the episodes of the board (sec3c3.css): points 0 to n, two tags for the
+                numbers of points 0 and 1, the line of the optimal policy at the end.
+   Panel()      the update of the board (410 and 420): the update theta = theta + alpha nabla, theta indexed by the icons
+                of its entry, then nabla and the new preference on one line. Since 2026-12-02 no arithmetic (Carlos, of
+                slide 17: "Drop the two lines of calculations below. Drop the rightmost column. Instead. Show the update
+                formula, the value of nabla and the resulting new preference. Don't show the intermediate calcs");
+                since round 12 no grid of Before and After either: the board shows them in its four boxes.
+   roundOf(i)   the summaries of round i's episodes as the board draws them (sec3c-runs.js): L, the preferences before
+                update i; R, their twin with the hop; both on round i's dice (dice 12 for rounds 1 and 2, B.dice(12000 +
+                i) after); and for i = 300 E, the preferences after update 300 on the same dice. Computed once (about
+                4 ms a round) and kept; their averages must be the data's (a console error if not). */
 (function () {
   "use strict";
-  var OB = window.OB, B = window.B, el = OB.el, D = window.S3C, X = window.S3CT, K = OB.s3c, RV = OB.s3cRuns;
-  if (!K) { console.error("sec3c2: sec3c.js is missing"); return; }
+  var OB = window.OB, B = window.B, el = OB.el, D = window.S3C, X = window.S3CT, RV = OB.s3cRuns;
+  if (!OB.s3c || !RV) { console.error("sec3c2: sec3c.js or sec3c-runs.js is missing"); return; }
+  var EPS = D.eps;
 
-  /* 400. The update in the diagram. */
-  OB.scene({
-    page: 3, key: "proto-update", order: 400, title: "The update", beats: X.update.length,
-    build: function (root) {
-      root.classList.add("s3c-root");
-      var P = this.parts = {};
-      P.lead = K.lead(root);
-      var d = P.d = K.Dia(D.W0, { avg: D.start });
-      d.layer(D.W0, "W0", D.start);
-      d.layer(D.W1, "W1", D.hop1.upd);
-      P.U = K.updBox(X.updLines);
-      d.el.appendChild(P.U.el);
-      root.appendChild(d.wrap);
-    },
-    beat: function (k, api) {
-      var P = this.parts, d = P.d, h = D.hop1, go = K.live(api, k), cell = [h.s, h.a];
-      K.say(P.lead, X.update[k], api);
-      if (k === 2) api.nextLabel("Compute");
-      d.arrows(api, ["sm", "play", "g1", "avg"]);
-      // 0: the update, and its new preference flies into the table.
-      api.show(P.U.el, true);
-      d.T.mark([cell]);
-      if (go && k === 0) {
-        d.T.setCell(h.s, h.a, h.w, { now: true });
-        api.at(1500, function () {
-          d.T.setCell(h.s, h.a, h.wNew, { now: true });
-          api.fly(P.U.res, d.T.num(h.s, h.a), { arc: 30 });
-        });
-      } else {
-        d.T.setCell(h.s, h.a, h.wNew, { now: true });
-        d.T.num(h.s, h.a).style.visibility = "";
-      }
-      // 1: softmax gives HEALTHY new probabilities.
-      d.Q.setRow(h.s, B.softmax(k >= 1 ? D.W1[h.s] : D.W0[h.s]), go && k === 1 ? { delay: 300 } : undefined);
-      d.Q.rings(k === 1 ? [[h.s, null]] : []);
-      d.Q.mark(k === 1 ? [cell] : []);
-      // 2: the same episodes again, the mark of the average goes; the room guesses.
-      d.runsOn(k >= 2 ? 1 : 0, api, go && k === 2, { delay: 300 });
-      d.g1On(k >= 2 ? 1 : 0, api, go && k === 2, { delay: 2000 });
-      d.markOn(k === 2 ? -1 : k >= 3 ? 1 : 0, api, go && (k === 2 || k === 3), { delay: 300 });
-      // 3: the answer: the mark at the new average, and its number flies into the box.
-      if (k === 2 || (go && k === 3)) d.A.ask();
-      else d.A.set(k >= 3 ? h.upd : h.before);
-      if (go && k === 3) d.flyAvg(api, d.A.num, { delay: 1300, set: function () { d.A.set(h.upd); } });
-      d.A.el.classList.toggle("s3c-lit", k >= 3);
-    }
-  });
-
-  /* 410 and 420 (main session, 2026-11-16, evening). Carlos: "you show me only one loop, and then you move to show me
-     the plot of how the reward goes up to how to make the reward plot, and then show the iterations. I want you to
-     show me the iterations exactly as we did in weekend 2, where we kept the entire diagram that illustrates one
-     iteration of the proto-reinforce loop ... Like every time you compute a step to produce the next point in the
-     plot, I want you to show me everything ... You don't have to do this part step by step ... but I want you to
-     show me all the values there. And at the same speed at which you are doing the iterations in this last slide."
-     Both scenes show the whole diagram of one update (OB.s3c.Dia), a panel with its backward pass and its update, and
-     the learning curve. The diagram stands after the update: its preferences, probabilities, episodes and average
-     are those of the new preferences, on the dice of the update's round, so the average box holds the plot's newest
-     point. */
-
-  /* The frames: FR[0] the preferences at random; FR[i] update i: its preference, its numbers, then the preferences
-     and the probabilities after it, rebuilt from the movie's rows in hundredths (since 2026-11-18 a step alpha nabla is a multiple of half a
-     hundredth, as nabla = change / 0.02 with the change in cents; halves are exact in floating point, so the sums are
-     exact).
-     tools/check_proto.js checks that the rebuilt preferences end on D.end.W. */
   var FR = (function () {
     var H = D.W0.map(function (r) { return r.map(function (x) { return Math.round(x * 100); }); });
     function bets() { return H.map(function (r) { return r.map(function (x) { return x / 100; }); }); }
-    var out = [{ i: 0, W: D.W0, P: B.softmaxTable(D.W0), g: D.start }];
+    var out = [{ i: 0, W: D.W0, P: B.softmaxTable(D.W0) }];
     D.movie.forEach(function (m, k) {
       var s = m[0], a = m[1], w = H[s][a] / 100;
       H[s][a] += m[2];
       var W = bets();
-      out.push({ i: k + 1, s: s, a: a, w: w, wNew: H[s][a] / 100, nabla: m[2], g: m[3], before: m[4], after: m[5],
-        change: (Math.round(m[5] * 100) - Math.round(m[4] * 100)) / 100, W: W, P: B.softmaxTable(W) });
+      out.push({ i: k + 1, s: s, a: a, w: w, wNew: H[s][a] / 100, nabla: m[2], upd: m[3], before: m[4], after: m[5], W: W, P: B.softmaxTable(W) });
     });
     return out;
   })();
-  var N = FR.length - 1, FIRST = 1;
+  var N = FR.length - 1;
 
-  /* The episodes of frame i's preferences on its round's dice (dice 12 for the preferences at random and rounds 1
-     and 2, B.dice(2000 + i) after), generated here and kept as the diagram draws them; their average must be the data's
-     (a console error if not). About 2 ms a frame, once. */
-  var SUM = [];
-  function runsOf(i) {
-    if (!SUM[i]) {
-      var d = i <= 2 ? RV.dice() : B.dice(D.seeds.movieDiceBase + i, D.n);
-      SUM[i] = RV.summary(OB.runs.play(FR[i].P, d, D.n));
-      if (OB.money(SUM[i].mean, 2) !== OB.money(FR[i].g, 2)) {
-        console.error("sec3c2: the episodes of frame " + i + " average " + OB.money(SUM[i].mean, 2) + ", the data says " + OB.money(FR[i].g, 2));
-      }
+  function point(j) { return j < N ? D.movie[j][4] : D.end.upd; }
+
+  function hopW(W, s, a) { var W2 = W.map(function (r) { return r.slice(); }); W2[s][a] += EPS; return W2; }
+  var ROUND = [];
+  function roundOf(i) {
+    if (!ROUND[i]) {
+      var f = FR[i], d = i <= 2 ? RV.dice() : B.dice(D.seeds.movieDiceBase + i, D.n);
+      var Q = { L: RV.summary(OB.runs.play(FR[i - 1].P, d, D.n)), R: RV.summary(OB.runs.play(B.softmaxTable(hopW(FR[i - 1].W, f.s, f.a)), d, D.n)) };
+      if (i === N) Q.E = RV.summary(OB.runs.play(FR[N].P, d, D.n));
+      [["L", f.before], ["R", f.after], ["E", D.end.upd]].forEach(function (c) {
+        if (Q[c[0]] && OB.money(Q[c[0]].mean, 2) !== OB.money(c[1], 2)) {
+          console.error("sec3c2: the episodes " + c[0] + " of round " + i + " average " + OB.money(Q[c[0]].mean, 2) + ", the data says " + OB.money(c[1], 2));
+        }
+      });
+      ROUND[i] = Q;
     }
-    return SUM[i];
+    return ROUND[i];
   }
 
-  /* The panel of update i: the preference picked at random (its state and action), Before and After of the preference
-     and of the average return, then the update, nabla and the new preference. Since 2026-12-02 no column of changes
-     and no arithmetic (Carlos, of slide 17: "Drop the two lines of calculations below. Drop the rightmost column.
-     Instead. Show the update formula, the value of nabla and the resulting new preference. Don't show the intermediate
-     calcs"): under the grid the update theta = theta + alpha nabla as slides 15 and 16 write it, then nabla and the new
-     preference on one line, so that the panel keeps its height. A frame only writes numbers and the icons of theta. */
+  /* The update panel: its caption, the update, then nabla and the new preference (P.res, which flies into the table
+     of the right half in scene 410). A frame writes only numbers and the icons of theta. */
   function Panel() {
-    var P = { el: el("div", "s3c-hp ob-box white") };
-    P.el.appendChild(el("div", "tb-zcap", "BACKWARD PASS AND UPDATE"));
-    var hd = el("div", "s3c-hphead");
-    P.cs = [0, 1, 2, 3].map(function (s) { var c = OB.art.stateChip(s); c.classList.add("ob-gone"); hd.appendChild(c); return c; });
-    P.ca = [0, 1, 2].map(function (a) { var c = OB.art.actionChip(a); c.classList.add("ob-gone"); hd.appendChild(c); return c; });
-    P.el.appendChild(hd);
-    var g = el("div", "s3c-hpgrid");
-    ["", "BEFORE", "AFTER"].forEach(function (t) { g.appendChild(el("div", "s3c-hph", t)); });
-    /* A number of the grid: its cell, and in it the number's own span (which a flight carries). */
-    function cell(cls) { var c = el("div", "s3c-hpc"), e = el("span", "s3c-hpn" + (cls ? " " + cls : "")); c.appendChild(e); g.appendChild(c); return e; }
-    P.thl = OB.html("div", "s3c-hpl", OB.tex(X.THW));
-    g.appendChild(P.thl);
-    P.w = cell(); P.w1 = cell();
-    g.appendChild(OB.html("div", "s3c-hpl", "AVERAGE " + OB.texIn(X.AVG)));
-    P.gb = cell(); P.ga = cell();
-    P.el.appendChild(g);
+    var P = { el: el("div", "s3c-hp s3w-up ob-box white") };
+    P.el.appendChild(el("div", "tb-zcap", "THE UPDATE"));
     function line(parts) {
       var l = el("div", "s3c-line s3c-hpf");
       parts.forEach(function (q) { l.appendChild(q); });
@@ -7923,39 +8178,33 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     P.th2 = OB.texEl(X.THW + " =\\;");
     P.res = OB.texNumEl("", "s3c-new");
     P.l2 = line([OB.texEl("\\nabla =\\;"), P.nab, OB.texEl(",\\quad"), P.th2, P.res]);
-    function money(e, t, x) {
-      var r = +x.toFixed(2);
-      e.textContent = t;
-      e.classList.toggle("gain", r > 0);
-      e.classList.toggle("loss", r < 0);
-    }
+    /* The update of r = FR[i] (its preference s, a, nabla, w, wNew; X.hop writes them). */
     P.set = function (r) {
       var h = X.hop(r);
-      P.cs.forEach(function (c, s) { c.classList.toggle("ob-gone", s !== r.s); });
-      P.ca.forEach(function (c, a) { c.classList.toggle("ob-gone", a !== r.a); });
-      // theta of the entry picked, indexed by the icons of its state and action (Carlos, 2026-11-18).
-      P.thl.innerHTML = OB.tex(X.TH(r.s, r.a));
-      P.upd.innerHTML = OB.tex(X.upd(r.s, r.a));
-      P.th2.innerHTML = OB.tex(X.TH(r.s, r.a) + " =\\;");
-      P.w.textContent = h.w;
-      P.w1.textContent = h.w1;
-      money(P.gb, h.before, r.before);
-      money(P.ga, h.after, r.after);
+      if (P.key !== r.s + "." + r.a) {
+        P.key = r.s + "." + r.a;
+        P.upd.innerHTML = OB.tex(X.upd(r.s, r.a));
+        P.th2.innerHTML = OB.tex(X.TH(r.s, r.a) + " =\\;");
+      }
       P.nab.textContent = OB.texText(h.nabla);
       P.res.textContent = OB.texText(h.wNew);
     };
     return P;
   }
 
-  /* The learning curve: the average return after each update, point by point. Across, the updates from 0 to the larger
-     of 10 and the newest point's update: the first points stand apart, and the axis grows with the movie. Up, D.chart's
-     scale. Two tags (HTML over the plot) carry the numbers of points 0 and 1 in scene 410. */
+  /* The learning curve: point(j) for j = 0 to n. Across, the updates from 0 to the larger of 10 and n: the first
+     points stand apart, and the axis grows with the movie. Up, D.chart's scale, a line every $300 when the plot is
+     small (under 150 px, the board's), every $100 when larger. Two tags (HTML over the plot) carry the numbers of points
+     0 and 1. */
   var XMIN = 10;
+  var PLOTS = [];
   function Plot() {
-    var C = { el: el("div", "s3c-plot") };
+    var C = { el: el("div", "s3c-plot s3w-plot") };
     C.ylab = OB.html("div", "s3c-ylab", "AVERAGE " + OB.texIn(X.AVG));
     C.el.appendChild(C.ylab);
-    C.svg = OB.svgEl("svg", { "class": "s3c-csvg", "aria-hidden": "true" });
+    // no size until the first draw: an svg without one is 300 x 150 and, hidden under a small plot, made the stage
+    // scroll (2026-12-07)
+    C.svg = OB.svgEl("svg", { "class": "s3c-csvg", "aria-hidden": "true", width: "0", height: "0" });
     C.el.appendChild(C.svg);
     C.axes = OB.svgEl("g", {});
     C.xt = OB.svgEl("g", {});
@@ -7963,10 +8212,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     C.bestLab = OB.svgEl("text", { "class": "s3c-bl" });
     C.bestLab.textContent = X.bestLab;
     C.curve = OB.svgEl("polyline", { "class": "s3c-curve" });
-    C.d0 = OB.svgEl("circle", { "class": "s3c-dot s3c-dot0", r: "5" });
-    C.dot = OB.svgEl("circle", { "class": "s3c-dot", r: "6" });
+    C.d0 = OB.svgEl("circle", { "class": "s3c-dot s3c-dot0", r: "4.5" });
+    C.dot = OB.svgEl("circle", { "class": "s3c-dot", r: "5" });
     [C.axes, C.xt, C.best, C.bestLab, C.curve, C.d0, C.dot].forEach(function (e) { C.svg.appendChild(e); });
-    C.tags = [D.start, FR[1].g].map(function (v) {
+    C.tags = [point(0), point(1)].map(function (v) {
       var t = OB.moneyEl(v, 2);
       t.classList.add("s3c-ptag", "ob-hide");
       C.el.appendChild(t);
@@ -7979,7 +8228,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     function xmax(n) { return Math.max(XMIN, n); }
     function geo() {
       var w = C.el.clientWidth, h = C.el.clientHeight, f = parseFloat(window.getComputedStyle(C.el).fontSize) || 11;
-      var g = { w: w, h: h, f: f, l: Math.round(f * 4.6 + 14), r: 14, t: Math.round(f * 2.4), b: Math.round(f * 2 + 14) };
+      var g = { w: w, h: h, f: f, l: Math.round(f * 4.4 + 10), r: Math.round(f * 1.2), t: Math.round(f * 2.1), b: Math.round(f * 1.9 + 8) };
+      g.step = h - g.t - g.b < 150 ? 300 : 100;
       g.y = function (v) { return g.t + (h - g.t - g.b) * (D.chart.hi - v) / (D.chart.hi - D.chart.lo); };
       return g;
     }
@@ -7994,24 +8244,25 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       clear(C.axes);
       C.svg.setAttribute("width", g.w);
       C.svg.setAttribute("height", g.h);
-      for (var v = D.chart.lo; v <= D.chart.hi; v += 100) {
+      for (var v = D.chart.lo; v <= D.chart.hi; v += g.step) {
         var y = g.y(v);
         C.axes.appendChild(OB.svgEl("line", { "class": v === 0 ? "s3c-zero" : "s3c-grid", x1: g.l, x2: g.w - g.r, y1: y, y2: y }));
-        text(C.axes, g.l - 9, y + g.f * 0.45, OB.money(v, 0), "s3c-tl", "end");
+        text(C.axes, g.l - 7, y + g.f * 0.4, OB.money(v, 0), "s3c-tl", "end");
       }
       C.axes.appendChild(OB.svgEl("polyline", { "class": "s3c-ax", points: g.l + "," + g.t + " " + g.l + "," + (g.h - g.b) + " " + (g.w - g.r) + "," + (g.h - g.b) }));
-      text(C.axes, (g.l + g.w - g.r) / 2, g.h - 2, "UPDATES", "s3c-tt", "middle");
+      text(C.axes, g.w - g.r, g.h - 1, "UPDATES", "s3c-tt", "end");
     }
-    /* The ticks across, for the domain 0 to m: a step of 1, 2, 5, 10, 20, 25, 50 or 100, at most six of them. */
+    /* The ticks across, for the domain 0 to m: a step of 1, 2, 5, 10, 20, 25, 50 or 100, at most five of them, the
+       last one clear of the word UPDATES. */
     var STEPS = [1, 2, 5, 10, 20, 25, 50, 100];
     function ticks(g, m, x) {
       clear(C.xt);
       var st = STEPS[STEPS.length - 1];
-      for (var j = 0; j < STEPS.length; j += 1) if (m / STEPS[j] <= 6) { st = STEPS[j]; break; }
+      for (var j = 0; j < STEPS.length; j += 1) if (m / STEPS[j] <= 5) { st = STEPS[j]; break; }
       for (var i = 0; i <= m; i += st) {
         var xi = x(i);
-        C.xt.appendChild(OB.svgEl("line", { "class": "s3c-tick", x1: xi, x2: xi, y1: g.h - g.b, y2: g.h - g.b + 7 }));
-        text(C.xt, xi, g.h - g.b + 9 + g.f, String(i), "s3c-tl", "middle");
+        C.xt.appendChild(OB.svgEl("line", { "class": "s3c-tick", x1: xi, x2: xi, y1: g.h - g.b, y2: g.h - g.b + 5 }));
+        if (xi < g.w - g.r - g.f * 6) text(C.xt, xi, g.h - g.b + 6 + g.f, String(i), "s3c-tl", "middle");
       }
     }
     /* Points 0 to n (n = -1: none). */
@@ -8025,205 +8276,994 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       function x(i) { return g.l + (g.w - g.l - g.r) * i / m; }
       if (m !== C.mk) { C.mk = m; ticks(g, m, x); }
       var pts = [];
-      for (var j = 0; j <= C.n; j += 1) pts.push(x(j).toFixed(1) + "," + g.y(FR[j].g).toFixed(1));
+      for (var j = 0; j <= C.n; j += 1) pts.push(x(j).toFixed(1) + "," + g.y(point(j)).toFixed(1));
       C.curve.setAttribute("points", pts.join(" "));
       C.d0.style.display = C.n >= 0 ? "" : "none";
       C.d0.setAttribute("cx", x(0).toFixed(1));
-      C.d0.setAttribute("cy", g.y(FR[0].g).toFixed(1));
+      C.d0.setAttribute("cy", g.y(point(0)).toFixed(1));
       C.dot.style.display = C.n >= 1 ? "" : "none";
       if (C.n >= 1) {
         C.dot.setAttribute("cx", x(C.n).toFixed(1));
-        C.dot.setAttribute("cy", g.y(FR[C.n].g).toFixed(1));
+        C.dot.setAttribute("cy", g.y(point(C.n)).toFixed(1));
       }
+      // Point 0's tag beside its dot, point 1's above and right of its dot. Since 2026-12-07 point 0's tag stands at
+      // the height of its dot: under it, it met the axis of the board's smaller plot (sec3c3.js).
       C.tags.forEach(function (t, j) {
-        t.style.left = (x(j) + 10).toFixed(1) + "px";
-        t.style.top = (g.y(FR[j].g) + (j === 0 ? 4 : -g.f * 1.6)).toFixed(1) + "px";
+        t.style.left = (x(j) + 9).toFixed(1) + "px";
+        t.style.top = (g.y(point(j)) - (j === 0 ? (t.offsetHeight || g.f * 1.15) / 2 : g.f * 1.5)).toFixed(1) + "px";
         t.classList.toggle("ob-hide", !C.tagsOn[j]);
       });
+      // The optimal policy's line; its label at the right of the top margin, above the grid line of the scale's top
+      // (since 2026-12-07: over the line, at the left, it met the title AVERAGE G1 and the grid line in the board's
+      // smaller plot).
       var yb = g.y(D.end.best);
       C.best.setAttribute("x1", g.l);
       C.best.setAttribute("x2", g.w - g.r);
       C.best.setAttribute("y1", yb);
       C.best.setAttribute("y2", yb);
-      C.bestLab.setAttribute("x", g.l + 10);
-      C.bestLab.setAttribute("y", (yb - 9).toFixed(1));
+      C.bestLab.setAttribute("x", g.w - g.r);
+      C.bestLab.setAttribute("y", (g.t - 5).toFixed(1));
+      C.bestLab.setAttribute("text-anchor", "end");
       C.best.style.display = C.bestLab.style.display = C.showBest ? "" : "none";
     };
+    /* Where point j stands now (client coordinates of its dot), for a number that flies onto it. */
+    C.dotRect = function (j) {
+      var g = geo(), m = xmax(Math.max(0, C.n, j)), r = C.el.getBoundingClientRect();
+      var cx = r.left + g.l + (g.w - g.l - g.r) * j / m, cy = r.top + g.y(point(j));
+      return { left: cx - 5, top: cy - 5, width: 10, height: 10 };
+    };
+    PLOTS.push(C);
     return C;
   }
+  window.addEventListener("resize", function () { PLOTS.forEach(function (C) { if (C.key) { C.key = ""; C.draw(); } }); });
 
-  /* The view of 410 and 420: the lead, the diagram (OB.s3c.Dia) with the panel and the plot in cells of its own, the
-     bar of the movie under the plot (420). */
-  var VIEWS = [];
-  function View(root, bar) {
-    root.classList.add("s3c-root");
-    var V = { lead: K.lead(root) };
-    var d = V.d = K.Dia(FR[1].W, { avg: FR[1].g });
-    d.el.classList.add("s3c-mvd");
-    V.hop = Panel();
-    var ch = el("div", "s3c-cell s3c-hopc");
-    ch.style.gridArea = "hop";
-    ch.appendChild(V.hop.el);
-    d.el.appendChild(ch);
-    V.plot = Plot();
-    var cp = el("div", "s3c-cell s3c-plotc");
-    cp.style.gridArea = "plot";
-    cp.appendChild(V.plot.el);
-    d.el.appendChild(cp);
-    if (bar) {
-      var b = el("div", "s3c-mvbar");
-      V.pause = el("button", "ob-btn s3c-btn", "PAUSE");
-      V.pause.type = "button";
-      V.count = el("span", "s3c-count");
-      V.again = el("button", "ob-btn quiet s3c-btn", "AGAIN");
-      V.again.type = "button";
-      [V.pause, V.count, V.again].forEach(function (e) { b.appendChild(e); });
-      cp.appendChild(b);
-    }
-    root.appendChild(d.wrap);
-    VIEWS.push(V);
-    return V;
-  }
-  window.addEventListener("resize", function () { VIEWS.forEach(function (V) { if (V.plot.key) V.plot.draw(); }); });
+  OB.s3c2 = { FR: FR, N: N, point: point, Plot: Plot, Panel: Panel, roundOf: roundOf, hopW: hopW };
+})();
+</script>
+<script>/* sec3c3.js */
+/* sec3c3.js: page 3, proto-REINFORCE on one board with a twin (main session, 2026-12-07; round 12 of source/PLAN.md,
+   REQUESTS.md 12.1), scenes 310, 320, 400, 410 and 420. Carlos that evening: "The table of preferences will appear on
+   very top. You need to make the text somewhere else because we're going to make a huge diagram ... when you compute
+   the average of G1, I want you to do this below ... the before ... appears above the table of preferences. Then you
+   do the hop, and the after is going to appear ... The after is the only thing that is now crossing into the right
+   ... of the screen. With the after, you now copy the table of preferences ... You drag a copy as if it would have
+   been behind the current table of preferences all along, and then you put it below the after block ... Changed
+   preferences. Then from these changed preferences, you produce a changed probability table ... as if it were a twin
+   of the diagram on the left half ... the after average G1 right below it, and ... next to ... the before average
+   G1." Then slides 14 and 15 (360, 370, sec3d.js) as before, the table called new preferences at the end, and "Instead
+   of a hard transition from 15 to 16, you do a smooth transition. Everything vanishes except the new table of
+   preferences ... new probability table, new 1000 episodes, and new return G1 of each episode ... we collect the
+   before and we put it on the [learning curve], and then everything shifts smoothly ... we remove the new words from
+   everything ... back to square one ... Then what I want is that you reproduce exactly the same loop again."
 
-  /* Update i, everything at once: in the panel its backward pass and its update; in the diagram the preferences after
-     it (the changed preference ringed), their probabilities, the episodes of the new policy on the update's dice, their
-     histogram and average. plotN: the plot's last point (default i). */
-  function render(V, i, plotN) {
-    var d = V.d, r = FR[i];
-    d.T.set(r.W, { now: true });
-    V.hop.set(r);
-    d.T.mark([[r.s, r.a]]);
-    d.T.rings([[r.s, r.a]]);
-    d.Q.set(r.P, { now: true });
-    d.Q.rings([[r.s, null]]);
-    d.R.frame(runsOf(i));
-    d.A.set(r.g);
-    V.plot.draw(plotN === undefined ? i : plotN);
-    if (V.count) V.count.textContent = X.counter(i);
+   The board (sec3c3.css): two halves side by side, each the diagram of sketch page 25 (OB.s3c.Dia) in one grid: on top
+   a band (the box of a preference: BEFORE over the left table, AFTER over the right one; the update on the right),
+   then the table of preferences and the probability table, the episodes and the histogram of their returns G1, and
+   the average return under the histogram; the learning curve under the left episodes. The left half holds the
+   preferences now; the right half their twin (the changed preferences) or the new preferences. The lead sits in the
+   scene's head, right of the title. Every size scales with --k, fitted to the stage at each beat (fit()). Every scene
+   builds the same board, so that one scene hands over to the next without a cut.
+
+   310 The forward pass (6 beats), on the left half: the preferences at random; softmax; the episodes; their returns
+       G1; their average under the histogram; the loop back to the preferences
+   320 The backward pass (8 beats): one preference picked at random; its Before above the table; the hop to After at
+       the top of the right half, a copy of the table slides out from behind the table to under After and After's
+       value flies onto its entry, the changed preferences; the changed probability table; the twin's episodes with
+       the same luck; their returns; the average After under the histogram, which then goes next to Before; the four
+       boxes lit. Next hands the table and the four numbers to 360 (OB.s3dTake, sec3d.js)
+   360, 370 (sec3d.js): the triangle of the hop and the update; at the end the table is called NEW PREFERENCES, and
+       Next hands it to 400
+   400 The new preferences (7 beats): the table of 370 flies to the right half while 370 fades and the left half (the
+       preferences before the update) comes back; the new probability table; the new episodes; their returns (the room
+       guesses); the new average; the learning curve, the average Before flies to its first point; the left half goes,
+       the right half glides onto it and the word NEW fades: square one
+   410 The same loop again (7 beats): round 2 on the board, its update in the panel of the band, the new preferences
+       on round 3's dice, the second point, square one
+   420 Many updates (2 beats): the movie of rounds 3 to 300, each frame one whole loop on the board (the preferences
+       now and their twin, Before and After, the update, one more point), faster and faster, with Pause and Again; the
+       end: square one with the preferences after 300 updates, the optimal policy's line, the likeliest actions lit.
+
+   Every number comes from sec3c-data.js (window.S3C) and every line from sec3c-text.js (window.S3CT); the frames and
+   the curve from OB.s3c2 (sec3c2.js); tools/check_proto.js asserts them. */
+(function () {
+  "use strict";
+  var OB = window.OB, B = window.B, el = OB.el, D = window.S3C, X = window.S3CT, K = OB.s3c, M = OB.s3c2, RV = OB.s3cRuns;
+  if (!K || !M || !RV) { console.error("sec3c3: sec3c.js, sec3c2.js or sec3c-runs.js is missing"); return; }
+  var EPS = D.eps, h1 = D.hop1, h2 = D.hop2, FR = M.FR, N = M.N, FIRST = 3;
+  var live = K.live, opt = K.opt, say = K.say, ALL4 = ["sm", "play", "g1", "avg"];
+
+  function stacked() { return window.matchMedia && window.matchMedia("(max-width: 899px)").matches; }
+  function oneColumn() { return window.matchMedia && window.matchMedia("(max-width: 560px)").matches; }
+  function hide(e) { e.classList.add("ob-hide"); }
+  /* Shown or hidden at once; or, when go, faded in from delay. */
+  function put(api, e, on, go, delay, dur) {
+    if (on && go && e.classList.contains("ob-hide")) { api.show(e, true, { delay: delay || 0, dur: dur }); return; }
+    e.classList.toggle("ob-hide", !on);
+    e.style.opacity = "";
   }
-  function arrows(V, api, pt) {
-    V.d.arrows(api, ["sm", "play", "g1", "avg"]);
-    if (pt) api.arrow("pt", V.d.A.el, V.plot.el, pt === true ? { dur: 1 } : pt);
-    else api.unarrow("pt");
+  function dice3() { return B.dice(D.seeds.movieDiceBase + 3, D.n); }
+  /* An element faded in or out without the motion layer's entrance (a whole half): at once when not go. */
+  function fadeTo(api, e, on, go, delay, dur) {
+    if (!go) { e.classList.toggle("ob-hide", !on); e.style.opacity = ""; return; }
+    if (on) e.classList.add("ob-hide");
+    api.at(delay || 0, function () {
+      if (on) { e.classList.remove("ob-hide"); e.style.opacity = "0"; }
+      api.animate(dur || 700, function (p) { e.style.opacity = String(on ? p : 1 - p); },
+        function () { e.style.opacity = ""; if (!on) e.classList.add("ob-hide"); });
+    });
+  }
+  /* Arrows of the scene faded out, then removed (in the engine's overlay an arrow is an svg with its id in data-id,
+     its label right after it). */
+  function fadeArrows(api, root, ids, dur) {
+    var ov = root.querySelector(".ob-overlay");
+    ids.forEach(function (id) {
+      var sv = ov && ov.querySelector('.ob-arrow[data-id="' + id + '"]');
+      if (!sv) { api.unarrow(id); return; }
+      var nx = sv.nextElementSibling, lab = nx && nx.classList.contains("ob-arrow-label") ? nx : null;
+      api.animate(dur || 600, function (p) { sv.style.opacity = String(1 - p); if (lab) lab.style.opacity = String(1 - p); },
+        function () { api.unarrow(id); });
+    });
+  }
+  /* The caption of an average box: the text t (fading in when go, from delay), or hidden in its place (t = ""), so
+     that the box keeps one height. */
+  function capSet(A, t, api, go, delay) {
+    var c = A.cap;
+    c.classList.remove("ob-gone");
+    if (!t) { if (!c.textContent) c.textContent = "\u00a0"; c.classList.add("ob-hide"); c.style.opacity = ""; return; }
+    var same = !c.classList.contains("ob-hide") && c.textContent === t;
+    c.textContent = t;
+    if (same) return;
+    if (go) api.show(c, true, { delay: delay || 0 }); else { c.classList.remove("ob-hide"); c.style.opacity = ""; }
   }
 
-  /* 410. The learning curve: its axes, then its first two points, each flying from the number it plots. */
-  OB.scene({
-    page: 3, key: "proto-plot", order: 410, title: "The learning curve", beats: X.plot.length,
-    build: function (root) { this.V = View(root, false); },
-    beat: function (k, api) {
-      var V = this.V, d = V.d, go = K.live(api, k), C = V.plot;
-      K.say(V.lead, X.plot[k], api);
-      C.tagsOn = [k >= 1, k >= 2];
-      render(V, 1, k >= 2 && !(go && k === 2) ? 1 : k >= 1 && !(go && k === 1) ? 0 : -1);
-      arrows(V, api, k >= 2 ? (go && k === 2 ? { delay: 200 } : true) : false);
-      // 1: the average of the preferences at random (the panel's Before) flies to point 0.
-      V.hop.gb.classList.toggle("s3c-lit", k === 1);
-      if (go && k === 1) {
-        api.fly(V.hop.gb, C.tags[0], { delay: 400, arc: 50 });
-        api.at(400 + OB.DUR.fly, function () { C.draw(0); });
+  /* A word in front of a caption (CHANGED, NEW) that grows in and fades out: Word(host, ref) puts it before the node
+     ref (first in host when ref is undefined, last when null). set(t, api, go, o): the word t, or none for "". */
+  function Word(host, ref) {
+    var W = { el: el("span", "s3w-w"), t: "", v: 0 };
+    host.insertBefore(W.el, ref === undefined ? host.firstChild : ref);
+    W.set = function (t, api, go, o) {
+      o = o || {};
+      var txt = t ? t + " " : "", e = W.el, old = W.t;
+      if (txt === old) return;
+      W.t = txt;
+      // A later set cancels what this one has still to do (the engine runs a beat's pending callbacks when Back or
+      // Next ends it early; a word grown in afterwards stayed, 2026-12-07).
+      var v = W.v += 1;
+      function mine() { return W.v === v; }
+      if (!go || !api) { e.textContent = txt; e.style.maxWidth = ""; e.style.opacity = ""; return; }
+      function grow() {
+        if (!mine()) return;
+        e.textContent = txt;
+        if (!txt) { e.style.maxWidth = ""; e.style.opacity = ""; return; }
+        var w = e.scrollWidth;
+        e.style.maxWidth = "0px";
+        e.style.opacity = "0";
+        api.animate(o.dur || 600, function (p) { if (mine()) { e.style.maxWidth = (w * p).toFixed(1) + "px"; e.style.opacity = String(p); } },
+          function () { if (mine()) { e.style.maxWidth = ""; e.style.opacity = ""; } });
       }
-      // 2: the average after update 1 (the diagram's box) flies to point 1.
-      d.A.el.classList.toggle("s3c-lit", k === 2);
-      if (go && k === 2) {
-        api.fly(d.A.num, C.tags[1], { delay: 1300, arc: 40 });
-        api.at(1300 + OB.DUR.fly, function () { C.draw(1); });
+      if (!old) { e.textContent = ""; api.at(o.delay || 0, grow); return; }
+      e.textContent = old;
+      api.at(o.delay || 0, function () {
+        if (!mine()) return;
+        var w = e.scrollWidth;
+        api.animate(500, function (p) { if (mine()) { e.style.maxWidth = (w * (1 - p)).toFixed(1) + "px"; e.style.opacity = String(1 - p); } }, grow);
+      });
+    };
+    return W;
+  }
+
+  /* The board: the lead in the head of the scene, the two halves, and the parts that come and go (Parts). */
+  var BOARDS = [];
+  function Board(sp, root) {
+    var Bd = { sec: sp.sec, root: root };
+    root.classList.add("s3c-root", "s3w-root");
+    sp.sec.classList.add("s3w-sec");
+    Bd.lead = el("p", "ob-say s3w-lead");
+    sp.sec.querySelector(".scene-head").appendChild(Bd.lead);
+    Bd.el = el("div", "s3w-board");
+    root.appendChild(Bd.el);
+    BOARDS.push(Bd);
+    return Bd;
+  }
+  /* A half: the diagram of the preferences W (OB.s3c.Dia, its options o), its cells in the board's grid, the cell of
+     the update (upd), the words of its captions. */
+  function Half(Bd, W, o, side) {
+    var d = K.Dia(W, o);
+    d.el.classList.add("s3w-dia");
+    d.wrap.classList.add("s3w-half", "s3w-" + side);
+    d.side = side;
+    Bd.el.appendChild(d.wrap);
+    d.c.upd = el("div", "s3c-cell s3w-updc");
+    d.c.upd.style.gridArea = "upd";
+    d.el.appendChild(d.c.upd);
+    d.w = { T: Word(d.T.cap), Q: Word(d.Q.cap), G: Word(d.gcap) };
+    [d.T.cap, d.Q.cap, d.rcap, d.gcap].forEach(function (c) { c.setAttribute("data-overhang", ""); });
+    var tail = d.rcap.lastChild;                // the words " EPISODES" of the caption n = 1,000 EPISODES
+    tail.nodeValue = "EPISODES";
+    d.rcap.insertBefore(document.createTextNode(" "), tail);
+    d.w.R = Word(d.rcap, tail);
+    capSet(d.A, "");
+    return d;
+  }
+  /* The words of a half's captions: CHANGED on the table and the probability table (the twin), NEW on all four (the
+     new preferences), or none. */
+  function words(d, which, api, go, delay) {
+    var t = which === "changed" ? X.capChanged : which === "new" ? X.capNew : "";
+    d.w.T.set(t, api, go, { delay: delay });
+    d.w.Q.set(t, api, go, { delay: delay });
+    d.w.R.set(which === "new" ? X.capNew : "", api, go, { delay: delay });
+    d.w.G.set(which === "new" ? X.capNew : "", api, go, { delay: delay });
+  }
+  /* The parts that come and go, for the round of h: the boxes of the preference Before (above the left table) and
+     After (above the right one), the box of the average After (next to the average Before), the update (in the band of
+     the right half), the learning curve (under the left episodes). All exist in every scene, hidden until used, so
+     that every board has the same size. */
+  function Parts(Bd, h) {
+    var L = Bd.L, R = Bd.R;
+    // the rows of the episodes in their place from the start, hidden (fit() measures the board as it will be)
+    L.runsOn(-1, null, false);
+    R.runsOn(-1, null, false);
+    Bd.zb = L.T.zoom(h.s, h.a, { cap: "BEFORE", value: h.w });
+    Bd.za = L.T.zoom(h.s, h.a, { cap: "AFTER", value: X.thou(h.w + EPS) });
+    Bd.zb.key = Bd.za.key = h.s + "." + h.a;
+    L.c.zb.appendChild(Bd.zb.el);
+    R.c.zb.appendChild(Bd.za.el);
+    Bd.ga = K.avgBox(h.after, "AFTER");
+    R.c.aa.appendChild(Bd.ga.el);
+    Bd.U = M.Panel();
+    Bd.U.set(FR[1]);
+    R.c.upd.appendChild(Bd.U.el);
+    var sp = M.Panel();                          // the band of the left half as high as the right one's, never shown
+    sp.set(FR[1]);
+    sp.el.classList.add("s3w-spacer");
+    sp.el.setAttribute("aria-hidden", "true");
+    L.c.upd.appendChild(sp.el);
+    Bd.C = M.Plot();
+    L.c.aa.classList.add("s3w-plotc");
+    L.c.aa.appendChild(Bd.C.el);
+    R.c.aa.classList.add("s3w-gac");
+    [Bd.zb.el, Bd.za.el, Bd.ga.el, Bd.U.el, Bd.C.el].forEach(hide);
+    L.loopRight = function () { return L.wrap.getBoundingClientRect().right + gapOf(Bd) / 2; };
+    L.loopTop = function () { return L.el.getBoundingClientRect().top - 2; };
+  }
+  function gapOf(Bd) { return parseFloat(window.getComputedStyle(Bd.el).columnGap) || 0; }
+  /* A box of a preference for the entry (s, a) and the value v (the movie changes its chips). */
+  function zoomSet(Z, s, a, v) {
+    if (Z.key !== s + "." + a) {
+      Z.key = s + "." + a;
+      var hd = Z.el.querySelector(".tb-zhead");
+      while (hd.firstChild) hd.removeChild(hd.firstChild);
+      hd.appendChild(OB.art.stateChip(s));
+      hd.appendChild(OB.art.actionChip(a));
+    }
+    Z.num.textContent = Z.fmt(v);
+    Z.num.dataset.v = String(v);
+  }
+  function halfOff(d, off) { d.wrap.classList.toggle("s3w-off", off); }
+
+  /* The size of the board: --k, the largest scale up to 1 at which the scene fits the stage without scrolling (a phone
+     scrolls: its board is one column at scale 1). Measured at each beat (the scene is shown then) and on resize. */
+  function setK(Bd, k) {
+    var v = String(k);
+    if (Bd.el.style.getPropertyValue("--k") === v) return;
+    Bd.el.style.setProperty("--k", v);
+    Bd.root.style.setProperty("--k", v);
+    if (Bd.C && Bd.C.key) { Bd.C.key = ""; Bd.C.draw(); }
+  }
+  function fit(Bd) {
+    if (!Bd.sec.classList.contains("active")) return;
+    if (stacked()) { setK(Bd, 1); return; }
+    var sec = Bd.sec, stage = sec.parentNode, mh = sec.style.minHeight;
+    // What lies around the scene in the stage (its padding): measured while the scene overflows the stage.
+    sec.style.minHeight = (stage.clientHeight + 100) + "px";
+    var around = stage.scrollHeight - sec.offsetHeight;
+    // Then the scene's own height (without the stage's 100%), and the scale at which it fits with 2 px to spare.
+    sec.style.minHeight = "0px";
+    for (var pass = 0; pass < 6; pass++) {
+      var k = parseFloat(Bd.el.style.getPropertyValue("--k")) || 1;
+      var bh = Bd.el.offsetHeight, over = around + sec.offsetHeight + 2 - stage.clientHeight;
+      var bw = Bd.L.wrap.offsetWidth + Bd.R.wrap.offsetWidth + gapOf(Bd), availW = Bd.root.clientWidth;
+      if (!bh || !bw) break;
+      var kn = Math.max(0.5, Math.min(1, k * (bh - over) / bh, k * availW / bw));
+      if (Math.abs(kn - k) < 0.002) break;
+      setK(Bd, kn.toFixed(3));
+    }
+    sec.style.minHeight = mh;
+  }
+  window.addEventListener("resize", function () { BOARDS.forEach(fit); });
+
+  /* The arrows of a half (ids L.. and R..): softmax, the policy followed, the returns, the average (to the box under
+     the histogram, or o.avgTo). Drawn at once, or in turn at the delays o.draw[id]. */
+  function arrowsOf(api, d, ids, o) {
+    o = o || {};
+    var st = stacked(), k = parseFloat(window.getComputedStyle(d.el).getPropertyValue("--k")) || 1;
+    var spec = {
+      sm: st ? [d.T.el, d.Q.el, { label: "SOFTMAX" }] : [d.T.grid, d.Q.grid, { label: "SOFTMAX", labelDy: -19 * k }],
+      play: [d.Q.el, d.stack, oneColumn() ? { from: "bottom", to: "top" } : { from: "bottom", to: "top", elbow: true }],
+      g1: st ? [d.c.runs, d.c.g1, {}] : [d.stack, d.gstack, {}],
+      // into the box After beside Before: an L into its right side; on a phone, where it stands under the histogram,
+      // straight down
+      avg: o.avgTo ? [d.gcap, o.avgTo, oneColumn() ? { from: "bottom", to: "top", gap: 4 } : { from: "bottom", to: "right", elbow: true, gap: 10 }]
+        : [d.gcap, d.A.el, { from: "bottom", to: "top", gap: 4 }]
+    };
+    ALL4.forEach(function (id) {
+      var name = d.side + id;
+      if (ids.indexOf(id) < 0) { api.unarrow(name); return; }
+      var sp = spec[id], q = {};
+      Object.keys(sp[2]).forEach(function (key) { q[key] = sp[2][key]; });
+      if (o.draw && o.draw[id] !== undefined) q.delay = o.draw[id]; else q.rest = true;
+      api.arrow(name, sp[0], sp[1], q);
+    });
+  }
+  /* A half's forward pass, whole and at once: the preferences W, their probabilities, the episodes of layer i, their
+     returns, the mark and the average v. */
+  function wholeOn(api, d, W, i, v) {
+    d.T.set(W, { now: true });
+    d.Q.set(B.softmaxTable(W), { now: true });
+    [d.T.el, d.Q.el, d.n, d.brace, d.rcap, d.gcap, d.A.el].forEach(function (e) { e.classList.remove("ob-hide"); e.style.opacity = ""; });
+    d.runsOn(i, api, false);
+    d.g1On(i, api, false);
+    d.markOn(i, api, false);
+    d.A.set(v);
+  }
+  /* A half with nothing on it yet (its parts hidden, the words off). */
+  function emptyOn(api, d) {
+    [d.T.el, d.Q.el, d.n, d.brace, d.rcap, d.gcap, d.A.el].forEach(hide);
+    d.runsOn(-1, api, false);
+    d.g1On(-1, api, false);
+    d.markOn(-1, api, false);
+    words(d, "", api, false);
+    d.T.mark([]);
+    d.T.rings([]);
+    d.Q.rings([]);
+    d.Q.mark([]);
+  }
+
+  /* The copy of the left table slides out from behind it to the right table's place (it was behind it all along). */
+  function slideOut(api, Bd, go, delay) {
+    var L = Bd.L, e = Bd.R.T.el;
+    e.classList.remove("ob-hide");
+    e.style.opacity = "";
+    if (!go) { e.style.transform = ""; return; }
+    var a = L.T.el.getBoundingClientRect(), b = e.getBoundingClientRect();
+    var dx = a.left - b.left, dy = a.top - b.top;
+    L.T.el.style.position = e.style.position = "relative";
+    L.T.el.style.zIndex = "3";
+    e.style.zIndex = "2";
+    e.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+    api.at(delay || 0, function () {
+      api.animate(1500, function (p) { e.style.transform = "translate(" + (dx * (1 - p)).toFixed(1) + "px," + (dy * (1 - p)).toFixed(1) + "px)"; },
+        function () { e.style.transform = ""; e.style.zIndex = ""; L.T.el.style.zIndex = ""; });
+    });
+  }
+  /* The hop: Before above the left table, After above the right one, the arrow +0.02 between them. */
+  function hopArrow(api, Bd, on, go, delay) {
+    // Where the halves stand one below the other the arrow would cross the whole left half: none there (the lead says
+    // the hop).
+    if (!on || stacked()) { api.unarrow("hop"); return; }
+    var k = parseFloat(window.getComputedStyle(Bd.el).getPropertyValue("--k")) || 1;
+    var q = { label: "+" + OB.num(EPS, 2), labelDy: -17 * k };
+    if (go) q.delay = delay || 0; else q.rest = true;
+    api.arrow("hop", Bd.zb.el, Bd.za.el, q);
+  }
+  /* The box Before of a preference: taken out of the table (go) or there at once. */
+  function liftOn(api, Bd, on, go, delay, s, a) {
+    var Z = Bd.zb;
+    if (!on) { hide(Z.el); return; }
+    if (go) { Bd.L.T.lift(s, a, Z, { delay: delay }); return; }
+    Z.el.classList.remove("ob-hide");
+    Z.el.style.visibility = "";
+  }
+  /* The average After under the right histogram goes next to the average Before (the box ga): R.A's copy flies there. */
+  function glideAfter(api, Bd, delay) {
+    var R = Bd.R;
+    api.fly(R.A.el, Bd.ga.el, { delay: delay, dur: 1100, arc: 0 });
+    api.at(delay, function () { hide(R.A.el); });
+  }
+  /* The end of a loop: the left half goes, the right half glides onto it, the words NEW fade, and the left half takes
+     what the right one shows (W, its layer i of the left view, the average v): square one. With go, from delay. */
+  function squareOne(api, Bd, go, delay, W, i, v, extra) {
+    var L = Bd.L, R = Bd.R;
+    function done() {
+      wholeOn(api, L, W, i, v);
+      capSet(L.A, "");
+      L.T.mark([]);
+      L.T.rings([]);
+      L.Q.rings([]);
+      L.Q.mark([]);
+      words(L, "", api, false);
+      L.wrap.classList.remove("ob-hide");
+      L.wrap.style.opacity = "";
+      R.wrap.style.transform = "";
+      emptyOn(api, R);
+      halfOff(R, true);
+      capSet(R.A, "");
+      ALL4.forEach(function (id) { api.unarrow("R" + id); });
+      arrowsOf(api, L, ALL4);
+      if (extra && extra.done) extra.done();
+    }
+    if (!go) { done(); return; }
+    var t = delay || 0;
+    api.at(t, function () {
+      fadeTo(api, L.wrap, false, true, 0, 600);
+      fadeArrows(api, Bd.root, ALL4.map(function (id) { return "L" + id; }), 600);
+      if (extra && extra.out) extra.out();
+    });
+    api.at(t + 650, function () {
+      var a = L.wrap.getBoundingClientRect(), b = R.wrap.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+      api.animate(1300, function (p) { R.wrap.style.transform = "translate(" + (dx * p).toFixed(1) + "px," + (dy * p).toFixed(1) + "px)"; },
+        function () { R.wrap.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)"; });
+    });
+    api.at(t + 2050, function () {
+      words(R, "", api, true);
+      if (!R.A.cap.classList.contains("ob-hide")) api.fade(R.A.cap, false, { dur: 500 });
+      R.T.mark([]);
+      R.T.rings([]);
+      R.Q.rings([]);
+      R.Q.mark([]);
+    });
+    api.at(t + 2750, done);
+  }
+
+  /* 310. The forward pass on the left half, one box per Next. */
+  OB.scene({
+    page: 3, key: "proto-forward", order: 310, title: "The forward pass", beats: X.forward.length,
+    build: function (root) {
+      var Bd = this.Bd = Board(this, root);
+      var L = Bd.L = Half(Bd, D.W0, { empty: true, avg: D.start }, "L");
+      L.layer(D.W0, "W0", D.start);
+      Bd.R = Half(Bd, D.W0, {}, "R");
+      Bd.R.layer(D.W0, "W0", D.start);
+      Parts(Bd, h1);
+      halfOff(Bd.R, true);
+    },
+    beat: function (k, api) {
+      var Bd = this.Bd, d = Bd.L, go = live(api, k);
+      fit(Bd);
+      say(Bd.lead, X.forward[k], api);
+      // 0: the preferences, picked at random, cell by cell.
+      d.T.set(D.W0, go && k === 0 ? { delay: 500, cstagger: 110 } : undefined);
+      // 1: softmax, then the probability table.
+      api.show(d.Q.el, k >= 1, opt(go && k === 1, 1300));
+      // 2: the policy is followed for the episodes: ten week by week, then the other 990, counted.
+      [d.n, d.brace, d.rcap].forEach(function (e) { api.show(e, k >= 2, opt(go && k === 2, 900)); });
+      d.runsOn(k >= 2 ? 0 : -1, api, go && k === 2, { delay: 900 });
+      // 3: each episode's return G1: the ten as numbers, then the histogram of the 1,000.
+      api.show(d.gcap, k >= 3, opt(go && k === 3, 3300));
+      d.g1On(k >= 3 ? 0 : -1, api, go && k === 3, { delay: 200 });
+      // 4: their average, under the histogram: its mark, and its number flies into the box.
+      d.markOn(k >= 4 ? 0 : -1, api, go && k === 4, { delay: 300 });
+      api.show(d.A.el, k >= 4, opt(go && k === 4, 700));
+      d.A.set(D.start);
+      if (go && k === 4) d.flyAvg(api, d.A.num, { delay: 1500 });
+      var ids = ALL4.slice(0, Math.max(0, k)), draw = {};
+      if (go && k >= 1) draw[ids[k - 1]] = 0;
+      arrowsOf(api, d, ids, { draw: draw });
+      // 5: the loop back to the preferences, and the number to raise.
+      d.A.el.classList.toggle("s3c-lit", k >= 5);
+      d.loopOn(k >= 5, api, go && k === 5, { delay: 300 });
+    }
+  });
+
+  /* 320. The backward pass: one preference, a little more, and its twin on the right half. */
+  OB.scene({
+    page: 3, key: "proto-backward", order: 320, title: "The backward pass", beats: X.backward.length,
+    build: function (root) {
+      var Bd = this.Bd = Board(this, root), h = h1;
+      var L = Bd.L = Half(Bd, D.W0, { avg: D.start, avgCap: "BEFORE" }, "L");
+      L.layer(D.W0, "W0", h.before);
+      var R = Bd.R = Half(Bd, D.W0, { avg: h.after, avgCap: "AFTER" }, "R");
+      R.layer(K.hopW(D.W0, h.s, h.a), "W0h", h.after);
+      Parts(Bd, h);
+    },
+    /* Leaving at the last beat (Next to 360): the still copy, the table and the four numbers (sec3d.js). */
+    leave: function () {
+      var Bd = this.Bd;
+      if (Bd && this.k === X.backward.length - 1 && OB.s3dTake) OB.s3dTake(Bd.root, [Bd.zb.num, Bd.za.num, Bd.L.A.num, Bd.ga.num], Bd.L.T.el);
+    },
+    beat: function (k, api) {
+      var Bd = this.Bd, L = Bd.L, R = Bd.R, h = h1, go = live(api, k), cell = [h.s, h.a];
+      this.k = k;
+      fit(Bd);
+      say(Bd.lead, X.backward[k], api);
+      loop(api, Bd, h, k - 1, go, { first: true });
+      // The left half: the forward pass of the preferences, whole, its arrows standing.
+      wholeOn(api, L, D.W0, 0, D.start);
+      arrowsOf(api, L, ALL4);
+      // 0: the twelve preferences light up; one is picked at random and ringed.
+      if (go && k === 0) {
+        L.T.mark(K.ALL12);
+        api.at(1600, function () { L.T.mark([cell]); L.T.rings([cell]); });
+      } else { L.T.mark([cell]); L.T.rings([cell]); }
+    }
+  });
+
+  /* One round of the backward pass on the board, as 320 (from its beat 1) and 410 show it, at step j:
+     0 Before: the box of the preference above the left table; the left average is Before too
+     1 the hop: After above the right table, the copy of the table slides out from behind the left one, After's value
+       flies onto its entry, CHANGED PREFERENCES
+     2 the changed probability table      3 its episodes, with the same luck      4 their returns G1
+     5 the average After under the right histogram, then next to Before       6 the four boxes lit
+     o.first (320): one step per beat as above; else (410) steps 2 and 3 in one beat, 4 to 6 in the next: o.map gives
+     the step of each beat. Steps below 0: none of it. */
+  function loop(api, Bd, h, j, go, o) {
+    var L = Bd.L, R = Bd.R, cell = [h.s, h.a], Wh = K.hopW(Bd.Wb || D.W0, h.s, h.a), Wb = Bd.Wb || D.W0;
+    o = o || {};
+    var g = function (n) { return go && j === n; };
+    var t = o.t || {};   // the delay of each step when two come in one beat (410)
+    function at(n) { return t[n] || 0; }
+    // 0: Before.
+    liftOn(api, Bd, j >= 0, g(0), (o.liftDelay || 300) + at(0), h.s, h.a);
+    capSet(L.A, j >= 0 ? "BEFORE" : "", api, g(0), 1900 + at(0));
+    // 1: the hop; the copy of the table; After's value flies onto its entry.
+    halfOff(R, j < 1);
+    hopArrow(api, Bd, j >= 1, g(1), 200 + at(1));
+    put(api, Bd.za.el, j >= 1, g(1), 1000 + at(1));
+    if (j >= 1) {
+      slideOut(api, Bd, g(1), 1900 + at(1));
+      R.T.mark([cell]);
+      R.T.rings([cell]);
+      if (g(1)) {
+        R.T.set(Wb, { now: true });
+        OB.s3dFlyEl(api, Bd.za.num, R.T.num(h.s, h.a), { delay: 3500 + at(1), dur: 1200, arc: 40, keep: true,
+          land: function () { R.T.setCell(h.s, h.a, Wh[h.s][h.a], { now: true }); } });
+      } else R.T.set(Wh, { now: true });
+    } else hide(R.T.el);
+    words(R, j >= 1 ? "changed" : "", api, g(1), 4800 + at(1));
+    // 2: softmax, the changed probability table.
+    R.Q.set(B.softmaxTable(Wh), { now: true });
+    api.show(R.Q.el, j >= 2, opt(g(2), 1300 + at(2)));
+    R.Q.rings(j === 2 ? [[h.s, null]] : []);
+    // 3: its episodes, with the same luck.
+    [R.n, R.brace, R.rcap].forEach(function (e) { api.show(e, j >= 3, opt(g(3), 900 + at(3))); });
+    R.runsOn(j >= 3 ? 0 : -1, api, g(3), { delay: 900 + at(3) });
+    // 4: their returns.
+    api.show(R.gcap, j >= 4, opt(g(4), 3300 + at(4)));
+    R.g1On(j >= 4 ? 0 : -1, api, g(4), { delay: 200 + at(4) });
+    // 5: the average After under the histogram, its number from the mark; then it goes next to Before.
+    R.markOn(j >= 5 ? 0 : -1, api, g(5), { delay: 300 + at(5) });
+    R.A.set(h.after);
+    capSet(R.A, "AFTER", api, false);
+    Bd.ga.set(h.after);
+    if (g(5)) {
+      hide(Bd.ga.el);
+      put(api, R.A.el, true, true, 700 + at(5));
+      R.flyAvg(api, R.A.num, { delay: 1500 + at(5) });
+      glideAfter(api, Bd, 3000 + at(5));
+    } else {
+      R.A.el.classList.add("ob-hide");
+      put(api, Bd.ga.el, j >= 5, false);
+      Bd.ga.el.style.visibility = "";
+    }
+    var ids = ["sm", "play", "g1", "avg"].slice(0, Math.max(0, Math.min(4, j - 1))), draw = {};
+    if (go) { if (j === 2) draw.sm = at(2); if (j === 3) draw.play = at(3); if (j === 4) draw.g1 = at(4); if (j === 5) draw.avg = 700 + at(5); }
+    arrowsOf(api, R, ids, { draw: draw, avgTo: j >= 5 && !g(5) ? Bd.ga.el : null });
+    if (g(5)) api.at(4150 + at(5), function () { arrowsOf(api, R, ALL4, { avgTo: Bd.ga.el }); });
+    // 6: the four boxes together.
+    var lit = j >= 6;
+    [Bd.zb.el, Bd.za.el, L.A.el, Bd.ga.el].forEach(function (e) { e.classList.toggle("s3c-lit", lit); });
+    if (go && o.litAt !== undefined && j === 6) {
+      [Bd.zb.el, Bd.za.el, L.A.el, Bd.ga.el].forEach(function (e) { e.classList.remove("s3c-lit"); });
+      api.at(o.litAt, function () { [Bd.zb.el, Bd.za.el, L.A.el, Bd.ga.el].forEach(function (e) { e.classList.add("s3c-lit"); }); });
+    }
+  }
+
+  /* 400. The new preferences: the table of 370 on the right, the preferences before the update back on the left, the
+     forward pass of the new preferences, the first point of the learning curve, square one. */
+  var U400 = { HAND: 0, SOFT: 1, RUNS: 2, G1: 3, AVG: 4, CURVE: 5, ONE: 6 };
+  OB.scene({
+    page: 3, key: "proto-update", order: 400, title: "The new preferences", beats: X.update.length,
+    build: function (root) {
+      var Bd = this.Bd = Board(this, root);
+      var L = Bd.L = Half(Bd, D.W0, { avg: D.start, avgCap: "BEFORE" }, "L");
+      L.layer(D.W0, "W0", D.start);
+      L.layer(D.W1, "W1", h1.upd);
+      var R = Bd.R = Half(Bd, D.W1, { avg: h1.upd, avgCap: "NEW" }, "R");
+      R.layer(D.W1, "W1", h1.upd);
+      Parts(Bd, h1);
+      Bd.hand = { snap: null, th: { el: R.T.el } };
+    },
+    leave: function () { if (OB.s3dHandOut) OB.s3dHandOut(this.Bd.hand); },
+    beat: function (k, api) {
+      var Bd = this.Bd, L = Bd.L, R = Bd.R, C = Bd.C, h = h1, go = live(api, k), cell = [h.s, h.a], S = U400;
+      var H = k === 0 && go && api.from === -1 && OB.s3dHand ? OB.s3dHand() : null;
+      fit(Bd);
+      if (OB.s3dHandOut) OB.s3dHandOut(Bd.hand);
+      say(Bd.lead, X.update[k], api);
+      if (k === S.G1) api.nextLabel("Compute");
+      if (k >= S.ONE) {
+        // Square one: the new preferences on the left, the first point on the curve.
+        put(api, C.el, true, false);
+        C.tagsOn = [true, false];
+        C.draw(0);
+        squareOne(api, Bd, go, 300, D.W1, 1, h.upd);
+        return;
+      }
+      // The left half: the preferences before the update, whole (their average Before); with Next from 370 it comes
+      // back while 370's picture fades and its table flies to the right half.
+      halfOff(R, false);
+      R.wrap.style.transform = "";
+      wholeOn(api, L, D.W0, 0, D.start);
+      capSet(L.A, "BEFORE", api, false);
+      L.T.mark([cell]);
+      L.T.rings([cell]);
+      words(L, "", api, false);
+      // The right half: the new preferences (the entry of the update lit), then their forward pass, beat by beat.
+      R.T.set(D.W1, { now: true });
+      R.T.el.classList.remove("ob-hide");
+      R.T.mark([cell]);
+      R.T.rings([cell]);
+      R.w.T.set(X.capNew);
+      if (H) {
+        OB.s3dHandIn(api, Bd.hand, H);
+        fadeTo(api, L.wrap, true, true, 700, 900);
+        arrowsOf(api, L, ALL4, { draw: { sm: 900, play: 1100, g1: 1300, avg: 1500 } });
+      } else {
+        L.wrap.classList.remove("ob-hide");
+        L.wrap.style.opacity = "";
+        arrowsOf(api, L, ALL4);
+      }
+      R.Q.set(B.softmaxTable(D.W1), { now: true });
+      R.w.Q.set(k >= S.SOFT ? X.capNew : "");
+      api.show(R.Q.el, k >= S.SOFT, opt(go && k === S.SOFT, 1300));
+      R.Q.rings(k === S.SOFT ? [[h.s, null]] : []);
+      R.Q.mark(k === S.SOFT ? [cell] : []);
+      [R.n, R.brace, R.rcap].forEach(function (e) { api.show(e, k >= S.RUNS, opt(go && k === S.RUNS, 900)); });
+      R.w.R.set(k >= S.RUNS ? X.capNew : "");
+      R.runsOn(k >= S.RUNS ? 0 : -1, api, go && k === S.RUNS, { delay: 900 });
+      api.show(R.gcap, k >= S.G1, opt(go && k === S.G1, 3300));
+      R.w.G.set(k >= S.G1 ? X.capNew : "");
+      R.g1On(k >= S.G1 ? 0 : -1, api, go && k === S.G1, { delay: 200 });
+      // The new average: the room guesses (a ? in its box), then Compute: the mark and its number.
+      capSet(R.A, X.capNew, api, false);
+      put(api, R.A.el, k >= S.G1, go && k === S.G1, 3800);
+      R.markOn(k >= S.AVG ? 0 : -1, api, go && k === S.AVG, { delay: 300 });
+      if (k === S.G1 || (go && k === S.AVG)) R.A.ask(); else R.A.set(h.upd);
+      if (go && k === S.AVG) R.flyAvg(api, R.A.num, { delay: 1300, set: function () { R.A.set(h.upd); } });
+      var ids = ALL4.slice(0, Math.max(0, k)), draw = {};
+      if (go && k >= S.SOFT && k <= S.AVG) draw[ids[k - 1]] = 0;
+      arrowsOf(api, R, ids, { draw: draw });
+      R.A.el.classList.toggle("s3c-lit", k === S.AVG);
+      // The learning curve, and the average Before flies to its first point.
+      var c5 = go && k === S.CURVE;
+      put(api, C.el, k >= S.CURVE, c5, 300, 800);
+      C.tagsOn = [k >= S.CURVE && !c5, false];
+      C.draw(k >= S.CURVE && !c5 ? 0 : -1);
+      L.A.el.classList.toggle("s3c-lit", k === S.CURVE);
+      if (c5) {
+        api.fly(L.A.num, C.tags[0], { delay: 1400, arc: 40 });
+        api.at(1400 + OB.DUR.fly, function () { C.tagsOn[0] = true; C.draw(0); });
       }
     }
   });
 
-  /* 420. Many updates: the movie. */
+  /* 410. The same loop again: round 2 on the board, with its update in the band of the right half. Beats: 0 the pick
+     and Before; 1 the hop and the changed preferences; 2 the changed probability table and its episodes; 3 their
+     returns, the average After next to Before, the four boxes lit; 4 the update, its new preference flies into the
+     right table: the new preferences; 5 their new episodes on round 3's dice and the new average; 6 Before goes onto
+     the curve, square one. */
+  OB.scene({
+    page: 3, key: "proto-again", order: 410, title: "The same loop again", beats: X.loop.length,
+    build: function (root) {
+      var Bd = this.Bd = Board(this, root), h = h2;
+      var L = Bd.L = Half(Bd, D.W1, { avg: h.before, avgCap: "BEFORE" }, "L");
+      var d3 = dice3();
+      L.layer(D.W1, "W1", h.before);
+      L.layer(D.W2, "W2", D.before3, d3);
+      var R = Bd.R = Half(Bd, D.W1, { avg: h.after, avgCap: "AFTER" }, "R");
+      R.layer(K.hopW(D.W1, h.s, h.a), "W1h", h.after);
+      R.layer(D.W2, "W2", D.before3, d3);
+      Parts(Bd, h);
+      Bd.Wb = D.W1;
+      Bd.U.set(FR[2]);
+      warm(FIRST);
+    },
+    beat: function (k, api) {
+      var Bd = this.Bd, L = Bd.L, R = Bd.R, C = Bd.C, U = Bd.U, h = h2, go = live(api, k), cell = [h.s, h.a];
+      fit(Bd);
+      say(Bd.lead, X.loop[k], api);
+      put(api, C.el, true, false);
+      C.tagsOn = [true, k >= 6 && !go];
+      C.draw(k >= 6 && !go ? 1 : 0);
+      if (k >= 6) {
+        // Before goes onto the curve as its second point; then square one.
+        L.A.el.classList.toggle("s3c-lit", go);
+        if (go) {
+          api.fly(L.A.num, C.tags[1], { delay: 300, arc: 40 });
+          api.at(300 + OB.DUR.fly, function () { C.tagsOn[1] = true; C.draw(1); L.A.el.classList.remove("s3c-lit"); });
+        }
+        squareOne(api, Bd, go, go ? 300 + OB.DUR.fly + 300 : 0, D.W2, 1, D.before3, {
+          out: function () {
+            [Bd.zb.el, Bd.za.el, Bd.ga.el, U.el].forEach(function (e) { if (!e.classList.contains("ob-hide")) api.fade(e, false, { dur: 600 }); });
+            fadeArrows(api, Bd.root, ["hop"], 600);
+          }
+        });
+        if (!go) { [Bd.zb.el, Bd.za.el, Bd.ga.el, U.el].forEach(hide); api.unarrow("hop"); }
+        return;
+      }
+      // The left half: the preferences now, whole.
+      halfOff(R, false);
+      R.wrap.style.transform = "";
+      L.wrap.classList.remove("ob-hide");
+      L.wrap.style.opacity = "";
+      wholeOn(api, L, D.W1, 0, h.before);
+      words(L, "", api, false);
+      arrowsOf(api, L, ALL4);
+      if (go && k === 0) {
+        L.T.mark(K.ALL12);
+        api.at(1600, function () { L.T.mark([cell]); L.T.rings([cell]); });
+      } else { L.T.mark([cell]); L.T.rings([cell]); }
+      // The round, steps 0 to 6 of loop() in five beats.
+      var step = [0, 1, 3, 6, 6, 6][k], lit = k === 3;
+      loop(api, Bd, h, step, go && k <= 3, { liftDelay: 1900, t: k === 2 ? { 2: 0, 3: 1500 } : k === 3 ? { 4: 0, 5: 4800 } : {},
+        litAt: 4800 + 4300 });
+      if (k === 2 && go) {
+        // the two steps of this beat: loop() played step 3 (the episodes); the probability table comes first
+        R.Q.el.classList.add("ob-hide");
+        api.show(R.Q.el, true, { delay: 300 });
+        api.arrow("Rsm", R.T.grid, R.Q.grid, { label: "SOFTMAX", labelDy: -19 * (parseFloat(window.getComputedStyle(Bd.el).getPropertyValue("--k")) || 1), delay: 0 });
+      }
+      if (k === 3 && go) {
+        // the returns (step 4) and then the average After (step 5): loop() played step 6, so play 4 and 5 here
+        R.g1On(-1, api, false);
+        R.markOn(-1, api, false);
+        api.show(R.gcap, false);
+        api.show(R.gcap, true, { delay: 3300 });
+        R.g1On(0, api, true, { delay: 200 });
+        R.markOn(0, api, true, { delay: 5100 });
+        hide(Bd.ga.el);
+        put(api, R.A.el, true, true, 5500);
+        R.flyAvg(api, R.A.num, { delay: 6300 });
+        glideAfter(api, Bd, 7800);
+        arrowsOf(api, R, ["sm", "play", "g1"], { draw: { g1: 0 } });
+        api.at(5500, function () { arrowsOf(api, R, ALL4, { draw: { avg: 0 } }); });
+        api.at(8950, function () { arrowsOf(api, R, ALL4, { avgTo: Bd.ga.el }); });
+        [Bd.zb.el, Bd.za.el, L.A.el, Bd.ga.el].forEach(function (e) { e.classList.remove("s3c-lit"); });
+        api.at(9100, function () { [Bd.zb.el, Bd.za.el, L.A.el, Bd.ga.el].forEach(function (e) { e.classList.add("s3c-lit"); }); });
+      }
+      if (!lit) [Bd.zb.el, Bd.za.el, L.A.el, Bd.ga.el].forEach(function (e) { e.classList.remove("s3c-lit"); });
+      // 4: the update in the band; its new preference flies into the right table: the new preferences.
+      var g4 = go && k === 4;
+      put(api, U.el, k >= 4, g4, 300, 800);
+      if (k >= 4) {
+        if (g4) {
+          R.T.set(K.hopW(D.W1, h.s, h.a), { now: true });
+          OB.s3dFlyEl(api, U.res, R.T.num(h.s, h.a), { delay: 1700, dur: 1300, arc: 50, keep: true,
+            land: function () { R.T.setCell(h.s, h.a, h.wNew, { now: true }); } });
+        } else R.T.set(D.W2, { now: true });
+        R.T.mark([cell]);
+        R.T.rings([cell]);
+        R.Q.setRow(h.s, B.softmax(D.W2[h.s]), g4 ? { delay: 3600 } : { now: true });
+        R.Q.rings([[h.s, null]]);
+        // the table and the probability table are NEW from here; the episodes and their returns from 5
+        R.w.T.set(X.capNew, api, g4, { delay: 3000 });
+        R.w.Q.set(X.capNew, api, g4, { delay: 3000 });
+        if (k < 5) { R.w.R.set(""); R.w.G.set(""); }
+      }
+      // 5: the new episodes (round 3's dice), their returns, the new average under the histogram.
+      var g5 = go && k === 5;
+      if (k >= 5) {
+        R.runsOn(1, api, g5, { delay: 300 });
+        R.g1On(1, api, g5, { delay: 2000 });
+        R.markOn(1, api, g5, { delay: 2300 });
+        R.w.R.set(X.capNew, api, g5, { delay: 300 });
+        R.w.G.set(X.capNew, api, g5, { delay: 2000 });
+        capSet(R.A, X.capNew, api, false);
+        R.A.set(D.before3);
+        if (g5) {
+          hide(R.A.el);
+          put(api, R.A.el, true, true, 3400);
+          R.flyAvg(api, R.A.num, { delay: 3700 });
+          api.at(3400, function () { arrowsOf(api, R, ALL4, { draw: { avg: 0 } }); });
+        } else {
+          R.A.el.classList.remove("ob-hide");
+          R.A.el.style.opacity = "";
+          arrowsOf(api, R, ALL4);
+        }
+      }
+    }
+  });
+
+  /* 420. Many updates: the movie of rounds 3 to 300 on the board, then square one with the preferences after the
+     last update. */
+  function frame(Bd, i) {
+    var L = Bd.L, R = Bd.R, f = FR[i], q = M.roundOf(i), Wb = FR[i - 1].W, cell = [f.s, f.a], Wh = M.hopW(Wb, f.s, f.a);
+    L.T.set(Wb, { now: true });
+    L.T.mark([cell]);
+    L.T.rings([cell]);
+    L.Q.set(FR[i - 1].P, { now: true });
+    L.R.frame(q.L);
+    L.A.set(f.before);
+    zoomSet(Bd.zb, f.s, f.a, f.w);
+    zoomSet(Bd.za, f.s, f.a, X.thou(f.w + EPS));
+    R.T.set(Wh, { now: true });
+    R.T.mark([cell]);
+    R.T.rings([cell]);
+    R.Q.set(B.softmaxTable(Wh), { now: true });
+    R.Q.rings([[f.s, null]]);
+    R.R.frame(q.R);
+    Bd.ga.set(f.after);
+    Bd.U.set(f);
+    // The tag of point 1 ($105.60) stands in the first frame only: later points crowd it.
+    Bd.C.tagsOn[1] = i <= FIRST;
+    Bd.C.draw(i - 2);
+    Bd.count.textContent = X.counter(i);
+  }
+  /* The board of a frame (the parts of a whole loop shown, the words, the arrows), set once when the movie starts. */
+  function frameBoard(api, Bd) {
+    var L = Bd.L, R = Bd.R;
+    halfOff(R, false);
+    R.wrap.style.transform = "";
+    [L.T.el, L.Q.el, L.n, L.brace, L.rcap, L.gcap, L.A.el, R.T.el, R.Q.el, R.n, R.brace, R.rcap, R.gcap,
+      Bd.zb.el, Bd.za.el, Bd.ga.el, Bd.U.el, Bd.C.el].forEach(function (e) { e.classList.remove("ob-hide"); e.style.opacity = ""; e.style.visibility = ""; });
+    hide(R.A.el);
+    capSet(L.A, "BEFORE", api, false);
+    words(L, "", api, false);
+    words(R, "changed", api, false);
+    L.Q.mark([]);
+    L.Q.rings([]);
+    arrowsOf(api, L, ALL4);
+    arrowsOf(api, R, ALL4, { avgTo: Bd.ga.el });
+    hopArrow(api, Bd, true, false);
+  }
+  /* The end: square one with the preferences after update 300 (on round 300's dice), every point of the curve, the
+     optimal policy's line, the likeliest actions lit. */
+  function endBoard(api, Bd) {
+    var L = Bd.L, R = Bd.R, q = M.roundOf(N);
+    L.T.set(FR[N].W, { now: true });
+    L.T.mark([]);
+    L.T.rings([]);
+    L.Q.set(FR[N].P, { now: true });
+    L.Q.rings([]);
+    L.Q.mark(D.end.top.map(function (a, s) { return [s, a]; }));
+    L.R.frame(q.E);
+    L.A.set(D.end.upd);
+    capSet(L.A, "");
+    [Bd.zb.el, Bd.za.el, Bd.ga.el, Bd.U.el].forEach(hide);
+    api.unarrow("hop");
+    ALL4.forEach(function (id) { api.unarrow("R" + id); });
+    halfOff(R, true);
+    Bd.C.showBest = true;
+    Bd.C.tagsOn = [true, false];
+    Bd.C.draw(N);
+    Bd.count.textContent = X.counter(N);
+  }
   var MOVIE = {
     page: 3, key: "proto-movie", order: 420, title: "Many updates", beats: X.movie.length,
     build: function (root) {
-      var V = this.V = View(root, true), self = MOVIE;
-      V.M = { k: FIRST, t: 0, playing: false, raf: 0, last: 0, shown: -1 };
-      V.pause.addEventListener("click", function () {
-        if (V.M.playing) self.stop(); else if (V.M.k < N || V.M.t < dur(N)) self.play(); else self.play(true);
+      var Bd = this.Bd = Board(this, root);
+      var L = Bd.L = Half(Bd, D.W2, { avg: D.before3, avgCap: "BEFORE" }, "L");
+      var R = Bd.R = Half(Bd, D.W2, { avg: null, avgCap: "AFTER" }, "R");
+      Parts(Bd, D.movie[2] ? { s: FR[3].s, a: FR[3].a, w: FR[3].w, after: FR[3].after } : h1);
+      Bd.C.tagsOn = [true, true];
+      // The bar of the movie, in the cell under the right histogram (over it, out of the grid's flow).
+      var b = Bd.bar = el("div", "s3c-mvbar s3w-bar");
+      Bd.pause = el("button", "ob-btn s3c-btn", "PAUSE");
+      Bd.pause.type = "button";
+      Bd.count = el("span", "s3c-count");
+      Bd.again = el("button", "ob-btn quiet s3c-btn", "AGAIN");
+      Bd.again.type = "button";
+      var row = el("div", "s3w-barrow");
+      row.appendChild(Bd.pause);
+      row.appendChild(Bd.again);
+      b.appendChild(Bd.count);
+      b.appendChild(row);
+      R.c.ab.appendChild(b);
+      Bd.M = { k: FIRST, t: 0, playing: false, raf: 0, last: 0, shown: -1 };
+      var self = MOVIE;
+      Bd.pause.addEventListener("click", function () {
+        if (Bd.M.playing) self.stop(); else if (Bd.M.k < N || Bd.M.t < dur(N)) self.play(); else self.play(true);
       });
-      V.again.addEventListener("click", function () { self.play(true); });
+      Bd.again.addEventListener("click", function () { self.play(true); });
+      L.layer(D.W2, "W2", D.before3, dice3());
+      R.layer(D.W2, "W2", D.before3, dice3());     // its rows hold the place of the movie's until the first frame
+      L.runsOn(-1, null, false);
+      R.runsOn(-1, null, false);
     },
-    /* Shows update k (only when the screen holds another). */
+    /* Shows round k (only when the screen holds another). While the movie plays, a state whose likeliest action
+       changes gets a small burst on its new cell (juice.js; design/arcade-marquee-motion). */
     show: function (k) {
-      var V = MOVIE.V, was = V.M.shown;
-      if (k === V.M.shown) return;
-      V.M.shown = k;
-      render(V, k);
-      /* While the movie plays, a state whose likeliest action changes gets a small burst on its new cell: the
-         milestones of the learning, never a flourish per frame (juice.js; design/arcade-marquee-motion). */
-      if (V.M.playing && was >= 0 && OB.fx && OB.fx.milestone) {
-        var t0 = topOf(FR[was].W), t1 = topOf(FR[k].W);
-        t1.forEach(function (a, s) { if (a !== t0[s]) OB.fx.milestone(V.d.Q.cell(s, a)); });
+      var Bd = MOVIE.Bd, was = Bd.M.shown;
+      if (k === was) return;
+      Bd.M.shown = k;
+      frame(Bd, k);
+      if (MOVIE.api) MOVIE.api.relayout();
+      if (Bd.M.playing && was >= FIRST && OB.fx && OB.fx.milestone) {
+        var t0 = topOf(FR[was - 1].W), t1 = topOf(FR[k - 1].W);
+        t1.forEach(function (a, s) { if (a !== t0[s]) OB.fx.milestone(Bd.L.Q.cell(s, a)); });
       }
-    },
-    /* The end of the movie (beat 1): the optimal policy's line and its average, the likeliest actions lit. */
-    extras: function (on) {
-      var V = MOVIE.V;
-      V.plot.showBest = on;
-      V.plot.draw();
-      V.d.Q.rings([]);
-      V.d.Q.mark(on ? D.end.top.map(function (a, s) { return [s, a]; }) : []);
     },
     stop: function () {
-      var V = MOVIE.V;
-      if (!V) return;
-      V.M.playing = false;
-      if (V.M.raf) cancelAnimationFrame(V.M.raf);
-      V.M.raf = 0;
-      V.pause.textContent = "PLAY";
+      var Bd = MOVIE.Bd;
+      if (!Bd) return;
+      Bd.M.playing = false;
+      if (Bd.M.raf) cancelAnimationFrame(Bd.M.raf);
+      Bd.M.raf = 0;
+      Bd.pause.textContent = "PLAY";
     },
-    /* Plays from where the movie stands (or from update 1): update k stays on the screen for dur(k). */
+    /* Plays from where the movie stands (or from round 3): round k stays on the screen for dur(k). */
     play: function (fromStart) {
-      var V = MOVIE.V, M = V.M, self = MOVIE;
+      var Bd = MOVIE.Bd, Mv = Bd.M, self = MOVIE;
       self.stop();
-      if (fromStart || (M.k >= N && M.t >= dur(N))) { M.k = FIRST; M.t = 0; self.extras(false); M.shown = -1; self.show(FIRST); }
-      if (M.k === FIRST) { M.k = FIRST + 1; M.t = 0; }
-      M.playing = true;
-      M.last = 0;
-      V.pause.textContent = "PAUSE";
+      if (fromStart || (Mv.k >= N && Mv.t >= dur(N))) {
+        Mv.k = FIRST;
+        Mv.t = 0;
+        Mv.shown = -1;
+        if (self.ended) { self.ended = false; frameBoard(self.api, Bd); Bd.C.showBest = false; }
+      }
+      Mv.playing = true;
+      Mv.last = 0;
+      Bd.pause.textContent = "PAUSE";
       function tick(now) {
-        if (!M.playing) return;
-        if (!M.last) M.last = now;
-        M.t += now - M.last;
-        M.last = now;
-        while (M.k < N && M.t >= dur(M.k)) { M.t -= dur(M.k); M.k += 1; }
-        if (M.k >= N && M.t >= dur(N)) {
-          M.t = dur(N);
+        if (!Mv.playing) return;
+        if (!Mv.last) Mv.last = now;
+        Mv.t += now - Mv.last;
+        Mv.last = now;
+        while (Mv.k < N && Mv.t >= dur(Mv.k)) { Mv.t -= dur(Mv.k); Mv.k += 1; }
+        if (Mv.k >= N && Mv.t >= dur(N)) {
+          Mv.t = dur(N);
           self.show(N);
           self.stop();
-          if (self.beatNow === 1) self.extras(true);
           return;
         }
-        self.show(M.k);
-        M.raf = requestAnimationFrame(tick);
+        self.show(Mv.k);
+        Mv.raf = requestAnimationFrame(tick);
       }
-      self.show(M.k);
-      M.raf = requestAnimationFrame(tick);
+      self.show(Mv.k);
+      Mv.raf = requestAnimationFrame(tick);
     },
     beat: function (k, api) {
-      var V = this.V, go = K.live(api, k);
-      MOVIE.beatNow = k;
+      var Bd = this.Bd, go = live(api, k);
+      MOVIE.api = api;
       MOVIE.stop();
-      K.say(V.lead, X.movie[k], api);
-      arrows(V, api, true);
-      if (k === 0 && go) { MOVIE.extras(false); V.M.shown = -1; MOVIE.play(true); return; }
-      V.M.k = N;
-      V.M.t = dur(N);
-      V.M.shown = -1;
+      fit(Bd);
+      say(Bd.lead, X.movie[k], api);
+      put(api, Bd.C.el, true, false);
+      if (k >= 1) {
+        // The end: square one with the preferences after the last update.
+        MOVIE.ended = true;
+        Bd.M.k = N;
+        Bd.M.t = dur(N);
+        Bd.M.shown = -1;
+        frameBoard(api, Bd);
+        endBoard(api, Bd);
+        Bd.pause.textContent = "PLAY";
+        if (go && OB.fx && OB.fx.celebrate) api.at(300, function () { OB.fx.celebrate(Bd.L.Q.el); });
+        return;
+      }
+      MOVIE.ended = false;
+      Bd.C.showBest = false;
+      frameBoard(api, Bd);
+      Bd.M.shown = -1;
+      if (go) {
+        // From 410's square one: the whole loop of round 3 comes in, then the movie plays.
+        Bd.M.k = FIRST;
+        Bd.M.t = 0;
+        frame(Bd, FIRST);
+        Bd.M.shown = FIRST;
+        [Bd.R.wrap, Bd.zb.el, Bd.za.el, Bd.ga.el, Bd.U.el].forEach(function (e) { e.style.opacity = "0"; });
+        api.animate(600, function (p) { [Bd.R.wrap, Bd.zb.el, Bd.za.el, Bd.ga.el, Bd.U.el].forEach(function (e) { e.style.opacity = String(p); }); },
+          function () { [Bd.R.wrap, Bd.zb.el, Bd.za.el, Bd.ga.el, Bd.U.el].forEach(function (e) { e.style.opacity = ""; }); });
+        api.at(700, function () { MOVIE.play(); });
+        return;
+      }
+      Bd.M.k = N;
+      Bd.M.t = dur(N);
       MOVIE.show(N);
-      MOVIE.extras(k >= 1);
-      /* the optimal policy reached: confetti over the probabilities (juice.js; design/arcade-marquee-motion) */
-      if (k === 1 && go && OB.fx && OB.fx.celebrate) api.at(300, function () { OB.fx.celebrate(V.d.Q.el); });
+      Bd.pause.textContent = "PLAY";
     },
     leave: function () { MOVIE.stop(); }
   };
-  /* The pace of the movie before 2026-11-16 (Carlos: "at the same speed"): 700 ms for each of the first eight updates
-     after update 1, then each 0.88 times the one before, down to 20 ms (about 16 s for updates 2 to 300). */
-  function dur(k) { var j = k - FIRST - 1; return j < 8 ? 700 : Math.max(20, 700 * Math.pow(0.88, j - 7)); }
+  /* The episodes of rounds 3 to 300 for the movie, computed one round at a time in the background (410 builds it). */
+  function warm(i) { if (i > N) return; M.roundOf(i); setTimeout(function () { warm(i + 1); }, 30); }
+  /* The pace of the movie (Carlos, 2026-11-16: "at the same speed"): 700 ms for each of the first eight rounds, then
+     each 0.88 times the one before, down to 20 ms (about 16 s for rounds 3 to 300). */
+  function dur(k) { var j = k - FIRST; return j < 8 ? 700 : Math.max(20, 700 * Math.pow(0.88, j - 7)); }
   /* The likeliest action of each state in a table of preferences (the first of equal ones). */
   function topOf(W) { return W.map(function (r) { var b = 0; for (var a = 1; a < r.length; a++) if (r[a] > r[b]) b = a; return b; }); }
   OB.scene(MOVIE);
+
+  OB.s3w = { Word: Word };
 })();
 </script>
 <script>/* sec3d-data.js */
@@ -8502,6 +9542,11 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     if (H.tab) flyFrom(api, P.th.el.outerHTML, H.tab, P.th.el, { now: true, delay: 150, dur: 1300, arc: 0, plain: true });
   }
   function handOut(P) { if (P && P.snap) { var s = P.snap; P.snap = null; if (s.parentNode) s.parentNode.removeChild(s); } }
+  /* For the board of sec3c3.js (2026-12-07): scene 400 takes the hand-over of 370 (its still copy and its table of
+     preferences), handIn with P = { snap, th: { el } } of its own. */
+  OB.s3dHand = function () { var H = HAND; HAND = null; return H; };
+  OB.s3dHandIn = function (api, P, H) { handIn(api, P, H); };
+  OB.s3dHandOut = handOut;
 
   /* A copy of an element, or of the markup html, flown from the rectangle a to the element to (fixed position, one
      scale that keeps its shape, centred on to); to stays hidden until the copy lands. As api.fly, but from a place
@@ -8546,7 +9591,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       }, function () { if (g && g.parentNode) g.parentNode.removeChild(g); land(); });
     });
   }
-  /* The same from an element that stays where it is: its copy (or o.ghost's) flies to to. */
+  /* The same from an element that stays where it is: its copy (or o.ghost's) flies to to (also OB.s3dFlyEl, for the
+     board of sec3c3.js). */
+  OB.s3dFlyEl = function (api, from, to, o) { flyEl(api, from, to, o); };
   function flyEl(api, from, to, o) {
     o = o || {};
     if (!from || !to) return;
@@ -8873,7 +9920,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
      5  the update worked out on one line under it: theta = 0.40 + 0.01 x 218.5 = ?, the 0.40 flying out of the table,
         0.01 out of the line above, 218.5 out of the fraction under the triangle (the room guesses)
      6  Compute: the ? becomes 2.585 (the lead works it out)
-     7  the new preference flies back into the table.
+     7  the new preference flies back into the table, and the table is called NEW PREFERENCES (round 12, 2026-12-07);
+        Next hands the table over to scene 400, the board of sec3c3.js.
      The table, its entry lit and ringed, the triangle with nabla and the update stay on screen to the last beat. */
   function wCell(markup, tag) {
     var c = el("div", "s3d-uc");
@@ -8990,9 +10038,19 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     build: function (root) {
       var P = this.parts = board(root);
       P.route = Route(root, P.newC.querySelector(".s3d-us"), P.th.cell(D.s, D.a), P.th.el);
+      // The word NEW of the caption (round 12, 2026-12-07; Carlos: "in slide 15, the update, when you're done, what
+      // you do, you call this table new preferences theta"), as the board of sec3c3.js writes its captions.
+      P.word = OB.s3w ? OB.s3w.Word(P.th.cap) : null;
+    },
+    /* Leaving at the last beat (Next to 400): the still copy of the board and the table of the new preferences, which
+       scene 400 flies to the right half of its board (sec3c3.js). */
+    leave: function () {
+      var P = this.parts;
+      if (P && this.k === BACK) take(P.root, [], P.th.el);
     },
     beat: function (k, api) {
       var P = this.parts, go = live(api, k);
+      this.k = k;
       say(P.lead, L370[k], api);
       if (k === WORK) api.nextLabel("Compute");
       fitK(P);
@@ -9054,6 +10112,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         flyEl(api, P.res, P.th.num(D.s, D.a), { delay: 500, dur: 1400, arc: 60, keep: true,
           land: function () { setEntry(P.th, V.wNew); } });
       }
+      // ... and the table is called NEW PREFERENCES once the new preference is in it.
+      if (P.word) P.word.set(k >= BACK ? X.capNew : "", api, k === BACK && go, { delay: 2100 });
       // The arrow from theta to its entry, drawn once the beat has laid the board out (0: after the update comes in).
       P.route.set(true, api, g0, 2500);
     }
