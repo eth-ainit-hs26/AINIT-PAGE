@@ -1250,6 +1250,7 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
   align-items: start; justify-items: center; padding: 0;
 }
 .s3w-dia > .s3c-za { display: none; }
+.s3w-dia > .s3w-low { margin-top: calc(48px * var(--k, 1)); }
 .s3w-dia > .s3c-cell { gap: calc(6px * var(--k, 1)); }
 .s3w-dia > .s3c-zb, .s3w-dia > .s3w-updc { align-self: end; height: auto; justify-content: flex-end; }
 .s3w-dia > .s3w-updc { width: 0; }
@@ -1311,9 +1312,47 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
   }
   .s3w-dia .tb.tb-s { --tb-hw: 40px; }
   .s3w-dia > .s3w-updc { width: auto; }
+  .s3w-dia > .s3w-low { margin-top: 0; }
   .s3w-dia > .s3w-gac { justify-self: center; }
   .s3w-spacer { display: none; }
   .s3w-dia .s3w-plot { width: 300px; }
+}
+
+/* The softmax card of 320 (REQUESTS.md 13.3): softmax worked again on the picked row, in the right half's room of the
+   episodes, over that room and under nothing else. */
+.s3w-dia { position: relative; }
+.s3w-sx {
+  position: relative; z-index: 3; align-self: start; justify-self: center; margin-top: calc(48px * var(--k, 1));
+  background: var(--box); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink);
+  padding: calc(8px * var(--k, 1)) calc(14px * var(--k, 1)) calc(10px * var(--k, 1));
+  font-family: var(--px); color: var(--ink);
+}
+.s3w-sxh { display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sign);
+  font-size: calc(11px * var(--fz, 1) * var(--k, 1)); letter-spacing: 0.04em; margin-bottom: calc(6px * var(--k, 1)); white-space: nowrap; }
+.s3w-sxh .ob-chip, .s3w-sxa .ob-chip { font-size: calc(8px * var(--fz, 1) * var(--k, 1)); }
+.s3w-sxg { display: grid; grid-template-columns: auto repeat(3, auto) auto; column-gap: calc(12px * var(--k, 1));
+  row-gap: calc(3px * var(--k, 1)); align-items: center; }
+.s3w-sxa { justify-self: center; }
+.s3w-sxl { font-family: var(--sign); font-size: calc(9px * var(--fz, 1) * var(--k, 1)); white-space: nowrap; justify-self: end; color: var(--ink2); }
+.s3w-sxn { font-weight: 700; font-size: calc(15px * var(--fz, 1) * var(--k, 1)); font-variant-numeric: tabular-nums;
+  justify-self: center; padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+.s3w-sxs { font-family: var(--sign); font-size: calc(9px * var(--fz, 1) * var(--k, 1)); white-space: nowrap; color: var(--ink2); }
+.s3w-sxn.lit { background: var(--yellow); }
+.s3w-sxn.p { border-top: 2px solid var(--ink); border-radius: 0; }
+.s3w-sxn.p.lit { border-radius: 0 0 5px 5px; }
+.s3w-sxn.p0 { color: var(--ink2); font-weight: 500; }
+.s3w-sxn.d { font-size: calc(13px * var(--fz, 1) * var(--k, 1)); }
+.s3w-sxn.d.up { color: var(--gain); }
+.s3w-sxn.d.down { color: var(--loss); }
+@media (max-width: 560px) {
+  .s3w-sx { grid-area: auto !important; margin-top: 0; max-width: 100%; box-sizing: border-box; padding-left: 8px; padding-right: 8px; }
+  .s3w-sxg { column-gap: 4px; grid-template-columns: auto repeat(3, auto); }
+  .s3w-sxa .ob-chip, .s3w-sxh .ob-chip { font-size: 7px; }
+  .s3w-sxn { font-size: 13px; padding-left: 3px; padding-right: 3px; }
+  .s3w-sxn.d { font-size: 12px; }
+  .s3w-sxl, .s3w-sxs { font-size: 8px; }
+  .s3w-sxs { grid-column: 1 / -1; justify-self: end; }
+  .s3w-sxs:empty { display: none; }   /* the sum on a line of its own (REQUESTS.md 13.3, phone) */
 }
 </style>
 <style>/* sec3d.css */
@@ -4592,9 +4631,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    drawn at rest, and &instant, reduced motion and html.fx-still show that state without motion. After a choice
    (produce, times in PT, about 6 s): the words ask the question of the what-if; the chosen action flies from the fan
    into the policy AFTER, which glides down out of the policy BEFORE, and lands in its entry; the ten episodes AFTER
-   play, each row week 1 to week 13, each with its return G1 at its end; then each return G1 BEFORE leaves its row (the
-   row lit) and flies into its bin of the histogram BEFORE, whose line and amount follow; then the returns G1 AFTER into
-   the histogram AFTER; then BEFORE's line comes dashed across AFTER, AFTER's line rises or falls from BEFORE's level to
+   play, each row week 1 to week 13, each with its return G1 at its end; then the returns G1 AFTER fly into the
+   histogram AFTER (the histogram BEFORE stands from the start of beat 5, its data unchanged: REQUESTS.md 13.1); then BEFORE's line comes dashed across AFTER, AFTER's line rises or falls from BEFORE's level to
    its own, its amount counting, while the arrow of the change grows, and the change pops with coins (up), sparks (down)
    or a sparkle (the same), while the answer comes on the line under the question. Keep and Leave stand from the
    choice on. */
@@ -5436,7 +5474,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       // The chart: two dashed frames until a choice; then the returns G1 of BEFORE and AFTER as chips in their bins, a
       // line at each average with its amount, BEFORE's line across AFTER, the arrow of the change and its tag.
       [0, 1].forEach(function (k) {
-        var t = aft ? (k ? aft : bef) : null, m = X.mk[k];
+        var t = k ? aft : bef, m = X.mk[k];   // BEFORE stands from the start (REQUESTS.md 13.1)
         X.chips[k].forEach(function (e, i) {
           e.className = "s3a-ep" + (t ? " " + (sign(t.g1[i]) || "zero") : "");
           e.title = t ? "Episode " + (i + 1) + ": " + OB.money(t.g1[i]) : "";
@@ -5620,11 +5658,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       });
       var t1 = PT.rows + (D.N - 1) * PT.rowGap + PT.row + PT.g1 + PT.pause;
 
-      // 3. The returns G1 BEFORE fly into the histogram BEFORE, then its line and amount; 4. the returns G1 AFTER into
-      // the histogram AFTER; 5. AFTER's line moves from BEFORE's level to its own, and the change.
-      var t2 = this.flyInto(api, 0, bb, t1);
-      this.drawLine(api, 0, t2);
-      var t3 = this.flyInto(api, 1, ab, t2 + PT.line + PT.pause);
+      // 3. The histogram BEFORE stands as it is (REQUESTS.md 13.1: "Just use the one we currently have"); the returns
+      // G1 AFTER fly into the histogram AFTER; 4. AFTER's line moves from BEFORE's level to its own, and the change.
+      var t3 = this.flyInto(api, 1, ab, t1);
       this.rise(api, t3);
     },
     /* The returns G1 of side k (0 BEFORE, 1 AFTER) fly out of the rows of blk into their chips from t0 ms on, one every
@@ -5711,7 +5747,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         var r = g[0].getBoundingClientRect();
         glide(api, g[0], g[1].left - r.left, g[1].top - r.top, PT.keep);
       });
-      [W.pph, W.aph, X.cph[0], X.cph[1]].forEach(function (e) { api.fade(e, true, { dur: 480, delay: Math.round(PT.keep * 0.5) }); });
+      [W.pph, W.aph, X.cph[1]].forEach(function (e) { api.fade(e, true, { dur: 480, delay: Math.round(PT.keep * 0.5) }); });
     }
   });
 })();
@@ -7707,6 +7743,23 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var THW = TH(h1.s, h1.a);              // theta of the worked entry, HEALTHY and RUN
   var E = D.end, LAST = D.rounds;
   function sa(h) { return STATES[h.s] + " and " + ACTIONS[h.a]; }
+  /* Softmax redone on the changed row of 320 (REQUESTS.md 13.3, Carlos, 2026-12-08: "I want the softmax as the change
+     probability table appears. The softmax should be explicitly redone so we can see the impact on the softmax"):
+     the picked state's row with the hop, e to the power of each preference, their sum, the probabilities, and the
+     probabilities of the row before the hop. Shown to 3 decimals, so that every change shows. */
+  function softRow(row) {
+    var e = row.map(Math.exp), t = e.reduce(function (x, y) { return x + y; }, 0);
+    return { pw: e, sum: t, p: e.map(function (x) { return x / t; }) };
+  }
+  var SOFT = (function () {
+    var h = D.hop1, r0 = D.W0[h.s].slice(), r = r0.slice();
+    r[h.a] = thou(r[h.a] + D.eps);
+    var now = softRow(r), was = softRow(r0);
+    return { s: h.s, a: h.a, row: r, pw: now.pw, sum: now.sum, p: now.p, p0: was.p,
+      rowS: r.map(bet), pwS: now.pw.map(function (x) { return num(x, 3); }), sumS: num(now.sum, 3),
+      pS: now.p.map(function (x) { return num(x, 3); }), p0S: was.p.map(function (x) { return num(x, 3); }),
+      dS: now.p.map(function (x, i) { var d = Math.round((x - was.p[i]) * 1000) / 1000; return (d > 0 ? "+" : "") + num(d, 3); }) };
+  })();
 
   /* Probabilities of a row of preferences, two decimals (B.softmax, repeated for node). */
   function softmax(row) {
@@ -7739,7 +7792,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       "Which preference should change? One preference, picked at random.",
       sa(h1) + ". Its preference, " + bet(h1.w) + ", is Before.",
       "Add a little, " + EPS + ": After is " + bet(thou(h1.w + D.eps)) + ". A copy of the table takes it: the changed preferences.",
-      "With " + bet(thou(h1.w + D.eps)) + " in the changed preferences, softmax gives the changed probability table.",
+      "Softmax again on " + STATES[h1.s] + "'s row, with " + bet(thou(h1.w + D.eps)) + ": " + ACTIONS[h1.a] + " goes from " +
+        SOFT.p0S[h1.a] + " to " + SOFT.pS[h1.a] + ", the others give way.",
       "Its policy is followed for " + N + " episodes, with the same luck as on the left.",
       "Each episode has its return " + G1 + ".",
       "The average return " + AVG + " After is " + money(h1.after) + ". It goes next to Before.",
@@ -7782,6 +7836,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     /* The captions of the right half (sec3c3.js): the twin of 320 and 410, then the new preferences of 400 and 410,
        whose word NEW fades when they become the preferences. */
     capChanged: "CHANGED", capNew: "NEW",
+    soft: SOFT,
     /* The numbers of update i (1 to 300) as the panel of 410 and 420 writes them: its preference, Before and After of
        the preference and of the average, nabla and the new preference. r: { s, a, w, wNew, before, after, nabla }.
        Since 2026-12-02 the panel shows no changes and no arithmetic (Carlos: "Drop the rightmost column ... Show the
@@ -8473,6 +8528,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     d.wrap.classList.add("s3w-half", "s3w-" + side);
     d.side = side;
     Bd.el.appendChild(d.wrap);
+    // The episodes' row stands lower, so that the arrow from the probability table runs down, across and down into
+    // the episodes with room for each leg (REQUESTS.md 13.2: "The arrow ... looks awkward").
+    d.c.runs.classList.add("s3w-low");
+    d.c.g1.classList.add("s3w-low");
     d.c.upd = el("div", "s3c-cell s3w-updc");
     d.c.upd.style.gridArea = "upd";
     d.el.appendChild(d.c.upd);
@@ -8484,6 +8543,76 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     d.w.R = Word(d.rcap, tail);
     capSet(d.A, "");
     return d;
+  }
+  /* The softmax card of 320 (REQUESTS.md 13.3, 2026-12-08): softmax worked again on the picked state's row of the
+     changed preferences, in the right half's room of the episodes (empty until they come): the changed row, e to the
+     power of each preference and their sum, the probabilities, those before the hop and the change. Every number
+     from S3CT.soft (sec3c-text.js), which tools/check_proto.js asserts. */
+  function SoftCard(R) {
+    var S = X.soft, art = OB.art, c = { el: el("div", "s3w-sx ob-hide") };
+    c.el.style.gridArea = "runs-start / runs-start / runs-end / g1-end";
+    var head = el("div", "s3w-sxh");
+    head.appendChild(document.createTextNode("SOFTMAX AGAIN, "));
+    head.appendChild(art.stateChip(S.s));
+    head.appendChild(document.createTextNode(" ROW"));
+    c.el.appendChild(head);
+    var g = el("div", "s3w-sxg");
+    c.el.appendChild(g);
+    g.appendChild(el("span", "s3w-sxl"));
+    [0, 1, 2].forEach(function (a) { var h = el("span", "s3w-sxa"); h.appendChild(art.actionChip(a)); g.appendChild(h); });
+    g.appendChild(el("span", "s3w-sxs"));
+    function row(cls, label, vals, tail) {
+      var r = { cells: [] }, l = el("span", "s3w-sxl " + cls);
+      l.innerHTML = label;
+      g.appendChild(l);
+      r.parts = [l];
+      vals.forEach(function (v, a) { var e = el("span", "s3w-sxn " + cls, v); g.appendChild(e); r.cells.push(e); r.parts.push(e); });
+      var t = el("span", "s3w-sxs " + cls);
+      if (tail) t.innerHTML = tail;
+      g.appendChild(t);
+      r.parts.push(t);
+      r.tail = t;
+      return r;
+    }
+    c.th = row("th", "CHANGED " + OB.tex("\\theta"), S.rowS);
+    c.th.cells[S.a].classList.add("lit");
+    c.pw = row("pw", OB.tex("e^{\\theta}"), S.pwS, "SUM " + S.sumS);
+    c.p = row("p", OB.tex("\\div") + " " + S.sumS, S.pS);
+    c.p.cells[S.a].classList.add("lit");
+    c.p0 = row("p0", "BEFORE", S.p0S);
+    c.d = row("d", "CHANGE", S.dS);
+    c.d.cells.forEach(function (e, a) { e.classList.add(S.dS[a].charAt(0) === "+" ? "up" : "down"); });
+    c.rows = [c.th, c.pw, c.p, c.p0, c.d];
+    R.el.appendChild(c.el);
+    return c;
+  }
+  /* The card at step j of loop() on 320: shown at step 2 only; with motion the changed row flies in from the changed
+     preferences, then e to the power, the sum, the probabilities, which fly into the changed probability table, and
+     the row before with the change. Gives the time the probabilities land (the table comes then). */
+  function softCard(api, Bd, j, go) {
+    var c = Bd.sx, R = Bd.R, S = X.soft;
+    if (!c) return 0;
+    if (j !== 2) {
+      if (go && j === 3 && !c.el.classList.contains("ob-hide")) api.fade(c.el, false, { dur: 600 });
+      else hide(c.el);
+      return 0;
+    }
+    if (!go) {
+      c.el.classList.remove("ob-hide");
+      c.el.style.opacity = "";
+      c.rows.forEach(function (r) { r.parts.forEach(function (e) { e.classList.remove("ob-hide"); e.style.opacity = ""; e.style.visibility = ""; }); });
+      return 0;
+    }
+    c.rows.forEach(function (r) { r.parts.forEach(hide); });
+    api.show(c.el, true, { delay: 200, dur: 500 });
+    var T = { th: 700, pw: 1900, p: 3100, fly: 4300, p0: 5200 };
+    c.th.parts.forEach(function (e) { api.show(e, true, { delay: T.th, dur: 400 }); });
+    [0, 1, 2].forEach(function (a) { api.fly(R.T.num(S.s, a), c.th.cells[a], { delay: T.th + 150 * a, dur: 900, arc: 30 }); });
+    c.pw.parts.forEach(function (e, i) { api.show(e, true, { delay: T.pw + (i > 0 && i < 4 ? 220 * (i - 1) : i ? 800 : 0), dur: 500 }); });
+    c.p.parts.forEach(function (e, i) { api.show(e, true, { delay: T.p + (i > 0 && i < 4 ? 220 * (i - 1) : 0), dur: 500 }); });
+    [0, 1, 2].forEach(function (a) { api.fly(c.p.cells[a], R.Q.num(S.s, a), { delay: T.fly + 120 * a, dur: 1000, arc: 40 }); });
+    c.p0.parts.concat(c.d.parts).forEach(function (e) { api.show(e, true, { delay: T.p0, dur: 600 }); });
+    return T.fly;
   }
   /* The words of a half's captions: CHANGED on the table and the probability table (the twin), NEW on all four (the
      new preferences), or none. */
@@ -8523,7 +8652,12 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     L.c.aa.appendChild(Bd.C.el);
     R.c.aa.classList.add("s3w-gac");
     [Bd.zb.el, Bd.za.el, Bd.ga.el, Bd.U.el, Bd.C.el].forEach(hide);
-    L.loopRight = function () { return L.wrap.getBoundingClientRect().right + gapOf(Bd) / 2; };
+    // clear of the caption under the histogram, whose words overhang its cell (it crossed RETURN G1 OF EACH EPISODE)
+    L.loopRight = function () {
+      var rg = document.createRange();
+      rg.selectNodeContents(L.gcap);
+      return Math.max(L.wrap.getBoundingClientRect().right + gapOf(Bd) / 2, rg.getBoundingClientRect().right + 14);
+    };
     L.loopTop = function () { return L.el.getBoundingClientRect().top - 2; };
   }
   function gapOf(Bd) { return parseFloat(window.getComputedStyle(Bd.el).columnGap) || 0; }
@@ -8579,7 +8713,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     var st = stacked(), k = parseFloat(window.getComputedStyle(d.el).getPropertyValue("--k")) || 1;
     var spec = {
       sm: st ? [d.T.el, d.Q.el, { label: "SOFTMAX" }] : [d.T.grid, d.Q.grid, { label: "SOFTMAX", labelDy: -19 * k }],
-      play: [d.Q.el, d.stack, oneColumn() ? { from: "bottom", to: "top" } : { from: "bottom", to: "top", elbow: true }],
+      play: [d.Q.el, d.stack, oneColumn() ? { from: "bottom", to: "top" } : { from: "bottom", to: "top", elbow: true, gap: 6 }],
       g1: st ? [d.c.runs, d.c.g1, {}] : [d.stack, d.gstack, {}],
       // into the box After beside Before: an L into its right side; on a phone, where it stands under the histogram,
       // straight down
@@ -8755,6 +8889,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var R = Bd.R = Half(Bd, D.W0, { avg: h.after, avgCap: "AFTER" }, "R");
       R.layer(K.hopW(D.W0, h.s, h.a), "W0h", h.after);
       Parts(Bd, h);
+      Bd.sx = SoftCard(R);
     },
     /* Leaving at the last beat (Next to 360): the still copy, the table and the four numbers (sec3d.js). */
     leave: function () {
@@ -8810,9 +8945,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       } else R.T.set(Wh, { now: true });
     } else hide(R.T.el);
     words(R, j >= 1 ? "changed" : "", api, g(1), 4800 + at(1));
-    // 2: softmax, the changed probability table.
+    // 2: softmax, the changed probability table; on 320 softmax is first worked again on the picked row (13.3).
     R.Q.set(B.softmaxTable(Wh), { now: true });
-    api.show(R.Q.el, j >= 2, opt(g(2), 1300 + at(2)));
+    var tq = o.first ? softCard(api, Bd, j, go) : 0;
+    api.show(R.Q.el, j >= 2, opt(g(2), (tq ? tq - 200 : 1300) + at(2)));
     R.Q.rings(j === 2 ? [[h.s, null]] : []);
     // 3: its episodes, with the same luck.
     [R.n, R.brace, R.rcap].forEach(function (e) { api.show(e, j >= 3, opt(g(3), 900 + at(3))); });
@@ -8836,7 +8972,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       Bd.ga.el.style.visibility = "";
     }
     var ids = ["sm", "play", "g1", "avg"].slice(0, Math.max(0, Math.min(4, j - 1))), draw = {};
-    if (go) { if (j === 2) draw.sm = at(2); if (j === 3) draw.play = at(3); if (j === 4) draw.g1 = at(4); if (j === 5) draw.avg = 700 + at(5); }
+    if (go) { if (j === 2) draw.sm = (tq ? tq - 400 : 0) + at(2); if (j === 3) draw.play = at(3); if (j === 4) draw.g1 = at(4); if (j === 5) draw.avg = 700 + at(5); }
     arrowsOf(api, R, ids, { draw: draw, avgTo: j >= 5 && !g(5) ? Bd.ga.el : null });
     if (g(5)) api.at(4150 + at(5), function () { arrowsOf(api, R, ALL4, { avgTo: Bd.ga.el }); });
     // 6: the four boxes together.
@@ -9261,9 +9397,383 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   function dur(k) { var j = k - FIRST; return j < 8 ? 700 : Math.max(20, 700 * Math.pow(0.88, j - 7)); }
   /* The likeliest action of each state in a table of preferences (the first of equal ones). */
   function topOf(W) { return W.map(function (r) { var b = 0; for (var a = 1; a < r.length; a++) if (r[a] > r[b]) b = a; return b; }); }
-  OB.scene(MOVIE);
+  /* Since 2026-12-08 (REQUESTS.md 13.4: "Slide 18 revert it to the version we had before") scene 420 is the single
+     diagram of sec3c4.js; this movie on the board stays unregistered here: OB.scene(MOVIE) brings it back. */
+  void MOVIE;
 
   OB.s3w = { Word: Word };
+})();
+</script>
+<script>/* sec3c4.js */
+/* sec3c4.js: page 3, scene 420 "Many updates" as it was before round 12 (REQUESTS.md 13.4, Carlos, 2026-12-08:
+   "Slide 18 revert it to the version we had before. That part no right and left. But the slides before must keep
+   it."): one diagram (OB.s3c.Dia of sec3c.js, the grid s3c-mvd of sec3c.css), the panel of each update's backward
+   pass and update, the learning curve, and the movie of updates 2 to 300 with Pause and Again; the end: the likeliest
+   actions RUN, SERVICE, REPLACE, REPLACE, the optimal policy. Slides 12 to 17 (310 to 410) stay on the board with a
+   twin of sec3c3.js, which keeps its movie on the board unregistered.
+
+   The code is that of sec3c2.js at w3-cx-private 81aad3c^ (the scene 420 of 2026-12-02, with its View, Panel, Plot,
+   frames and pace), unchanged but for this head and the names of the console errors. Frame i: the preferences after
+   update i, their probabilities, the episodes of their policy on round i's dice (B.dice(12) for rounds up to 2,
+   B.dice(D.seeds.movieDiceBase + i) after), whose average is the update's row m[3] of S3C.movie and the curve's
+   point i (the curve of this scene plots the average after each update; the board's curve of 400 and 410 plots each
+   round's Before). The movie runs on its own requestAnimationFrame loop: it is stopped in beat() and leave(). */
+(function () {
+  "use strict";
+  var OB = window.OB, B = window.B, el = OB.el, D = window.S3C, X = window.S3CT, K = OB.s3c, RV = OB.s3cRuns;
+  if (!K || !RV) { console.error("sec3c4: sec3c.js or sec3c-runs.js is missing"); return; }
+
+
+  /* The frames: FR[0] the preferences at random; FR[i] update i: its preference, its numbers, then the preferences
+     and the probabilities after it, rebuilt from the movie's rows in hundredths (since 2026-11-18 a step alpha nabla is a multiple of half a
+     hundredth, as nabla = change / 0.02 with the change in cents; halves are exact in floating point, so the sums are
+     exact).
+     tools/check_proto.js checks that the rebuilt preferences end on D.end.W. */
+  var FR = (function () {
+    var H = D.W0.map(function (r) { return r.map(function (x) { return Math.round(x * 100); }); });
+    function bets() { return H.map(function (r) { return r.map(function (x) { return x / 100; }); }); }
+    var out = [{ i: 0, W: D.W0, P: B.softmaxTable(D.W0), g: D.start }];
+    D.movie.forEach(function (m, k) {
+      var s = m[0], a = m[1], w = H[s][a] / 100;
+      H[s][a] += m[2];
+      var W = bets();
+      out.push({ i: k + 1, s: s, a: a, w: w, wNew: H[s][a] / 100, nabla: m[2], g: m[3], before: m[4], after: m[5],
+        change: (Math.round(m[5] * 100) - Math.round(m[4] * 100)) / 100, W: W, P: B.softmaxTable(W) });
+    });
+    return out;
+  })();
+  var N = FR.length - 1, FIRST = 1;
+
+  /* The episodes of frame i's preferences on its round's dice (dice 12 for the preferences at random and rounds 1
+     and 2, B.dice(2000 + i) after), generated here and kept as the diagram draws them; their average must be the data's
+     (a console error if not). About 2 ms a frame, once. */
+  var SUM = [];
+  function runsOf(i) {
+    if (!SUM[i]) {
+      var d = i <= 2 ? RV.dice() : B.dice(D.seeds.movieDiceBase + i, D.n);
+      SUM[i] = RV.summary(OB.runs.play(FR[i].P, d, D.n));
+      if (OB.money(SUM[i].mean, 2) !== OB.money(FR[i].g, 2)) {
+        console.error("sec3c4: the episodes of frame " + i + " average " + OB.money(SUM[i].mean, 2) + ", the data says " + OB.money(FR[i].g, 2));
+      }
+    }
+    return SUM[i];
+  }
+
+
+  /* The panel of update i: the preference picked at random (its state and action), Before and After of the preference
+     and of the average return, then the update, nabla and the new preference. Since 2026-12-02 no column of changes
+     and no arithmetic (Carlos, of slide 17: "Drop the two lines of calculations below. Drop the rightmost column.
+     Instead. Show the update formula, the value of nabla and the resulting new preference. Don't show the intermediate
+     calcs"): under the grid the update theta = theta + alpha nabla as slides 15 and 16 write it, then nabla and the new
+     preference on one line, so that the panel keeps its height. A frame only writes numbers and the icons of theta. */
+  function Panel() {
+    var P = { el: el("div", "s3c-hp ob-box white") };
+    P.el.appendChild(el("div", "tb-zcap", "BACKWARD PASS AND UPDATE"));
+    var hd = el("div", "s3c-hphead");
+    P.cs = [0, 1, 2, 3].map(function (s) { var c = OB.art.stateChip(s); c.classList.add("ob-gone"); hd.appendChild(c); return c; });
+    P.ca = [0, 1, 2].map(function (a) { var c = OB.art.actionChip(a); c.classList.add("ob-gone"); hd.appendChild(c); return c; });
+    P.el.appendChild(hd);
+    var g = el("div", "s3c-hpgrid");
+    ["", "BEFORE", "AFTER"].forEach(function (t) { g.appendChild(el("div", "s3c-hph", t)); });
+    /* A number of the grid: its cell, and in it the number's own span (which a flight carries). */
+    function cell(cls) { var c = el("div", "s3c-hpc"), e = el("span", "s3c-hpn" + (cls ? " " + cls : "")); c.appendChild(e); g.appendChild(c); return e; }
+    P.thl = OB.html("div", "s3c-hpl", OB.tex(X.THW));
+    g.appendChild(P.thl);
+    P.w = cell(); P.w1 = cell();
+    g.appendChild(OB.html("div", "s3c-hpl", "AVERAGE " + OB.texIn(X.AVG)));
+    P.gb = cell(); P.ga = cell();
+    P.el.appendChild(g);
+    function line(parts) {
+      var l = el("div", "s3c-line s3c-hpf");
+      parts.forEach(function (q) { l.appendChild(q); });
+      P.el.appendChild(l);
+      return l;
+    }
+    P.upd = OB.texEl(X.upd(D.hop1.s, D.hop1.a));
+    P.l1 = line([P.upd]);
+    P.nab = OB.texNumEl("", "");
+    P.th2 = OB.texEl(X.THW + " =\\;");
+    P.res = OB.texNumEl("", "s3c-new");
+    P.l2 = line([OB.texEl("\\nabla =\\;"), P.nab, OB.texEl(",\\quad"), P.th2, P.res]);
+    function money(e, t, x) {
+      var r = +x.toFixed(2);
+      e.textContent = t;
+      e.classList.toggle("gain", r > 0);
+      e.classList.toggle("loss", r < 0);
+    }
+    P.set = function (r) {
+      var h = X.hop(r);
+      P.cs.forEach(function (c, s) { c.classList.toggle("ob-gone", s !== r.s); });
+      P.ca.forEach(function (c, a) { c.classList.toggle("ob-gone", a !== r.a); });
+      // theta of the entry picked, indexed by the icons of its state and action (Carlos, 2026-11-18).
+      P.thl.innerHTML = OB.tex(X.TH(r.s, r.a));
+      P.upd.innerHTML = OB.tex(X.upd(r.s, r.a));
+      P.th2.innerHTML = OB.tex(X.TH(r.s, r.a) + " =\\;");
+      P.w.textContent = h.w;
+      P.w1.textContent = h.w1;
+      money(P.gb, h.before, r.before);
+      money(P.ga, h.after, r.after);
+      P.nab.textContent = OB.texText(h.nabla);
+      P.res.textContent = OB.texText(h.wNew);
+    };
+    return P;
+  }
+
+  /* The learning curve: the average return after each update, point by point. Across, the updates from 0 to the larger
+     of 10 and the newest point's update: the first points stand apart, and the axis grows with the movie. Up, D.chart's
+     scale. Two tags (HTML over the plot) carry the numbers of points 0 and 1 in scene 410. */
+  var XMIN = 10;
+  function Plot() {
+    var C = { el: el("div", "s3c-plot") };
+    C.ylab = OB.html("div", "s3c-ylab", "AVERAGE " + OB.texIn(X.AVG));
+    C.el.appendChild(C.ylab);
+    C.svg = OB.svgEl("svg", { "class": "s3c-csvg", "aria-hidden": "true" });
+    C.el.appendChild(C.svg);
+    C.axes = OB.svgEl("g", {});
+    C.xt = OB.svgEl("g", {});
+    C.best = OB.svgEl("line", { "class": "s3c-best" });
+    C.bestLab = OB.svgEl("text", { "class": "s3c-bl" });
+    C.bestLab.textContent = X.bestLab;
+    C.curve = OB.svgEl("polyline", { "class": "s3c-curve" });
+    C.d0 = OB.svgEl("circle", { "class": "s3c-dot s3c-dot0", r: "5" });
+    C.dot = OB.svgEl("circle", { "class": "s3c-dot", r: "6" });
+    [C.axes, C.xt, C.best, C.bestLab, C.curve, C.d0, C.dot].forEach(function (e) { C.svg.appendChild(e); });
+    C.tags = [D.start, FR[1].g].map(function (v) {
+      var t = OB.moneyEl(v, 2);
+      t.classList.add("s3c-ptag", "ob-hide");
+      C.el.appendChild(t);
+      return t;
+    });
+    C.tagsOn = [false, false];
+    C.n = -1;
+    C.key = "";
+    C.showBest = false;
+    function xmax(n) { return Math.max(XMIN, n); }
+    function geo() {
+      var w = C.el.clientWidth, h = C.el.clientHeight, f = parseFloat(window.getComputedStyle(C.el).fontSize) || 11;
+      var g = { w: w, h: h, f: f, l: Math.round(f * 4.6 + 14), r: 14, t: Math.round(f * 2.4), b: Math.round(f * 2 + 14) };
+      g.y = function (v) { return g.t + (h - g.t - g.b) * (D.chart.hi - v) / (D.chart.hi - D.chart.lo); };
+      return g;
+    }
+    function text(parent, x, y, s, cls, anchor) {
+      var t = OB.svgEl("text", { x: x.toFixed(1), y: y.toFixed(1), "class": cls || "", "text-anchor": anchor || "start" });
+      t.textContent = s;
+      parent.appendChild(t);
+      return t;
+    }
+    function clear(gr) { while (gr.firstChild) gr.removeChild(gr.firstChild); }
+    function axes(g) {
+      clear(C.axes);
+      C.svg.setAttribute("width", g.w);
+      C.svg.setAttribute("height", g.h);
+      for (var v = D.chart.lo; v <= D.chart.hi; v += 100) {
+        var y = g.y(v);
+        C.axes.appendChild(OB.svgEl("line", { "class": v === 0 ? "s3c-zero" : "s3c-grid", x1: g.l, x2: g.w - g.r, y1: y, y2: y }));
+        text(C.axes, g.l - 9, y + g.f * 0.45, OB.money(v, 0), "s3c-tl", "end");
+      }
+      C.axes.appendChild(OB.svgEl("polyline", { "class": "s3c-ax", points: g.l + "," + g.t + " " + g.l + "," + (g.h - g.b) + " " + (g.w - g.r) + "," + (g.h - g.b) }));
+      text(C.axes, (g.l + g.w - g.r) / 2, g.h - 2, "UPDATES", "s3c-tt", "middle");
+    }
+    /* The ticks across, for the domain 0 to m: a step of 1, 2, 5, 10, 20, 25, 50 or 100, at most six of them. */
+    var STEPS = [1, 2, 5, 10, 20, 25, 50, 100];
+    function ticks(g, m, x) {
+      clear(C.xt);
+      var st = STEPS[STEPS.length - 1];
+      for (var j = 0; j < STEPS.length; j += 1) if (m / STEPS[j] <= 6) { st = STEPS[j]; break; }
+      for (var i = 0; i <= m; i += st) {
+        var xi = x(i);
+        C.xt.appendChild(OB.svgEl("line", { "class": "s3c-tick", x1: xi, x2: xi, y1: g.h - g.b, y2: g.h - g.b + 7 }));
+        text(C.xt, xi, g.h - g.b + 9 + g.f, String(i), "s3c-tl", "middle");
+      }
+    }
+    /* Points 0 to n (n = -1: none). */
+    C.draw = function (n) {
+      if (n !== undefined) C.n = n;
+      var g = geo();
+      if (!g.w || !g.h) return;
+      var key = g.w + "x" + g.h + "x" + g.f;
+      if (key !== C.key) { C.key = key; C.mk = -1; axes(g); }
+      var m = xmax(Math.max(0, C.n));
+      function x(i) { return g.l + (g.w - g.l - g.r) * i / m; }
+      if (m !== C.mk) { C.mk = m; ticks(g, m, x); }
+      var pts = [];
+      for (var j = 0; j <= C.n; j += 1) pts.push(x(j).toFixed(1) + "," + g.y(FR[j].g).toFixed(1));
+      C.curve.setAttribute("points", pts.join(" "));
+      C.d0.style.display = C.n >= 0 ? "" : "none";
+      C.d0.setAttribute("cx", x(0).toFixed(1));
+      C.d0.setAttribute("cy", g.y(FR[0].g).toFixed(1));
+      C.dot.style.display = C.n >= 1 ? "" : "none";
+      if (C.n >= 1) {
+        C.dot.setAttribute("cx", x(C.n).toFixed(1));
+        C.dot.setAttribute("cy", g.y(FR[C.n].g).toFixed(1));
+      }
+      C.tags.forEach(function (t, j) {
+        t.style.left = (x(j) + 10).toFixed(1) + "px";
+        t.style.top = (g.y(FR[j].g) + (j === 0 ? 4 : -g.f * 1.6)).toFixed(1) + "px";
+        t.classList.toggle("ob-hide", !C.tagsOn[j]);
+      });
+      var yb = g.y(D.end.best);
+      C.best.setAttribute("x1", g.l);
+      C.best.setAttribute("x2", g.w - g.r);
+      C.best.setAttribute("y1", yb);
+      C.best.setAttribute("y2", yb);
+      C.bestLab.setAttribute("x", g.l + 10);
+      C.bestLab.setAttribute("y", (yb - 9).toFixed(1));
+      C.best.style.display = C.bestLab.style.display = C.showBest ? "" : "none";
+    };
+    return C;
+  }
+
+  /* The view of 410 and 420: the lead, the diagram (OB.s3c.Dia) with the panel and the plot in cells of its own, the
+     bar of the movie under the plot (420). */
+  var VIEWS = [];
+  function View(root, bar) {
+    root.classList.add("s3c-root");
+    var V = { lead: K.lead(root) };
+    var d = V.d = K.Dia(FR[1].W, { avg: FR[1].g });
+    d.el.classList.add("s3c-mvd");
+    V.hop = Panel();
+    var ch = el("div", "s3c-cell s3c-hopc");
+    ch.style.gridArea = "hop";
+    ch.appendChild(V.hop.el);
+    d.el.appendChild(ch);
+    V.plot = Plot();
+    var cp = el("div", "s3c-cell s3c-plotc");
+    cp.style.gridArea = "plot";
+    cp.appendChild(V.plot.el);
+    d.el.appendChild(cp);
+    if (bar) {
+      var b = el("div", "s3c-mvbar");
+      V.pause = el("button", "ob-btn s3c-btn", "PAUSE");
+      V.pause.type = "button";
+      V.count = el("span", "s3c-count");
+      V.again = el("button", "ob-btn quiet s3c-btn", "AGAIN");
+      V.again.type = "button";
+      [V.pause, V.count, V.again].forEach(function (e) { b.appendChild(e); });
+      cp.appendChild(b);
+    }
+    root.appendChild(d.wrap);
+    VIEWS.push(V);
+    return V;
+  }
+  window.addEventListener("resize", function () { VIEWS.forEach(function (V) { if (V.plot.key) V.plot.draw(); }); });
+
+  /* Update i, everything at once: in the panel its backward pass and its update; in the diagram the preferences after
+     it (the changed preference ringed), their probabilities, the episodes of the new policy on the update's dice, their
+     histogram and average. plotN: the plot's last point (default i). */
+  function render(V, i, plotN) {
+    var d = V.d, r = FR[i];
+    d.T.set(r.W, { now: true });
+    V.hop.set(r);
+    d.T.mark([[r.s, r.a]]);
+    d.T.rings([[r.s, r.a]]);
+    d.Q.set(r.P, { now: true });
+    d.Q.rings([[r.s, null]]);
+    d.R.frame(runsOf(i));
+    d.A.set(r.g);
+    V.plot.draw(plotN === undefined ? i : plotN);
+    if (V.count) V.count.textContent = X.counter(i);
+  }
+  function arrows(V, api, pt) {
+    V.d.arrows(api, ["sm", "play", "g1", "avg"]);
+    if (pt) api.arrow("pt", V.d.A.el, V.plot.el, pt === true ? { dur: 1 } : pt);
+    else api.unarrow("pt");
+  }
+
+  /* 410. The learning curve: its axes, then its first two points, each flying from the number it plots. */
+
+
+  /* 420. Many updates: the movie. */
+  var MOVIE = {
+    page: 3, key: "proto-movie", order: 420, title: "Many updates", beats: X.movie.length,
+    build: function (root) {
+      var V = this.V = View(root, true), self = MOVIE;
+      V.M = { k: FIRST, t: 0, playing: false, raf: 0, last: 0, shown: -1 };
+      V.pause.addEventListener("click", function () {
+        if (V.M.playing) self.stop(); else if (V.M.k < N || V.M.t < dur(N)) self.play(); else self.play(true);
+      });
+      V.again.addEventListener("click", function () { self.play(true); });
+    },
+    /* Shows update k (only when the screen holds another). */
+    show: function (k) {
+      var V = MOVIE.V, was = V.M.shown;
+      if (k === V.M.shown) return;
+      V.M.shown = k;
+      render(V, k);
+      /* While the movie plays, a state whose likeliest action changes gets a small burst on its new cell: the
+         milestones of the learning, never a flourish per frame (juice.js; design/arcade-marquee-motion). */
+      if (V.M.playing && was >= 0 && OB.fx && OB.fx.milestone) {
+        var t0 = topOf(FR[was].W), t1 = topOf(FR[k].W);
+        t1.forEach(function (a, s) { if (a !== t0[s]) OB.fx.milestone(V.d.Q.cell(s, a)); });
+      }
+    },
+    /* The end of the movie (beat 1): the optimal policy's line and its average, the likeliest actions lit. */
+    extras: function (on) {
+      var V = MOVIE.V;
+      V.plot.showBest = on;
+      V.plot.draw();
+      V.d.Q.rings([]);
+      V.d.Q.mark(on ? D.end.top.map(function (a, s) { return [s, a]; }) : []);
+    },
+    stop: function () {
+      var V = MOVIE.V;
+      if (!V) return;
+      V.M.playing = false;
+      if (V.M.raf) cancelAnimationFrame(V.M.raf);
+      V.M.raf = 0;
+      V.pause.textContent = "PLAY";
+    },
+    /* Plays from where the movie stands (or from update 1): update k stays on the screen for dur(k). */
+    play: function (fromStart) {
+      var V = MOVIE.V, M = V.M, self = MOVIE;
+      self.stop();
+      if (fromStart || (M.k >= N && M.t >= dur(N))) { M.k = FIRST; M.t = 0; self.extras(false); M.shown = -1; self.show(FIRST); }
+      if (M.k === FIRST) { M.k = FIRST + 1; M.t = 0; }
+      M.playing = true;
+      M.last = 0;
+      V.pause.textContent = "PAUSE";
+      function tick(now) {
+        if (!M.playing) return;
+        if (!M.last) M.last = now;
+        M.t += now - M.last;
+        M.last = now;
+        while (M.k < N && M.t >= dur(M.k)) { M.t -= dur(M.k); M.k += 1; }
+        if (M.k >= N && M.t >= dur(N)) {
+          M.t = dur(N);
+          self.show(N);
+          self.stop();
+          if (self.beatNow === 1) self.extras(true);
+          return;
+        }
+        self.show(M.k);
+        M.raf = requestAnimationFrame(tick);
+      }
+      self.show(M.k);
+      M.raf = requestAnimationFrame(tick);
+    },
+    beat: function (k, api) {
+      var V = this.V, go = K.live(api, k);
+      MOVIE.beatNow = k;
+      MOVIE.stop();
+      K.say(V.lead, X.movie[k], api);
+      arrows(V, api, true);
+      if (k === 0 && go) { MOVIE.extras(false); V.M.shown = -1; MOVIE.play(true); return; }
+      V.M.k = N;
+      V.M.t = dur(N);
+      V.M.shown = -1;
+      MOVIE.show(N);
+      MOVIE.extras(k >= 1);
+      /* the optimal policy reached: confetti over the probabilities (juice.js; design/arcade-marquee-motion) */
+      if (k === 1 && go && OB.fx && OB.fx.celebrate) api.at(300, function () { OB.fx.celebrate(V.d.Q.el); });
+    },
+    leave: function () { MOVIE.stop(); }
+  };
+  /* The pace of the movie before 2026-11-16 (Carlos: "at the same speed"): 700 ms for each of the first eight updates
+     after update 1, then each 0.88 times the one before, down to 20 ms (about 16 s for updates 2 to 300). */
+  function dur(k) { var j = k - FIRST - 1; return j < 8 ? 700 : Math.max(20, 700 * Math.pow(0.88, j - 7)); }
+  /* The likeliest action of each state in a table of preferences (the first of equal ones). */
+  function topOf(W) { return W.map(function (r) { var b = 0; for (var a = 1; a < r.length; a++) if (r[a] > r[b]) b = a; return b; }); }
+  OB.scene(MOVIE);
 })();
 </script>
 <script>/* sec3d-data.js */
