@@ -535,43 +535,22 @@ sup { top: -0.55em; }
 .sof-hchg { transform: translate(0, -50%); color: var(--gain); font-weight: 700; font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); }
 .sof-hnab { color: var(--pink); }
 
-/* ==== The Trading Bot (2026-12-09): 8 states in compact rows, a third action (HOLD, a2, pink), the state's picture
-   and its words, the wallet's colour in the cells of an episode. */
-.tb {
-  --tb-cw: 92px; --tb-rh: 44px; --tb-hh: 44px; --tb-fs: 17px; --tb-sw: 92px; --tb-sg: 12px;
-  --tb-ew: 128px; --tb-bh: 8px; --tb-hf: 10px; --tb-tag: 8px; --tb-gly: 20px; --tb-chip: 12px;
-}
-.tb.tb-m {
-  --tb-cw: 78px; --tb-rh: 38px; --tb-hh: 40px; --tb-fs: 15px; --tb-sw: 78px; --tb-sg: 10px;
-  --tb-ew: 116px; --tb-bh: 7px; --tb-hf: 9px; --tb-tag: 7.4px; --tb-gly: 18px; --tb-chip: 11px;
-}
-.tb.tb-s {
-  --tb-cw: 58px; --tb-rh: 33px; --tb-hh: 34px; --tb-fs: 12px; --tb-sw: 58px; --tb-sg: 8px;
-  --tb-ew: 96px; --tb-bh: 5px; --tb-hf: 7px; --tb-tag: 6.6px; --tb-gly: 15px; --tb-chip: 9px;
-}
-.tb-c.a2 .tb-bar i, .tb-sbar i.a2 { background: var(--replace); }
+/* ==== The Trading Bot (2026-12-09; since the evening of that day 4 states and 2 actions, no wallet): the tables keep
+   the sizes of Old Bessie's 4 rows; the state's picture and its words; the cells of an episode tinted by the day's
+   reward (money won petrol, money lost crimson, $0 white: COLOR.md, money). */
 .tb-in { gap: 4px; }
 .tb-sv { padding-right: 8px; }
-.tb-sv .ob-van.tbs svg { width: auto; height: calc(var(--tb-rh) - 8px); }
-.tb-sv .ob-van.tbs .tag { font-size: calc(var(--tb-tag) * var(--tx) * var(--fz, 1)); }
-/* a state: its picture and its words, "LOW, MEDIUM" over the wallet in the wallet's ink */
 .ob-van.tbs { gap: 3px; }
 .ob-van.tbs .ob-art { line-height: 0; }
 .ob-van.tbs .tbs-tag { display: flex; flex-direction: column; align-items: center; gap: 1px; font-family: var(--px); font-weight: 700;
-  letter-spacing: 0.02em; line-height: 1.05; color: var(--ink); }
+  letter-spacing: 0.02em; line-height: 1.05; color: var(--ink); white-space: nowrap; }
 .ob-van.tbs.row { flex-direction: row; align-items: center; gap: 6px; }
 .ob-van.tbs.row .tbs-tag { align-items: flex-start; }
-.tbs-w.CASH { color: #0B776D; }
-.tbs-w.STOCK { color: #8A6500; }
-/* the cells of an episode: the wallet's colour (CASH turquoise, STOCK yellow), the action's glyph in navy */
-.runs-cell.tbw-CASH { background: #2EC4B6; }
-.runs-cell.tbw-STOCK { background: #FFD447; }
-.s2l-sa.a2 { background: var(--replace); }
+.runs-cell.tbr-gain { background: #BFE0E8; }
+.runs-cell.tbr-loss { background: #F7C6D4; }
+.runs-cell.tbr-zero { background: #FFFFFF; }
 .s2l-sv .ob-van.tbs svg { width: calc(var(--cw) - 4px); height: auto; }
 @media (max-width: 560px) {
-  .tb { --tb-cw: 58px; --tb-rh: 36px; --tb-hh: 36px; --tb-fs: 12px; --tb-sw: 58px; --tb-ew: 100px; --tb-tag: 6.6px; }
-  .tb.tb-m { --tb-cw: 50px; --tb-rh: 32px; --tb-hh: 32px; --tb-fs: 11px; --tb-sw: 50px; --tb-ew: 92px; --tb-tag: 6.2px; --tb-gly: 14px; }
-  .tb.tb-s { --tb-cw: 44px; --tb-rh: 28px; --tb-hh: 30px; --tb-fs: 9px; --tb-sw: 44px; --tb-ew: 80px; --tb-tag: 6px; --tb-gly: 12px; }
   .s2l-sv .ob-van.tbs svg { width: 52px; }
 }
 /* the name of a policy over its column may take two lines */
@@ -875,12 +854,10 @@ html.fx-still .lc-mrow, html.fx-still .lc-mdp .lc-mc { transition: none; }
 .lc-acard { display: flex; flex-direction: column; align-items: center; gap: calc(8px * var(--tx)); width: calc(190px + 40px * var(--tx));
   padding: calc(16px * var(--tx)); }
 .lc-acard.BUY { background: var(--lc-ship-soft); }
-.lc-acard.SELL { background: var(--lc-fix-soft); }
-.lc-acard.HOLD { background: #FFE0EA; }
+.lc-acard.WAIT { background: var(--lc-fix-soft); }
 .lc-aname { font-family: var(--sign); font-size: calc(calc(18px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.05em; line-height: 1; }
 .lc-aname.BUY, .lc-abig.BUY { color: var(--lc-ship-ink); }
-.lc-aname.SELL, .lc-abig.SELL { color: var(--lc-fix-ink); }
-.lc-aname.HOLD, .lc-abig.HOLD { color: #D1245A; }
+.lc-aname.WAIT, .lc-abig.WAIT { color: var(--lc-fix-ink); }
 .lc-abig { line-height: 0; }
 .lc-agloss { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); line-height: 1.35; text-align: center; color: var(--ink); }
 
@@ -1011,56 +988,61 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
   .lc-sess { width: 100%; max-width: 320px; }
 }
 
-/* ==== The Trading Bot (2026-12-09). */
-/* 110 the prices, then the 8 states: the pairs over the columns, CASH and STOCK on the left */
+/* ==== The Trading Bot (2026-12-09; since the evening of that day 4 states, no wallet, BUY or WAIT). */
+/* 110 the prices, then the 4 states, large, in one row */
 .lc-prices { display: flex; justify-content: center; align-items: flex-end; gap: calc(30px * var(--tx)); }
-.lc-sgrid8 { display: grid; grid-template-columns: auto repeat(4, auto); align-items: center; justify-items: center;
-  gap: calc(8px * var(--tx)) calc(22px * var(--tx)); }
-.lc-sgrid8 > .ob-van.pair .tbs-tag { color: var(--ink2); }
-.lc-wcap { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
-.lc-wcap.CASH { color: #0B776D; } .lc-wcap.STOCK { color: #8A6500; }
-/* 130 the 8 state picks in two columns (CASH, STOCK) in the slot STATE, the actions under one another */
-.lc-pgrid8 { display: grid; grid-template-columns: auto auto; gap: calc(5px * var(--tx)) calc(6px * var(--tx)); }
-.lc-dplay .lc-pgrid8 .lc-dpick > .ob-van { padding: 2px 6px 1px 3px; gap: 4px; }
-.lc-dplay .lc-pgrid8 .lc-dpick .ob-van svg { width: calc(28px + 6px * var(--tx)); }
-.lc-pgrid8 .tbs-tag { font-size: calc(calc(7.2px * var(--tx)) * var(--fz, 1)); }
-.lc-tabs { display: flex; justify-content: center; align-items: flex-start; gap: calc(26px * var(--tx)); flex-wrap: wrap; }
+.lc-sgrid4 { display: flex; justify-content: center; align-items: flex-end; gap: calc(44px * var(--tx)); flex-wrap: wrap; margin-top: calc(10px * var(--tx)); }
+.lc-sgrid4 .tbs-tag { font-size: calc(calc(14px * var(--tx)) * var(--fz, 1)); }
+/* 120 two action cards, larger */
+.lc-acard { width: calc(230px + 50px * var(--tx)); }
+/* 130 the 4 state picks two by two in the slot STATE, the 2 actions under one another */
+.lc-dplay .lc-pst { display: grid; grid-template-columns: auto auto; gap: calc(6px * var(--tx)); }
+.lc-dplay .lc-pst .lc-dpick > .ob-van { padding: 3px 8px 2px 4px; gap: 5px; justify-content: flex-start; }
+.lc-dplay .lc-pst .lc-dpick .ob-van svg { width: calc(30px + 6px * var(--tx)); }
+.lc-pst .tbs-tag { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); }
+.lc-tabs { display: flex; justify-content: center; align-items: center; gap: calc(20px * var(--tx)); flex-wrap: wrap; }
 .lc-oface { display: inline-flex; }
 .lc-dcards .s1-out1 .ob-van.tbs { flex-direction: row; }
+.lc-dcards .s1-out1 .ob-van.tbs svg { width: calc(40px + 8px * var(--tx)); }
+.lc-dcards .s1-out1 .ob-van .tbs-tag { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); }
 .lc-dcards .ob-money.loss { color: var(--loss); }
+/* the reward of an outcome card, worked out at beat 6: "$150 - $100 =" before it */
+.lc-omoney { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 1px; white-space: nowrap; }
+.lc-oform { font-family: var(--px); font-weight: 700; font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); color: var(--ink2); }
 /* 140 the board with 8 days of the Trading Bot's states */
-.lc-board .s2l-sv .ob-van.tbs svg { width: calc(40px + 8px * var(--tx)); height: auto; }
+.lc-board .s2l-sv .ob-van.tbs svg { width: calc(44px + 8px * var(--tx)); height: auto; }
 /* the card and scene 160 */
 .lc-cch { rotate: 4deg; }
 .lc-spic .ob-van.tbs svg { width: 58px; height: auto; }
-@media (max-width: 560px) {
-  .lc-prices { gap: 12px; }
-  .lc-sgrid8 { gap: 6px 6px; }
-  .lc-sgrid8 .ob-van.tbs svg { width: 60px; height: auto; }
-  .lc-sgrid8 .tbs-tag { font-size: 6.4px; }
-  .lc-mon .ob-art svg { max-width: 120px; height: auto; }
-  .lc-pgrid8 .tbs-tag { display: none; }
-  .lc-dplay .lc-pgrid8 .lc-dpick .ob-van svg { width: 34px; }
-  .lc-board .s2l-sv .ob-van.tbs svg { width: 34px; }
-}
 .lc-lead.xwide .ob-say { max-width: 74ch; }
-.lc-tabs { gap: calc(20px * var(--tx)); align-items: center; }
 @media (min-width: 561px) { .lc-tabs { flex-wrap: nowrap; } .lc-mdp.lc-tight { row-gap: 0; } }
-.lc-mdp.lc-tight .lc-mc.st .tbs-tag { font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); }
-.lc-dplay .lc-pgrid8 { gap: calc(3px * var(--tx)) calc(6px * var(--tx)); }
+.lc-mdp.lc-tight .lc-mc.st .tbs-tag { font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); }
 .lc-sess .lc-spic .runs-block { zoom: 0.74; }
 .ob-box.lc-dbox { background: var(--lc-r-fill); border-color: var(--lc-r-line); }
 @media (max-width: 560px) {
   .lc-prices { flex-wrap: wrap; gap: 6px 14px; }
   .lc-price.big { font-size: 13px; }
-  .lc-sgrid8 > .ob-van:not(.pair) .tbs-tag { display: none; }
-  .lc-sgrid8 .ob-van.tbs svg { width: 54px; }
-  .lc-sgrid8 > .ob-van.pair svg { width: 36px; }
-  .lc-sgrid8 > .ob-van.pair .tbs-tag { font-size: 6px; }
-  .lc-wcap { font-size: 9px; }
-}
-@media (max-width: 560px) {
+  .lc-sgrid4 { gap: 10px 18px; }
+  .lc-sgrid4 .ob-van.tbs svg { width: 76px; height: auto; }
+  .lc-sgrid4 .tbs-tag { font-size: 9px; }
+  .lc-mon .ob-art svg { max-width: 120px; height: auto; }
+  .lc-acard { width: 160px; }
+  .lc-dplay .lc-pst { display: grid; grid-template-columns: auto auto; gap: 4px 6px; }
+  .lc-dplay .lc-pst .lc-dpick > .ob-van { min-width: 0; padding: 2px 6px 1px 3px; }
+  .lc-dplay .lc-pst .lc-dpick .ob-van svg { width: 32px; }
+  .lc-pst .tbs-tag { font-size: 8px; }
+  .lc-dcards .s1-out1 .ob-van.tbs svg { width: 38px; }
+  .lc-oform { font-size: 9px; }
+  .lc-board .s2l-sv .ob-van.tbs svg { width: 34px; }
   .ob-card .road.lc-road .runs-block { zoom: 0.55; }
+}
+/* 130 between 561 and 1300 px wide (1180 x 820 and 1080 x 740 at --tx 1.4): shorter arrows and gaps, so that the picks
+   two by two, the box and the card with its worked reward fit the width */
+@media (min-width: 561px) and (max-width: 1300px) {
+  .lc-dplay, .lc-dplay .s1-rflow { gap: 8px; }
+  .lc-dplay .s1-pair { gap: 8px; }
+  .lc-dplay .sof-arr { width: 22px; }
+  .lc-dcards .s1-out1 { min-width: 0; }
 }
 </style>
 <style>/* lc-2s1.css */
@@ -1117,20 +1099,26 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
   .lc-calll { min-height: calc(3 * var(--lc-ch) + 2 * var(--lc-cg)); }
 }
 
-/* ==== The Trading Bot (2026-12-09): 210 the prices and the 8 states in the box STATES; the table of P and the box of
-   DOLLARS side by side under TRANSITION DYNAMICS. */
+/* ==== The Trading Bot (2026-12-09; 4 states since the evening of that day): 210 the 4 states in the box STATES, two
+   by two with their words; the table of P and the box of DOLLARS side by side under TRANSITION DYNAMICS. 220 the box's
+   reward, a question mark until the first call. */
 .lc-partb.lc-partst { align-items: center; }
-.lc-part8 { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 6px; }
+.lc-mach .lc-machr { flex-direction: column; gap: calc(4px * var(--tx)); }
+.lc-mach .lc-machr .lc-code { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); }
+.lc-part4 { display: grid; grid-template-columns: repeat(2, auto); gap: calc(6px * var(--tx)) calc(14px * var(--tx)); }
+.lc-part4 .tbs-tag { font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); }
 .lc-partdyn { display: flex; align-items: flex-start; gap: calc(14px * var(--tx)); }
-.lc-partb > .lc-act { font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); }
+.lc-partb > .lc-act { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
 .lc-partcol > .lc-partc:nth-child(2) .lc-partb { align-items: stretch; }
 @media (min-width: 561px) { .lc-parts { flex-wrap: nowrap; } }
 @media (max-width: 560px) {
   .lc-mach .sof-dslot .ob-van svg { width: 54px; height: auto; }
   .lc-mach .sof-dslot .tbs-tag { font-size: 7px; }
-  .lc-part8 .ob-van svg { width: 34px; height: auto; }
+  .lc-part4 .ob-van svg { width: 38px; height: auto; }
+  .lc-part4 .tbs-tag { font-size: 7px; }
   .lc-partdyn { flex-direction: column; align-items: center; }
   .lc-partcol { flex-direction: column; align-items: center; }
+  .lc-mach .lc-machr .lc-code { font-size: 8.5px; }
 }
 </style>
 <style>/* lc-3s2.css */
@@ -1157,10 +1145,6 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
   .lc-lane .lc-larr { rotate: 90deg; margin: 6px 0; }
   .lc-lempty { min-width: 220px; }
 }
-/* 330: the policy by its name in a box (the Trading Bot, 2026-12-09: a column of 8 rows per lane does not fit) */
-.lc-lname { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: calc(10px * var(--tx)) calc(14px * var(--tx)); }
-.lc-lnt { font-family: var(--sign); letter-spacing: 0.04em; font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); line-height: 1.15;
-  text-align: center; max-width: 9em; }
 </style>
 <style>/* lc-4s3.css */
 /* lc-4s3.css: chapter 3, scenes 400 to 450 (lc-4s3.js). */
@@ -1217,6 +1201,15 @@ html.fx-still .lc-sta { transition: none; }
   .lc-bandl { position: static; display: inline-block; translate: none; }
   .lc-staf { font-size: 12px; }
   .lc-three { gap: 10px; }
+}
+
+/* 450 (the Trading Bot, 4 states): the three tables at the size m; below 1300 px wide at the size s, so that they stay
+   in one row */
+@media (min-width: 561px) and (max-width: 1300px) {
+  .lc-three .tb.tb-m {
+    --tb-cw: 72px; --tb-rh: 44px; --tb-hw: 54px; --tb-hh: 38px; --tb-fs: 12px; --tb-sw: 72px; --tb-sg: 8px;
+    --tb-ew: 112px; --tb-bh: 6px; --tb-hf: 7px; --tb-tag: 7px; --tb-van: 40px; --tb-gly: 15px; --tb-chip: 9px;
+  }
 }
 </style>
 <style>/* skin-base.css */
@@ -2899,45 +2892,43 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 <script>/* notation.js */
 /* notation.js: the Trading Bot drawn in the notation of the Old Bessie pages (02_old_bessie), for the story page of
    09_live_coding_trading_bot (2026-12-09). A copy of ../../../../08_live_coding/source/shared/sof-notation.js (Ship or
-   Fix, round 14 of REQUESTS.md) adapted to the Trading Bot's 8 states and 3 actions. It lives in game/ beside the
+   Fix, round 14 of REQUESTS.md) adapted to the Trading Bot's 4 states and 2 actions (since the evening of 2026-12-09,
+   REQUESTS.md 19.10: no wallet). It lives in game/ beside the
    scenes, so that the story page does not depend on ../shared/, which the live coding page of this folder owns.
 
    Plain DOM and CSS (notation.css): no engine, no motion. The parts carry Old Bessie's own class names (tb- for the
    tables of tables.js, runs- for the episodes of runs.js, s2l- for the road of sec2-kit.js, s1- for the box of the
    transition dynamics of sec1.js), so the skin's rules for them apply as on Old Bessie.
 
-   A state is a string key "LOW,MEDIUM,CASH": yesterday's price, today's price, the wallet (the code's tuple
-   ("LOW", "MEDIUM", "CASH")). Its picture: a small chart of two bars, yesterday (light) and today (dark), their
-   heights LOW, MEDIUM, HIGH, an arrow from one top to the other (petrol when the price rose, crimson when it fell),
-   and beside it the wallet: CASH a turquoise banknote with a dollar sign, STOCK a yellow share certificate with a
-   rosette. Under or beside it its words, "LOW, MEDIUM" over "CASH".
+   A state is a string key "LOW,MEDIUM": yesterday's price, today's price (the code's tuple ("LOW", "MEDIUM")). Its
+   picture: a small chart of two bars, yesterday (light) and today (dark), their heights LOW, MEDIUM, HIGH, an arrow
+   from one top to the other (petrol when the price rose, crimson when it fell). Under or beside it its words,
+   "LOW, MEDIUM".
 
    window.TBN
-     PRICES, PAIRS, STATES, ACTIONS   the names, in the code's order (block1_mdp.py)
-     A[action]                  the class index of an action: BUY 0 (blue), SELL 1 (orange), HOLD 2 (pink), the
-                                colours of Old Bessie's actions RUN, SERVICE, REPLACE (COLOR.md)
-     parse(key) -> [y, t, w]    the three parts of a state key; words(key) "LOW, MEDIUM, CASH"
+     PRICES, STATES, ACTIONS    the names, in the code's order (block1_mdp.py)
+     A[action]                  the class index of an action: BUY 0 (blue), WAIT 1 (orange), the colours of Ship or
+                                Fix's SHIP and FIX (COLOR.md)
+     parse(key) -> [y, t]       the two parts of a state key; words(key) "LOW, MEDIUM"
      tex(src), money(x, places), num(x, d), fmt(kind, x), wfmt(x), weights(T, gamma)
-     face(key, w, opts)         the state's picture, an SVG string w px wide; a key of two parts ("LOW,MEDIUM") draws the
-                                price pair alone (no wallet)
-     glyph(action, px)          the line glyph of an action: BUY a cart, SELL a price tag, HOLD a pause sign
+     face(key, w, opts)         the state's picture, an SVG string w px wide
+     glyph(action, px)          the line glyph of an action: BUY a cart, WAIT a pause sign
      die(px), dieEl(px)         the die of the transition dynamics (only in its box, as on Ship or Fix)
      q(cls)                     the plain pink question mark of page 2
      stateHead(key, opts)       span.ob-van.tbs: the picture and the words; opts.size (px), opts.label (false: no
-                                words), opts.row (the words beside the picture, in two lines)
-     actionChip, actionButton, arrow, column, table, runs, avgBox, road, dynamics, outcome, hop: as in
-                                sof-notation.js, for 8 states and 3 actions; road names the time step DAY */
+                                words), opts.row (the words beside the picture)
+     actionChip, actionButton, arrow, column, table, runs, avgBox, road, dynamics, hop: as in sof-notation.js, for 4
+                                states and 2 actions; road names the time step DAY; runs tints a day's cell by its
+                                reward (petrol won, crimson lost, white $0) */
 (function () {
   "use strict";
   var D = document, NAVY = "#1E1442", PINK = "#F2386F";
   var PRICES = ["LOW", "MEDIUM", "HIGH"];
-  var PAIRS = ["LOW,MEDIUM", "HIGH,MEDIUM", "MEDIUM,LOW", "MEDIUM,HIGH"];
-  var STATES = [];
-  ["CASH", "STOCK"].forEach(function (w) { PAIRS.forEach(function (p) { STATES.push(p + "," + w); }); });
-  var ACTIONS = ["BUY", "SELL", "HOLD"];
-  var A = { BUY: 0, SELL: 1, HOLD: 2 };
+  var STATES = ["LOW,MEDIUM", "HIGH,MEDIUM", "MEDIUM,LOW", "MEDIUM,HIGH"];
+  var ACTIONS = ["BUY", "WAIT"];
+  var A = { BUY: 0, WAIT: 1 };
   var LEVEL = { LOW: 1, MEDIUM: 2, HIGH: 3 };
-  var COL = { CASH: "#2EC4B6", STOCK: "#FFD447", UP: "#0E7490", DOWN: "#C21848", YDAY: "#DCD5EC", TODAY: "#4A4268" };
+  var COL = { UP: "#0E7490", DOWN: "#C21848", YDAY: "#DCD5EC", TODAY: "#4A4268" };
 
   function parse(key) { return String(key).split(","); }
   function words(key) { return parse(key).join(", "); }
@@ -2990,44 +2981,21 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       ' Z" fill="' + c + '" stroke="' + c + '" stroke-width="1.6" stroke-linejoin="round"/>');
     return s.join("");
   }
-  /* The wallet: CASH a banknote with a dollar sign, STOCK a share certificate with a rosette. cx, cy: its centre. */
-  function walletArt(w, cx, cy) {
-    var o = 'stroke="' + NAVY + '" stroke-width="2.6" stroke-linejoin="round"';
-    if (w === "CASH") {
-      return '<rect x="' + (cx - 21) + '" y="' + (cy - 12) + '" width="42" height="26" rx="4" fill="' + COL.CASH + '" ' + o + "/>" +
-        '<circle cx="' + cx + '" cy="' + (cy + 1) + '" r="8.4" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="2"/>' +
-        '<path d="M' + (cx + 2.6) + " " + (cy - 2.6) + " Q" + cx + " " + (cy - 4.4) + " " + (cx - 2.4) + " " + (cy - 2.6) + " Q" + (cx - 3.8) + " " + (cy + 0.2) +
-        " " + cx + " " + (cy + 1) + " Q" + (cx + 3.8) + " " + (cy + 1.8) + " " + (cx + 2.4) + " " + (cy + 4.6) + " Q" + cx + " " + (cy + 6.4) + " " + (cx - 2.6) + " " + (cy + 4.6) +
-        " M" + cx + " " + (cy - 6) + " V" + (cy + 8) + '" fill="none" stroke="' + NAVY + '" stroke-width="1.8" stroke-linecap="round"/>' +
-        '<circle cx="' + (cx - 15) + '" cy="' + (cy + 1) + '" r="2" fill="' + NAVY + '"/><circle cx="' + (cx + 15) + '" cy="' + (cy + 1) + '" r="2" fill="' + NAVY + '"/>';
-    }
-    return '<path d="M' + (cx - 17) + " " + (cy - 20) + " H" + (cx + 10) + " L" + (cx + 17) + " " + (cy - 13) + " V" + (cy + 20) + " H" + (cx - 17) + ' Z" fill="' + COL.STOCK + '" ' + o + "/>" +
-      '<path d="M' + (cx + 10) + " " + (cy - 20) + " V" + (cy - 13) + " H" + (cx + 17) + '" fill="none" ' + o + "/>" +
-      '<path d="M' + (cx - 11) + " " + (cy - 10) + " H" + (cx + 4) + " M" + (cx - 11) + " " + (cy - 4) + " H" + (cx + 10) + " M" + (cx - 11) + " " + (cy + 2) + " H" + (cx + 2) +
-      '" stroke="' + NAVY + '" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="M' + (cx + 4) + " " + (cy + 14) + " L" + (cx + 2) + " " + (cy + 23) + " L" + (cx + 6) + " " + (cy + 21) + " L" + (cx + 9) + " " + (cy + 24) + " L" + (cx + 11) + " " + (cy + 15) +
-      '" fill="' + PINK + '" stroke="' + NAVY + '" stroke-width="1.6" stroke-linejoin="round"/>' +
-      '<circle cx="' + (cx + 7.5) + '" cy="' + (cy + 10) + '" r="6" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="2"/>' +
-      '<circle cx="' + (cx + 7.5) + '" cy="' + (cy + 10) + '" r="2.4" fill="' + PINK + '"/>';
-  }
-  /* The picture of a state (or of a price pair): a white sticker with a navy outline and a hard navy shadow. */
+  /* The picture of a state: a white sticker with a navy outline and a hard navy shadow. */
   function face(key, w, opts) {
-    var p = parse(key), wallet = p[2] || null;
-    var W = wallet ? 128 : 76, H = 84, s = [];
+    var p = parse(key);
+    var W = 76, H = 84, s = [];
     s.push('<rect x="4" y="4" width="' + (W - 10) + '" height="' + (H - 10) + '" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7"/>');
     s.push('<rect x="8" y="8" width="' + (W - 10) + '" height="' + (H - 10) + '" rx="11" fill="' + NAVY + '"/>');
     s.push('<rect x="4" y="4" width="' + (W - 10) + '" height="' + (H - 10) + '" rx="11" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="3"/>');
     s.push(pairArt(p[0], p[1], 12));
-    if (wallet) s.push(walletArt(wallet, 94, 40));
     return svg("0 0 " + W + " " + H, w, Math.round(w * H / W), s.join(""), "tbs-svg");
   }
-  /* The line glyphs of the actions, in currentColor: BUY a cart, SELL a price tag, HOLD a pause sign. */
+  /* The line glyphs of the actions, in currentColor: BUY a cart, WAIT a pause sign. */
   var GLYPH = {
     BUY: '<g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">' +
       '<path d="M2.5 4 H5.2 L7.6 15 H18 L20.4 7.4 H6.1"/><circle cx="9.2" cy="19.2" r="1.7"/><circle cx="16.4" cy="19.2" r="1.7"/></g>',
-    SELL: '<g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">' +
-      '<path d="M3 4.2 V11.4 L12.6 21 L21 12.6 L11.4 3 H4.2 Z"/><circle cx="7.8" cy="7.8" r="1.7"/></g>',
-    HOLD: '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8.5 5.5 V18.5 M15.5 5.5 V18.5"/></g>'
+    WAIT: '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8.5 5.5 V18.5 M15.5 5.5 V18.5"/></g>'
   };
   function glyph(a, px) {
     var s = px || 20;
@@ -3046,14 +3014,13 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   function stateHead(key, opts) {
     opts = opts || {};
     var p = parse(key);
-    var v = el("span", "ob-van tbs" + (opts.row ? " row" : "") + (p[2] ? " " + p[2] : " pair"));
+    var v = el("span", "ob-van tbs pair" + (opts.row ? " row" : ""));
     var a = el("span", "ob-art");
     a.innerHTML = face(key, opts.size || 64);
     v.appendChild(a);
     if (opts.label !== false) {
       var t = el("span", "tag tbs-tag");
       t.appendChild(el("span", "tbs-pp", p[0] + ", " + p[1]));
-      if (p[2]) t.appendChild(el("span", "tbs-w " + p[2], p[2]));
       v.appendChild(t);
     }
     v.title = words(key);
@@ -3123,7 +3090,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 
   /* ---------------------------------------------------------------------------------------------------------------
      The table of preferences and the probability table (tables.js, table): states on the left, actions on top. values:
-     { key: [BUY, SELL, HOLD] } or null. */
+     { key: [BUY, WAIT] } or null. */
   function actionHead(a, size) {
     var h = el("div", "tb-ah a" + A[a]);
     h.appendChild(html("span", "tb-gl", glyph(a, { l: 20, m: 18, s: 15 }[size] || 20)));
@@ -3217,12 +3184,12 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   }
 
   /* ---------------------------------------------------------------------------------------------------------------
-     Episodes as runs.js draws them: one cell a day in the colour of the wallet (CASH turquoise, STOCK yellow), the
-     action's glyph in it, the return G1 at the end. */
-  function runCell(s, a) {
-    var c = el("span", "runs-cell tbw-" + parse(s)[2]);
+     Episodes as runs.js draws them: one cell a day, the action's glyph in it, tinted by the day's reward (money won
+     petrol, money lost crimson, $0 white: COLOR.md, money), the return G1 at the end. */
+  function runCell(s, a, r) {
+    var c = el("span", "runs-cell tbr-" + (r > 0 ? "gain" : r < 0 ? "loss" : "zero"));
     c.innerHTML = glyph(a, 16);
-    c.title = words(s) + ": " + a;
+    c.title = words(s) + ": " + a + ", " + money(r);
     return c;
   }
   function runs(eps, opts) {
@@ -3242,7 +3209,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var r = el("div", "runs-row");
       if (opts.label !== false) r.appendChild(el("span", "runs-no", String(i + 1)));
       var cs = el("span", "runs-cells"), cells = [];
-      for (var t = 0; t < ep.actions.length; t++) { var c = runCell(ep.states[t], ep.actions[t]); cs.appendChild(c); cells.push(c); }
+      for (var t = 0; t < ep.actions.length; t++) { var c = runCell(ep.states[t], ep.actions[t], ep.rewards[t]); cs.appendChild(c); cells.push(c); }
       r.appendChild(cs);
       if (opts.g1 !== false) {
         var g = el("span", "ob-money runs-g1 " + (ep.G1 > 0 ? "gain" : ep.G1 < 0 ? "loss" : ""), money(ep.G1, places));
@@ -3348,7 +3315,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   }
 
   /* ---------------------------------------------------------------------------------------------------------------
-     The box of the transition dynamics (sec1.js, scene 700) and its outcome cards. */
+     The box of the transition dynamics (sec1.js, scene 700). */
   function dynamics(opts) {
     opts = opts || {};
     var X = {};
@@ -3380,25 +3347,6 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     X.setAction(opts.action === undefined ? "BUY" : opts.action);
     return X;
   }
-  function outcome(next, reward, n) {
-    var c = el("div", "s1-out1 ob-box sof-out");
-    c.appendChild(stateHead(next, { size: 56, row: true }));
-    c.appendChild(el("span", "ob-money " + (reward > 0 ? "gain" : reward < 0 ? "loss" : ""), money(reward)));
-    var cnt = el("div", "count"), b = el("b", "", "");
-    cnt.appendChild(b);
-    var word = D.createTextNode("");
-    cnt.appendChild(word);
-    c.appendChild(cnt);
-    var O = { el: c, count: b, face: c.firstChild };
-    O.set = function (k) {
-      cnt.style.visibility = k === null || k === undefined ? "hidden" : "";
-      b.textContent = k === null || k === undefined ? "" : String(k);
-      word.textContent = k === 1 ? " roll" : " rolls";
-    };
-    O.set(n);
-    return O;
-  }
-
   /* ---------------------------------------------------------------------------------------------------------------
      Page 3's triangle of the hop (sec3d.js, hopPlot), small and without numbers. */
   var SVGNS = "http://www.w3.org/2000/svg";
@@ -3440,12 +3388,12 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   }
 
   window.TBN = {
-    PRICES: PRICES, PAIRS: PAIRS, STATES: STATES, ACTIONS: ACTIONS, A: A, LEVEL: LEVEL, COL: COL, NAVY: NAVY,
+    PRICES: PRICES, STATES: STATES, ACTIONS: ACTIONS, A: A, LEVEL: LEVEL, COL: COL, NAVY: NAVY,
     parse: parse, words: words, tex: tex, money: money, num: num, fmt: fmt, wfmt: wfmt, weights: weights,
     face: face, glyph: glyph, die: die, dieEl: dieEl, q: q,
     stateHead: stateHead, actionChip: actionChip, actionButton: actionButton, arrow: arrow,
     column: column, table: table, runs: runs, runCell: runCell, avgBox: avgBox, road: road,
-    dynamics: dynamics, outcome: outcome, hop: hop
+    dynamics: dynamics, hop: hop
   };
 })();
 </script>
@@ -3460,29 +3408,29 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
    after the engine (core.js, art.js, the skins, KaTeX, tex.js), notation.js and links.js, before the scenes
    (lc-1open.js, lc-2s1.js, lc-3s2.js, lc-4s3.js). ../CLAUDE.md lists the scenes and the rules.
 
-   K.M        the MDP of ../../code/block1_mdp.py and block2_episodes.py: PRICES, DOLLARS (the toy prices LOW $50,
-              MEDIUM $100, HIGH $150), PAIRS (yesterday, today), STATES (the 8 keys "LOW,MEDIUM,CASH", in the code's
-              order), ACTIONS, P (a pair to the probabilities of tomorrow's LOW, MEDIUM, HIGH), START, T (8 days),
-              GAMMA (0.9); tools/check_story.js asserts them against the code
-   K.reward(s, a), K.next(s, a, tomorrow)   the rule of the given function transition: BUY with CASH pays today's price
-              (reward minus the price, the wallet holds the STOCK), SELL with the STOCK brings it in (the wallet holds
-              CASH), anything else $0; the next state is (today, tomorrow, wallet)
-   K.COL      the colours, all from ../../../../COLOR.md: the actions BUY, SELL, HOLD take RUN, SERVICE, REPLACE (blue,
-              orange, pink); the wallet CASH and STOCK the van's HEALTHY and WORN (turquoise, yellow); P and DOLLARS
-              the colours of the boxes of Ship or Fix's P and REWARD (lavender, petrol)
+   K.M        the MDP of ../../code/block1_mdp.py and block2_episodes.py (since the evening of 2026-12-09, REQUESTS.md
+              19.10: 4 states, no wallet): PRICES, DOLLARS (the toy prices LOW $50, MEDIUM $100, HIGH $150), STATES (the
+              4 keys "LOW,MEDIUM", yesterday's and today's price, in the code's order), ACTIONS (BUY, WAIT), P (a state
+              to the probabilities of tomorrow's LOW, MEDIUM, HIGH), START, T (8 days), GAMMA (0.9);
+              tools/check_story.js asserts them against the code
+   K.reward(s, a, tomorrow), K.next(s, a, tomorrow)   the rule of the given function transition: BUY earns
+              tomorrow's price minus today's (the share is bought today and sold tomorrow), WAIT $0; the next state is
+              (today, tomorrow), whatever the action
+   K.COL      the colours, all from ../../../../COLOR.md: the actions BUY and WAIT take Ship or Fix's SHIP and FIX
+              (blue, orange); P and DOLLARS the colours of the boxes of Ship or Fix's P and REWARD (lavender, petrol)
    K.art      the pictures, SVG strings: bot(w) the trading bot, chart(w) a price chart, laptop(px), arrow(px), loop(px)
    K.st(key, opts)            a state: its picture and its words (window.TBN.stateHead), opts.row: words beside it
-   K.act(a, opts)             an action chip (.ob-chip.a0 to .a2)
+   K.act(a, opts)             an action chip (.ob-chip.a0, .a1)
    K.price(level, opts)       a price chip: a bar of the level's height and its name, opts.dollars: and its price
    K.rw(x, opts)              a reward as a pill: petrol for money won, crimson for money paid, white for $0
    K.spinner(probs, opts)     a wheel (the roulette); K.spin(sp, k, api, opts), K.rest(sp, k, f), K.setAngle(sp, a)
-   K.ptable(opts)             the table of P: one row per price pair, the probabilities of tomorrow's price in the box
-                              of P (lavender, its name on its top edge); K.light(T, r) lights row r
+   K.ptable(opts)             the table of P: one row per state, the probabilities of tomorrow's price in the box of P
+                              (lavender, its name on its top edge); K.light(T, r) lights row r
    K.dtable(opts)             the box of DOLLARS (petrol): the price of each level; .rule the rule of the rewards
    K.tint(root)               the names P and DOLLARS written as code in root take the colours of their boxes
    K.rects, K.glide, K.leave, K.unfocus   the glides of the logs of scenes 130 and 220, as on Ship or Fix
-   K.POL                      the two deterministic policies of session 2 as block 2 builds them (greedy,
-                              buy_low_sell_high)
+   K.POL                      the two deterministic policies of session 2 as block 2 builds them (always_buy,
+                              buy_low)
    K.PLAN                     the steps of sessions 1 to 3, one for each `# %%` step of blocks 1 to 3: its title, its
                               names in Python, given; tools/check_story.js --code asserts them against the code
    K.plan(steps, opts), K.go(n)   the lines of a session's steps; the button to session n of the live coding page
@@ -3500,38 +3448,22 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
 
   /* ---------------------------------------------------------------------------------------------------------------
      The MDP of ../../code/block1_mdp.py (toy prices, invented). */
-  var PAIRS = ["LOW,MEDIUM", "HIGH,MEDIUM", "MEDIUM,LOW", "MEDIUM,HIGH"];
-  var STATES = [];
-  ["CASH", "STOCK"].forEach(function (w) { PAIRS.forEach(function (p) { STATES.push(p + "," + w); }); });
+  var STATES = ["LOW,MEDIUM", "HIGH,MEDIUM", "MEDIUM,LOW", "MEDIUM,HIGH"];
   var M = {
     PRICES: ["LOW", "MEDIUM", "HIGH"],
     DOLLARS: { LOW: 50, MEDIUM: 100, HIGH: 150 },
-    PAIRS: PAIRS, STATES: STATES,
-    ACTIONS: ["BUY", "SELL", "HOLD"],
+    STATES: STATES,
+    ACTIONS: ["BUY", "WAIT"],
     P: { "LOW,MEDIUM": [0.2, 0, 0.8], "HIGH,MEDIUM": [0.8, 0, 0.2], "MEDIUM,LOW": [0, 1, 0], "MEDIUM,HIGH": [0, 1, 0] },
-    START: "LOW,MEDIUM,CASH", T: 8, GAMMA: 0.9
+    START: "LOW,MEDIUM", T: 8, GAMMA: 0.9
   };
   function parts(s) { return s.split(","); }
-  function pairOf(s) { var p = parts(s); return p[0] + "," + p[1]; }
-  function reward(s, a) {
-    var p = parts(s);
-    if (a === "BUY" && p[2] === "CASH") return -M.DOLLARS[p[1]];
-    if (a === "SELL" && p[2] === "STOCK") return M.DOLLARS[p[1]];
-    return 0;
-  }
-  function next(s, a, tomorrow) {
-    var p = parts(s), w = p[2];
-    if (a === "BUY" && w === "CASH") w = "STOCK";
-    else if (a === "SELL" && w === "STOCK") w = "CASH";
-    return p[1] + "," + tomorrow + "," + w;
-  }
+  function reward(s, a, tomorrow) { return a === "BUY" ? M.DOLLARS[tomorrow] - M.DOLLARS[parts(s)[1]] : 0; }
+  function next(s, a, tomorrow) { return parts(s)[1] + "," + tomorrow; }
 
   var COL = {
     BUY: { fill: "#2F6BFF", soft: "#E1E9FF", ink: "#2456D6", cls: "a0" },
-    SELL: { fill: "#FF9E1B", soft: "#FFEFD6", ink: "#A35F00", cls: "a1" },
-    HOLD: { fill: "#F2386F", soft: "#FFE0EA", ink: "#D1245A", cls: "a2" },
-    CASH: { fill: "#2EC4B6", soft: "#D2F4F0", ink: "#0B776D" },
-    STOCK: { fill: "#FFD447", soft: "#FFF4C6", ink: "#8A6500" },
+    WAIT: { fill: "#FF9E1B", soft: "#FFEFD6", ink: "#A35F00", cls: "a1" },
     P: { fill: "#EDEAFD", line: "#8771DE", ink: "#6044B5" },
     DOLLARS: { fill: "#E2EEF2", line: "#0E7490", ink: "#0E7490" }
   };
@@ -3655,7 +3587,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   }
   function spinner(probs, opts) {
     opts = opts || {};
-    var colors = opts.colors || [COL.BUY.fill, COL.SELL.fill, COL.HOLD.fill], inks = opts.inks || ["#FFFFFF", NAVY, "#FFFFFF"];
+    var colors = opts.colors || [COL.BUY.fill, COL.WAIT.fill], inks = opts.inks || ["#FFFFFF", NAVY];
     var size = opts.size || 150, R = 50, t = 0, slots = [], labels = [], body = [];
     probs.forEach(function (p, i) {
       var t0 = t, t1 = t + 360 * p;
@@ -3706,15 +3638,15 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
      holds only the 6 triples that can happen, as the code types it). */
   function pfmt(p) { return p === 1 ? "1" : p === 0 ? "" : String(+p.toFixed(2)); }
 
-  /* The table of P (2026-12-09): one row per price pair, yesterday and today, in the code's order; the columns
+  /* The table of P (2026-12-09): one row per state, yesterday and today, in the code's order; the columns
      tomorrow's LOW, MEDIUM, HIGH in the box of P (lavender), its name on its top edge, the caption TOMORROW. Returns
-     { el, rows: [{ pair, cells, p: [three spans], frame }], codeP, boxP }; K.light(T, r) lights row r. */
+     { el, rows: [{ state, cells, p: [three spans], frame }], codeP, boxP }; K.light(T, r) lights row r. */
   function ptable(opts) {
     opts = opts || {};
     var g = el("div", "ob-box lc-mdp" + (opts.cls ? " " + opts.cls : ""));
     var T = { el: g, rows: [] };
     function put(node, row, col) { node.style.gridRow = row; node.style.gridColumn = col; g.appendChild(node); return node; }
-    var last = String(3 + PAIRS.length);
+    var last = String(3 + STATES.length);
     T.boxP = put(el("div", "lc-mbox P"), "1 / " + last, "3 / 6");
     T.codeP = code("P");
     T.codeP.classList.add("box-p");
@@ -3722,12 +3654,12 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     put(el("div", "lc-mh"), "1", "3 / 6").appendChild(cap("TOMORROW", "lc-cp"));
     put(el("div", "lc-mh"), "2", "1").appendChild(cap("YESTERDAY, TODAY"));
     M.PRICES.forEach(function (pr, i) { put(el("div", "lc-mh"), "2", String(3 + i)).appendChild(price(pr)); });
-    PAIRS.forEach(function (pair, r) {
-      var row = String(3 + r), R = { pair: pair, cells: [] };
+    STATES.forEach(function (s, r) {
+      var row = String(3 + r), R = { state: s, cells: [] };
       var a = put(el("div", "lc-mc st"), row, "1");
-      a.appendChild(st(pair, { w: opts.w || 40 }));
+      a.appendChild(st(s, { w: opts.w || 40 }));
       R.cells.push(a);
-      R.p = M.P[pair].map(function (p, i) {
+      R.p = M.P[s].map(function (p, i) {
         var c = put(el("div", "lc-mc num"), row, String(3 + i)), n = el("span", "lc-pn", pfmt(p));
         c.appendChild(n);
         R.cells.push(c);
@@ -3748,7 +3680,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     });
   }
   /* The box of DOLLARS (petrol), the price of each level, and under it (D.rule) the rule of the rewards of the given
-     function transition: BUY with CASH pays today's price, SELL with the STOCK brings it in, anything else $0. */
+     function transition: BUY earns tomorrow's price minus today's, WAIT $0. */
   function dtable(opts) {
     opts = opts || {};
     var D = { el: el("div", "lc-dcol" + (opts.cls ? " " + opts.cls : "")) };
@@ -3773,9 +3705,8 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       rule.appendChild(l);
       return l;
     }
-    line(act("BUY", { glyph: 15 }), "with CASH: <b>minus</b> today's price");
-    line(act("SELL", { glyph: 15 }), "with the STOCK: <b>plus</b> today's price");
-    line(null, "anything else: $0");
+    line(act("BUY", { glyph: 15 }), "tomorrow's price <b>minus</b> today's price");
+    line(act("WAIT", { glyph: 15 }), "$0");
     D.rule = rule;
     D.el.appendChild(rule);
     return D;
@@ -3845,13 +3776,13 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       { title: "The function transition", names: ["transition"], given: true }
     ],
     2: [
-      { title: "The greedy policy", names: ["greedy"] },
-      { title: "The buy low, sell high policy", names: ["buy_low_sell_high"] },
+      { title: "The always buy policy", names: ["always_buy"] },
+      { title: "The buy low policy", names: ["buy_low"] },
       { title: "An episode", names: ["play_episode"] },
       { title: "The return G1", names: ["GAMMA", "episode_return"] },
       { title: "The idea of the average return", names: [] },
       { title: "The average return", names: ["average_return"], given: true },
-      { title: "Greedy against buy low, sell high", names: [] }
+      { title: "Always buy against buy low", names: [] }
     ],
     3: [
       { title: "The table of preferences", names: ["theta"] },
@@ -3916,24 +3847,24 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   function weights() { var w = [], x = 1; for (var t = 0; t < M.T; t++) { w.push(x); x *= M.GAMMA; } return w; }
   function G1(rewards) { var w = weights(); return rewards.reduce(function (s, r, t) { return s + w[t] * r; }, 0); }
   /* An episode of a deterministic policy from START with the draws of r, as block 2 plays it: each day the policy's
-     action, then one draw for tomorrow's price (transition), the day's reward and the wallet by the rule. */
+     action, then one draw for tomorrow's price (transition), the day's reward by the rule (it needs tomorrow's price)
+     and the next state. */
   function episode(pol, r) {
     var s = M.START, out = { states: [], actions: [], rewards: [] };
     for (var t = 0; t < M.T; t++) {
-      var a = pol[s];
+      var a = pol[s], tomorrow = M.PRICES[draw(r, M.P[s])];
       out.states.push(s);
       out.actions.push(a);
-      out.rewards.push(reward(s, a));
-      s = next(s, a, M.PRICES[draw(r, M.P[pairOf(s)])]);
+      out.rewards.push(reward(s, a, tomorrow));
+      s = next(s, a, tomorrow);
     }
     out.G1 = G1(out.rewards);
     return out;
   }
-  /* The two deterministic policies of session 2, as ../../code/block2_episodes.py builds them: greedy sells in every
-     state; buy low, sell high takes RULE of today's price. */
-  var RULE = { LOW: "BUY", MEDIUM: "HOLD", HIGH: "SELL" };
-  var POL = { greedy: {}, buy_low_sell_high: {} };
-  STATES.forEach(function (s) { POL.greedy[s] = "SELL"; POL.buy_low_sell_high[s] = RULE[parts(s)[1]]; });
+  /* The two deterministic policies of session 2, as ../../code/block2_episodes.py builds them: always buy buys in
+     every state; buy low buys only in MEDIUM, LOW (today's price LOW) and waits in the others. */
+  var POL = { always_buy: {}, buy_low: {} };
+  STATES.forEach(function (s) { POL.always_buy[s] = "BUY"; POL.buy_low[s] = s === "MEDIUM,LOW" ? "BUY" : "WAIT"; });
 
   /* ---------------------------------------------------------------------------------------------------------------
      An episode in the notation of Old Bessie page 2, for scenes 140 and 320, as on Ship or Fix: the policy as Old
@@ -4035,12 +3966,12 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   })();
 
   OB.lc = {
-    M: M, COL: COL, NAVY: NAVY, LINKS: LINKS, parts: parts, pairOf: pairOf, reward: reward, next: next,
+    M: M, COL: COL, NAVY: NAVY, LINKS: LINKS, parts: parts, reward: reward, next: next,
     art: { bot: bot, chart: chart, laptop: laptop, arrow: arrowGlyph, loop: loop, svg: svg, wrap: art },
     st: st, act: act, price: price, rw: rw, money: money, cap: cap, code: code, codeHtml: codeHtml, q: q, arr: arr, lead: lead,
     spinner: spinner, spin: spin, rest: rest, setAngle: setAngle, lin: lin,
     ptable: ptable, light: light, dtable: dtable, tint: tint, rects: rects, glide: glide, leave: leave, unfocus: unfocus,
-    PLAN: PLAN, plan: plan, go: go, pfmt: pfmt, RULE: RULE,
+    PLAN: PLAN, plan: plan, go: go, pfmt: pfmt,
     epBoard: epBoard, epShow: epShow,
     rng: rng, draw: draw, landing: landing, softmax: softmax, weights: weights, G1: G1, episode: episode, POL: POL
   };
@@ -4051,15 +3982,17 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
    the opening of Ship or Fix (../../../../08_live_coding/source/story/game/lc-1open.js), scene for scene.
 
      0 card "The Trading Bot"
-   100 Every day (2 beats): the bot, the price, BUY, SELL or HOLD; what buying and selling do to the money
-   110 The states (2 beats): the toy prices and the four pairs (yesterday, today); then the wallet: 8 states
-   120 The actions (1 beat): BUY, SELL, HOLD
+   Since the evening of 2026-12-09 (REQUESTS.md 19.10) the MDP of 4 states without a wallet, BUY or WAIT.
+
+   100 Every day (2 beats): the bot, the price, BUY or WAIT; what a purchase earns or loses tomorrow
+   110 The states (2 beats): the toy prices; then the 4 states, yesterday's price and today's price
+   120 The actions (1 beat): BUY, WAIT
    130 What each action does (7 beats): the room picks a state and an action, the box TRANSITION DYNAMICS rolls its die
        again and again, the outcomes counted as cards (the play); Reveal: the table of P and the box of DOLLARS below the
-       play; four rows of P, one a beat; the rule of the rewards
-   140 Buy low, sell high plays 8 days (6 beats): the policy as a column; its episode of 8 days from LOW, MEDIUM with
-       CASH on page 2's road (Play); the rewards; the weights; the terms of G1 and its guess; G1 added up (Compute)
-   150 The question (1 beat): buy low, sell high is one policy; which action in which state earns the most
+       play, and each card's reward; four rows of P, one a beat; the rule of the rewards, worked on the cards
+   140 Always buy plays 8 days (6 beats): the policy as a column; its episode of 8 days from LOW, MEDIUM on page 2's
+       road (Play); the rewards; the weights; the terms of G1 and its guess; G1 added up (Compute)
+   150 The question (1 beat): always buy is one policy; which action in which state earns the most
    160 Three live-coding sessions (3 beats): one card per session, each a link to its chapter */
 (function () {
   "use strict";
@@ -4070,7 +4003,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   /* The card. */
   OB.scene({
     key: "card", order: 0, title: "The Trading Bot",
-    card: { kicker: "LIVE CODING", title: "The Trading Bot", line: "A bot, one share and one choice every day.", van: false },
+    card: { kicker: "LIVE CODING", title: "The Trading Bot", line: "A bot, a price and one choice every day.", van: false },
     build: function (root) {
       var road = root.querySelector(".road");
       if (!road) return;
@@ -4086,7 +4019,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     key: "every-day", order: 100, title: "Every day", beats: 2,
     build: function (root) {
       var P = this.parts = {};
-      root.appendChild(OB.html("p", "ob-say", "Every day, a trading bot chooses: buy one share, sell it, or hold."));
+      root.appendChild(OB.html("p", "ob-say", "Every day, a trading bot chooses: buy one share today and sell it tomorrow, or wait."));
       var row = el("div", "lc-mon");
       var bb = el("span", "lc-bob");
       bb.appendChild(K.art.wrap(K.art.bot(150), "lc-team"));
@@ -4096,7 +4029,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       P.chips = M.ACTIONS.map(function (a) { var c = K.act(a, { glyph: 22, cls: "lc-bigchip" }); ch.appendChild(c); return c; });
       row.appendChild(ch);
       root.appendChild(row);
-      P.say2 = OB.html("p", "ob-say", "Buying costs money today. Selling brings money in. The price moves every day, and the bot holds one share at most.");
+      P.say2 = OB.html("p", "ob-say", "The price moves every day. If tomorrow's price is higher, the bot wins the difference; if it is lower, the bot loses it. Waiting earns nothing.");
       root.appendChild(P.say2);
     },
     beat: function (k, api) {
@@ -4108,39 +4041,30 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     }
   });
 
-  /* 110 The states: beat 0 the prices and the four pairs (yesterday, today); beat 1 the wallet, the 8 states. */
+  /* 110 The states: beat 0 the three toy prices; beat 1 the 4 states, yesterday's price and today's price, large. */
   OB.scene({
     key: "states", order: 110, title: "The states", beats: 2,
     build: function (root) {
       var P = this.parts = {}, TBN = window.TBN;
       P.lead = K.lead([
         "Each day the bot sees yesterday's price and today's price. Three toy prices, invented for this example:",
-        "And its wallet: CASH, or the STOCK, one share. Four pairs of prices times two wallets: 8 states."
+        "A state: yesterday's price and today's price. Four pairs can happen: 4 states."
       ], "wide");
       root.appendChild(P.lead.el);
       var pr = el("div", "lc-prices");
       M.PRICES.forEach(function (p) { pr.appendChild(K.price(p, { dollars: true, cls: "big" })); });
       root.appendChild(pr);
-      var g = el("div", "lc-sgrid8");
-      g.appendChild(el("span"));
-      M.PAIRS.forEach(function (p) { g.appendChild(TBN.stateHead(p, { size: 62 })); });
-      P.rows = ["CASH", "STOCK"].map(function (w) {
-        var cells = [K.cap(w, "lc-wcap " + w)];
-        M.PAIRS.forEach(function (p) { cells.push(TBN.stateHead(p + "," + w, { size: 92 })); });
-        cells.forEach(function (c) { g.appendChild(c); });
-        return cells;
-      });
+      var g = el("div", "lc-sgrid4");
+      P.cells = M.STATES.map(function (s) { var c = TBN.stateHead(s, { size: 150 }); g.appendChild(c); return c; });
       root.appendChild(g);
     },
     beat: function (k, api) {
       var P = this.parts;
       P.lead.set(k, api);
-      P.rows.forEach(function (cells, r) {
-        cells.forEach(function (c, i) {
-          if (k < 1) { c.classList.add("ob-hide"); c.style.opacity = ""; }
-          else if (api.from === 0 && !api.instant) { c.classList.add("ob-hide"); api.show(c, true, { delay: 200 + 120 * i + 450 * r }); }
-          else api.show(c, true);
-        });
+      P.cells.forEach(function (c, i) {
+        if (k < 1) { c.classList.add("ob-hide"); c.style.opacity = ""; }
+        else if (api.from === 0 && !api.instant) { c.classList.add("ob-hide"); api.show(c, true, { delay: 200 + 250 * i }); }
+        else api.show(c, true);
       });
     }
   });
@@ -4149,10 +4073,9 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   OB.scene({
     key: "actions", order: 120, title: "The actions",
     build: function (root) {
-      root.appendChild(OB.html("p", "ob-say", "In every state, the bot chooses one of three actions."));
+      root.appendChild(OB.html("p", "ob-say", "In every state, the bot chooses one of two actions."));
       var row = el("div", "lc-acards");
-      [["BUY", "Buy one share at today's price. Only with CASH."], ["SELL", "Sell the share at today's price. Only with the STOCK."],
-        ["HOLD", "Do nothing today."]].forEach(function (d) {
+      [["BUY", "Buy one share at today's price, sell it tomorrow at tomorrow's price."], ["WAIT", "Do nothing today."]].forEach(function (d) {
         var c = el("div", "ob-box lc-acard " + d[0]);
         c.appendChild(OB.html("span", "lc-abig " + d[0], window.TBN.glyph(d[0], 60)));
         c.appendChild(el("div", "lc-aname " + d[0], d[0]));
@@ -4169,16 +4092,18 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
      Beat 0, the play: the start state is picked; a click on an action rolls the die of the box TRANSITION DYNAMICS, and
      tomorrow's state comes out as a card that counts the rolls that gave it; ROLL AGAIN as often as the room likes.
      Picking a state clears the action. No money at beat 0. Beat 1 (Reveal): the table of P and the box of DOLLARS below
-     the play. Beats 2 to 5: one row of P at a time (a price pair), lit, and its words; the play shows that pair with
-     the room's wallet (CASH if none) and the room's action (HOLD if none). Beat 6: the rule of the rewards, the room's
-     pick (else the start state with BUY). A pair the room never rolled rolls once as its beat comes in.
-     Tomorrow's price depends on the pair alone (the action never moves the price), so the rolls are counted per pair:
-     pair r rolls from the stream K.rng(SEED_PLAY + r), each draw placed in its slot of PRICES by K.landing. SEED_PLAY is
-     the first seed from 1 whose two pairs that can go either way (LOW, MEDIUM and HIGH, MEDIUM) give their likely price,
-     then the unlikely one, on their first two rolls, and whose count of the likely price in their first n rolls is
-     within 1 of n times its probability for every n from 2 to 10. The page's draws are not the code's. */
-  var PAIRS = M.PAIRS;
-  function probsOf(r) { return M.P[PAIRS[r]]; }
+     the play, and each card's reward: the reward of BUY depends on tomorrow's price, so it comes out with tomorrow's
+     state. Beats 2 to 5: one row of P at a time (a state), lit, and its words; the play shows that state with the
+     room's action (BUY if none). Beat 6: the rule of the rewards, worked on the cards (tomorrow's price minus today's),
+     the room's pick (else the start state with BUY). A state the room never rolled rolls once as its beat comes in.
+     Tomorrow's price depends on the state alone (the action never moves the price), so the rolls are counted per state:
+     state r rolls from the stream K.rng(SEED_PLAY + r), each draw placed in its slot of PRICES by K.landing. SEED_PLAY is
+     the first seed from 1 whose two states that can go either way (LOW, MEDIUM and HIGH, MEDIUM) give their likely
+     price, then the unlikely one, on their first two rolls, and whose count of the likely price in their first n rolls
+     is within 1 of n times its probability for every n from 2 to 10 (seed 147 on 2026-12-09, unchanged by the change of
+     the MDP, since P is the same). The page's draws are not the code's. */
+  var STATES = M.STATES;
+  function probsOf(r) { return M.P[STATES[r]]; }
   function likely(p) { var b = 0; p.forEach(function (x, i) { if (x > p[b]) b = i; }); return b; }
   function unlikely(p) { var b = -1; p.forEach(function (x, i) { if (x > 0 && i !== likely(p) && (b < 0 || x < p[b])) b = i; }); return b; }
   var SEED_PLAY = 1;
@@ -4194,7 +4119,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       return true;
     }
     var either = [];
-    PAIRS.forEach(function (pr, r) { if (unlikely(probsOf(r)) >= 0) either.push(r); });
+    STATES.forEach(function (st, r) { if (unlikely(probsOf(r)) >= 0) either.push(r); });
     for (; SEED_PLAY < 1000; SEED_PLAY++) if (either.every(function (r) { return fits(SEED_PLAY, r); })) return;
     console.error("lc-1open: no seed from 1 to 999 meets the criterion of SEED_PLAY");
   })();
@@ -4219,20 +4144,25 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   var ROLL = 1500;
   function counts(r, n) { var c = [0, 0, 0]; for (var i = 0; i < n; i++) c[spinOf(r, i).k] += 1; return c; }
   function toss(die) { die.classList.remove("tumble"); void die.offsetWidth; die.classList.add("tumble"); }
-  /* An outcome card for tomorrow's price pr: the face of tomorrow's state, the reward, the count; its state is set
-     each beat (it depends on the state and the action picked). */
+  function dol(level) { return K.money(M.DOLLARS[level]); }
+  /* An outcome card for tomorrow's price pr: the face of tomorrow's state, the reward (from beat 6 worked out as
+     tomorrow's price minus today's), the count; its state is set each beat (it depends on the state picked). */
   function card(pr) {
-    var c = el("div", "s1-out1 ob-box sof-out");
+    var c = el("div", "s1-out1 ob-box sof-out lc-ocard");
     var face = el("span", "lc-oface");
     c.appendChild(face);
+    var mw = el("span", "lc-omoney");
+    var form = el("span", "lc-oform");
+    mw.appendChild(form);
     var money = el("span", "ob-money");
-    c.appendChild(money);
+    mw.appendChild(money);
+    c.appendChild(mw);
     var cnt = el("div", "count"), b = el("b", "", ""), word = document.createTextNode("");
     cnt.appendChild(b);
     cnt.appendChild(word);
     c.appendChild(cnt);
-    var O = { el: c, face: face, money: money, count: b, pr: pr, key: null };
-    O.setState = function (key) { if (O.key === key) return; O.key = key; face.textContent = ""; face.appendChild(window.TBN.stateHead(key, { size: 50, row: true })); };
+    var O = { el: c, face: face, money: money, form: form, count: b, pr: pr, key: null };
+    O.setState = function (key) { if (O.key === key) return; O.key = key; face.textContent = ""; face.appendChild(window.TBN.stateHead(key, { size: 64, row: true })); };
     O.set = function (k) { b.textContent = String(k); word.textContent = k === 1 ? " roll" : " rolls"; };
     return O;
   }
@@ -4240,38 +4170,36 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     key: "dynamics", order: 130, title: "What each action does", beats: 7,
     build: function (root) {
       var self = this, P = this.parts = {}, TBN = window.TBN;
-      this.S = { s: M.START, a: null, n: PAIRS.map(function () { return 0; }) };
+      this.S = { s: M.START, a: null, n: STATES.map(function () { return 0; }) };
       this.fx = null;
       this.shown = -2;
       P.lead = K.lead([
         "Pick a state, then an action: the transition dynamics roll their die and give tomorrow's state. Roll again with the same choice: what changes?",
         "The table of the Trading Bot: " + K.codeHtml("P") + " holds the probabilities of tomorrow's price, " + K.codeHtml("DOLLARS") +
-          " the price of each level. Tomorrow, today's price becomes yesterday's."
+          " the price of each level. The reward comes with tomorrow's price."
       ].concat(ROWSAY, [
-        "The action never moves the price. It moves the money and the wallet: BUY with CASH pays today's price, SELL with the STOCK brings it in. Anything else earns $0."
+        "The action never moves the price. BUY earns tomorrow's price minus today's: known only when tomorrow comes. WAIT earns $0."
       ]), "wide xwide");
       root.appendChild(P.lead.el);
       var play = P.play = el("div", "lc-play lc-dplay");
       var X = P.X = TBN.dynamics({ state: null, action: null, die: 64 });
       P.pick = {};
-      X.stateSlot.classList.add("lc-pgrid8");
-      M.PAIRS.forEach(function (p) {
-        ["CASH", "STOCK"].forEach(function (w) {
-          var key = p + "," + w, b = el("button", "lc-pick lc-dpick lc-spk");
-          b.type = "button";
-          b.appendChild(TBN.stateHead(key, { size: 40, row: true }));
-          b.setAttribute("aria-pressed", "false");
-          b.setAttribute("aria-label", "State " + TBN.words(key));
-          b.addEventListener("click", function (ev) { self.pick("s", key, ev); });
-          X.stateSlot.appendChild(b);
-          P.pick[key] = b;
-        });
+      X.stateSlot.classList.add("lc-pcol", "lc-pst");
+      STATES.forEach(function (key) {
+        var b = el("button", "lc-pick lc-dpick lc-spk");
+        b.type = "button";
+        b.appendChild(TBN.stateHead(key, { size: 46, row: true }));
+        b.setAttribute("aria-pressed", "false");
+        b.setAttribute("aria-label", "State " + TBN.words(key));
+        b.addEventListener("click", function (ev) { self.pick("s", key, ev); });
+        X.stateSlot.appendChild(b);
+        P.pick[key] = b;
       });
       X.actionSlot.classList.add("lc-pcol");
       M.ACTIONS.forEach(function (a) {
         var b = el("button", "lc-pick lc-dpick");
         b.type = "button";
-        b.appendChild(TBN.actionChip(a, { glyph: 18 }));
+        b.appendChild(TBN.actionChip(a, { glyph: 20 }));
         b.setAttribute("aria-pressed", "false");
         b.setAttribute("aria-label", "Action " + a);
         b.addEventListener("click", function (ev) { self.pick("a", a, ev); });
@@ -4296,7 +4224,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       root.appendChild(play);
       /* the table, below the play from beat 1 */
       var tabs = P.tabs = el("div", "lc-tabs lc-gone");
-      P.tab = K.ptable({ cls: "lc-tight", w: 28 });
+      P.tab = K.ptable({ cls: "lc-tight", w: 36 });
       tabs.appendChild(P.tab.el);
       P.dol = K.dtable();
       tabs.appendChild(P.dol.el);
@@ -4313,7 +4241,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
         this.fx = { spin: false };
       } else {
         S.a = x;
-        S.n[PAIRS.indexOf(K.pairOf(S.s))] += 1;
+        S.n[STATES.indexOf(S.s)] += 1;
         this.fx = { spin: true };
       }
       OB.go(this.index, 0, { forward: true });
@@ -4322,7 +4250,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       var S = this.S;
       K.unfocus(ev);
       if (!S.a) return;
-      S.n[PAIRS.indexOf(K.pairOf(S.s))] += 1;
+      S.n[STATES.indexOf(S.s)] += 1;
       this.fx = { spin: true };
       OB.go(this.index, 0, { forward: true });
     },
@@ -4331,10 +4259,10 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       this.fx = null;
       var lit = k >= 2 && k <= 5 ? k - 2 : -1;
       var s, a;
-      if (lit >= 0) { s = PAIRS[lit] + "," + K.parts(S.s)[2]; a = S.a || "HOLD"; }
+      if (lit >= 0) { s = STATES[lit]; a = S.a || "BUY"; }
       else if (k === 6) { s = S.a ? S.s : M.START; a = S.a || "BUY"; }
       else { s = S.s; a = S.a; }
-      var r = a ? PAIRS.indexOf(K.pairOf(s)) : -1, n = r >= 0 ? S.n[r] : 0;
+      var r = a ? STATES.indexOf(s) : -1, n = r >= 0 ? S.n[r] : 0;
       var auto = k >= 2 && n === 0 && r >= 0;
       if (auto) n = 1;
       var view = (r >= 0 ? r : -1) + "|" + s + "|" + a;
@@ -4346,7 +4274,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       P.lead.set(k, api);
       api.nextLabel(k === 0 ? "Reveal" : "Next");
 
-      /* the picks: the pair shown is pressed; they take clicks at beat 0 only */
+      /* the picks: the state and the action shown are pressed; they take clicks at beat 0 only */
       Object.keys(P.pick).forEach(function (x) {
         var b = P.pick[x];
         b.setAttribute("aria-pressed", x === s || x === a ? "true" : "false");
@@ -4362,13 +4290,17 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
 
       var c = r >= 0 ? counts(r, n) : [0, 0, 0], cBefore = c.slice();
       if (rolling) cBefore[last.k] -= 1;
-      var rew = a ? K.reward(s, a) : 0;
+      var today = K.parts(s)[1];
       P.out.forEach(function (O, j) {
+        var rew = a ? K.reward(s, a, O.pr) : 0;
         if (a) O.setState(K.next(s, a, O.pr));
         O.money.textContent = K.money(rew);
         O.money.classList.toggle("gain", rew > 0);
         O.money.classList.toggle("loss", rew < 0);
-        O.money.style.visibility = k === 0 ? "hidden" : "";
+        O.money.parentNode.style.visibility = k === 0 ? "hidden" : "";
+        /* beat 6: the reward of BUY worked out on the card, tomorrow's price minus today's */
+        O.form.textContent = a === "BUY" ? dol(O.pr) + " - " + dol(today) + " =" : "";
+        O.form.style.display = k === 6 && a === "BUY" ? "" : "none";
         OB.ring(O.el, false);
         O.el.style.display = c[j] === 0 ? "none" : "";
         if (c[j] === 0) { hide(O.el); return; }
@@ -4381,6 +4313,8 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
           if (changed) { hide(O.el); api.show(O.el, true, { dur: 380 }); } else api.show(O.el, true);
           if (rolling && j === last.k) api.at(T1, function () { O.set(c[j]); bump(O.count); });
         }
+        if (k === 6 && anim && api.from === 5 && a === "BUY") { O.form.classList.add("ob-hide"); api.show(O.form, true, { delay: 400 + 250 * j }); }
+        else O.form.classList.remove("ob-hide");
       });
       P.none.style.display = n === 0 ? "" : "none";
       if (last) api.at(T1, function () { OB.ring(P.out[last.k].el, true); });
@@ -4398,6 +4332,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
           api.at(1250, function () { bump(P.dol.code); });
         }
       }
+      if (k === 1 && anim && api.from === 0) P.out.forEach(function (O) { O.money.parentNode.style.visibility = "hidden"; api.at(1500, function () { O.money.parentNode.style.visibility = ""; bump(O.money); }); });
       K.light(P.tab, lit);
       P.tab.el.classList.toggle("lc-dim", k === 6);
       P.dol.box.classList.toggle("lc-on", k === 6);
@@ -4409,16 +4344,16 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     }
   });
 
-  /* 140 Buy low, sell high plays 8 days, as Ship or Fix's scene 140 (Carlos, 2026-12-04: "Show the policy, show the
-     episode that this policy would produce, show the rewards yielded, and then show the weights, and then calculate the
-     G1 for it"). Greedy, the first policy of session 2, earns $0 in every episode (it never buys), so the episode here
-     is of buy low, sell high (decision 6 of ../../../CLAUDE.md). 6 beats.
-     The episode is the page's own draw: SEED_DAYS is the first seed from 1 whose episode of buy low, sell high
-     (K.episode) has exactly one day that pays (a purchase) and exactly one day that brings money in (a sale). */
+  /* 140 Always buy plays 8 days, as Ship or Fix's scene 140 (Carlos, 2026-12-04: "Show the policy, show the episode
+     that this policy would produce, show the rewards yielded, and then show the weights, and then calculate the G1 for
+     it"). Always buy is the first policy of session 2, as greedy is Ship or Fix's (decision 6 of ../../../CLAUDE.md):
+     every day it buys, so every reward is $50 or -$50. 6 beats.
+     The episode is the page's own draw: SEED_DAYS is the first seed from 1 whose episode of always buy (K.episode) has
+     at least two days that win and at least two days that lose, and a positive return. */
   var SEED_DAYS = 1, EPD = null;
   for (; SEED_DAYS < 1000; SEED_DAYS++) {
-    EPD = K.episode(K.POL.buy_low_sell_high, K.rng(SEED_DAYS));
-    if (EPD.rewards.filter(function (x) { return x < 0; }).length === 1 && EPD.rewards.filter(function (x) { return x > 0; }).length === 1) break;
+    EPD = K.episode(K.POL.always_buy, K.rng(SEED_DAYS));
+    if (EPD.rewards.filter(function (x) { return x < 0; }).length >= 2 && EPD.rewards.filter(function (x) { return x > 0; }).length >= 2 && EPD.G1 > 0) break;
   }
   var ST140 = [
     { play: false, cash: false, w: false, terms: false, total: false },
@@ -4429,19 +4364,19 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     { play: true, cash: true, w: true, terms: true, total: "v" }
   ];
   OB.scene({
-    key: "days", order: 140, title: "Buy low, sell high plays 8 days", beats: 6,
+    key: "days", order: 140, title: "Always buy plays 8 days", beats: 6,
     build: function (root) {
       var P = this.parts = {};
       P.lead = K.lead([
-        "A policy chooses an action for every state. Buy low, sell high looks at today's price only: BUY at LOW, HOLD at MEDIUM, SELL at HIGH.",
-        "Its episode: " + M.T + " days from LOW, MEDIUM with CASH. Each day the policy gives the action, and the transition dynamics give tomorrow's state.",
-        "Each day earns its reward: minus the price on the day the bot buys, plus the price on the day it sells, $0 on the other days.",
+        "A policy chooses an action for every state. Always buy chooses BUY in every state.",
+        "Its episode: " + M.T + " days from LOW, MEDIUM. Each day the policy gives the action, and the transition dynamics give tomorrow's state.",
+        "Each day's reward comes with tomorrow's price: tomorrow's price minus today's, " + K.money(50) + " or " + K.money(-50) + " every day for always buy.",
         "Money later counts less: each day counts " + M.GAMMA + " times the day before. " + M.GAMMA + " is the discount factor.",
         "The return " + OB.tex("G_1") + " adds up each day's reward times its weight. Guess it.",
         "Each day's reward times its weight, added up day by day: the return " + OB.tex("G_1") + " of this episode."
       ], "wide");
       root.appendChild(P.lead.el);
-      P.board = K.epBoard(EPD, K.POL.buy_low_sell_high, { top: "BUY LOW, SELL HIGH" });
+      P.board = K.epBoard(EPD, K.POL.always_buy, { top: "ALWAYS BUY" });
       root.appendChild(P.board.el);
     },
     beat: function (k, api) {
@@ -4456,10 +4391,10 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   OB.scene({
     key: "question", order: 150, title: "The question",
     build: function (root) {
-      root.appendChild(OB.html("p", "ob-say", "Buy low, sell high is one policy. Which action, in which state, earns the most over the " + M.T + " days?"));
+      root.appendChild(OB.html("p", "ob-say", "Always buy is one policy. Which action, in which state, earns the most over the " + M.T + " days?"));
       var row = el("div", "lc-qrow");
-      row.appendChild(K.art.wrap(K.art.bot(130), "lc-team"));
-      row.appendChild(window.TBN.column(null, { top: "ACTION", cap: "POLICY", size: "s" }).el);
+      row.appendChild(K.art.wrap(K.art.bot(150), "lc-team"));
+      row.appendChild(window.TBN.column(null, { top: "ACTION", cap: "POLICY", size: "l" }).el);
       root.appendChild(row);
     }
   });
@@ -4473,13 +4408,13 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   function sessPic(n) {
     var p = el("div", "lc-spic"), TBN = window.TBN;
     if (n === 1) {
-      p.appendChild(TBN.stateHead("LOW,MEDIUM,CASH", { size: 58, label: false }));
+      p.appendChild(TBN.stateHead("LOW,MEDIUM", { size: 58, label: false }));
       p.appendChild(K.arr("short"));
-      p.appendChild(TBN.stateHead("MEDIUM,HIGH,STOCK", { size: 58, label: false }));
+      p.appendChild(TBN.stateHead("MEDIUM,HIGH", { size: 58, label: false }));
     } else if (n === 2) {
       p.appendChild(TBN.runs([EPD], { head: false, label: false, g1: false }).el);
     } else {
-      p.appendChild(K.spinner([1 / 3, 1 / 3, 1 / 3], { size: 54, labels: ["", "", ""] }).el);
+      p.appendChild(K.spinner([1 / 2, 1 / 2], { size: 54, labels: ["", ""] }).el);
       p.appendChild(K.art.wrap(K.art.loop(46), "lc-loopic"));
     }
     return p;
@@ -4524,8 +4459,10 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
    210 Three parts, five names (2 beats): the states, the actions and the transition dynamics of the Trading Bot; their
        names in Python, PRICES and STATES, ACTIONS, and P and DOLLARS for the transition dynamics
    220 One day: transition (3 beats): the box TRANSITION DYNAMICS of scene 130 named transition(state, action) in
-       Python; LOW, MEDIUM with CASH and BUY go in, its die rolls, tomorrow's state and the day's reward come out; Call,
-       then CALL AGAIN as often as the room likes, each call a row of the log of calls: the state changes, -$100 stays
+       Python; LOW, MEDIUM and BUY go in, its die rolls, tomorrow's state and the day's reward come out; Call, then CALL
+       AGAIN as often as the room likes, each call a row of the log of calls: tomorrow's state and the reward change
+       together, $50 with HIGH and -$50 with LOW (since the evening of 2026-12-09: the reward of BUY needs tomorrow's
+       price)
    240 Session 1 (1 beat): the 6 steps of the session (K.PLAN[1], the given function transition marked), titles only,
        and the button
 
@@ -4537,7 +4474,8 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   "use strict";
   var OB = window.OB, K = OB.lc, el = OB.el;
   if (!K) { console.error("lc-2s1: lc-0kit.js is missing"); return; }
-  var M = K.M, S0 = M.START, A0 = "BUY", PROBS = M.P[K.pairOf(S0)], RW = K.reward(S0, A0);
+  var M = K.M, S0 = M.START, A0 = "BUY", PROBS = M.P[S0];
+  function rwOf(i) { return K.reward(S0, A0, M.PRICES[callOf(i).k]); }
   var LIKELY = 2, UNLIKELY = 0;
 
   /* The calls of scene 220: call i is draw i of the stream K.rng(SEED_SPIN), placed in PRICES by K.landing. */
@@ -4571,7 +4509,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       road.classList.add("lc-road");
       road.appendChild(window.TBN.stateHead(S0, { size: 110, label: false }));
       road.appendChild(window.TBN.dieEl(84));
-      road.appendChild(window.TBN.stateHead("MEDIUM,HIGH,STOCK", { size: 110, label: false }));
+      road.appendChild(window.TBN.stateHead("MEDIUM,HIGH", { size: 110, label: false }));
     }
   });
 
@@ -4598,15 +4536,15 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
         return out;
       }
       var b1 = el("div", "ob-box lc-partb lc-partst");
-      var b1s = el("div", "lc-part8");
-      M.STATES.forEach(function (s) { b1s.appendChild(window.TBN.stateHead(s, { size: 46, label: false })); });
+      var b1s = el("div", "lc-part4");
+      M.STATES.forEach(function (s) { b1s.appendChild(window.TBN.stateHead(s, { size: 46, row: true })); });
       b1.appendChild(b1s);
       var b2 = el("div", "ob-box lc-partb");
-      M.ACTIONS.forEach(function (a) { b2.appendChild(K.act(a, { glyph: 17 })); });
+      M.ACTIONS.forEach(function (a) { b2.appendChild(K.act(a, { glyph: 19 })); });
       P.names = part(col, "STATES", b1, ["PRICES", "STATES"]).concat(part(col, "ACTIONS", b2, ["ACTIONS"]));
       row.appendChild(col);
       var td = el("div", "lc-partdyn");
-      var tab = K.ptable({ cls: "lc-small", w: 34 });
+      var tab = K.ptable({ cls: "lc-small", w: 40 });
       td.appendChild(tab.el);
       var dol = K.dtable({ cls: "lc-small" });
       dol.rule.style.display = "none";
@@ -4625,7 +4563,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
 
   /* 220 One day: transition, as Ship or Fix's scene 220 (Carlos, 2026-12-04, for Ship or Fix: "For the part of 1 week
      transition, I want you to include more spins, not only 2."). 3 beats. Beat 0: the box TRANSITION DYNAMICS of scene 130 and of Old Bessie page 1 (scene 700) with its
-     die, named transition(state, action), its inputs LOW, MEDIUM with CASH and BUY, the day's reward, and the log of calls with call 1 still
+     die, named transition(state, action), its inputs LOW, MEDIUM and BUY, the day's reward (a question mark until the first call), and the log of calls with call 1 still
      to come (since round 14, 2026-12-08; a wheel of P before). Call (beat 1): call 1, the die tosses. From beat 1 on,
      CALL AGAIN in the box
      calls transition again, as often as the room likes; Next at beat 1 makes call 2 when the room has made only one, so
@@ -4638,15 +4576,17 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   var LOG_CALLS = 5, LOG_PHONE = 3;
   function logSize() { return window.matchMedia && window.matchMedia("(max-width: 560px)").matches ? LOG_PHONE : LOG_CALLS; }
   function hide2(e) { e.classList.add("ob-hide"); e.style.opacity = ""; }
+  function bump(e) { if (OB.fx && OB.fx.bump) OB.fx.bump(e, 0.3, 460); }
   /* Row i of the log: its number, tomorrow's state of call i, the reward; kept, so that it glides as the log moves. */
   function callRow(P, i) {
     if (P.rows[i]) return P.rows[i];
     var s = K.next(S0, A0, M.PRICES[callOf(i).k]), R = { el: el("div", "lc-callr") };
+    R.x = rwOf(i);
     R.no = el("span", "lc-no", String(i + 1));
     var c1 = el("span", "lc-slot lc-callc"), c2 = el("span", "lc-slot lc-callw");
     R.chip = K.st(s, { w: 44 });
     R.q1 = K.q("small");
-    R.rw = K.rw(RW);
+    R.rw = K.rw(R.x);
     R.q2 = K.q("small");
     c1.appendChild(R.chip);
     c1.appendChild(R.q1);
@@ -4668,19 +4608,23 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       this.k = 0;
       P.lead = K.lead([
         "In Python the transition dynamics are the function " + K.codeHtml("transition") + ": a state and an action go in, tomorrow's state and the day's reward come out.",
-        "LOW, MEDIUM with CASH, and BUY: " + K.codeHtml("transition") + " draws tomorrow's price with the probabilities of " + K.codeHtml("P") +
+        "LOW, MEDIUM and BUY: " + K.codeHtml("transition") + " draws tomorrow's price with the probabilities of " + K.codeHtml("P") +
           ". CALL AGAIN calls it again, as often as you like.",
-        "Tomorrow's state changes from call to call: " + K.codeHtml("transition") + " draws it. The reward stays " + K.money(RW) + ": BUY with CASH pays " +
-          K.codeHtml('DOLLARS["MEDIUM"]') + ", today's price."
+        "Tomorrow's state changes from call to call, and the reward with it: BUY earns " + K.codeHtml("DOLLARS[tomorrow] - DOLLARS[today]") +
+          ", known only once tomorrow's price is drawn."
       ], "wide");
       root.appendChild(P.lead.el);
       var row = el("div", "lc-mach");
       /* the box of page 1 with its die, and its name in Python (round 14, 2026-12-08: until then a wheel) */
       var X = P.X = SOF.dynamics({ state: S0, action: A0, size: 74, die: 58, code: '<span class="lc-code">transition(state, action)</span>' });
       var rr = el("div", "lc-machr");
-      rr.appendChild(K.code('DOLLARS["MEDIUM"]'));
-      P.rw = K.rw(RW);
-      rr.appendChild(P.rw);
+      rr.appendChild(K.code("DOLLARS[tomorrow] - DOLLARS[today]"));
+      P.rwSlot = el("span", "lc-slot lc-machw");
+      P.rwq = K.q("small");
+      P.rwSlot.appendChild(P.rwq);
+      P.rw = K.rw(0);
+      P.rwSlot.appendChild(P.rw);
+      rr.appendChild(P.rwSlot);
       X.box.appendChild(rr);
       P.again = el("button", "ob-btn lc-spinb", "CALL AGAIN");
       P.again.type = "button";
@@ -4720,6 +4664,20 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       var spinning = anim && n > had, T1 = spinning ? 1500 : 0;
       P.lead.set(k, api);
       api.nextLabel(k === 0 ? "Call" : k === 1 && this.calls(2) > n ? "Call again" : "Next");
+
+      /* the reward in the box: the newest call's, set when it lands; a question mark before the first call */
+      function boxRw(i) {
+        var x = rwOf(i);
+        P.rw.textContent = K.money(x);
+        P.rw.className = "lc-rw" + (x > 0 ? " gain" : x < 0 ? " loss" : " zero");
+        P.rw.style.visibility = "";
+        P.rwq.style.visibility = "hidden";
+      }
+      if (n === 0) { P.rw.style.visibility = "hidden"; P.rwq.style.visibility = ""; }
+      else if (spinning) {
+        if (had > 0) boxRw(had - 1); else { P.rw.style.visibility = "hidden"; P.rwq.style.visibility = ""; }
+        api.at(T1, function () { boxRw(n - 1); bump(P.rw); });
+      } else boxRw(n - 1);
 
       /* the die tosses for each new call */
       P.X.die.classList.remove("tumble");
@@ -4765,7 +4723,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
           if (i < had || i >= n) return;
           api.at(T1, function () { hide2(R.q1); hide2(R.q2); });
           api.show(R.chip, true, { delay: T1, dur: 380 });
-          if (i === n - 1) api.fly(P.rw, R.rw, { delay: T1, dur: 800, arc: 30 });
+          if (i === n - 1) api.fly(P.rw, R.rw, { delay: T1 + 250, dur: 800, arc: 30 });
           else api.show(R.rw, true, { delay: T1, dur: 380 });
         });
       }
@@ -4808,19 +4766,22 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
    card.
 
    300 card "Episodes and returns" (key session-2)
-   310 Two policies (2 beats): greedy (SELL in every state), then buy low, sell high, each a deterministic policy as Old
-       Bessie's column, its name in Python in the words (K.POL: the policies of block 2)
-   320 An episode of buy low, sell high (3 beats): play_episode, the 8 days on page 2's road (Play); guess G1; the
-       weights, the terms of G1 and the sum term by term (Compute). Greedy earns $0 in every episode (it never buys), so
-       the episode is of buy low, sell high, as session 2 plays it (decision 6 of ../../../CLAUDE.md)
-   330 The average return (2 beats): five episodes of buy low, sell high as runs.js rows, five returns, because
-       transition draws each tomorrow, and their average; then the question of the session: greedy's average return, a
-       question mark. Nothing answers it here.
+   Since the evening of 2026-12-09 (REQUESTS.md 19.10) the policies always buy and buy low of the MDP of 4 states.
+
+   310 Two policies (2 beats): always buy (BUY in every state), then buy low (BUY only when today's price is LOW), each
+       a deterministic policy as Old Bessie's column, its name in Python in the words (K.POL: the policies of block 2)
+   320 An episode of always buy (3 beats): play_episode, the 8 days on page 2's road (Play); guess G1; the weights, the
+       terms of G1 and the sum term by term (Compute). Always buy is the policy session 2 plays first (decision 6 of
+       ../../../CLAUDE.md)
+   330 The average return (2 beats): five episodes of always buy as runs.js rows, five returns, because transition
+       draws each tomorrow, and their average; then the question of the session: buy low's average return, a question
+       mark. Nothing answers it here.
    340 Session 2 (1 beat): the 7 steps of the session (K.PLAN[2]) and the button to it
 
-   The episodes are the page's own draws: SEED_EP is the first seed from 1 whose five episodes of buy low, sell high
-   (one stream) have five different returns, whose first episode buys and sells, and whose first return differs from
-   that of scene 140. The averages of the session are its own and are not shown here (check_story.js, check 8). */
+   The episodes are the page's own draws: SEED_EP is the first seed from 1 whose five episodes of always buy (one
+   stream) have five different returns, whose first episode wins on some days and loses on others, and whose first
+   return differs from that of scene 140. The averages of the session are its own and are not shown here
+   (check_story.js, check 8). */
 (function () {
   "use strict";
   var OB = window.OB, K = OB.lc, el = OB.el;
@@ -4829,7 +4790,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   var SEED_EP = 1, EPS = [], EPD = K.EPD;
   for (; SEED_EP < 1000; SEED_EP++) {
     var r = K.rng(SEED_EP), list = [];
-    for (var i = 0; i < 5; i++) list.push(K.episode(K.POL.buy_low_sell_high, r));
+    for (var i = 0; i < 5; i++) list.push(K.episode(K.POL.always_buy, r));
     var f = list[0], seen = {};
     list.forEach(function (e) { seen[e.G1.toFixed(2)] = 1; });
     if (Object.keys(seen).length === 5 && f.rewards.some(function (x) { return x < 0; }) && f.rewards.some(function (x) { return x > 0; }) &&
@@ -4858,14 +4819,14 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     build: function (root) {
       var P = this.parts = {}, SOF = window.TBN;
       P.lead = K.lead([
-        "Page 2: a deterministic policy gives one action for each state. Greedy, " + K.codeHtml("greedy") + " in Python, takes the largest reward of the day: it sells in every state.",
-        "Buy low, sell high, " + K.codeHtml("buy_low_sell_high") + " in Python, looks at today's price: BUY at LOW, HOLD at MEDIUM, SELL at HIGH."
+        "Page 2: a deterministic policy gives one action for each state. Always buy, " + K.codeHtml("always_buy") + " in Python, chooses BUY in every state.",
+        "Buy low, " + K.codeHtml("buy_low") + " in Python, chooses BUY only when today's price is LOW, and WAIT in the other states."
       ], "wide");
       root.appendChild(P.lead.el);
       var row = el("div", "lc-pols");
-      P.greedy = SOF.column(K.POL.greedy, { top: "GREEDY", cap: "POLICY", size: "s" });
-      P.fix = SOF.column(K.POL.buy_low_sell_high, { top: "BUY LOW, SELL HIGH", cap: "POLICY", size: "s" });
-      row.appendChild(P.greedy.el);
+      P.always = SOF.column(K.POL.always_buy, { top: "ALWAYS BUY", cap: "POLICY", size: "l" });
+      P.fix = SOF.column(K.POL.buy_low, { top: "BUY LOW", cap: "POLICY", size: "l" });
+      row.appendChild(P.always.el);
       row.appendChild(P.fix.el);
       root.appendChild(row);
     },
@@ -4876,7 +4837,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     }
   });
 
-  /* 320 An episode of buy low, sell high, in the notation of Old Bessie page 2, as on Ship or Fix: the policy's
+  /* 320 An episode of always buy, in the notation of Old Bessie page 2, as on Ship or Fix: the policy's
      column, the road (Play: the actions fly from the column, the rewards come with them), the return G1 to guess (the
      plain question mark, no die: 14.4); Compute: the weights, the terms of G1 under the days, and the sum term by
      term. */
@@ -4886,17 +4847,17 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     { play: true, cash: true, w: true, terms: true, total: "v" }
   ];
   OB.scene({
-    key: "episode", order: 320, title: "An episode of buy low, sell high", beats: 3,
+    key: "episode", order: 320, title: "An episode of always buy", beats: 3,
     build: function (root) {
       var P = this.parts = {};
       P.lead = K.lead([
-        K.codeHtml("play_episode") + " plays 8 days from LOW, MEDIUM with CASH. Each day the policy gives the action, and " + K.codeHtml("transition") +
+        K.codeHtml("play_episode") + " plays 8 days from LOW, MEDIUM. Each day the policy gives the action, and " + K.codeHtml("transition") +
           " gives tomorrow's state and the day's reward.",
-        "Another episode of buy low, sell high and its rewards. Guess its return " + OB.tex("G_1") + ".",
+        "Another episode of always buy and its rewards. Guess its return " + OB.tex("G_1") + ".",
         "The return " + OB.tex("G_1") + ": each day's reward times its weight, added up."
       ], "wide");
       root.appendChild(P.lead.el);
-      P.board = K.epBoard(EP, K.POL.buy_low_sell_high, { top: "BUY LOW, SELL HIGH" });
+      P.board = K.epBoard(EP, K.POL.always_buy, { top: "ALWAYS BUY" });
       root.appendChild(P.board.el);
     },
     beat: function (k, api) {
@@ -4908,9 +4869,9 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   });
 
   /* 330 The average return: episodes of one deterministic policy differ, so session 2 averages them. As page 3's Try
-     it: a lane per policy, its name (its column of 8 rows is in scene 310), an arrow, its episodes as runs.js draws them with G1 at the end, an arrow, the
-     average return. Buy low, sell high's five episodes and their average are the page's own draws (AVG5); greedy's
-     average is the question of the session (the plain question mark). */
+     it: a lane per policy, its column of 4 rows (as Ship or Fix's lanes), an arrow, its episodes as runs.js draws them
+     with G1 at the end, an arrow, the average return. Always buy's five episodes and their average are the page's own
+     draws (AVG5); buy low's average is the question of the session (the plain question mark). */
   var AVG5 = EPS.reduce(function (a, e) { return a + e.G1; }, 0) / EPS.length;
   OB.scene({
     key: "average", order: 330, title: "The average return", beats: 2,
@@ -4919,17 +4880,14 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       P.lead = K.lead([
         "Episodes of the same deterministic policy differ: " + K.codeHtml("transition") + " draws each tomorrow. The average return " +
           OB.tex("\\bar{G}_1") + " over many episodes is the fair score of a policy.",
-        "Greedy or buy low, sell high: which has the larger average return? Guess. Session 2 computes both with " + K.codeHtml("average_return") + "."
+        "Always buy or buy low: which has the larger average return? Guess. Session 2 computes both with " + K.codeHtml("average_return") + "."
       ], "wide");
       root.appendChild(P.lead.el);
       var box = el("div", "lc-lanes");
       function lane(map, top, eps, avg) {
         var ln = el("div", "lc-lane");
-        /* the policy by its name: its column has 8 rows, shown in scene 310 */
-        var C = el("div", "ob-box lc-lname");
-        C.appendChild(el("span", "lc-lnt", top));
-        C.appendChild(K.cap("POLICY"));
-        ln.appendChild(C);
+        var C = SOF.column(map, { top: top, cap: "POLICY", size: "s" });
+        ln.appendChild(C.el);
         ln.appendChild(SOF.arrow(null, "lc-larr"));
         var R = eps ? SOF.runs(eps, { places: 2 }) : null;
         if (R) ln.appendChild(R.el);
@@ -4940,8 +4898,8 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
         box.appendChild(ln);
         return { el: ln, runs: R, avg: V };
       }
-      P.g = lane(K.POL.buy_low_sell_high, "BUY LOW, SELL HIGH", EPS, AVG5);
-      P.f = lane(K.POL.greedy, "GREEDY", null, null);
+      P.g = lane(K.POL.always_buy, "ALWAYS BUY", EPS, AVG5);
+      P.f = lane(K.POL.buy_low, "BUY LOW", null, null);
       root.appendChild(box);
     },
     beat: function (k, api) {
@@ -4988,19 +4946,19 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
    400 card "proto-REINFORCE" (key session-3)
    410 Preferences, softmax, roulette (3 beats, as Old Bessie page 3 scene 250: the table of preferences, the arrow
        SOFTMAX, the probability table with bars and SUM): the preferences theta, all 0 as session 3 starts them;
-       softmax turns each row into probabilities, a third each (Compute: each preference flies into its probability);
-       the roulette of the start state LOW, MEDIUM with CASH samples an action
+       softmax turns each row into probabilities, one half each (Compute: each preference flies into its probability);
+       the roulette of the start state LOW, MEDIUM samples an action
    420 One update (4 beats): the forward pass (Before), the backward pass (a state and an action at random, the hop,
        After, the hop back, the slope, with page 3's triangle of the hop, small), the update, then the loop to the
        next update, with the line that session 3 types all three inside one loop
    440 Session 3 (1 beat): the 8 steps of the session (K.PLAN[3], the given steps marked), titles only
-   450 The question (1 beat): greedy and buy low, sell high as Old Bessie's columns, the computer's policy as a
-       probability table of question marks; can the computer find a better policy than buy low, sell high? The button
-       to the session.
+   450 The question (1 beat): always buy and buy low as Old Bessie's columns, the computer's policy as a probability
+       table of question marks; can the computer find a better policy than buy low? The button to the session.
 
    THETA is the code's start (every preference 0, decision 8 of ../../../CLAUDE.md): no action is likelier than another,
-   so the start shows no policy, the optimal one least of all. A third is shown as 0.33 and each row's SUM as 1.00 (the
-   sum of the exact thirds). The spin of scene 410 is the page's own draw, K.rng(SEED_SPIN). No number of a run of the
+   so the start shows no policy, the optimal one least of all. A half is shown as 0.50 and each row's SUM as 1.00. The
+   spin of scene 410 is the page's own draw, K.rng(SEED_SPIN), SEED_SPIN 1 as before (it lands on the action written in
+   ../CLAUDE.md, section Numbers). No number of a run of the
    code and no value of its constants (the hop, the step size, the episodes, the updates) is shown. */
 (function () {
   "use strict";
@@ -5009,10 +4967,10 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   var M = K.M;
 
   var THETA = {}, SHOWN = {};
-  M.STATES.forEach(function (s) { THETA[s] = [0, 0, 0]; SHOWN[s] = K.softmax(THETA[s]).map(function (p) { return +p.toFixed(2); }); });
+  M.STATES.forEach(function (s) { THETA[s] = [0, 0]; SHOWN[s] = K.softmax(THETA[s]).map(function (p) { return +p.toFixed(2); }); });
   var S0 = M.START, P0 = K.softmax(THETA[S0]);
   var SEED_SPIN = 1, SPIN = K.landing(P0, K.rng(SEED_SPIN)());
-  var WHEEL = { colors: [K.COL.BUY.fill, K.COL.SELL.fill, K.COL.HOLD.fill], inks: ["#FFFFFF", K.NAVY, "#FFFFFF"] };
+  var WHEEL = { colors: [K.COL.BUY.fill, K.COL.WAIT.fill], inks: ["#FFFFFF", K.NAVY] };
   function tx(s) { return OB.tex(s); }
   /* each row's SUM: the sum of the exact probabilities, 1 */
   function sums1(T) { M.STATES.forEach(function (s) { T.sum(s, 1); }); }
@@ -5026,7 +4984,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       var road = root.querySelector(".road");
       if (!road) return;
       road.classList.add("lc-road");
-      road.appendChild(K.spinner(P0, { size: 92, colors: WHEEL.colors, labels: ["", "", ""] }).el);
+      road.appendChild(K.spinner(P0, { size: 92, colors: WHEEL.colors, labels: ["", ""] }).el);
       road.appendChild(K.art.wrap(K.art.loop(70), "lc-loopic"));
       road.appendChild(K.art.wrap(K.art.bot(84)));
     }
@@ -5041,20 +4999,20 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       var P = this.parts = {}, SOF = window.TBN;
       P.lead = K.lead([
         "Page 3: a policy from preferences " + tx("\\theta") + ", one number for each state and action. Session 3 starts them all at 0.",
-        "Softmax, " + K.codeHtml("softmax") + " in Python, turns each row of preferences into probabilities. Equal preferences give equal probabilities: a third each.",
-        "The roulette samples an action with the probabilities of the state. In LOW, MEDIUM with CASH: BUY, SELL and HOLD, each about 1 time in 3."
+        "Softmax, " + K.codeHtml("softmax") + " in Python, turns each row of preferences into probabilities. Equal preferences give equal probabilities: one half each.",
+        "The roulette samples an action with the probabilities of the state. In LOW, MEDIUM: BUY and WAIT, each about 1 time in 2."
       ], "wide");
       root.appendChild(P.lead.el);
       var row = el("div", "lc-sfrow");
-      P.th = SOF.table(THETA, { kind: "bets", size: "s", cap: "PREFERENCES " + tx("\\theta") });
+      P.th = SOF.table(THETA, { kind: "bets", size: "m", cap: "PREFERENCES " + tx("\\theta") });
       row.appendChild(P.th.el);
       row.appendChild(SOF.arrow("SOFTMAX", "long"));
-      P.pr = SOF.table(null, { kind: "prob", size: "s", sum: true, q: true, cap: "PROBABILITY TABLE = POLICY" });
+      P.pr = SOF.table(null, { kind: "prob", size: "m", sum: true, q: true, cap: "PROBABILITY TABLE = POLICY" });
       row.appendChild(P.pr.el);
       var rl = el("div", "lc-roul");
-      rl.appendChild(K.cap("THE ROULETTE IN LOW, MEDIUM, CASH"));
+      rl.appendChild(K.cap("THE ROULETTE IN LOW, MEDIUM"));
       var wr = el("div", "lc-roulw");
-      P.sp = K.spinner(P0, { size: 118, colors: WHEEL.colors, inks: WHEEL.inks });
+      P.sp = K.spinner(P0, { size: 132, colors: WHEEL.colors, inks: WHEEL.inks });
       wr.appendChild(P.sp.el);
       wr.appendChild(K.arr());
       P.out = window.TBN.actionChip(M.ACTIONS[SPIN.k], { glyph: 17 });
@@ -5075,7 +5033,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
           var tEnd = 0;
           M.STATES.forEach(function (s, r) {
             M.ACTIONS.forEach(function (a, i) {
-              var d = 300 + 110 * (3 * r + i), bar = T.cell(s, a).querySelector(".tb-bar i");
+              var d = 300 + 140 * (M.ACTIONS.length * r + i), bar = T.cell(s, a).querySelector(".tb-bar i");
               if (bar) bar.style.width = "0%";
               api.fly(P.th.num(s, a), T.num(s, a), { delay: d, dur: 900 });
               api.at(d + 900, function () { T.setCell(s, a, SHOWN[s][i]); });
@@ -5178,19 +5136,19 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     }
   });
 
-  /* 450 The question, and the button to session 3: greedy and buy low, sell high as session 2 writes them, the computer's
+  /* 450 The question, and the button to session 3: always buy and buy low as session 2 writes them, the computer's
      policy as probabilities still unknown, as the live coding page sets them side by side at the end of session 3. */
   OB.scene({
     key: "better", order: 450, title: "The question",
     build: function (root) {
       var P = this.parts = {};
       var row = el("div", "lc-three"), SOF = window.TBN;
-      row.appendChild(SOF.column(K.POL.greedy, { top: "GREEDY", cap: "POLICY", size: "s" }).el);
-      row.appendChild(SOF.column(K.POL.buy_low_sell_high, { top: "BUY LOW, SELL HIGH", cap: "POLICY", size: "s" }).el);
-      P.comp = SOF.table(null, { kind: "prob", size: "s", q: true, cap: "THE COMPUTER'S POLICY" });
+      row.appendChild(SOF.column(K.POL.always_buy, { top: "ALWAYS BUY", cap: "POLICY", size: "m" }).el);
+      row.appendChild(SOF.column(K.POL.buy_low, { top: "BUY LOW", cap: "POLICY", size: "m" }).el);
+      P.comp = SOF.table(null, { kind: "prob", size: "m", q: true, cap: "THE COMPUTER'S POLICY" });
       row.appendChild(P.comp.el);
       root.appendChild(row);
-      P.q = OB.html("p", "ob-say ob-big lc-bigq", "Can the computer find a better policy than buy low, sell high?");
+      P.q = OB.html("p", "ob-say ob-big lc-bigq", "Can the computer find a better policy than buy low?");
       root.appendChild(P.q);
       P.go = K.go(3);
       root.appendChild(P.go);
