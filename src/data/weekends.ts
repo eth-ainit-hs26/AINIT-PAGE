@@ -707,61 +707,55 @@ export const weekends: Weekend[] = [
     // 09:00; Old Bessie's forward and backward pass at 12:00, after the lecture at 11:00; Last-Minute Pricing's at 15:00,
     // after the lecture at 14:00. Until then all six were on a 14:00 exercise row, numbered 1) to 6).
     friday: [
+      // Restructured on 2026-12-09 at Carlos's dictation ("Here comes a major restructuring of the website"): the
+      // lectures come first (motivation and MDPs, episodes and returns, the live coding of Ship or Fix 1 and 2), then two
+      // exercise sessions; proto-REINFORCE from 11:00 to 12:30, then the live coding of Ship or Fix 3; "More
+      // proto-REINFORCE" at 14:00 with no example named yet; an extra exercise session at 15:30 in place of the coffee
+      // break. The live coding rows show only the story of Ship or Fix: each chapter of the story ends on a button to its
+      // live coding session (viz/we3/live-coding/, kept on the site), so the chips "Ship or Fix N: live coding" went.
+      // The arcade "Press Start" left the agenda the same day ("Then we show the old Bessie visualization part 1. Then
+      // we only show this"); its folder stays on the site. Until then: CX MDPs at 08:15 with the arcade and Old Bessie
+      // 1, episodes and returns at 09:00 and 10:00, proto-REINFORCE at 11:00 and 12:00, "proto-REINFORCE for
+      // last-minute pricing" at 14:00.
       {
         time: '08:15',
-        title: 'MDPs',
-        type: 'exercise',
-        // "Press Start", games of the FS26 arcade, played only (Carlos, 2026-11-14: "In the first section, we're
-        // going to show some video games for them to play"): Old Bessie, ANYmal, Last-Minute Pricing, and Pokemon until
-        // 2026-12-01, when it was archived at Carlos's request. Built in the private repository
-        // eth-ainit-hs26/w3-cx-private, folder 01_arcade, copied here without its tools and CLAUDE.md files.
-        // Then "Old Bessie 1: MDPs", the first page of the visualization (states, actions, transition dynamics), from
-        // w3-cx-private 02_old_bessie (Carlos: "I don't want slides. I want a visualization"). Since 2026-12-01 also those of
-        // Last-Minute Pricing and ANYmal, each opened by its game's name and screenshot, then the MDP and a summary.
-        // A lecture until 2026-11-19; the tab's first row is "CX MDPs" since.
-        // After each Old Bessie page (this row, 09:00 and 11:00), the live coding of proto-REINFORCE on "Ship or Fix", a
-        // tiny MDP in which a software team ships a feature or fixes bugs, from w3-cx-private 08_live_coding (Carlos,
-        // 2026-12-02: "after every visualization in the website, we move to a live coding session"): first the story page
-        // (here its opening, then chapter N at #session-N), then session N of the live coding page, which runs Python in
-        // the browser (Pyodide). Published at his "Publish its current state to the ainit page" of 2026-12-07.
-        // First chip since 2026-12-07, Carlos: "Afterwards, publish this slide deck in the first slot of the weekend on
-        // the website": the business cases of reinforcement learning, version 3 of the LaTeX deck of w3-cx-private
-        // 07_business_cases (commit 301bde7: 18 cases, the last seven in a part "Appendix"), no handout. Since the same
-        // evening the chip opens one PDF, the cold intro of the weekend, "Groundhog Day" (w3-cx-private 00_cold_intro,
-        // commit fc4bce2), then those cases, merged page by page by 00_cold_intro/merge.py there, as weekend 2's blocks
-        // open since 2026-11-12 (asked whether to publish it so, Carlos: "Publish it"); the cases alone stay in
-        // Materials.
+        title: 'Motivation and introduction to MDPs',
+        type: 'lecture',
+        // The cold intro of the weekend, "Groundhog Day" (w3-cx-private 00_cold_intro), since 2026-12-09 a slide on
+        // what reinforcement learning is, then the business cases of RL (07_business_cases), one PDF made by
+        // 00_cold_intro/merge.py. Then "Old Bessie 1: MDPs" (w3-cx-private 02_old_bessie): states, actions, transition
+        // dynamics, for Old Bessie, Last-Minute Pricing and ANYmal.
         links: [
           { label: 'Groundhog Day and business cases of RL', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
-          { label: 'Press Start, three games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
-          { label: 'Ship or Fix 1: story', url: viz(3, 'live-coding-story') },
-          { label: 'Ship or Fix 1: live coding', url: `${viz(3, 'live-coding')}#session-1` },
         ],
+      },
+      {
+        time: '08:45',
+        title: 'Episodes and returns',
+        type: 'lecture',
+        // The second page of the visualization (w3-cx-private 02_old_bessie). Its folder was old-bessie-runs until
+        // 2026-11-17 (that address redirects here).
+        links: [{ label: 'Old Bessie 2: Episodes and returns', url: viz(3, 'old-bessie-episodes') }],
       },
       {
         time: '09:00',
-        title: 'Episodes and returns',
+        title: 'Live coding: Ship or Fix, parts 1 and 2',
         type: 'lecture',
-        // The second page of the visualization, from w3-cx-private 02_old_bessie: an episode of Old Bessie, episodes,
-        // episodes are random, the return G1, the discounted return, the goal of RL, one episode each, the expected
-        // return, two more policies, four policies compared, coming up and what we learned (redone on 2026-12-01 at
-        // Carlos's request; since 2026-12-07, at his "Publish, please.", the episode of Old Bessie first and the ending
-        // on the expected return, w3-cx-private d98335f).
-        // Its folder was old-bessie-runs until 2026-11-17 (that address redirects here).
-        // On the 10:00 row until 2026-11-19.
+        // The story of Ship or Fix (w3-cx-private 08_live_coding): its opening and chapter 1, then chapter 2; each
+        // chapter ends on a button to its live coding session.
         links: [
-          { label: 'Old Bessie 2: Episodes and returns', url: viz(3, 'old-bessie-episodes') },
+          { label: 'Ship or Fix 1: story', url: viz(3, 'live-coding-story') },
           { label: 'Ship or Fix 2: story', url: `${viz(3, 'live-coding-story')}#session-2` },
-          { label: 'Ship or Fix 2: live coding', url: `${viz(3, 'live-coding')}#session-2` },
         ],
       },
+      { time: '09:30', title: 'MDPs', type: 'exercise' },
       {
         time: '10:00',
         title: 'Episodes and returns',
         type: 'exercise',
-        // The first part of each game's proto-REINFORCE notebooks, from w3-cx-private 03_proto_reinforce (Carlos,
-        // 2026-11-17: notebooks "for each of the video games we have available except Pokemon"), public in w3-cx-public.
+        // The first part of each game's proto-REINFORCE notebooks, from w3-cx-private 03_proto_reinforce, public in
+        // w3-cx-public.
         links: [
           { label: 'Old Bessie, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_1a_old_bessie_episodes_and_returns_student.ipynb') },
           { label: 'Last-Minute Pricing, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_2a_last_minute_pricing_episodes_and_returns_student.ipynb') },
@@ -772,41 +766,32 @@ export const weekends: Weekend[] = [
         time: '11:00',
         title: 'proto-REINFORCE',
         type: 'lecture',
-        // The third page of the visualization, from w3-cx-private 02_old_bessie: try a policy, action preferences and softmax,
-        // a summary of the policy, the forward and backward pass of proto-REINFORCE, the update up close, and a movie of
-        // 300 updates.
-        links: [
-          { label: 'Old Bessie 3: proto-REINFORCE', url: viz(3, 'old-bessie-proto-reinforce') },
-          { label: 'Ship or Fix 3: story', url: `${viz(3, 'live-coding-story')}#session-3` },
-          { label: 'Ship or Fix 3: live coding', url: `${viz(3, 'live-coding')}#session-3` },
-        ],
+        // The third page of the visualization (w3-cx-private 02_old_bessie), until 12:30.
+        links: [{ label: 'Old Bessie 3: proto-REINFORCE', url: viz(3, 'old-bessie-proto-reinforce') }],
       },
       {
-        time: '12:00',
+        time: '12:30',
+        title: 'Live coding: Ship or Fix, part 3',
+        type: 'lecture',
+        links: [{ label: 'Ship or Fix 3: story', url: `${viz(3, 'live-coding-story')}#session-3` }],
+      },
+      { time: '13:00', title: 'Lunch break at Dozentenfoyer, until 14:00', type: 'break' },
+      { time: '14:00', title: 'More proto-REINFORCE', type: 'lecture' },
+      {
+        time: '15:00',
         title: 'proto-REINFORCE',
         type: 'exercise',
-        // Old Bessie's notebooks: the forward pass, then the backward pass with the forward pass given (Carlos, 2026-11-17:
-        // "Divide the notebooks into two separate parts that don't depend on each other"). The coding bazaar of this hour
-        // left the agenda on 2026-11-19.
+        // The forward and backward pass of Old Bessie (on the 12:00 row until 2026-12-09) and of Last-Minute Pricing.
         links: [
           { label: 'Old Bessie, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1b_old_bessie_forward_pass_student.ipynb') },
           { label: 'Old Bessie, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1c_old_bessie_backward_pass_student.ipynb') },
-        ],
-      },
-      { time: '13:00', title: 'Lunch break at Dozentenfoyer, until 14:00', type: 'break' },
-      { time: '14:00', title: 'proto-REINFORCE for last-minute pricing', type: 'lecture' },
-      {
-        time: '15:00',
-        title: 'proto-REINFORCE 2',
-        type: 'exercise',
-        // Last-Minute Pricing's notebooks, after the lecture at 14:00. Until 2026-11-19 this hour was the lecture "REINFORCE
-        // with baselines", which the tab no longer has.
-        links: [
           { label: 'Last-Minute Pricing, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2b_last_minute_pricing_forward_pass_student.ipynb') },
           { label: 'Last-Minute Pricing, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2c_last_minute_pricing_backward_pass_student.ipynb') },
         ],
       },
-      { time: '15:30', title: 'Coffee break at Polysnack, until 16:00', type: 'break' },
+      // "at 3:30 we leave this for extra coding exercise, so participants can simply continue working in the exercises
+      // we had during the morning" (2026-12-09); the coffee break at Polysnack was here until then.
+      { time: '15:30', title: 'Extra coding exercise: continue the exercises of the day', type: 'exercise' },
       { time: '16:00', title: 'Guest lecture: Alina Dubatovka', type: 'lecture' },
     ],
     saturday: [
