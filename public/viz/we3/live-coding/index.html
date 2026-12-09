@@ -9234,7 +9234,7 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
     /* Before and After under their histograms. */
     ".lc3b-lp .lc-val { flex-direction: column; align-items: center; padding: 2px 9px 3px; gap: 0; border-width: 2.5px; border-radius: 10px; box-shadow: 3px 3px 0 0 var(--ink); }",
     ".lc3b-lp .lc-val .vl { font-size: calc(7.5px * var(--tx)); }",
-    ".lc3b-lp .lc-val .vn { font-size: calc(12px * var(--tx)); min-width: 3.2em; text-align: center; }",
+    ".lc3b-lp .lc-val .vn { font-size: calc(12px * var(--tx)); min-width: 3.2em; min-height: 1.25em; display: inline-block; text-align: center; }",
     /* The formulas of nabla and of the update, each with the values of the update under it. */
     ".lc3b-f { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 8px 5px; box-sizing: border-box;",
     "  border: 2.5px solid var(--ink); border-radius: 12px; background: #FFFFFF; box-shadow: 3px 3px 0 0 var(--ink); font-size: calc(8.5px * var(--tx)); color: var(--ink); }",
@@ -9289,6 +9289,8 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
   function tt(s) { return window.OB.texText ? window.OB.texText(s) : s; }
   function money(text) { return el("span", "lc-money ob-texn", tt(text)); }
   function setN(e, x, d) { if (x == null || !isFinite(x)) e.textContent = "?"; else LC.setNum(e, x, d); }
+  /* A box of Before or After: empty, never "?", while it has no number. */
+  function setB(e, x, d) { if (x == null || !isFinite(x)) e.textContent = ""; else LC.setNum(e, x, d); }
   function setS(e, x) { if (x == null || !isFinite(x)) e.textContent = "?"; else LC.setShort(e, x); }
   function badge(sign, hop) { return el("span", "lc-hopb ob-texn", tt(sign + (hop != null ? LC.short(hop) : "HOP"))); }
   function setTex(e, src) { e.innerHTML = ""; e.appendChild(LC.tex(src)); }
@@ -9854,7 +9856,8 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
     var b = el("div", "lc-val " + cls);
     var vl = el("span", "vl", label);
     b.appendChild(vl);
-    var n = el("span", "vn ob-texn", "?");
+    /* Empty until its number lands (REQUESTS.md 19.7): a box of Before or After never shows "?". */
+    var n = el("span", "vn ob-texn", "");
     b.appendChild(n);
     b.n = n;
     b.vl = vl;
@@ -10006,7 +10009,7 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
     partsOf(H).forEach(hide);
     H.hist.clear();
     clearSheet(H.sp);
-    H.box.n.textContent = "?";
+    H.box.n.textContent = "";
     caption(H, true);
     H.sp.left.style.transition = "";
     [t.el, H.smp].forEach(function (e) { e.style.transition = ""; e.style.transform = ""; });
@@ -10278,9 +10281,9 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
     R.tab.theta(up.hopTheta || hopOf(up.theta, x));
     R.tab.policy(up.hopRows || (up.hopTheta ? policyOf(up.hopTheta) : up.rows));
     ST.forEach(function (st) { L.tab.arrow(st, true); R.tab.arrow(st, true); });
-    setN(L.box.n, up.before, 2);
+    setB(L.box.n, up.before, 2);
     L.hist.setMark(up.before);
-    setN(R.box.n, up.after, 2);
+    setB(R.box.n, up.after, 2);
     R.hist.setMark(up.after);
     R.hist.setGhost(up.after != null ? up.before : null);
     var S = v.fN.slots, U = v.fU.slots;
@@ -10319,7 +10322,7 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
       if (carry) {
         H.hist.clear();
         clearSheet(H.sp);
-        H.box.n.textContent = "?";
+        H.box.n.textContent = "";
         caption(H, false);
       }
       var go = up.callB ? sample(ctx, H.sp, H.hist, up.callB, v.snap, v.root, H.tab.cell("pi", "BUGGY", 1), f)
@@ -10327,7 +10330,7 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
       return go.then(function () {
         return ctx.fly(H.hist.mnum, H.box.n, money(LC.num(up.before, 2)), 650 * f, { arc: 24 });
       }).then(function () {
-        setN(H.box.n, up.before, 2);
+        setB(H.box.n, up.before, 2);
         LC.pulse(H.box, "lc-ping");
         return ctx.fly(H.box.n, v.chart.at(up.u, up.before), money(LC.num(up.before, 2)), 700 * f, { arc: 30, scale: 0.8 });
       }).then(function () { v.chart.add(up.u, up.before); });
@@ -10395,7 +10398,7 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
         caption(R, true);
         R.hist.clear();
         clearSheet(R.sp);
-        R.box.n.textContent = "?";
+        R.box.n.textContent = "";
         [R.sp.left, R.hist.el, R.box].forEach(function (e) { on(e, ctx); });
         R.hist.setGhost(up.before);
         return up.callA ? sample(ctx, R.sp, R.hist, up.callA, v.snap, v.root, R.tab.cell("pi", "BUGGY", 1), f)
@@ -10403,7 +10406,7 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
       }).then(function () {
         return ctx.fly(R.hist.mnum, R.box.n, money(LC.num(up.after, 2)), 650 * f, { arc: 24 });
       }).then(function () {
-        setN(R.box.n, up.after, 2);
+        setB(R.box.n, up.after, 2);
         LC.pulse(R.box, "lc-ping");
       });
     };
@@ -10493,7 +10496,7 @@ window.LCD = {"sessions":[{"n":1,"title":"The MDP","page":"Old Bessie 1: MDPs","
         var H = v.L;
         H.hist.clear();
         clearSheet(H.sp);
-        H.box.n.textContent = "?";
+        H.box.n.textContent = "";
         caption(H, false);
         H.tab.leadNow("");
         if (up.theta) H.tab.theta(up.theta);
