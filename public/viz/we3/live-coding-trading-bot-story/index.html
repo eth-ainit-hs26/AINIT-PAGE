@@ -673,6 +673,7 @@ sup { top: -0.55em; }
   font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); line-height: 1; }
 /* A given step (the live coding page: a square dot, the yellow sticker "Given code"): a square coin and the tag. */
 .lc-step.given .lc-no { border-radius: 22%; }
+.lc-step.lc-opt { font-style: italic; opacity: 0.75; }
 .lc-gtag { flex: 0 0 auto; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); box-shadow: 0 2px 0 0 var(--ink);
   font-family: var(--sign); font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.05em; line-height: 1.2;
   padding: 0.3em 0.75em 0.2em; white-space: nowrap; }
@@ -3765,15 +3766,14 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   }
 
   /* The steps of the three sessions, one for each `# %%` step of ../../code/block1_mdp.py, block2_episodes.py and
-     block3_proto_reinforce.py, in their order (a title ending in " [explain]" stands by its title). */
+     block3_proto_reinforce.py, in their order (a title ending in " [explain]" stands by its title). Session 1 lists its
+     main flow only (round 20.1); its optional section (CHALLENGE_SECTION of ../../code/narration_block1.py) is OPT[1],
+     shown as one line after the steps. */
   var PLAN = {
     1: [
       { title: "The states", names: ["PRICES", "STATES"] },
       { title: "The actions", names: ["ACTIONS"] },
-      { title: "From the table to a dictionary", names: [] },
-      { title: "The transition dynamics", names: ["P"] },
-      { title: "The rewards", names: ["DOLLARS"] },
-      { title: "The function transition", names: ["transition"], given: true }
+      { title: "The transition", names: ["P", "DOLLARS", "transition"], given: true }
     ],
     2: [
       { title: "The always buy policy", names: ["always_buy"] },
@@ -3795,6 +3795,10 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       { title: "The final policy", names: [], given: true }
     ]
   };
+  var OPT = {
+    1: { line: "Optional: how transition is implemented",
+         steps: ["From the table to a dictionary", "The transition dynamics", "The rewards", "The function transition"] }
+  };
   var SYM = { theta: "\\theta", G1: "G_1", nabla: "\\nabla" };
   function plan(steps, opts) {
     opts = opts || {};
@@ -3808,6 +3812,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
       if (s.given) li.appendChild(el("span", "lc-gtag", "Given code"));
       box.appendChild(li);
     });
+    if (opts.optional) box.appendChild(el("li", "lc-step lc-opt", opts.optional));
     return box;
   }
   function go(n) {
@@ -3971,7 +3976,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     st: st, act: act, price: price, rw: rw, money: money, cap: cap, code: code, codeHtml: codeHtml, q: q, arr: arr, lead: lead,
     spinner: spinner, spin: spin, rest: rest, setAngle: setAngle, lin: lin,
     ptable: ptable, light: light, dtable: dtable, tint: tint, rects: rects, glide: glide, leave: leave, unfocus: unfocus,
-    PLAN: PLAN, plan: plan, go: go, pfmt: pfmt,
+    PLAN: PLAN, OPT: OPT, plan: plan, go: go, pfmt: pfmt,
     epBoard: epBoard, epShow: epShow,
     rng: rng, draw: draw, landing: landing, softmax: softmax, weights: weights, G1: G1, episode: episode, POL: POL
   };
@@ -4735,14 +4740,14 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     }
   });
 
-  /* 240 Session 1: the steps and the button. One line for each step of the live coding page's session 1 (the cells of
-     block1_mdp.py, 6 steps), the given step marked. Titles only, and
+  /* 240 Session 1: the steps and the button. One line for each step of the main flow of the live coding page's session 1
+     (3 steps, the given step marked), then one line for its optional section (K.OPT[1], round 20.1). Titles only, and
      no line above the list, as scene 440, to stay within 52 words; tight lines of its own (lc-plan1, lc-2s1.css). */
   OB.scene({
     key: "plan-1", order: 240, title: "Session 1",
     build: function (root) {
       var P = this.parts = {};
-      P.plan = K.plan(K.PLAN[1], { names: false });
+      P.plan = K.plan(K.PLAN[1], { names: false, optional: K.OPT[1].line });
       P.plan.classList.add("lc-plan1");
       root.appendChild(P.plan);
       P.go = K.go(1);
