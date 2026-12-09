@@ -649,6 +649,8 @@ sup { top: -0.55em; }
   font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); line-height: 1; }
 /* A given step (the live coding page: a square dot, the yellow sticker "Given code"): a square coin and the tag. */
 .lc-step.given .lc-no { border-radius: 22%; }
+/* The optional section of session 1 (round 20): an empty dashed coin. */
+.lc-step.optional .lc-no { background: transparent; border-style: dashed; box-shadow: none; }
 .lc-gtag { flex: 0 0 auto; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); box-shadow: 0 2px 0 0 var(--ink);
   font-family: var(--sign); font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.05em; line-height: 1.2;
   padding: 0.3em 0.75em 0.2em; white-space: nowrap; }
@@ -3907,15 +3909,15 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   /* The steps of the three sessions, one for each step of the live coding page: the `# %%` lines of
      ../../code/block1_mdp.py, block2_episodes.py and block3_proto_reinforce.py, in their order. title: the step's title
      without " [given]"; names: the names in Python that the line shows; given: the step's title ends in " [given]"
-     (code that Carlos shows and explains, nobody types it). tools/check_story.js --code asserts all three. */
+     (code that Carlos shows and explains, nobody types it); optional: the last line of session 1 since round 20 of the
+     code (2026-12-09), the optional section of ../../code/block1_optional.py behind the button "I want the challenge",
+     drawn without a number. tools/check_story.js --code asserts all three. */
   var PLAN = {
     1: [
       { title: "The states", names: ["STATES"] },
       { title: "The actions", names: ["ACTIONS"] },
-      { title: "From the table to a dictionary", names: [] },
-      { title: "The transition dynamics", names: ["P"] },
-      { title: "The rewards", names: ["REWARD"] },
-      { title: "The function transition", names: ["transition"], given: true }
+      { title: "The transition dynamics", names: ["P", "REWARD", "transition"], given: true },
+      { title: "Optional: how transition is implemented", names: [], optional: true }
     ],
     2: [
       { title: "The greedy policy", names: ["greedy"] },
@@ -3945,8 +3947,8 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     opts = opts || {};
     var box = el("ol", "ob-box lc-plan");
     steps.forEach(function (s, i) {
-      var li = el("li", "lc-step" + (s.given ? " given" : ""));
-      li.appendChild(el("span", "lc-no", String(i + 1)));
+      var li = el("li", "lc-step" + (s.given ? " given" : "") + (s.optional ? " optional" : ""));
+      li.appendChild(el("span", "lc-no", s.optional ? "" : String(i + 1)));
       var t = s.title.split(" ").map(function (w) { return SYM[w] ? OB.tex(SYM[w]) : w; }).join(" ");
       if (opts.names !== false && s.names.length) t += ": " + s.names.map(codeHtml).join(", ");
       li.appendChild(OB.html("span", "lc-stt", t));
@@ -4609,7 +4611,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
        transition(state, action) in Python; STABLE and SHIP go in, its die rolls, next week's state and the week's
        reward from REWARD come out; Call, then CALL AGAIN as often as the room likes, each call a row of the log of
        calls (next week's state, the reward): the state changes, $100 stays
-   240 Session 1 (1 beat): the 6 steps of the session (K.PLAN[1], the given function transition marked), titles only,
+   240 Session 1 (1 beat): the 3 steps of the session and its optional section (K.PLAN[1], the given transition dynamics marked), titles only,
        and the button
 
    The calls are the page's own draws (K.rng): SEED_SPIN is the first seed from 1 whose two first draws from STABLE with
@@ -4859,7 +4861,8 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
   });
 
   /* 240 Session 1: the steps and the button. One line for each step of the live coding page's session 1 (the cells of
-     block1_mdp.py: 13 steps from 2026-12-04, 6 since round 15 of 2026-12-08, P keyed by triples), the given step marked. Titles only, and
+     block1_mdp.py: 13 steps from 2026-12-04, 6 since round 15 of 2026-12-08, P keyed by triples, 3 since round 20 of
+     2026-12-09, then the line of the optional section of block1_optional.py), the given step marked. Titles only, and
      no line above the list, as scene 440, to stay within 52 words; tight lines of its own (lc-plan1, lc-2s1.css). */
   OB.scene({
     key: "plan-1", order: 240, title: "Session 1",
