@@ -1030,16 +1030,11 @@ html.fx-still .lc-dlow > * { transition: none; }
 .lc-callc, .lc-callw { justify-items: start; }
 .lc-callr .lc-rw { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
 
-/* 240 Session 1: six steps since round 15 of 2026-12-08 (thirteen from 2026-12-04, one for each step of the live coding page, tight (scene 440 had the
-   same spacing for its 11 and 10 steps until round 11 of the code, 2026-12-07)). */
-.lc-plan.lc-plan1 { gap: calc(2px * var(--tx)); padding-top: calc(9px * var(--tx)); padding-bottom: calc(9px * var(--tx)); }
-.lc-plan1 .lc-step { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); line-height: 1.2; gap: 0.7em; }
-.lc-plan1 .lc-no { width: 1.7em; height: 1.7em; font-size: calc(calc(9.5px * var(--tx)) * var(--fz, 1)); box-shadow: 0 2px 0 0 var(--ink); }
-.lc-plan1 .lc-gtag { font-size: calc(calc(8.5px * var(--tx)) * var(--fz, 1)); }
+/* 240 Session 1: the 3 steps of the main flow since round 20.1 (six from round 15, thirteen from 2026-12-04), then the
+   line of the optional section: no coin, the muted ink. */
+.lc-step.lc-planopt { padding-left: 0.2em; color: var(--ink2); }
 
 @media (max-width: 560px) {
-  .lc-plan1 .lc-step { font-size: 11px; }
-  .lc-plan1 .lc-gtag { font-size: 8px; }
   .lc-parts { gap: 10px; }
   .lc-partcol { flex-direction: row; align-items: flex-start; gap: 10px; }
   .lc-mach { flex-direction: column; gap: 6px; }
@@ -3921,14 +3916,14 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
      ../../code/block1_mdp.py, block2_episodes.py and block3_proto_reinforce.py, in their order. title: the step's title
      without " [given]" and " [explain]"; names: the names in Python that the line shows; given: the title ends in
      " [given]". tools/check_story.js asserts all three. */
+  /* Session 1's main flow since round 20.1 (REQUESTS.md 20.1): its optional section (OPTIONAL of
+     ../code/narration_block1.py, behind "I want the challenge") is one line under the plan of scene 240, PLAN_OPT. */
+  var PLAN_OPT = "Optional: how transition is implemented";
   var PLAN = {
     1: [
       { title: "The states", names: ["STATES"] },
       { title: "The actions", names: ["ACTIONS"] },
-      { title: "From the table to a dictionary", names: [] },
-      { title: "The transition dynamics", names: ["P"] },
-      { title: "The rewards", names: ["PRICE"] },
-      { title: "The function transition", names: ["transition"], given: true }
+      { title: "The transition dynamics", names: ["P", "PRICE", "transition"], given: true }
     ],
     2: [
       { title: "The greedy policy", names: ["greedy"] },
@@ -4150,7 +4145,7 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
     face: face, act: act, rw: rw, money: money, cap: cap, code: code, codeHtml: codeHtml, q: q, arr: arr, lead: lead,
     grid: grid, spinner: spinner, spin: spin, rest: rest, setAngle: setAngle, lin: lin,
     ptable: ptable, light: light, rule: rule, tint: tint, rects: rects, glide: glide, leave: leave, unfocus: unfocus,
-    PLAN: PLAN, plan: plan, go: go, pfmt: pfmt, epBoard: epBoard, epShow: epShow,
+    PLAN: PLAN, PLAN_OPT: PLAN_OPT, plan: plan, go: go, pfmt: pfmt, epBoard: epBoard, epShow: epShow,
     rng: rng, draw: draw, landing: landing, softmax: softmax, weights: weights, G1: G1, episode: episode, POL: POL
   };
 })();
@@ -4636,8 +4631,8 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
        Python, with PRICE $5 in it; (2, 3) and PREMIUM go in, its die rolls, the next state and the day's reward come
        out; Call, then CALL AGAIN as often as the room likes, each call a row of the log (the next state, the reward):
        the state and the reward change from call to call
-   240 Session 1 (1 beat): the 6 steps of the session (K.PLAN[1], the given function transition marked), titles only,
-       and the button
+   240 Session 1 (1 beat): the 3 steps of the session's main flow (K.PLAN[1], the given transition dynamics marked)
+       and the line of its optional section (K.PLAN_OPT), titles only, and the button
 
    The calls are the page's own draws (K.rng): SEED_SPIN is the first seed from 1 whose first two draws of the buyers
    of PREMIUM give 0, then 1, so that the room sees both outcomes of (2, 3) with PREMIUM in its first two calls, and
@@ -4873,14 +4868,15 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
     }
   });
 
-  /* 240 Session 1: the steps and the button. One line for each step of the live coding page's session 1 (the cells of
-     block1_mdp.py, 6 steps), the given step marked. Titles only, and no line above the list, as 08's scene 240. */
+  /* 240 Session 1: the steps and the button. One line for each step of the main flow of the live coding page's session
+     1 (3 steps since round 20.1), the given step marked, then the optional section as one line (K.PLAN_OPT). Titles
+     only, and no line above the list, as 08's scene 240. */
   OB.scene({
     key: "plan-1", order: 240, title: "Session 1",
     build: function (root) {
       var P = this.parts = {};
       P.plan = K.plan(K.PLAN[1], { names: false });
-      P.plan.classList.add("lc-plan1");
+      P.plan.appendChild(el("li", "lc-step lc-planopt", K.PLAN_OPT));
       root.appendChild(P.plan);
       P.go = K.go(1);
       root.appendChild(P.go);
@@ -4905,17 +4901,19 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
    300 card "Episodes and returns" (key session-2)
    310 Two policies (2 beats): greedy, then always premium, each a deterministic policy as Old Bessie's column, its
        name in Python in the words (K.POL: the policies of block 2)
-   320 An episode of greedy (3 beats): play_episode, the flight on page 2's road (Play); guess G1; the weights, the
-       terms of G1 and the sum term by term (Compute)
-   330 The average return (2 beats): five episodes of greedy as runs.js rows, five returns, because transition draws
-       each next state, and their average as in page 3's Try it; then the question of the session: always premium's
+   320 An episode of always premium (3 beats): play_episode, the flight on page 2's road (Play); guess G1; the weights,
+       the terms of G1 and the sum term by term (Compute). Always premium, as session 2's example episode since round
+       20.3 (REQUESTS.md 20.3: an episode of one day "is not illustrative")
+   330 The average return (2 beats): five episodes of always premium as runs.js rows, five returns, because transition
+       draws each next state, and their average as in page 3's Try it; then the question of the session: greedy's
        average return, a question mark. Nothing answers it here.
    340 Session 2 (1 beat): the 7 steps of the session (K.PLAN[2]) and the button to it
 
-   The episodes are the page's own draws: SEED_EP is the first seed from 1 whose first episode of greedy (K.episode, one
-   draw of the buyers a day) is greedy's likeliest flight, one day and sold out at STANDARD ($4, 8 flights in 10), and
-   whose five episodes (the first and the four more of scene 330, one stream) hold a flight of 3 days and differ in
-   length, so that the room sees why one flight is not the score. Greedy's return takes only three values: $4, $7, $2.
+   The episodes are the page's own draws: SEED_EP (6) is the first seed from 1 whose first episode of always premium
+   (K.episode, one draw of the buyers a day) lasts the 3 days and sells a seat after day 1, and whose five episodes (the
+   first and the four more of scene 330, one stream) take all three returns of always premium, $0, $5 and $10, so that
+   the room sees why one flight is not the score. Every flight of always premium lasts 2 or 3 days: PREMIUM sells at
+   most one seat a day. Since round 20.3; until then greedy's flights, the first sold out on day 1 ($4).
    The averages of the session are its own and are not shown here; scene 330 shows the average of the page's five
    episodes of greedy (check_story.js, check 8). */
 (function () {
@@ -4926,9 +4924,11 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
   var SEED_EP = 1, EPS = [];
   for (; SEED_EP < 1000; SEED_EP++) {
     var r = K.rng(SEED_EP), list = [];
-    for (var i = 0; i < 5; i++) list.push(K.episode(K.POL.greedy, r));
-    var three = list.some(function (e) { return e.states.length === 3; });
-    if (list[0].states.length === 1 && list[0].G1 === 4 && three) { EPS = list; break; }
+    for (var i = 0; i < 5; i++) list.push(K.episode(K.POL.always_premium, r));
+    var later = list[0].rewards.slice(1).some(function (x) { return x > 0; });
+    var returns = {};
+    list.forEach(function (e) { returns[e.G1] = true; });
+    if (list[0].states.length === 3 && later && Object.keys(returns).length === 3) { EPS = list; break; }
   }
   var EP = EPS[0];
 
@@ -4972,7 +4972,7 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
     }
   });
 
-  /* 320 An episode of greedy, in the notation of Old Bessie page 2 (08's round 14): greedy's column, the road (Play:
+  /* 320 An episode of always premium, in the notation of Old Bessie page 2 (08's round 14): greedy's column, the road (Play:
      the prices fly from the column, the rewards come with them), the return G1 to guess; Compute: the weights, the
      terms of G1 under the days, and the sum term by term. */
   var ST320 = [
@@ -4981,17 +4981,17 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
     { play: true, cash: true, w: true, terms: true, total: "v" }
   ];
   OB.scene({
-    key: "episode", order: 320, title: "An episode of greedy", beats: 3,
+    key: "episode", order: 320, title: "An episode of always premium", beats: 3,
     build: function (root) {
       var P = this.parts = {};
       P.lead = K.lead([
         K.codeHtml("play_episode") + " flies the flight from (2, 3) while the state is one of " + K.codeHtml("STATES") +
           ". Each day the policy gives the price, and " + K.codeHtml("transition") + " gives the next state and the day's reward.",
-        "One episode of greedy: STANDARD on day 1, and both seats sold at once. Guess its return " + OB.tex("G_1") + ".",
-        "The return " + OB.tex("G_1") + ": each day's reward times its weight, added up. A flight sold out on day 1 has one term."
+        "One episode of always premium: PREMIUM every day, and the flight lasts the 3 days. Guess its return " + OB.tex("G_1") + ".",
+        "The return " + OB.tex("G_1") + ": each day's reward times its weight, added up. A day with no buyer adds " + K.money(0) + "."
       ], "wide");
       root.appendChild(P.lead.el);
-      P.board = K.epBoard(EP, K.POL.greedy, { top: "GREEDY" });
+      P.board = K.epBoard(EP, K.POL.always_premium, { top: "ALWAYS PREMIUM" });
       root.appendChild(P.board.el);
     },
     beat: function (k, api) {
@@ -5004,8 +5004,8 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
 
   /* 330 The average return: episodes of one deterministic policy differ, so session 2 averages them. As 08's (page 3's
      Try it): a lane per policy, its column, an arrow, its episodes as runs.js
-     draws them with G1 at the end, an arrow, the average return. Greedy's five episodes and their average are the
-     page's own draws (AVG5); always premium's average is the question of the session (the plain question mark). */
+     draws them with G1 at the end, an arrow, the average return. Always premium's five episodes and their average are
+     the page's own draws (AVG5, $4.00); greedy's average is the question of the session (the plain question mark). */
   var AVG5 = EPS.reduce(function (a, e) { return a + e.G1; }, 0) / EPS.length;
   OB.scene({
     key: "average", order: 330, title: "The average return", beats: 2,
@@ -5014,7 +5014,7 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
       P.lead = K.lead([
         "Episodes of the same deterministic policy differ: " + K.codeHtml("transition") + " draws the buyers of each day. The average return " +
           OB.tex("\\bar{G}_1") + " over many episodes is the fair score of a policy.",
-        "Greedy or always premium: which has the larger average return? Guess. Session 2 computes both with " + K.codeHtml("average_return") + "."
+        "Always premium or greedy: which has the larger average return? Guess. Session 2 computes both with " + K.codeHtml("average_return") + "."
       ], "wide");
       root.appendChild(P.lead.el);
       var box = el("div", "lc-lanes");
@@ -5032,8 +5032,8 @@ window.LC_LINKS = { iface: "../live-coding-last-minute-pricing/", story: "../liv
         box.appendChild(ln);
         return { el: ln, runs: R, avg: V };
       }
-      P.g = lane(K.POL.greedy, "GREEDY", EPS, AVG5);
-      P.f = lane(K.POL.always_premium, "ALWAYS PREMIUM", null, null);
+      P.g = lane(K.POL.always_premium, "ALWAYS PREMIUM", EPS, AVG5);
+      P.f = lane(K.POL.greedy, "GREEDY", null, null);
       root.appendChild(box);
     },
     beat: function (k, api) {
