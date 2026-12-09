@@ -789,7 +789,10 @@ export const weekends: Weekend[] = [
         type: 'lecture',
         // The live coding of the Trading Bot (w3-cx-private 09_live_coding_trading_bot, REQUESTS.md 19.9), the
         // story chip only, as for Ship or Fix: each chapter of the story ends on a button to its live coding session.
-        links: [{ label: 'The Trading Bot: story', url: viz(3, 'live-coding-trading-bot-story') }],
+        links: [
+          { label: 'The Trading Bot: story', url: viz(3, 'live-coding-trading-bot-story') },
+          { label: 'Last-Minute Pricing: story', url: viz(3, 'live-coding-last-minute-pricing-story') },
+        ],
       },
       {
         time: '15:00',
