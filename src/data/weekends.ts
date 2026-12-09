@@ -749,7 +749,14 @@ export const weekends: Weekend[] = [
           { label: 'Ship or Fix 2: story', url: `${viz(3, 'live-coding-story')}#session-2` },
         ],
       },
-      { time: '09:30', title: 'MDPs', type: 'exercise' },
+      {
+        time: '09:30',
+        title: 'MDPs',
+        type: 'exercise',
+        // The MDPs notebook of w3-cx-private 04_mdps, public in w3-cx-public (Carlos, 2026-12-09: "9:30 gets the
+        // current coding exercises").
+        links: [{ label: 'MDPs', url: colab('w3-cx-public', '04_cx_mdps_student.ipynb') }],
+      },
       {
         time: '10:00',
         title: 'Episodes and returns',
@@ -824,7 +831,7 @@ export const weekends: Weekend[] = [
     resources: [
       { group: 'Business cases', label: 'All 18 cases', url: deck(3, 'ainit-hs26-business-cases.pdf') },
       { group: 'Lecture slides', label: 'Reinforcement learning', url: SOON },
-      { group: 'Coding exercises', label: 'MDPs', url: SOON },
+      { group: 'Coding exercises', label: 'MDPs', url: colab('w3-cx-public', '04_cx_mdps_student.ipynb') },
       { group: 'Coding exercises', label: 'proto-REINFORCE: Old Bessie, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_1a_old_bessie_episodes_and_returns_student.ipynb') },
       { group: 'Coding exercises', label: 'proto-REINFORCE: Old Bessie, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1b_old_bessie_forward_pass_student.ipynb') },
       { group: 'Coding exercises', label: 'proto-REINFORCE: Old Bessie, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1c_old_bessie_backward_pass_student.ipynb') },
@@ -834,6 +841,7 @@ export const weekends: Weekend[] = [
       { group: 'Coding exercises', label: 'Project preparation', url: colab('w3-cx-public', '09_cx_project_prep_student.ipynb') },
       { group: 'Project', label: 'RL vehicle routing: project description', url: SOON },
       { group: 'Project', label: 'RL vehicle routing: Colab notebook', url: SOON },
+      { group: 'CX solutions', label: 'MDPs', url: colab('w3-cx-public', '04_cx_mdps_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_1a_old_bessie_episodes_and_returns_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1b_old_bessie_forward_pass_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1c_old_bessie_backward_pass_solutions.ipynb') },

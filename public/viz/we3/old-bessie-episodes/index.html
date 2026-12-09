@@ -1082,6 +1082,157 @@ html.fx-still .s2g-cur, html.fx-off .s2g-cur { animation: none; }
   .s2l-mini .s2l-dots { flex-direction: row; padding: 0 2px 0 4px; }
   .s2l-mini .s2l-spark { left: 0; top: 50%; }
 }
+
+/* ==== Scene 100 since 2026-12-09: the episode as the road alone, a little larger; the brace ONE EPISODE over its 13
+   weeks and the rows' names lit at the last beat. */
+.s2l-strip.s2l-ep1 { --cw: clamp(40px, calc((100vw - 240px) / 13.4), 90px); row-gap: calc(7px * var(--tx)); }
+.s2l-ep1 .s2l-rname { font-size: calc(calc(8.4px * var(--tx)) * var(--fz, 1)); transition: color 0.4s; }
+.s2l-ep1 .s2l-rname.s2l-nlit { color: var(--ink); background: var(--yellow); border-radius: 999px; padding: 3px 10px 2px; margin-right: 6px; border: 2px solid var(--ink); }
+.s2l-brace {
+  justify-self: stretch; align-self: end; position: relative; height: 30px; margin: 0 6px 4px;
+  border: 3px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 0 0;
+}
+.s2l-bracet {
+  position: absolute; left: 50%; top: -14px; translate: -50% 0; font-family: var(--sign); letter-spacing: 0.08em; white-space: nowrap;
+  font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); line-height: 1; padding: 6px 12px 4px; border-radius: 999px;
+  color: #FFFFFF; background: var(--ink);
+}
+/* Scene 800, card 1: the first weeks of the road, small. */
+.s2l-strip.s2l-lroad { --cw: 50px; grid-template-columns: auto repeat(5, var(--cw)); row-gap: 4px; }
+.s2l-lroad .s2l-rname { font-size: 9.5px; padding-right: 6px; }
+.s2l-lroad .s2l-wk { font-size: 11px; }
+.s2l-lroad .s2l-sa { width: 26px; height: 26px; border-width: 2px; box-shadow: 0 2px 0 0 var(--ink); }
+.s2l-lroad .s2l-cash { font-size: 11px; padding: 2px 4px 1px; border-width: 1.5px; }
+.s2l-lroad .s2l-road { height: 10px; border-width: 2px; }
+.s2l-lroad .s2l-sv { padding-bottom: 4px; }
+.s2l-lmore { font-family: var(--sign); color: var(--ink2); font-size: 14px; align-self: center; }
+@media (max-width: 560px) {
+  .s2l-strip.s2l-ep1 { --cw: auto; row-gap: 2px; }
+  .s2l-brace { grid-row: 2 / span 13 !important; grid-column: 1 !important; width: 26px; height: auto; margin: 0 4px 0 0; justify-self: end; align-self: stretch;
+    border: 3px solid var(--ink); border-right: 0; border-radius: 14px 0 0 14px; }
+  .s2l-bracet { left: -8px; top: 50%; translate: -50% -50%; rotate: -90deg; }
+  .s2l-strip.s2l-lroad { --cw: 38px; grid-template-columns: auto repeat(5, var(--cw)); column-gap: 0; row-gap: 3px; }
+  .s2l-strip.s2l-lroad > * { grid-row: var(--r); grid-column: var(--c); }
+  .s2l-lroad .s2l-road { grid-row: var(--r) !important; justify-self: stretch; align-self: end; width: auto; height: 10px; margin: 0 -3px 1px; }
+  .s2l-lroad .s2l-rname { justify-self: end; padding: 0 6px 0 0; }
+  .s2l-lroad .s2l-sv .ob-van svg { width: calc(var(--cw) - 6px); }
+}
+</style>
+<style>/* goal.css */
+/* goal.css: the slide "The goal of RL" (goal.js), page 1 scene 950 and page 2 scene 50. Classes gl-. Loaded before
+   skin*.css (the shells list goal*.css after the sections): a rule that must win over the skin carries two classes.
+   Colours from ../../../COLOR.md: money won and lost (--gain, --loss), the van's states and the actions on their chips,
+   the skin's yellow marker, and the marquee gold of page 2's expected return (sec2g.css, .s2g-er). */
+
+.gl-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(16px * var(--tx)); }
+
+/* The sign: a lit marquee panel, the sentence in Righteous. */
+.gl-sign.gl-sign {
+  position: relative; max-width: 980px; width: 100%; text-align: center;
+  padding: calc(26px + 10px * var(--tx)) calc(26px + 12px * var(--tx)) calc(24px + 10px * var(--tx));
+  background: #FFFFFF; border-radius: 22px;
+}
+.gl-bulbs { position: absolute; left: 24px; right: 24px; display: flex; justify-content: space-between; pointer-events: none; margin: 0; }
+.gl-bulbs.top { top: 9px; }
+.gl-bulbs.bottom { bottom: 9px; }
+.gl-line {
+  margin: 0; font-family: var(--disp); color: var(--ink); text-wrap: balance;
+  font-size: calc(calc(25px * (1 + (var(--tx) - 1) * 0.8)) * var(--fz, 1)); line-height: calc(1.5 * var(--lh, 1));
+}
+/* A phrase: a marker that sweeps in from the left when it lights; its number in a small coin after it. */
+.gl-ph {
+  position: relative; white-space: nowrap; padding: 0 0.12em; border-radius: 0.2em;
+  background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.75s cubic-bezier(.2,.7,.2,1);
+}
+.gl-ph.on { background-size: 100% 100%; }
+/* The phrase's number, the number of its picture: a small coin at the phrase's top right corner, taking no room in
+   the line, shown when the phrase lights. */
+.gl-pn {
+  position: absolute; right: -0.4em; top: -0.66em; display: flex; align-items: center; justify-content: center;
+  width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink);
+  font-family: var(--sign); font-size: 0.48em; line-height: 1; padding-top: 0.12em; opacity: 0; transition: opacity 0.5s;
+}
+.gl-ph.on .gl-pn { opacity: 1; }
+html.fx-still .gl-pn { transition: none; }
+html.fx-still .gl-ph { transition: none; }
+
+/* The three pictures, side by side on a desk. */
+.gl-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(18px + 6px * var(--tx)); width: 100%; max-width: 980px; }
+.gl-pic.gl-pic {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 8px; padding: calc(12px * var(--tx)) 12px calc(10px * var(--tx)); border-radius: 16px; min-height: calc(150px * var(--tx));
+}
+.gl-no {
+  position: absolute; left: -12px; top: -12px; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow);
+  border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  font-family: var(--sign); font-size: 13px; line-height: 1; color: var(--ink); padding-top: 2px;
+}
+.gl-no b, .gl-pn b { font-weight: 400; }
+.gl-art { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; width: 100%; }
+.gl-cap {
+  font-family: var(--sign); color: var(--ink2); letter-spacing: 0.04em; text-transform: uppercase; text-align: center;
+  font-size: calc(calc(8.5px * var(--tx)) * var(--fz, 1)); line-height: 1.2;
+}
+
+/* 1. The policy. */
+.gl-pol { display: grid; gap: 5px; }
+.gl-prow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.gl-prow .ob-chip { font-size: calc(calc(7.6px * var(--tx)) * var(--fz, 1)); padding: 0.38em 0.7em 0.32em; white-space: nowrap; }
+.gl-prow .ob-chip:first-child { justify-self: end; }
+.gl-prow .ob-chip:last-child { justify-self: start; }
+.gl-prow .ob-chip svg { width: 1.2em; height: 1.2em; vertical-align: -0.2em; margin-right: 0.3em; }
+.gl-parr { width: 18px; height: 3px; background: var(--ink); position: relative; border-radius: 2px; }
+.gl-parr::after { content: ""; position: absolute; right: -3px; top: -4px; border: 5.5px solid transparent; border-left: 7px solid var(--ink); border-right: 0; }
+
+/* 2. The rewards, week after week. */
+.gl-rew { width: 100%; max-width: calc(200px * var(--tx)); }
+.gl-bars { display: block; width: 100%; height: auto; overflow: visible; }
+.gl-zero { stroke: var(--ink); stroke-width: 2; }
+.gl-bar { stroke: var(--ink); stroke-width: 1.6; }
+.gl-bar.gain { fill: var(--gain); }
+.gl-bar.loss { fill: var(--loss); }
+.gl-wks { display: flex; justify-content: space-between; font-family: var(--sign); color: var(--ink2); font-size: 10px; line-height: 1; margin-top: 4px; }
+
+/* 3. The luck: the die, ten dots, their average. */
+.gl-luck { display: flex; align-items: center; gap: 12px; width: 100%; justify-content: center; }
+.gl-luck .ob-die { flex: 0 0 auto; line-height: 0; }
+.gl-luck .ob-die svg { width: calc(30px * var(--tx)); height: auto; }
+.gl-dots { display: block; width: 100%; max-width: calc(170px * var(--tx)); height: auto; overflow: visible; }
+.gl-axis { stroke: var(--ink2); stroke-width: 2; stroke-linecap: round; }
+.gl-dot { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2; }
+.gl-avgl { stroke: #FFB81F; stroke-width: 4; stroke-linecap: round; }
+.gl-avgt { fill: #FFB81F; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+
+/* The textbook's words, the second layer; "expected return" in page 2's gold look (sec2g.css, .s2g-er). */
+.gl-book { margin: 0; text-align: center; color: var(--ink2); font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); line-height: 1.35; }
+.gl-nw { white-space: nowrap; }
+.gl-er {
+  display: inline-block; padding: 0 0.3em; margin: 0 0.05em; border-radius: 0.34em;
+  background: linear-gradient(180deg, #FFE48A 0%, #FFC736 55%, #FFB81F 100%);
+  box-shadow: inset 0 0 0 2px var(--ink), 0 2px 0 0 var(--ink);
+  color: var(--ink); font-weight: 700; line-height: 1.3; white-space: nowrap;
+}
+
+/* Short desks (1366 x 768): a little tighter. */
+@media (max-height: 800px) and (min-width: 900px) {
+  .gl-wrap { gap: 12px; }
+  .gl-pic.gl-pic { min-height: 0; }
+}
+/* Narrow screens: the pictures one under another, no arrows (goal.js). */
+@media (max-width: 899px) {
+  .gl-pics { grid-template-columns: minmax(0, 1fr); max-width: 420px; gap: 16px; }
+}
+@media (max-width: 560px) {
+  .gl-sign.gl-sign { padding: 24px 14px 22px; border-radius: 16px; }
+  .gl-bulbs { left: 12px; right: 12px; }
+  .gl-bulbs.top { top: 7px; } .gl-bulbs.bottom { bottom: 7px; }
+  .gl-bulbs i:nth-child(even) { display: none; }
+  .gl-line { font-size: calc(19px * var(--fz, 1)); }
+  .gl-ph { white-space: normal; }
+  .gl-no { left: -6px; }
+  .gl-book { font-size: 14px; }
+}
 </style>
 <style>/* skin-base.css */
 /* skin-base.css: what every concept of the design round of 2026-11-15 shares, loaded after the sections' CSS and
@@ -2089,7 +2240,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     }
     var pts = [[x1, y1]];
     if (A.opts.elbow && x1 !== x2 && y1 !== y2) {
-      if (fs === "left" || fs === "right") pts.push([(x1 + x2) / 2, y1], [(x1 + x2) / 2, y2]);
+      // Since 2026-12-07 an elbow from a side across to a side up or down (or the other way) turns once, an L.
+      if (lr(fs) !== lr(ts)) pts.push(lr(fs) ? [x2, y1] : [x1, y2]);
+      else if (lr(fs)) pts.push([(x1 + x2) / 2, y1], [(x1 + x2) / 2, y2]);
       else pts.push([x1, (y1 + y2) / 2], [x2, (y1 + y2) / 2]);
     }
     pts.push([x2, y2]);
@@ -4252,7 +4405,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    a policy with the highest expected return. And then as a teaser, you say after this, in this weekend we're going to
    explore methods to automatically and computationally find the best policy. Then you go to the summary."
 
-   W.lead100, W.lead200   the leads of "An episode of Old Bessie" (now first) and "Episodes" (the general form)
+   W.lead100              the lead of "An episode of Old Bessie" (scene 200, the general form, went on 2026-12-09)
    W.lead700              the goal of RL, the lead of scene 700 (the words "expected return" plain: not yet revealed)
    W.caps[g]              the caption of step g of the board (scenes 700 to 740: steps 0 to 20, sec2c.js)
    W.ask[g]               true when step g asks the room a question (drawn with a pink question coin)
@@ -4330,7 +4483,6 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 
   var W = {
     lead100: "When you act on an MDP, you generate an episode: here, one quarter of Old Bessie.",
-    lead200: "The same for any MDP, written in symbols.",
     lead700: lead700, caps: caps, ask: ask, badge: badge, plain: plain, one: one,
     teaser: "This weekend we explore methods that find the best policy automatically, by computation.",
     goal: goal, ER: ER, money: money, texNum: texNum
@@ -4341,103 +4493,22 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 </script>
 <script>/* sec2a.js */
 /* sec2a.js: page 2, section 3 of the weekend, "Episodes and returns" (agent A3, 2026-11-14; "Runs and cumulative
-   rewards" until 2026-11-17, TERMINOLOGY.md), from Carlos's sketch pages 17 to 22. This file: the shared drawings of
-   the page (the episode in the sketch's notation, the episode as a table of weeks) and the scenes 100 "An episode of
-   Old Bessie", 200 "Episodes", 300 "Episodes are random". Every number comes from sec2-data.js (OB.sec2), which takes
-   it from bessie.js. Identifiers and scene keys keep the old word run (runTable, D.runs, key "bessie-run").
-   Since 2026-12-01 (design/episodes-lively) the scenes 100 and 200 draw with sec2-kit.js (OB.s2k); the drawings of
-   this file (seq, sketchRun, runTable) stay for scene 300 and for anything that used them.
-   Since 2026-12-07 the episode of Old Bessie comes first (order 100, key bessie-run) and the general form second
-   (order 200, key runs); until then 100 was "Episodes" and 200 "An episode of Old Bessie". Carlos that day: "please
-   swap slide 2 with slide 1. First start by showing an episode of Old Bessie, then you show the generic form." The
-   keys stay (they are the deep links #s=bessie-run and #s=runs), the drawings too; the leads are new (sec2-words.js:
-   W.lead100, W.lead200). Next on the last beat hands the picture over: from 100 to 200 its S1 flies into the S1 of the
-   general form, from 200 to 300 the picture fades while the policy comes in (K.take, K.handIn in sec2-kit.js). */
+   rewards" until 2026-11-17, TERMINOLOGY.md), from Carlos's sketch pages 17 to 22. This file: the episode as a table of
+   weeks (runTable, for scene 300) and the scenes 100 "An episode of Old Bessie" and 300 "Episodes are random". Every
+   number comes from sec2-data.js (OB.sec2), which takes it from bessie.js. Identifiers and scene keys keep the old word
+   run (runTable, D.runs, key "bessie-run").
+   Since 2026-12-01 (design/episodes-lively) the episode is drawn with sec2-kit.js (OB.s2k). Since 2026-12-09 scene 100
+   draws it only as the road of the later scenes and of the live coding (WEEK, STATE, ACTION, REWARD), with no symbols
+   S1, a1, ..., and scene 200, the general form in symbols (key runs), is gone (Carlos: "we don't need them anymore";
+   "This makes then slide 3 on a generic definition of episodes redundant. Remove it."). The page opens on scene 50,
+   the goal of RL (goal.js). Next on 100's last beat fades its picture into 300 (K.take, K.handIn in sec2-kit.js), and
+   Next on 300's last beat fades 300 into 500. */
 (function () {
   "use strict";
   var OB = window.OB, B = window.B, art = OB.art, el = OB.el, D = OB.sec2;
 
   function phone() { return !!(window.matchMedia && window.matchMedia("(max-width: 560px)").matches); }
   function place(e, r, c) { e.style.setProperty("--r", String(r)); e.style.setProperty("--c", String(c)); return e; }
-
-  /* A circled step number in the colour of its step. */
-  function num(n) { return el("span", "s2-num", String(n)); }
-  /* The player who chooses (the face of art.js) and the transition dynamics (a die). */
-  function face() { return OB.html("span", "s2-face", art.face(4)); }
-  function dieMark() { return OB.html("span", "s2-die", art.die(5, 2)); }
-  /* A reward hanging below an arrow: a short arrow down and $r with its week. */
-  function hang(k) {
-    var h = el("span", "s2-hang");
-    h.appendChild(el("span", "s2-down"));
-    h.appendChild(OB.html("span", "s2-sym s2-rsym", OB.tex("\\$r_{" + k + "}")));
-    return h;
-  }
-
-  /* The episode in the sketch's notation (sketch page 18). spec: a list of columns, left to right; each column is
-     { sym: OB.tex("S_1") } (a symbol, markup) or { link: true, top: element, bot: element } (an arrow with what is above
-     and below it), and may carry cls (a colour class s2-c1 to s2-c4). A grid: on a desk the columns run left to
-     right in four rows (above the arrows, the line, below the arrows, values); on a phone the grid turns, so the
-     episode reads top to bottom. Returns { grid, cols: [{ cell, top, bot, val }] }. */
-  function seq(spec, cls) {
-    var g = el("div", "s2-seq" + (cls ? " " + cls : "")), cols = [];
-    spec.forEach(function (s, i) {
-      var c = i + 1, col = { spec: s };
-      var cc = s.cls ? " " + s.cls : "";
-      if (s.link) {
-        col.cell = place(el("div", "s2-link" + cc), 2, c);
-        col.arr = el("span", "s2-arr");
-        col.cell.appendChild(col.arr);
-        col.top = place(el("div", "s2-top" + cc), 1, c);
-        col.bot = place(el("div", "s2-bot" + cc), 3, c);
-        if (s.top) col.top.appendChild(s.top);
-        if (s.bot) col.bot.appendChild(s.bot);
-        g.appendChild(col.top);
-        g.appendChild(col.bot);
-      } else {
-        col.cell = place(OB.html("div", "s2-sym s2-item" + cc, s.sym), 2, c);
-      }
-      g.appendChild(col.cell);
-      col.val = place(el("div", "s2-val" + cc), 4, c);
-      g.appendChild(col.val);
-      cols.push(col);
-    });
-    return { grid: g, cols: cols };
-  }
-  /* Draw an arrow of the notation: it grows from its tail (1.2 s) when motion is on. */
-  function grow(api, arr, opts) {
-    var vert = phone();
-    arr.style.clipPath = "";
-    if (api.instant) return;
-    opts = opts || {};
-    arr.style.clipPath = vert ? "inset(0 0 100% 0)" : "inset(0 100% 0 0)";
-    api.at(opts.delay || 0, function () {
-      api.animate(opts.dur || 1200, function (p) {
-        var q = (100 * (1 - p)).toFixed(1) + "%";
-        arr.style.clipPath = vert ? "inset(0 0 " + q + " 0)" : "inset(0 " + q + " 0 0)";
-      }, function () { arr.style.clipPath = ""; });
-    });
-  }
-
-  /* The sketch's episode S1, a1, S2, $r1, a2, S3, $r2, ... in the four numbered, coloured steps (sketch page 18). */
-  function sketchRun(cls) {
-    return seq([
-      { sym: OB.tex("S_1") },
-      { link: true, top: face(), bot: num(1), cls: "s2-c1" },
-      { sym: OB.tex("a_1"), cls: "s2-c1" },
-      { link: true, top: num(2), bot: hang(1), cls: "s2-c2" },
-      { sym: OB.tex("S_2"), cls: "s2-c2" },
-      { link: true, top: face(), bot: num(3), cls: "s2-c3" },
-      { sym: OB.tex("a_2"), cls: "s2-c3" },
-      { link: true, top: num(4), bot: hang(2), cls: "s2-c4" },
-      { sym: OB.tex("S_3"), cls: "s2-c4" },
-      { sym: OB.tex("\\dots"), cls: "s2-dots" }
-    ], cls);
-  }
-  /* The parts of the sketch's episode that each beat adds: beat 0 S1; step n (1 to 4) its arrow, marks and target. */
-  function stepParts(q, n) {
-    var L = q.cols[2 * n - 1], T = q.cols[2 * n];
-    return [L.top, L.cell, L.bot, T.cell];
-  }
 
   /* The episode as a table of weeks: a row per kind (the state, the action, the reward, and on request the weight),
      a column per week. opts.names (the rows' names at the left), opts.head (the weeks' numbers above),
@@ -4499,180 +4570,109 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     }
   }
 
-  OB.s2 = { phone: phone, place: place, num: num, face: face, hang: hang, seq: seq, grow: grow, sketchRun: sketchRun,
-    stepParts: stepParts, runTable: runTable, sweep: sweep };
+  OB.s2 = { phone: phone, place: place, runTable: runTable, sweep: sweep };
 
-  /* 200. Episodes, the general form (sketch page 18; order 100 until 2026-12-07): the sequence S1, a1, S2, $r1, a2,
-     S3, $r2, ... built in the four numbered, coloured steps, one step a beat. Since 2026-12-01 (design/episodes-lively,
-     Carlos: "too dry and boring") drawn as stickers by sec2-kit.js: the states are tiles, the actions round buttons,
-     the player in a cap chooses, the die of the transition dynamics is tossed, the rewards hang from their arrows on
-     tags; at the end the dots run on and a band lights the whole episode. Symbols and formulas by KaTeX (tex.js), in
-     LaTeX's standard font. Entered with Next from scene 100, the S1 of Old Bessie's episode flies into its S1. */
-  var K = OB.s2k;
-  var CAP100 = [
-    "An episode starts in a state, " + OB.tex("S_1") + ".",
-    "<span class=\"s2-c1\">1.</span> You choose an action, " + OB.tex("a_1") + ".",
-    "<span class=\"s2-c2\">2.</span> The transition dynamics give the new state " + OB.tex("S_2") + " and the reward " + OB.tex("\\$r_1") + ".",
-    "<span class=\"s2-c3\">3.</span> You choose the next action, " + OB.tex("a_2") + ".",
-    "<span class=\"s2-c4\">4.</span> The transition dynamics give " + OB.tex("S_3") + " and " + OB.tex("\\$r_2") + ".",
-    "And so on. The whole sequence is an episode."
-  ];
-  /* The end of the sketch's episode: the dots run on one after another, then a band lights the whole sequence. */
-  function andSoOn(api, q, on, go, t0) {
-    var P = q.P;
-    K.show(api, P.dots, on, "pop", false);
-    Array.prototype.forEach.call(P.dots.children, function (d, i) {
-      K.show(api, d, on, "pop", go, { delay: t0 + i * 180 });
-      if (go) K.hop(api, d, t0 + 700 + i * 120, 8);
-    });
-    K.vis(q.band, on);
-    if (on && go && K.fancy(api)) {
-      var b = q.band, vert = K.phone();
-      b.style.clipPath = vert ? "inset(0 0 100% 0)" : "inset(0 100% 0 0)";
-      api.at(t0 + 900, function () {
-        api.animate(1100, function (p) {
-          var r = (100 * (1 - p)).toFixed(1) + "%";
-          b.style.clipPath = vert ? "inset(0 0 " + r + " 0)" : "inset(0 " + r + " 0 0)";
-        }, function () { b.style.clipPath = ""; });
-      });
-      [q.P.S1, q.P.a1, q.P.S2, q.P.a2, q.P.S3].forEach(function (e, i) { K.nudge(api, e, t0 + 1100 + i * 170, 0.14); });
-    }
-  }
+  /* 100. An episode of Old Bessie, the first scene after the goal of RL. Since 2026-12-09 (Carlos: "I know I asked to do
+     it S1, A1, S2, A2, like to introduce these variables, but we don't need them anymore ... Simply explain intuitively
+     what an episode is ... stick to the visualization style that we're using in the live coding and the subsequent
+     slides"; then, of the general form: "This makes then slide 3 on a generic definition of episodes redundant. Remove
+     it.") the episode is drawn only as the road of page 2's later scenes and of the live coding (sec2-kit.js, strip):
+     rows WEEK, STATE, ACTION, REWARD, one column a week. Week 1 is told slowly (the state, the action, the reward and
+     the next state), week 2 once more, then weeks 3 to 13 drive in, and the last beat names the episode: a brace over
+     the 13 weeks and the rows' names lit. No symbols. Episode 0 of D.runs (D.run), the episode that scenes 500 and 600
+     add up. Next on the last beat hands the picture over to scene 300 (K.take; 300 fades it, K.handIn). Scene 200,
+     the general form in symbols (key runs), went that day. */
+  var K = OB.s2k, W = OB.sec2w, R = D.run;
   function caption(api, cap, html, go, delay) {
     cap.innerHTML = html;
     if (go) api.fade(cap, true, { dur: 900, delay: delay || 0 });
   }
-  var W = OB.sec2w;
-  OB.scene({
-    page: 2, key: "runs", order: 200, title: "Episodes", beats: 6,
-    build: function (root) {
-      this.root = root;
-      root.appendChild(el("p", "ob-say s2-lead", W.lead200));
-      var q = this.q = K.sketch("s2l-big");
-      var td = el("span", "s2l-tdname", "TRANSITION DYNAMICS");
-      q.cols[3].val.appendChild(td);
-      q.cols[3].val.classList.add("s2l-span2");
-      this.td = td;
-      root.appendChild(q.grid);
-      this.cap = OB.html("p", "ob-say s2-cap", CAP100[0]);
-      root.appendChild(this.cap);
-    },
-    beat: function (k, api) {
-      var q = this.q, go = K.fresh(api, k);
-      /* entered with Next from scene 100: its S1 flies here (a copy of this S1, as large as the one it leaves) */
-      var H = k === 0 ? K.handIn(api) : null, from = H && H.rects[0];
-      K.steps(api, q, Math.min(k, 4), go && k <= 4 && !from);
-      if (from) {
-        var c = q.P.S1.cloneNode(true);
-        c.style.setProperty("--tok", from.width + "px");
-        K.ghost(api, c, from, q.P.S1, { delay: 200, dur: 1150, arc: 24, blend: 0.3 });
-      }
-      K.show(api, this.td, k >= 2, "rise", go && k === 2, { delay: 2100 });
-      andSoOn(api, q, k >= 5, go && k === 5, 0);
-      caption(api, this.cap, CAP100[k], go, from ? 500 : 0);
-    },
-    leave: function (api) { if (api.beat === this.beats - 1) K.take(this.root, []); }
-  });
-
-  /* 100. An episode of Old Bessie (order 200 until 2026-12-07, now the first scene): the notation with the values of
-     episode 0 (D.run) beneath the symbols, the first two weeks slowly, step by step (the van drives in under its state,
-     the action's button is pressed, the money drops under its tag); then the whole quarter, 13 weeks, as a road
-     (sec2-kit.js, strip): the values of the first weeks fly down into it and the other weeks drive in after them. Its
-     lead says what an episode is (W.lead100); scene 200 then gives the same in general. */
-  var R = D.run;
-  function cap200(k) {
-    var st = B.STATES, ac = B.ACTIONS;
+  function cap100(k) {
+    var st = B.STATES, ac = B.ACTIONS, n = R.actions.length;
     return [
-      "Old Bessie starts the quarter " + st[R.states[0]] + ".",
-      "<span class=\"s2-c1\">1.</span> You choose " + ac[R.actions[0]] + ".",
-      "<span class=\"s2-c2\">2.</span> The transition dynamics give " + st[R.states[1]] + " and " + OB.money(R.rewards[0]) + ".",
-      "<span class=\"s2-c3\">3.</span> You choose " + ac[R.actions[1]] + ".",
-      "<span class=\"s2-c4\">4.</span> The transition dynamics give " + st[R.states[2]] + " and " + OB.money(R.rewards[1]) + ".",
-      "And so on, week after week. One quarter, 13 weeks: one episode."
+      "Week 1: Old Bessie starts the quarter " + st[R.states[0]] + ". That is its state.",
+      "You choose an action: " + ac[R.actions[0]] + ".",
+      "The transition dynamics answer: " + OB.money(R.rewards[0]) + " this week, and " + st[R.states[1]] + " in week 2.",
+      "Week 2: " + ac[R.actions[1]] + " again. The transition dynamics give " + OB.money(R.rewards[1]) + ", and " + st[R.states[2]] + " in week 3.",
+      "And so on, week after week, until the quarter ends after " + n + " weeks.",
+      "An episode: the sequence of states, actions and rewards, from the first week to the last."
     ][k];
   }
-  function cash(x) { var m = el("span", "s2l-cash " + (x > 0 ? "gain" : x < 0 ? "loss" : ""), OB.money(x)); return m; }
   OB.scene({
     page: 2, key: "bessie-run", order: 100, title: "An episode of Old Bessie", beats: 6,
     build: function (root) {
       this.root = root;
-      this.lead = root.appendChild(el("p", "ob-say s2-lead", W.lead100));
-      var q = this.q = K.sketch("s2l-mid");
-      function vanOf(s) { return art.van(s, { size: 72, gauge: false, label: true }); }
-      this.v = [
-        vanOf(R.states[0]), art.actionChip(R.actions[0]), cash(R.rewards[0]), vanOf(R.states[1]),
-        art.actionChip(R.actions[1]), cash(R.rewards[1]), vanOf(R.states[2])
-      ];
-      // values beneath S1, a1, $r1, S2, a2, $r2, S3 (columns 0, 2, 3, 4, 6, 7, 8)
-      [0, 2, 3, 4, 6, 7, 8].forEach(function (c, j) { q.cols[c].val.appendChild(this.v[j]); }, this);
-      root.appendChild(q.grid);
-      this.S = K.strip(R, { van: 54 });
-      this.S.grid.classList.add("s2l-quarter");
-      root.appendChild(this.S.grid);
-      this.cap = OB.html("p", "ob-say s2-cap", cap200(0));
+      root.appendChild(el("p", "ob-say s2-lead", W.lead100));
+      var S = this.S = K.strip(R, { rows: ["brace", "head", "van", "act", "cash"], van: 64, cls: "s2l-ep1" });
+      S.cur = K.place(el("div", "s2l-cur ob-hide"), "2 / span 4", 2);
+      S.grid.insertBefore(S.cur, S.grid.firstChild);
+      S.brace = K.place(el("div", "s2l-brace ob-hide"), S.rows.brace, "2 / span " + S.n);
+      var bt = el("span", "s2l-bracet");
+      bt.appendChild(el("span", "", "ONE EPISODE"));
+      S.brace.appendChild(bt);
+      S.grid.appendChild(S.brace);
+      root.appendChild(S.grid);
+      this.cap = OB.html("p", "ob-say s2-cap", cap100(0));
       root.appendChild(this.cap);
     },
     beat: function (k, api) {
-      var self = this, q = this.q, S = this.S, go = K.fresh(api, k), v = this.v;
-      K.steps(api, q, Math.min(k, 4), go && k <= 4);
-      /* the values: 0 S1's van, 1 a1's button, 2 $r1, 3 S2's van, 4 a2's button, 5 $r2, 6 S3's van; the beat each comes
-         in, how and when (ms after the beat starts) */
-      var at = [0, 1, 2, 2, 3, 4, 4];
-      var how = ["drive", "pop", "drop", "drive", "pop", "drop", "drive"];
-      var when = [520, 1700, 2150, 2350, 1700, 2150, 2350];
-      v.forEach(function (e, j) {
-        var on = k >= at[j], play = go && k === at[j];
-        K.show(api, e, on, how[j], play, { delay: when[j] });
-        if (!play) return;
-        if (how[j] === "pop") K.press(api, e, when[j] + 650);
-        if (how[j] === "drop") api.at(when[j] + 420, function () { if (OB.fx && OB.fx.burst) OB.fx.burst(e, R.rewards[j === 2 ? 0 : 1] >= 0 ? "coins" : "zap"); });
-      });
-      andSoOn(api, q, k >= 5, go && k === 5, 0);
-      this.quarter(api, k >= 5, go && k === 5);
-      caption(api, this.cap, cap200(k), go, go && k === 5 ? 600 : 0);
-    },
-    /* Next on the last beat: the picture goes over to scene 200, whose S1 flies from this one. */
-    leave: function (api) { if (api.beat === this.beats - 1) K.take(this.root, [this.q.P.S1]); },
-    /* The quarter: before beat 5 it takes no room, so that the notation stands in the middle of the slide; at beat 5
-       the notation glides up to make room for it, the first weeks' values fly down from the notation into their weeks,
-       then the other weeks drive in, one after another, and week 8 breaks down. The lead makes room too: it fades
-       where it stood (the caption of beat 5 says what an episode is), so that nothing scrolls at 1366 x 768. */
-    quarter: function (api, on, go) {
-      var S = this.S, v = this.v, q = this.q;
-      var before = on && go && S.grid.classList.contains("ob-gone") ? q.grid.getBoundingClientRect() : null;
-      if (before) K.fadeAway(api, this.lead, { dur: 500 });
-      this.lead.classList.toggle("ob-gone", on);
-      S.grid.classList.toggle("ob-gone", !on);
-      K.vis(S.grid, on);
-      if (before) K.glide(api, q.grid, before, 700);
-      var all = [S.road].concat(S.head, S.van, S.act, S.cash, Object.keys(S.names).map(function (n) { return S.names[n]; }));
-      all.forEach(function (e) { K.vis(e, on); });
-      S.vans.forEach(function (e) { K.vis(e, on); });
-      S.van.forEach(function (c) { if (c.bolt) K.vis(c.bolt, on); });
-      if (!on || !go) return;
-      var t0 = 900, fancy = K.fancy(api);
-      [S.road].concat(Object.keys(S.names).map(function (n) { return S.names[n]; })).forEach(function (e) { K.enter(api, e, "rise", { delay: t0 - 300 }); });
-      // weeks 1 and 2 (and the van of week 3) come from the notation above
-      var from = [[v[0], S.vans[0]], [v[1], S.act[0]], [v[2], S.pill[0]], [v[3], S.vans[1]], [v[4], S.act[1]], [v[5], S.pill[1]], [v[6], S.vans[2]]];
-      from.forEach(function (p, i) { api.fly(p[0], p[1], { delay: t0 + i * 140, dur: 1000, arc: 30 }); });
-      S.head.forEach(function (h, t) { K.enter(api, h, "pop", { delay: t0 + t * 110 }); });
-      var t1 = t0 + 7 * 140 + 500;
-      for (var t = 2; t < S.n; t++) {
-        var d = t1 + (t - 2) * 190;
-        if (t > 2) K.enter(api, S.vans[t], "drive", { delay: d });
-        K.enter(api, S.act[t], "pop", { delay: d + 260 });
-        K.enter(api, S.cash[t], "drop", { delay: d + 380 });
-        var bolt = S.van[t].bolt;
-        if (bolt) {
-          K.enter(api, bolt, "pop", { delay: d + 700 });
-          (function (cell, dd) {
-            api.at(dd, function () {
-              if (fancy && OB.fx) { OB.fx.shake(cell, 4, 560); OB.fx.burst(cell, "zap"); }
-            });
-          })(S.van[t], d + 760);
-        }
+      var S = this.S, go = K.fresh(api, k), n = S.n;
+      /* when each part of week t comes in: the van with the week's number, the action, the reward */
+      function vanAt(t) { return t === 0 ? 0 : t === 1 ? 2 : t === 2 ? 3 : 4; }
+      function actAt(t) { return t === 0 ? 1 : t === 1 ? 3 : 4; }
+      function cashAt(t) { return t === 0 ? 2 : t === 1 ? 3 : 4; }
+      K.vis(S.grid, true);
+      K.vis(S.road, true);
+      Object.keys(S.names).forEach(function (nm) { K.vis(S.names[nm], true); });
+      var entering = go && k === 0;
+      if (entering) {
+        K.enter(api, S.road, "rise", { delay: 100 });
+        Object.keys(S.names).forEach(function (nm, i) { K.enter(api, S.names[nm], "rise", { delay: 200 + i * 120 }); });
       }
-    }
+      /* the beat's own pace: week 2's parts in beat 3, weeks 3 to 13 in beat 4, faster and faster */
+      var late = 0;
+      function when(t, part) {
+        if (k === 4) { var d = 300; for (var j = 2; j < t; j++) d += Math.max(150, 420 * Math.pow(0.86, j - 2)); return d + part * 140; }
+        return [700, 300, 300][part] + (k === 3 && part > 0 ? 500 * part : 0) + (k === 2 && part === 0 ? 900 : 0);
+      }
+      for (var t = 0; t < n; t++) {
+        var vOn = k >= vanAt(t), aOn = k >= actAt(t), cOn = k >= cashAt(t);
+        var vPlay = go && k === vanAt(t), aPlay = go && k === actAt(t), cPlay = go && k === cashAt(t);
+        K.show(api, S.head[t], vOn, "pop", vPlay, { delay: when(t, 0) });
+        K.show(api, S.vans[t], vOn, "drive", vPlay, { delay: when(t, 0) });
+        K.vis(S.van[t], true);
+        if (S.van[t].bolt) {
+          K.show(api, S.van[t].bolt, vOn, "pop", vPlay, { delay: when(t, 0) + 600 });
+          if (vPlay) (function (cell, d) { api.at(d, function () { if (K.fancy(api) && OB.fx) { OB.fx.shake(cell, 4, 560); OB.fx.burst(cell, "zap"); } }); })(S.van[t], when(t, 0) + 650);
+        }
+        K.show(api, S.act[t], aOn, "pop", aPlay, { delay: when(t, 1) });
+        if (aPlay && k < 4) K.press(api, S.act[t], when(t, 1) + 650);
+        K.show(api, S.cash[t], cOn, "drop", cPlay, { delay: when(t, 2) });
+        if (cPlay && k < 4) (function (e, m, d) { api.at(d, function () { if (OB.fx && OB.fx.burst) OB.fx.burst(e, m >= 0 ? "coins" : "zap"); }); })(S.pill[t], R.rewards[t], when(t, 2) + 420);
+      }
+      /* the lit week: 1 in beats 0 to 2, 2 in beat 3, none after */
+      var cw = k <= 2 ? 0 : k === 3 ? 1 : -1, was = this.curWas;
+      if (cw < 0) K.vis(S.cur, false);
+      else {
+        var r0 = go && was !== undefined && was >= 0 && was !== cw && !S.cur.classList.contains("ob-hide") ? S.cur.getBoundingClientRect() : null;
+        S.cur.style.setProperty("--c", String(2 + cw));
+        K.vis(S.cur, true);
+        if (r0) K.glide(api, S.cur, r0, 600);
+        else if (entering) K.enter(api, S.cur, "pop", { delay: 500, dur: 420 });
+      }
+      this.curWas = cw;
+      /* the last beat: the brace over the 13 weeks, the rows' names lit one after another */
+      K.show(api, S.brace, k >= 5, "rise", go && k === 5, { delay: 200 });
+      ["van", "act", "cash"].forEach(function (nm, i) {
+        var e = S.names[nm], on = k >= 5;
+        if (!e) return;
+        if (go && k === 5) { e.classList.remove("s2l-nlit"); api.at(900 + i * 450, function () { e.classList.add("s2l-nlit"); K.nudge(api, e, 0, 0.2); }); }
+        else e.classList.toggle("s2l-nlit", on);
+      });
+      caption(api, this.cap, cap100(k), go, 0);
+    },
+    /* Next on the last beat: the picture goes over to scene 300, which fades it while its policy comes in. */
+    leave: function (api) { if (api.beat === this.beats - 1) K.take(this.root, []); }
   });
 
   /* 300. Episodes are random (sketch page 19): the deterministic policy B.EXAMPLE (RUN until it fails) as a column;
@@ -4689,6 +4689,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   OB.scene({
     page: 2, key: "random", order: 300, title: "Episodes are random!", beats: 6,
     build: function (root) {
+      this.root = root;
       root.appendChild(el("p", "ob-say s2-lead", "Even when you follow a deterministic policy, you get different episodes."));
       var main = el("div", "s2-random");
       var col = this.col = el("div", "s2-strat ob-box");
@@ -4727,7 +4728,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     },
     beat: function (k, api) {
       var self = this, fwd = api.forward && !api.instant && api.from === k - 1;
-      /* entered with Next from scene 200: its picture fades while the policy comes in */
+      /* entered with Next from scene 100: its picture fades while the policy comes in */
       if (k === 0 && K.handIn(api)) K.enter(api, this.col, "rise", { delay: 300, dur: 800 });
       if (k <= 2) api.nextLabel("Play");
       var folded = k >= 4;
@@ -4760,7 +4761,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       });
       this.cap.innerHTML = CAP300[k];
       if (fwd) api.fade(this.cap, true, { dur: 900 });
-    }
+    },
+    /* Next on the last beat (2026-12-09): the picture fades while scene 500's road drives in (K.take, K.handIn). */
+    leave: function (api) { if (api.beat === this.beats - 1) K.take(this.root, []); }
   });
 })();
 </script>
@@ -4774,9 +4777,12 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    forst the naive original and then animate the introduction of each factor ... one factor at a time ... When
    calculating g1 there do it more slowly ... as if you were illustrating the for loop" (600).
 
-   500: the sketch's episode in ink, the loop around its rewards, the sum; then Old Bessie's quarter as a road
-        (sec2-kit.js) with the sum's terms under their weeks: week 1's money travels down to its term, then the other
-        weeks' one after another, and each tie stays drawn; Compute adds the 13 amounts into the total one at a time.
+   500: Old Bessie's quarter as a road (sec2-kit.js) with the sum's terms under their weeks: week 1's money travels
+        down to its term, then the other weeks' one after another, and each tie stays drawn; Compute adds the 13
+        amounts into the total one at a time. Until 2026-12-09 it opened on the sketch's episode in ink (S1, a1, $r1,
+        ...), its loop and the formula; Carlos that day: "When you explain return, don't do it on an abstract episode
+        ... skip the first abstract part and then just go directly to the visualization of the old BESI". Entered with
+        Next from scene 300, that scene's picture fades while the road drives in (K.take, K.handIn).
    600: the plain sum first, a weight of 1 under every week; then gamma comes in one factor at a time (week 2, week 3,
         the pattern up to week 13), 0 < gamma < 1, gamma = 0.9 and the weights as numbers; the guess; then the loop of
         notebook 1a, task G, line by line: weeks 1, 2 and 3 a beat each, weeks 4 to 13 faster and faster, and the
@@ -4805,26 +4811,6 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     e.classList.toggle("loss", on && R.rewards[t] < 0);
   }
 
-  /* The sketch's episode of page 20, in ink: S1, a1, S2, a2, S3, a3, ... with $r1 and $r2 hanging below their arrows. */
-  function inkEpisode() {
-    var P = { r1: K.tag("\\$r_1", 0), r2: K.tag("\\$r_2", 0) };
-    var q = K.episode([
-      { node: K.tile("S_1", 0) }, { arrow: K.arrow(0) }, { node: K.button("a_1", 0) }, { arrow: K.arrow(0), bot: [P.r1] },
-      { node: K.tile("S_2", 0) }, { arrow: K.arrow(0) }, { node: K.button("a_2", 0) }, { arrow: K.arrow(0), bot: [P.r2] },
-      { node: K.tile("S_3", 0) }, { arrow: K.arrow(0) }, { node: K.button("a_3", 0) }, { arrow: K.arrow(0) }, { node: K.dots() }
-    ], "s2l-ink");
-    q.P = P;
-    return q;
-  }
-  /* A ring that draws itself from left to right (the sketch's orange loop around the rewards). */
-  function ring(api, e, on, go, delay) {
-    K.vis(e, on);
-    if (!on || !go || !K.fancy(api)) return;
-    e.style.clipPath = "inset(0 100% 0 0)";
-    api.at(delay || 0, function () {
-      api.animate(1000, function (p) { e.style.clipPath = "inset(0 " + (100 * (1 - p)).toFixed(1) + "% 0 0)"; }, function () { e.style.clipPath = ""; });
-    });
-  }
   /* A tie, the dashed line from a week's money down to its term: it grows from the top. */
   function tie(api, e, on, go, delay) {
     K.vis(e, on);
@@ -4848,24 +4834,18 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   /* ==================================================================================================================
      500. Return (sketch page 20). */
   var CAP500 = [
-    "An episode, and the rewards it collects on the way.",
-    "Gather all the rewards of the episode.",
-    "Add them up: the episode's return, " + G1 + ".",
-    "Old Bessie's episode of 13 weeks: one reward a week, " + tex("\\$r_1") + " to " + tex("\\$r_{13}") + ".",
+    "The return " + G1 + " of an episode adds up all its rewards. Here, the episode of Old Bessie: one reward a week, " + tex("\\$r_1") + " to " + tex("\\$r_{13}") + ".",
     tex("\\$r_1") + " is the money of week 1: " + OB.money(R.rewards[0]) + ".",
     "Week by week, each reward takes its place in the sum. What is " + G1 + "? Guess, then press Compute.",
     "Its return: " + tex("G_1 = " + tm(D.sum)) + "."
   ];
-  /* The pace of beat 5: week 2 waits TIE0 ms, each later week a little less (TIE_K), never under TIE_MIN. */
+  /* The pace of beat 2 (beat 5 until 2026-12-09): week 2 waits TIE0 ms, each later week a little less (TIE_K), never under TIE_MIN. */
   var TIE0 = 900, TIE_K = 0.86, TIE_MIN = 330;
   OB.scene({
-    page: 2, key: "cumulative", order: 500, title: "Return", beats: 7,
+    page: 2, key: "cumulative", order: 500, title: "Return", beats: 4,
     build: function (root) {
+      this.root = root;
       var area = el("div", "s2-area s2l-retarea");
-      var q = this.q = inkEpisode();
-      this.qloop = K.place(el("div", "s2l-loop ob-hide"), 3, "4 / span 10");
-      q.grid.appendChild(this.qloop);
-      area.appendChild(q.grid);
       var S = this.S = K.strip(R, { rows: ["head", "van", "act", "cash", "tie", "term", "val"], cls: "s2l-sum" });
       S.cur = K.place(el("div", "s2l-cur ob-hide"), "2 / span 6", 2);
       S.grid.insertBefore(S.cur, S.grid.firstChild);
@@ -4884,15 +4864,6 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       root.appendChild(area);
 
       var low = el("div", "s2-area s2l-low");
-      var up = this.up = el("div", "s2l-up");
-      this.down = el("div", "s2-bigdown s2l-bigdown");
-      up.appendChild(this.down);
-      this.f = OB.html("div", "s2-formula s2l-compact",
-        tex("G_1 = \\htmlClass{s2l-c1}{\\$r_1} + \\htmlClass{s2l-c2}{\\$r_2} + \\dots + \\htmlClass{s2l-c13}{\\$r_{13}}"));
-      up.appendChild(this.f);
-      this.name = OB.html("p", "ob-note s2-name2", "the return of the episode");
-      up.appendChild(this.name);
-      low.appendChild(up);
       var tot = this.tot = el("div", "s2-formula s2l-total");
       tot.appendChild(OB.texEl("G_1 =\\;"));
       this.sum = el("span", "ob-money ob-texn gain s2l-sumv", moneyT(D.sum));
@@ -4902,30 +4873,15 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       this.cap = OB.html("p", "ob-say s2-cap s2l-cap", CAP500[0]);
       root.appendChild(this.cap);
     },
-    beat: function (k, api) {
-      var self = this, go = K.fresh(api, k), S = this.S, q = this.q, fancy = K.fancy(api);
-      var bessie = k >= 3;
+    beat: function (kb, api) {
+      /* Since 2026-12-09 (Carlos: "don't do it on an abstract episode ... skip the first abstract part and then just go
+         directly to the visualization of the old BESI") the scene starts on the road: its beats 0 to 3 are the beats 3
+         to 6 of before, so k below keeps their numbers. */
+      var self = this, go = K.fresh(api, kb), S = this.S, fancy = K.fancy(api), k = kb + 3;
+      var bessie = true;
       if (k === 5) api.nextLabel("Compute");
-
-      /* Beats 0 to 2: the ink episode, its loop, the arrow down and the sum. */
-      K.vis(q.grid, !bessie);
-      if (go && k === 0) {
-        q.cols.forEach(function (col, i) {
-          if (col.node) K.enter(api, col.node, col.node.classList.contains("s2l-ac") ? "flip" : "drop", { delay: 150 + i * 110 });
-          if (col.arrow) K.grow(api, col.arrow, { delay: 150 + i * 110, dur: 380 });
-        });
-        [q.P.r1, q.P.r2].forEach(function (r, i) { K.enter(api, r, "swing", { delay: 900 + i * 500 }); });
-      } else {
-        q.cols.forEach(function (col) { if (col.node) K.vis(col.node, true); if (col.arrow) K.grow(api, col.arrow, null); });
-        K.vis(q.P.r1, true); K.vis(q.P.r2, true);
-      }
-      ring(api, this.qloop, !bessie && k >= 1, go && k === 1, 200);
-      if (go && k === 1) [q.P.r1, q.P.r2].forEach(function (r, i) { K.nudge(api, r, 900 + i * 220, 0.2); });
-      K.vis(this.up, k <= 2 || (go && k === 3));
-      K.show(api, this.down, k >= 2, "rise", go && k === 2, { delay: 150 });
-      K.show(api, this.f, k >= 2, "pop", go && k === 2, { delay: 800 });
-      K.show(api, this.name, k >= 2, "rise", go && k === 2, { delay: 1600 });
-      if (go && k === 3) api.fade(this.up, false, { delay: 1500, dur: 500 });
+      /* entered with Next from scene 300: its picture fades while the road drives in */
+      if (kb === 0) K.handIn(api);
 
       /* Beats 3 to 6: Old Bessie's quarter, the terms under their weeks, the ties, the sum. */
       K.vis(S.grid, bessie);
@@ -4941,15 +4897,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         }
         K.enter(api, S.road, "rise", { delay: 0 });
         Object.keys(S.names).forEach(function (n) { K.enter(api, S.names[n], "rise", { delay: 100 }); });
-        // the sum unfolds: $r_1, $r_2 and $r_13 fly from the formula to their weeks, the others pop in between
-        var from = { 0: ".s2l-c1", 1: ".s2l-c2", 12: ".s2l-c13" };
-        Object.keys(from).forEach(function (i) {
-          var src = self.f.querySelector(from[i]);
-          if (src) api.fly(src, S.term[i], { ghost: S.term[i], delay: 1500, dur: 1100, arc: 30 });
-        });
-        K.enter(api, S.gname, "pop", { delay: 1700 });
-        S.term.forEach(function (e, i) { if (!from[i]) K.enter(api, e, "pop", { delay: 2000 + i * 80 }); });
-        S.plus.forEach(function (e, i) { K.enter(api, e, "pop", { delay: 2000 + i * 80 }); });
+        // the sum unfolds under the weeks, term after term
+        K.enter(api, S.gname, "pop", { delay: 1500 });
+        S.term.forEach(function (e, i) { K.enter(api, e, "pop", { delay: 1700 + i * 80 }); });
+        S.plus.forEach(function (e, i) { K.enter(api, e, "pop", { delay: 1740 + i * 80 }); });
       }
       /* the ties: week 1 at beat 4, the others at beat 5, one after another, faster and faster */
       var tied = function (t) { return k >= 6 || (k >= 5 && t >= 1) || (k >= 4 && t === 0); };
@@ -5006,7 +4957,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         });
       } else if (k === 6 && go) api.roll(this.sum, D.sum, { from: 0, delay: 600, fmt: moneyT, dur: 2600 });
       if (!counted) { this.sum.classList.add("gain"); this.sum.classList.remove("loss"); }
-      cap(api, this.cap, CAP500[k], go, counted ? 700 + N * 330 + 500 : 0);
+      cap(api, this.cap, CAP500[kb], go, counted ? 700 + N * 330 + 500 : 0);
     }
   });
 
@@ -5732,7 +5683,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 
    In the form of page 3's closing scene (sec3e.js): a lead per beat and five cards, one per Next, the newest lit; each
    a number, a name, a small picture and a short caption:
-   0  EPISODES: the sketch's episode in the stickers of scene 200, the general form (scene 100 until 2026-12-07)
+   0  EPISODES: the first weeks of scene 100's road (since 2026-12-09; the sketch's episode in symbols before)
    1  EPISODES ARE RANDOM: the first three episodes of scene 300 (D.runs, runs.js)
    2  THE RETURN: the sum of scene 500 and the rewards of episode 0 (D.run), G1 = D.sum
    3  THE DISCOUNTED RETURN: a coin a week, its area the week's weight (D.weights), and G1 = D.G1
@@ -5765,17 +5716,16 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     { name: "THE GOAL OF RL", cap: D.STRATS[D.best].name.toUpperCase() }
   ];
 
-  /* 0. The sketch's episode, small: S1, a1, $r1, S2, a2, $r2, S3, ... in the colours of its four steps. */
+  /* 0. The road of scene 100, small: its first ROAD weeks (WEEK, STATE, ACTION, REWARD) and dots for the rest. Since
+     2026-12-09; until then the sketch's episode in symbols, S1, a1, $r1, ... */
+  var ROAD = 4;
   function episodesPic() {
-    var q = K.episode([
-      { node: K.tile("S_1", 1), k: 1 }, { arrow: K.arrow(1), k: 1 }, { node: K.button("a_1", 1), k: 1 },
-      { arrow: K.arrow(2), bot: [K.tag("\\$r_1", 2)], k: 2 }, { node: K.tile("S_2", 2), k: 2 },
-      { arrow: K.arrow(3), k: 3 }, { node: K.button("a_2", 3), k: 3 },
-      { arrow: K.arrow(4), bot: [K.tag("\\$r_2", 4)], k: 4 }, { node: K.tile("S_3", 4), k: 4 }, { node: K.dots(), k: 0 }
-    ], "s2l-mini");
-    q.grid.arrows = q.cols.filter(function (c) { return c.arrow; }).map(function (c) { return c.arrow; });
-    q.grid.tags = Array.prototype.slice.call(q.grid.querySelectorAll(".s2l-tag"));
-    return q.grid;
+    var part = { states: R.states.slice(0, ROAD + 1), actions: R.actions.slice(0, ROAD), rewards: R.rewards.slice(0, ROAD), faces: R.faces.slice(0, ROAD) };
+    var S = K.strip(part, { van: 44, cls: "s2l-lroad" });
+    S.grid.appendChild(K.place(el("span", "s2l-lmore", "..."), S.rows.van, 2 + ROAD));
+    S.grid.weeks = [];
+    for (var t = 0; t < ROAD; t++) S.grid.weeks.push(K.week(S, t).concat(S.vans[t]));
+    return S.grid;
   }
   /* 1. Three episodes of the same policy (scene 300's rows). */
   function randomPic() {
@@ -5876,9 +5826,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         c.classList.toggle("s3e-on", i === k);
       });
       /* the pictures at rest; the newest one plays when its card comes with Next */
-      var ep = P.pics[0];
-      ep.arrows.forEach(function (A, i) { K.grow(api, A, go && k === 0 ? { delay: 650 + i * 260, dur: 420 } : null); });
-      ep.tags.forEach(function (t, i) { K.show(api, t, true, "swing", go && k === 0, { delay: 1050 + i * 520 }); });
+      P.pics[0].weeks.forEach(function (w, t) {
+        w.forEach(function (e) { K.show(api, e, true, "pop", go && k === 0, { delay: 650 + t * 260 }); });
+      });
       if (!fancy || !go) return;
       if (k === 2) P.pics[2].pills.forEach(function (e, i) { K.nudge(api, e, 700 + i * 70, 0.22); });
       if (k === 3) {
@@ -5899,6 +5849,238 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       }
     }
   });
+})();
+</script>
+<script>/* goal.js */
+/* goal.js: the goal of reinforcement learning as one slide, shared by pages 1 and 2 (2026-12-09, a dedicated agent).
+   Carlos that day: "after the summary you put one single slide, which is one of the main punchlines of this week. The
+   main goal of reinforcement learning is to come up with a strategy to play an MDP in order to get the most reward. I
+   want like an intuitive definition of what the goal of RL is ... We put it in the very last slide after the summary,
+   and we also put it in a slide at the beginning of part 2 ... I want this slide to stick".
+
+   Page 1: scene 950, after 900 "Summary", the last scene. Page 2: scene 50, the first scene, before 100 "An episode of
+   Old Bessie"; the page's ending (700 to 800) sharpens the same sentence into "the highest expected return".
+
+   One sentence on a marquee sign, its three phrases each tied to a small picture of Old Bessie's world:
+     a policy                     the example policy B.EXAMPLE, RUN until it fails, as state chip and action chip rows
+                                  (never the optimal policy: house rule)
+     the most reward over time    the 13 weekly rewards of page 2's worked episode (RUN_SEED 41, episode 0 of
+                                  B.EXAMPLE: $95, $72, ..., $40, sum $184) as bars, money won and lost
+     on average                   the die of the transition dynamics and the returns G1 of that policy's ten episodes on
+                                  the same dice, as dots, with their average (no numbers shown)
+   Beats: 0 the sentence on its sign; 1 the three phrases light one after another, each with its number, and each
+   picture comes in with the same number; 2 the
+   textbook's words, "a policy with the highest expected return", with "expected return" in page 2's gold look.
+   Every word is in WORDS below; every number comes from bessie.js. Classes gl- (goal.css). */
+(function () {
+  "use strict";
+  var WORDS = {
+    kicker: "THE GOAL OF RL",          /* the sign's aria-label; the scene's head shows the title */
+    /* the sentence, its three phrases marked by index */
+    line: ["Discover ", ["a policy"], " that collects ", ["the most reward over time"], ", ", ["on average"], "."],
+    caps: ["one action per state", "every week", "luck evens out"],
+    book: "In the textbook: a policy with the highest ",
+    er: "expected return"
+  };
+
+  var SEED = 41, NEP = 10;
+  /* In node (tools/check_goal.js) the words and the seeds alone. */
+  if (typeof module !== "undefined" && module.exports) { module.exports = { WORDS: WORDS, SEED: SEED, NEP: NEP }; return; }
+  var OB = window.OB, B = window.B, art = OB && OB.art, el = OB && OB.el;
+  if (!OB || !B || !art) { console.error("goal.js: core.js, bessie.js or art.js is missing"); return; }
+
+  /* The data: page 2's worked episode and the ten episodes of the example policy (sec2-data.js: RUN_SEED 41). */
+  var dice = B.dice(SEED, NEP), EPS = [];
+  for (var i = 0; i < NEP; i++) EPS.push(B.playRun(B.EXAMPLE, dice, i));
+  var REW = EPS[0].rewards;
+  var G = EPS.map(function (e) { return e.G1; });
+  var AVG = G.reduce(function (a, b) { return a + b; }, 0) / NEP;
+
+  function svg(tag, a) { return OB.svgEl(tag, a); }
+
+  /* Picture 1: the policy as four rows, state chip, a small arrow, action chip. */
+  function policyPic() {
+    var w = el("div", "gl-pol");
+    w.rows = [];
+    for (var s = 0; s < 4; s++) {
+      var r = el("div", "gl-prow");
+      r.appendChild(art.stateChip(s));
+      r.appendChild(el("span", "gl-parr"));
+      r.appendChild(art.actionChip(B.EXAMPLE[s], { glyph: 14 }));
+      w.appendChild(r);
+      w.rows.push(r);
+    }
+    return w;
+  }
+  /* Picture 2: the 13 weekly rewards as bars about a zero line, money won up (petrol), lost down (crimson). */
+  var BAR = 12;
+  function rewardPic() {
+    var n = REW.length, W = n * 18, H = 112;
+    var hi = Math.max.apply(null, REW), lo = Math.min.apply(null, REW);
+    var sc = 96 / (Math.max(hi, 0) - Math.min(lo, 0)), zero = 8 + Math.max(hi, 0) * sc;
+    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, class: "gl-bars", "aria-hidden": "true" });
+    s.appendChild(svg("line", { x1: 0, x2: W, y1: zero, y2: zero, class: "gl-zero" }));
+    s.bars = REW.map(function (m, t) {
+      var h = Math.max(2, Math.abs(m) * sc), x = t * 18 + 3;
+      var r = svg("rect", { x: x, width: BAR, y: m >= 0 ? zero - h : zero, height: h, rx: 2.5,
+        class: "gl-bar " + (m >= 0 ? "gain" : "loss") });
+      r.dataset.h = String(h);
+      r.dataset.up = m >= 0 ? "1" : "0";
+      s.appendChild(r);
+      return r;
+    });
+    s.zero = zero;
+    var w = el("div", "gl-rew");
+    w.appendChild(s);
+    var wk = el("div", "gl-wks");
+    wk.appendChild(el("span", "", "WEEK 1"));
+    wk.appendChild(el("span", "", "WEEK " + n));
+    w.appendChild(wk);
+    w.svg = s;
+    return w;
+  }
+  /* Picture 3: the die and the returns of ten episodes as dots on one line, their average as a gold mark. */
+  function luckPic() {
+    var w = el("div", "gl-luck");
+    w.die = art.dieEl(0, 4);
+    w.appendChild(w.die);
+    var W = 200, H = 64, lo = Math.min.apply(null, G), hi = Math.max.apply(null, G);
+    function X(v) { return 12 + (W - 24) * (v - lo) / (hi - lo); }
+    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, class: "gl-dots", "aria-hidden": "true" });
+    s.appendChild(svg("line", { x1: 4, x2: W - 4, y1: 40, y2: 40, class: "gl-axis" }));
+    /* each dot on the lowest lane where it touches no dot already placed (a small beeswarm) */
+    var placed = [];
+    s.dots = G.map(function (v) {
+      var x = X(v), lane = 0;
+      while (placed.some(function (p) { return p.lane === lane && Math.abs(p.x - x) < 11.5; })) lane++;
+      placed.push({ x: x, lane: lane });
+      var c = svg("circle", { cx: x, cy: 32 - lane * 11, r: 5.2, class: "gl-dot" });
+      s.appendChild(c);
+      return c;
+    });
+    s.avg = svg("g", { class: "gl-avg" });
+    s.avg.appendChild(svg("line", { x1: X(AVG), x2: X(AVG), y1: 4, y2: 52, class: "gl-avgl" }));
+    s.avg.appendChild(svg("polygon", { points: (X(AVG) - 7) + ",60 " + (X(AVG) + 7) + ",60 " + X(AVG) + ",50", class: "gl-avgt" }));
+    s.appendChild(s.avg);
+    w.appendChild(s);
+    w.svg = s;
+    return w;
+  }
+
+  function make(page, order, key) {
+    OB.scene({
+      page: page, key: key, order: order, title: "The goal of RL", beats: 3,
+      build: function (root) {
+        var P = this.parts = { ph: [], pics: [] };
+        var wrap = el("div", "gl-wrap");
+        var sign = P.sign = el("div", "gl-sign ob-box");
+        ["top", "bottom"].forEach(function (side) {
+          var r = el("span", "fx-bulbs gl-bulbs " + side);
+          r.setAttribute("aria-hidden", "true");
+          for (var i = 0; i < 16; i++) { var b = el("i"); b.style.setProperty("--i", String(i)); r.appendChild(b); }
+          sign.appendChild(r);
+        });
+        sign.setAttribute("aria-label", WORDS.kicker);
+        var line = P.line = el("p", "gl-line");
+        WORDS.line.forEach(function (part) {
+          if (typeof part === "string") { line.appendChild(document.createTextNode(part)); return; }
+          var sp = el("span", "gl-ph", part[0]);
+          var pn = el("span", "gl-pn");
+          pn.appendChild(el("b", "", String(P.ph.length + 1)));
+          sp.appendChild(pn);
+          line.appendChild(sp);
+          P.ph.push(sp);
+        });
+        sign.appendChild(line);
+        wrap.appendChild(sign);
+        var pics = el("div", "gl-pics");
+        [policyPic(), rewardPic(), luckPic()].forEach(function (p, i) {
+          var box = el("div", "gl-pic ob-box white ob-hide");
+          var no = el("span", "gl-no");
+          no.appendChild(el("b", "", String(i + 1)));
+          box.appendChild(no);
+          var a = el("div", "gl-art");
+          a.appendChild(p);
+          box.appendChild(a);
+          box.appendChild(el("div", "gl-cap", WORDS.caps[i]));
+          box.pic = p;
+          pics.appendChild(box);
+          P.pics.push(box);
+        });
+        wrap.appendChild(pics);
+        var book = P.book = OB.html("p", "gl-book ob-hide", WORDS.book +
+          '<span class="gl-nw"><span class="gl-er">' + WORDS.er + "</span>.</span>");
+        wrap.appendChild(book);
+        root.appendChild(wrap);
+      },
+      beat: function (k, api) {
+        var P = this.parts, go = api.forward && !api.instant, fresh = go && api.from === k - 1;
+        var fx = OB.fx && OB.fx.live && OB.fx.live() && go;
+        /* beat 0: the sign */
+        if (k === 0 && go && api.from === -1) {
+          api.fade(P.sign, true, { dur: 900 });
+          if (fx && OB.fx.bump) api.at(700, function () { OB.fx.bump(P.sign, 0.06, 500); });
+        }
+        /* beat 1: each phrase lights, then its picture comes in under it */
+        var T = [250, 1500, 2750];
+        P.ph.forEach(function (sp, i) {
+          var on = k >= 1, play = fresh && k === 1;
+          sp.classList.toggle("on", on && !play);
+          if (play) api.at(T[i], function () { sp.classList.add("on"); });
+          api.show(P.pics[i], on, play ? { delay: T[i] + 350, dur: 900 } : undefined);
+          if (play && fx && OB.fx.bump) api.at(T[i] + 100, function () { OB.fx.bump(sp, 0.12, 420); });
+        });
+        this.playPics(api, k >= 1, fresh && k === 1 && fx, T);
+        /* beat 2: the textbook's words */
+        api.show(P.book, k >= 2, fresh && k === 2 ? { delay: 200, dur: 1000 } : undefined);
+        if (fresh && k === 2 && fx) {
+          var er = P.book.querySelector(".gl-er");
+          api.at(1100, function () { if (OB.fx.bump) OB.fx.bump(er, 0.2, 500); if (OB.fx.burst) OB.fx.burst(er, "coins"); });
+        }
+      },
+      /* The pictures at rest, or played once: the policy's rows one by one, the bars grow week by week, the die tumbles
+         and the dots drop in, then the average slides to its place. */
+      playPics: function (api, on, play, T) {
+        var P = this.parts, pol = P.pics[0].pic, rw = P.pics[1].pic.svg, lk = P.pics[2].pic;
+        pol.rows.forEach(function (r) { r.style.opacity = ""; r.style.translate = ""; });
+        rw.bars.forEach(function (b) { b.style.scale = ""; });
+        lk.svg.dots.forEach(function (d) { d.style.opacity = ""; d.style.translate = ""; });
+        lk.svg.avg.style.opacity = "";
+        if (!on || !play) return;
+        pol.rows.forEach(function (r, i) {
+          r.style.opacity = "0"; r.style.translate = "-14px 0";
+          api.at(T[0] + 600 + i * 220, function () {
+            api.animate(520, function (p) { r.style.opacity = String(p); r.style.translate = (-14 * (1 - p)).toFixed(2) + "px 0"; },
+              function () { r.style.opacity = ""; r.style.translate = ""; });
+          });
+        });
+        rw.bars.forEach(function (b, t) {
+          b.style.transformOrigin = "50% " + rw.zero + "px";
+          b.style.transformBox = "view-box";
+          b.style.scale = "1 0";
+          api.at(T[1] + 650 + t * 95, function () {
+            api.animate(420, function (p) { b.style.scale = "1 " + p.toFixed(4); }, function () { b.style.scale = ""; });
+          });
+        });
+        api.at(T[2] + 450, function () { art.setDie(lk.die, 0, true); });
+        lk.svg.avg.style.opacity = "0";
+        lk.svg.dots.forEach(function (d, i) {
+          d.style.opacity = "0"; d.style.translate = "0 -22px";
+          api.at(T[2] + 900 + i * 90, function () {
+            api.animate(380, function (p) { d.style.opacity = String(p); d.style.translate = "0 " + (-22 * (1 - p)).toFixed(2) + "px"; },
+              function () { d.style.opacity = ""; d.style.translate = ""; });
+          });
+        });
+        api.at(T[2] + 900 + NEP * 90 + 300, function () {
+          api.animate(700, function (p) { lk.svg.avg.style.opacity = String(p); }, function () { lk.svg.avg.style.opacity = ""; });
+        });
+      }
+    });
+  }
+  /* one key per page: the engine wants keys unique across the pages (deep links #s=rl-goal and #s=rl-goal-open) */
+  make(1, 950, "rl-goal");
+  make(2, 50, "rl-goal-open");
+  OB.goal = { WORDS: WORDS, rewards: REW, returns: G, average: AVG };
 })();
 </script>
 <script>/* fullscreen.js */

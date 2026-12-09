@@ -530,6 +530,122 @@ sup { top: -0.55em; }
   .s1c-chips { justify-content: flex-start; }
 }
 </style>
+<style>/* goal.css */
+/* goal.css: the slide "The goal of RL" (goal.js), page 1 scene 950 and page 2 scene 50. Classes gl-. Loaded before
+   skin*.css (the shells list goal*.css after the sections): a rule that must win over the skin carries two classes.
+   Colours from ../../../COLOR.md: money won and lost (--gain, --loss), the van's states and the actions on their chips,
+   the skin's yellow marker, and the marquee gold of page 2's expected return (sec2g.css, .s2g-er). */
+
+.gl-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(16px * var(--tx)); }
+
+/* The sign: a lit marquee panel, the sentence in Righteous. */
+.gl-sign.gl-sign {
+  position: relative; max-width: 980px; width: 100%; text-align: center;
+  padding: calc(26px + 10px * var(--tx)) calc(26px + 12px * var(--tx)) calc(24px + 10px * var(--tx));
+  background: #FFFFFF; border-radius: 22px;
+}
+.gl-bulbs { position: absolute; left: 24px; right: 24px; display: flex; justify-content: space-between; pointer-events: none; margin: 0; }
+.gl-bulbs.top { top: 9px; }
+.gl-bulbs.bottom { bottom: 9px; }
+.gl-line {
+  margin: 0; font-family: var(--disp); color: var(--ink); text-wrap: balance;
+  font-size: calc(calc(25px * (1 + (var(--tx) - 1) * 0.8)) * var(--fz, 1)); line-height: calc(1.5 * var(--lh, 1));
+}
+/* A phrase: a marker that sweeps in from the left when it lights; its number in a small coin after it. */
+.gl-ph {
+  position: relative; white-space: nowrap; padding: 0 0.12em; border-radius: 0.2em;
+  background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.75s cubic-bezier(.2,.7,.2,1);
+}
+.gl-ph.on { background-size: 100% 100%; }
+/* The phrase's number, the number of its picture: a small coin at the phrase's top right corner, taking no room in
+   the line, shown when the phrase lights. */
+.gl-pn {
+  position: absolute; right: -0.4em; top: -0.66em; display: flex; align-items: center; justify-content: center;
+  width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink);
+  font-family: var(--sign); font-size: 0.48em; line-height: 1; padding-top: 0.12em; opacity: 0; transition: opacity 0.5s;
+}
+.gl-ph.on .gl-pn { opacity: 1; }
+html.fx-still .gl-pn { transition: none; }
+html.fx-still .gl-ph { transition: none; }
+
+/* The three pictures, side by side on a desk. */
+.gl-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(18px + 6px * var(--tx)); width: 100%; max-width: 980px; }
+.gl-pic.gl-pic {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 8px; padding: calc(12px * var(--tx)) 12px calc(10px * var(--tx)); border-radius: 16px; min-height: calc(150px * var(--tx));
+}
+.gl-no {
+  position: absolute; left: -12px; top: -12px; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow);
+  border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  font-family: var(--sign); font-size: 13px; line-height: 1; color: var(--ink); padding-top: 2px;
+}
+.gl-no b, .gl-pn b { font-weight: 400; }
+.gl-art { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; width: 100%; }
+.gl-cap {
+  font-family: var(--sign); color: var(--ink2); letter-spacing: 0.04em; text-transform: uppercase; text-align: center;
+  font-size: calc(calc(8.5px * var(--tx)) * var(--fz, 1)); line-height: 1.2;
+}
+
+/* 1. The policy. */
+.gl-pol { display: grid; gap: 5px; }
+.gl-prow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.gl-prow .ob-chip { font-size: calc(calc(7.6px * var(--tx)) * var(--fz, 1)); padding: 0.38em 0.7em 0.32em; white-space: nowrap; }
+.gl-prow .ob-chip:first-child { justify-self: end; }
+.gl-prow .ob-chip:last-child { justify-self: start; }
+.gl-prow .ob-chip svg { width: 1.2em; height: 1.2em; vertical-align: -0.2em; margin-right: 0.3em; }
+.gl-parr { width: 18px; height: 3px; background: var(--ink); position: relative; border-radius: 2px; }
+.gl-parr::after { content: ""; position: absolute; right: -3px; top: -4px; border: 5.5px solid transparent; border-left: 7px solid var(--ink); border-right: 0; }
+
+/* 2. The rewards, week after week. */
+.gl-rew { width: 100%; max-width: calc(200px * var(--tx)); }
+.gl-bars { display: block; width: 100%; height: auto; overflow: visible; }
+.gl-zero { stroke: var(--ink); stroke-width: 2; }
+.gl-bar { stroke: var(--ink); stroke-width: 1.6; }
+.gl-bar.gain { fill: var(--gain); }
+.gl-bar.loss { fill: var(--loss); }
+.gl-wks { display: flex; justify-content: space-between; font-family: var(--sign); color: var(--ink2); font-size: 10px; line-height: 1; margin-top: 4px; }
+
+/* 3. The luck: the die, ten dots, their average. */
+.gl-luck { display: flex; align-items: center; gap: 12px; width: 100%; justify-content: center; }
+.gl-luck .ob-die { flex: 0 0 auto; line-height: 0; }
+.gl-luck .ob-die svg { width: calc(30px * var(--tx)); height: auto; }
+.gl-dots { display: block; width: 100%; max-width: calc(170px * var(--tx)); height: auto; overflow: visible; }
+.gl-axis { stroke: var(--ink2); stroke-width: 2; stroke-linecap: round; }
+.gl-dot { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2; }
+.gl-avgl { stroke: #FFB81F; stroke-width: 4; stroke-linecap: round; }
+.gl-avgt { fill: #FFB81F; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+
+/* The textbook's words, the second layer; "expected return" in page 2's gold look (sec2g.css, .s2g-er). */
+.gl-book { margin: 0; text-align: center; color: var(--ink2); font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); line-height: 1.35; }
+.gl-nw { white-space: nowrap; }
+.gl-er {
+  display: inline-block; padding: 0 0.3em; margin: 0 0.05em; border-radius: 0.34em;
+  background: linear-gradient(180deg, #FFE48A 0%, #FFC736 55%, #FFB81F 100%);
+  box-shadow: inset 0 0 0 2px var(--ink), 0 2px 0 0 var(--ink);
+  color: var(--ink); font-weight: 700; line-height: 1.3; white-space: nowrap;
+}
+
+/* Short desks (1366 x 768): a little tighter. */
+@media (max-height: 800px) and (min-width: 900px) {
+  .gl-wrap { gap: 12px; }
+  .gl-pic.gl-pic { min-height: 0; }
+}
+/* Narrow screens: the pictures one under another, no arrows (goal.js). */
+@media (max-width: 899px) {
+  .gl-pics { grid-template-columns: minmax(0, 1fr); max-width: 420px; gap: 16px; }
+}
+@media (max-width: 560px) {
+  .gl-sign.gl-sign { padding: 24px 14px 22px; border-radius: 16px; }
+  .gl-bulbs { left: 12px; right: 12px; }
+  .gl-bulbs.top { top: 7px; } .gl-bulbs.bottom { bottom: 7px; }
+  .gl-bulbs i:nth-child(even) { display: none; }
+  .gl-line { font-size: calc(19px * var(--fz, 1)); }
+  .gl-ph { white-space: normal; }
+  .gl-no { left: -6px; }
+  .gl-book { font-size: 14px; }
+}
+</style>
 <style>/* skin-base.css */
 /* skin-base.css: what every concept of the design round of 2026-11-15 shares, loaded after the sections' CSS and
    before the concept's skin.css. Figures of equal width wherever numbers stand in columns or roll, smooth vector art.
@@ -1279,7 +1395,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    An aside (2026-11-16) is a run of scenes outside the main flow, marked aside: "<key of its home scene>". Next,
    Back, the pager and Skip of the main flow never enter it; OB.openAside(home) (a button of the home scene) opens it
    and remembers the beat it came from; inside, Next and Back walk its beats; Next on its last beat and Back on its
-   first return to that beat, the buttons then named "Back to <home's title>". Deep links reach every beat. */
+   first return to that beat, the buttons then named "Back to <home's title>". Deep links reach every beat. Since
+   2026-12-02 OB.openAside(home, { here: true }) from another scene of the main flow returns to that scene and beat,
+   the buttons then named after that scene (page 3: the button "How softmax works, and why" of scenes 240 to 250). */
 (function () {
   "use strict";
 
@@ -1534,7 +1652,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     }
     var pts = [[x1, y1]];
     if (A.opts.elbow && x1 !== x2 && y1 !== y2) {
-      if (fs === "left" || fs === "right") pts.push([(x1 + x2) / 2, y1], [(x1 + x2) / 2, y2]);
+      // Since 2026-12-07 an elbow from a side across to a side up or down (or the other way) turns once, an L.
+      if (lr(fs) !== lr(ts)) pts.push(lr(fs) ? [x2, y1] : [x1, y2]);
+      else if (lr(fs)) pts.push([(x1 + x2) / 2, y1], [(x1 + x2) / 2, y2]);
       else pts.push([x1, (y1 + y2) / 2], [x2, (y1 + y2) / 2]);
     }
     pts.push([x2, y2]);
@@ -1572,7 +1692,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   function arrowFor(s, id, from, to, opts) {
     opts = opts || {};
     var ov = overlayOf(s), A = s.arrows[id];
-    if (A) { A.from = from; A.to = to; A.opts = opts; drawArrow(s, A); return Promise.resolve(); }
+    if (A) { A.from = from; A.to = to; A.opts = opts; if (opts.rest) A.p = 1; drawArrow(s, A); return Promise.resolve(); }
     A = { id: id, from: from, to: to, opts: opts, p: 0, color: opts.color || null };
     A.svg = svgEl("svg", { "class": "ob-arrow", "data-id": id, width: "1", height: "1" });
     A.line = svgEl("polyline", {});
@@ -1583,6 +1703,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     if (opts.label) { A.label = el("div", "ob-arrow-label", opts.label); ov.appendChild(A.label); }
     s.arrows[id] = A;
     drawArrow(s, A, 0);
+    /* opts.rest (2026-12-02): the arrow stands at once, drawn, with no motion and no juice, also on a beat entered with
+       Next: an arrow that a scene takes over from the scene before it, at the same place (page 3, scenes 242 to 250). */
+    if (opts.rest) { A.p = 1; drawArrow(s, A, 1); return Promise.resolve(); }
     return later(opts, function () {
       var fx = !quick() ? FX("arrow", A) : null;
       return animate(opts.dur || DUR.arrow, function (p) { drawArrow(s, A, p); if (fx && fx.tick) fx.tick(p); },
@@ -1628,6 +1751,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var scenes = [], cur = -1, curBeat = 0;
   var stage, prevBtn, nextBtn, skipBtn, beatsEl, pagerEl, pagerBtns = [];
   var asideFrom = null;   // { i, k }: the home scene and beat that opened the current aside
+                          // (since 2026-12-02 { i, k, h }: another scene of the main flow and its beat, h the home)
 
   function scene(spec) {
     if (!spec || !spec.key) { console.error("OB.scene: a scene needs a key", spec); return; }
@@ -1698,7 +1822,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     if (!(i >= 0 && i < scenes.length)) return;
     var s = scenes[i];
     k = Math.max(0, Math.min(s.beats - 1, k | 0));
-    if (!s.aside || (asideFrom && asideFrom.i !== s.home)) asideFrom = null;
+    if (!s.aside || (asideFrom && asideFrom.i !== s.home && asideFrom.h !== s.home)) asideFrom = null;
     finishAll(T);
     FX("cut");
     var forward = !!(how && how.forward);
@@ -1757,23 +1881,31 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     go(lastMain(), 0);
   }
   /* The aside of a home scene: OB.openAside(key) opens it on its first beat, with motion, and remembers the beat of the
-     home it came from (the home's last beat, or its asideBeat, when the home is not the current scene). */
+     home it came from (the home's last beat, or its asideBeat, when the home is not the current scene).
+     OB.openAside(key, { here: true }) (2026-12-02), called from another scene of the main flow, remembers that scene
+     and its beat instead: Back on the aside's first beat and Next on its last return there, and the buttons name it.
+     From the home, from an aside or without the option it opens as before. */
   function homeBeat(h) { var hs = scenes[h]; return typeof hs.asideBeat === "number" ? hs.asideBeat : hs.beats - 1; }
-  function openAside(key) {
+  function openAside(key, opts) {
     var h = indexOfKey(key);
     if (h < 0) return;
     for (var j = 0; j < scenes.length; j++) {
       if (scenes[j].aside === scenes[h].key) {
         asideFrom = { i: h, k: cur === h ? curBeat : homeBeat(h) };
+        if (opts && opts.here && cur >= 0 && cur !== h && !scenes[cur].aside) asideFrom = { i: cur, k: curBeat, h: h };
         go(j, 0, { forward: true });
         return;
       }
     }
   }
+  /* The scene and beat that the aside of scene s returns to (2026-12-02: the opener named by asideFrom.h, too). */
+  function returnOf(s) {
+    return asideFrom && (asideFrom.i === s.home || asideFrom.h === s.home) ? asideFrom : { i: s.home, k: homeBeat(s.home) };
+  }
   function closeAside() {
     var s = scenes[cur];
     if (!s || !s.aside) return;
-    var o = asideFrom && asideFrom.i === s.home ? asideFrom : { i: s.home, k: homeBeat(s.home) };
+    var o = returnOf(s);
     asideFrom = null;
     go(o.i, o.k);
   }
@@ -1791,7 +1923,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     pagerBtns.forEach(function (b) { if (b.sceneIndex === m) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     fitPager();
     var first = curBeat === 0 && flowStep(cur, -1) < 0, last = curBeat === s.beats - 1 && flowStep(cur, 1) < 0;
-    var home = s.aside ? "Back to " + (scenes[s.home].title || "the scene") : "";
+    var home = s.aside ? "Back to " + (scenes[returnOf(s).i].title || "the scene") : "";
     prevBtn.textContent = s.aside && first ? home : "Back";
     if (s.aside && last) nextBtn.textContent = home;
     prevBtn.disabled = !s.aside && first;
@@ -3804,6 +3936,238 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       });
     }
   });
+})();
+</script>
+<script>/* goal.js */
+/* goal.js: the goal of reinforcement learning as one slide, shared by pages 1 and 2 (2026-12-09, a dedicated agent).
+   Carlos that day: "after the summary you put one single slide, which is one of the main punchlines of this week. The
+   main goal of reinforcement learning is to come up with a strategy to play an MDP in order to get the most reward. I
+   want like an intuitive definition of what the goal of RL is ... We put it in the very last slide after the summary,
+   and we also put it in a slide at the beginning of part 2 ... I want this slide to stick".
+
+   Page 1: scene 950, after 900 "Summary", the last scene. Page 2: scene 50, the first scene, before 100 "An episode of
+   Old Bessie"; the page's ending (700 to 800) sharpens the same sentence into "the highest expected return".
+
+   One sentence on a marquee sign, its three phrases each tied to a small picture of Old Bessie's world:
+     a policy                     the example policy B.EXAMPLE, RUN until it fails, as state chip and action chip rows
+                                  (never the optimal policy: house rule)
+     the most reward over time    the 13 weekly rewards of page 2's worked episode (RUN_SEED 41, episode 0 of
+                                  B.EXAMPLE: $95, $72, ..., $40, sum $184) as bars, money won and lost
+     on average                   the die of the transition dynamics and the returns G1 of that policy's ten episodes on
+                                  the same dice, as dots, with their average (no numbers shown)
+   Beats: 0 the sentence on its sign; 1 the three phrases light one after another, each with its number, and each
+   picture comes in with the same number; 2 the
+   textbook's words, "a policy with the highest expected return", with "expected return" in page 2's gold look.
+   Every word is in WORDS below; every number comes from bessie.js. Classes gl- (goal.css). */
+(function () {
+  "use strict";
+  var WORDS = {
+    kicker: "THE GOAL OF RL",          /* the sign's aria-label; the scene's head shows the title */
+    /* the sentence, its three phrases marked by index */
+    line: ["Discover ", ["a policy"], " that collects ", ["the most reward over time"], ", ", ["on average"], "."],
+    caps: ["one action per state", "every week", "luck evens out"],
+    book: "In the textbook: a policy with the highest ",
+    er: "expected return"
+  };
+
+  var SEED = 41, NEP = 10;
+  /* In node (tools/check_goal.js) the words and the seeds alone. */
+  if (typeof module !== "undefined" && module.exports) { module.exports = { WORDS: WORDS, SEED: SEED, NEP: NEP }; return; }
+  var OB = window.OB, B = window.B, art = OB && OB.art, el = OB && OB.el;
+  if (!OB || !B || !art) { console.error("goal.js: core.js, bessie.js or art.js is missing"); return; }
+
+  /* The data: page 2's worked episode and the ten episodes of the example policy (sec2-data.js: RUN_SEED 41). */
+  var dice = B.dice(SEED, NEP), EPS = [];
+  for (var i = 0; i < NEP; i++) EPS.push(B.playRun(B.EXAMPLE, dice, i));
+  var REW = EPS[0].rewards;
+  var G = EPS.map(function (e) { return e.G1; });
+  var AVG = G.reduce(function (a, b) { return a + b; }, 0) / NEP;
+
+  function svg(tag, a) { return OB.svgEl(tag, a); }
+
+  /* Picture 1: the policy as four rows, state chip, a small arrow, action chip. */
+  function policyPic() {
+    var w = el("div", "gl-pol");
+    w.rows = [];
+    for (var s = 0; s < 4; s++) {
+      var r = el("div", "gl-prow");
+      r.appendChild(art.stateChip(s));
+      r.appendChild(el("span", "gl-parr"));
+      r.appendChild(art.actionChip(B.EXAMPLE[s], { glyph: 14 }));
+      w.appendChild(r);
+      w.rows.push(r);
+    }
+    return w;
+  }
+  /* Picture 2: the 13 weekly rewards as bars about a zero line, money won up (petrol), lost down (crimson). */
+  var BAR = 12;
+  function rewardPic() {
+    var n = REW.length, W = n * 18, H = 112;
+    var hi = Math.max.apply(null, REW), lo = Math.min.apply(null, REW);
+    var sc = 96 / (Math.max(hi, 0) - Math.min(lo, 0)), zero = 8 + Math.max(hi, 0) * sc;
+    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, class: "gl-bars", "aria-hidden": "true" });
+    s.appendChild(svg("line", { x1: 0, x2: W, y1: zero, y2: zero, class: "gl-zero" }));
+    s.bars = REW.map(function (m, t) {
+      var h = Math.max(2, Math.abs(m) * sc), x = t * 18 + 3;
+      var r = svg("rect", { x: x, width: BAR, y: m >= 0 ? zero - h : zero, height: h, rx: 2.5,
+        class: "gl-bar " + (m >= 0 ? "gain" : "loss") });
+      r.dataset.h = String(h);
+      r.dataset.up = m >= 0 ? "1" : "0";
+      s.appendChild(r);
+      return r;
+    });
+    s.zero = zero;
+    var w = el("div", "gl-rew");
+    w.appendChild(s);
+    var wk = el("div", "gl-wks");
+    wk.appendChild(el("span", "", "WEEK 1"));
+    wk.appendChild(el("span", "", "WEEK " + n));
+    w.appendChild(wk);
+    w.svg = s;
+    return w;
+  }
+  /* Picture 3: the die and the returns of ten episodes as dots on one line, their average as a gold mark. */
+  function luckPic() {
+    var w = el("div", "gl-luck");
+    w.die = art.dieEl(0, 4);
+    w.appendChild(w.die);
+    var W = 200, H = 64, lo = Math.min.apply(null, G), hi = Math.max.apply(null, G);
+    function X(v) { return 12 + (W - 24) * (v - lo) / (hi - lo); }
+    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, class: "gl-dots", "aria-hidden": "true" });
+    s.appendChild(svg("line", { x1: 4, x2: W - 4, y1: 40, y2: 40, class: "gl-axis" }));
+    /* each dot on the lowest lane where it touches no dot already placed (a small beeswarm) */
+    var placed = [];
+    s.dots = G.map(function (v) {
+      var x = X(v), lane = 0;
+      while (placed.some(function (p) { return p.lane === lane && Math.abs(p.x - x) < 11.5; })) lane++;
+      placed.push({ x: x, lane: lane });
+      var c = svg("circle", { cx: x, cy: 32 - lane * 11, r: 5.2, class: "gl-dot" });
+      s.appendChild(c);
+      return c;
+    });
+    s.avg = svg("g", { class: "gl-avg" });
+    s.avg.appendChild(svg("line", { x1: X(AVG), x2: X(AVG), y1: 4, y2: 52, class: "gl-avgl" }));
+    s.avg.appendChild(svg("polygon", { points: (X(AVG) - 7) + ",60 " + (X(AVG) + 7) + ",60 " + X(AVG) + ",50", class: "gl-avgt" }));
+    s.appendChild(s.avg);
+    w.appendChild(s);
+    w.svg = s;
+    return w;
+  }
+
+  function make(page, order, key) {
+    OB.scene({
+      page: page, key: key, order: order, title: "The goal of RL", beats: 3,
+      build: function (root) {
+        var P = this.parts = { ph: [], pics: [] };
+        var wrap = el("div", "gl-wrap");
+        var sign = P.sign = el("div", "gl-sign ob-box");
+        ["top", "bottom"].forEach(function (side) {
+          var r = el("span", "fx-bulbs gl-bulbs " + side);
+          r.setAttribute("aria-hidden", "true");
+          for (var i = 0; i < 16; i++) { var b = el("i"); b.style.setProperty("--i", String(i)); r.appendChild(b); }
+          sign.appendChild(r);
+        });
+        sign.setAttribute("aria-label", WORDS.kicker);
+        var line = P.line = el("p", "gl-line");
+        WORDS.line.forEach(function (part) {
+          if (typeof part === "string") { line.appendChild(document.createTextNode(part)); return; }
+          var sp = el("span", "gl-ph", part[0]);
+          var pn = el("span", "gl-pn");
+          pn.appendChild(el("b", "", String(P.ph.length + 1)));
+          sp.appendChild(pn);
+          line.appendChild(sp);
+          P.ph.push(sp);
+        });
+        sign.appendChild(line);
+        wrap.appendChild(sign);
+        var pics = el("div", "gl-pics");
+        [policyPic(), rewardPic(), luckPic()].forEach(function (p, i) {
+          var box = el("div", "gl-pic ob-box white ob-hide");
+          var no = el("span", "gl-no");
+          no.appendChild(el("b", "", String(i + 1)));
+          box.appendChild(no);
+          var a = el("div", "gl-art");
+          a.appendChild(p);
+          box.appendChild(a);
+          box.appendChild(el("div", "gl-cap", WORDS.caps[i]));
+          box.pic = p;
+          pics.appendChild(box);
+          P.pics.push(box);
+        });
+        wrap.appendChild(pics);
+        var book = P.book = OB.html("p", "gl-book ob-hide", WORDS.book +
+          '<span class="gl-nw"><span class="gl-er">' + WORDS.er + "</span>.</span>");
+        wrap.appendChild(book);
+        root.appendChild(wrap);
+      },
+      beat: function (k, api) {
+        var P = this.parts, go = api.forward && !api.instant, fresh = go && api.from === k - 1;
+        var fx = OB.fx && OB.fx.live && OB.fx.live() && go;
+        /* beat 0: the sign */
+        if (k === 0 && go && api.from === -1) {
+          api.fade(P.sign, true, { dur: 900 });
+          if (fx && OB.fx.bump) api.at(700, function () { OB.fx.bump(P.sign, 0.06, 500); });
+        }
+        /* beat 1: each phrase lights, then its picture comes in under it */
+        var T = [250, 1500, 2750];
+        P.ph.forEach(function (sp, i) {
+          var on = k >= 1, play = fresh && k === 1;
+          sp.classList.toggle("on", on && !play);
+          if (play) api.at(T[i], function () { sp.classList.add("on"); });
+          api.show(P.pics[i], on, play ? { delay: T[i] + 350, dur: 900 } : undefined);
+          if (play && fx && OB.fx.bump) api.at(T[i] + 100, function () { OB.fx.bump(sp, 0.12, 420); });
+        });
+        this.playPics(api, k >= 1, fresh && k === 1 && fx, T);
+        /* beat 2: the textbook's words */
+        api.show(P.book, k >= 2, fresh && k === 2 ? { delay: 200, dur: 1000 } : undefined);
+        if (fresh && k === 2 && fx) {
+          var er = P.book.querySelector(".gl-er");
+          api.at(1100, function () { if (OB.fx.bump) OB.fx.bump(er, 0.2, 500); if (OB.fx.burst) OB.fx.burst(er, "coins"); });
+        }
+      },
+      /* The pictures at rest, or played once: the policy's rows one by one, the bars grow week by week, the die tumbles
+         and the dots drop in, then the average slides to its place. */
+      playPics: function (api, on, play, T) {
+        var P = this.parts, pol = P.pics[0].pic, rw = P.pics[1].pic.svg, lk = P.pics[2].pic;
+        pol.rows.forEach(function (r) { r.style.opacity = ""; r.style.translate = ""; });
+        rw.bars.forEach(function (b) { b.style.scale = ""; });
+        lk.svg.dots.forEach(function (d) { d.style.opacity = ""; d.style.translate = ""; });
+        lk.svg.avg.style.opacity = "";
+        if (!on || !play) return;
+        pol.rows.forEach(function (r, i) {
+          r.style.opacity = "0"; r.style.translate = "-14px 0";
+          api.at(T[0] + 600 + i * 220, function () {
+            api.animate(520, function (p) { r.style.opacity = String(p); r.style.translate = (-14 * (1 - p)).toFixed(2) + "px 0"; },
+              function () { r.style.opacity = ""; r.style.translate = ""; });
+          });
+        });
+        rw.bars.forEach(function (b, t) {
+          b.style.transformOrigin = "50% " + rw.zero + "px";
+          b.style.transformBox = "view-box";
+          b.style.scale = "1 0";
+          api.at(T[1] + 650 + t * 95, function () {
+            api.animate(420, function (p) { b.style.scale = "1 " + p.toFixed(4); }, function () { b.style.scale = ""; });
+          });
+        });
+        api.at(T[2] + 450, function () { art.setDie(lk.die, 0, true); });
+        lk.svg.avg.style.opacity = "0";
+        lk.svg.dots.forEach(function (d, i) {
+          d.style.opacity = "0"; d.style.translate = "0 -22px";
+          api.at(T[2] + 900 + i * 90, function () {
+            api.animate(380, function (p) { d.style.opacity = String(p); d.style.translate = "0 " + (-22 * (1 - p)).toFixed(2) + "px"; },
+              function () { d.style.opacity = ""; d.style.translate = ""; });
+          });
+        });
+        api.at(T[2] + 900 + NEP * 90 + 300, function () {
+          api.animate(700, function (p) { lk.svg.avg.style.opacity = String(p); }, function () { lk.svg.avg.style.opacity = ""; });
+        });
+      }
+    });
+  }
+  /* one key per page: the engine wants keys unique across the pages (deep links #s=rl-goal and #s=rl-goal-open) */
+  make(1, 950, "rl-goal");
+  make(2, 50, "rl-goal-open");
+  OB.goal = { WORDS: WORDS, rewards: REW, returns: G, average: AVG };
 })();
 </script>
 <script>/* fullscreen.js */
