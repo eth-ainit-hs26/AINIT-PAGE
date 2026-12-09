@@ -783,7 +783,14 @@ export const weekends: Weekend[] = [
         links: [{ label: 'Ship or Fix 3: story', url: `${viz(3, 'live-coding-story')}#session-3` }],
       },
       { time: '13:00', title: 'Lunch break at Dozentenfoyer, until 14:00', type: 'break' },
-      { time: '14:00', title: 'More proto-REINFORCE', type: 'lecture' },
+      {
+        time: '14:00',
+        title: 'More proto-REINFORCE',
+        type: 'lecture',
+        // The live coding of the Trading Bot (w3-cx-private 09_live_coding_trading_bot, REQUESTS.md 19.9), the
+        // story chip only, as for Ship or Fix: each chapter of the story ends on a button to its live coding session.
+        links: [{ label: 'The Trading Bot: story', url: viz(3, 'live-coding-trading-bot-story') }],
+      },
       {
         time: '15:00',
         title: 'proto-REINFORCE',
