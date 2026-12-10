@@ -78,7 +78,8 @@
   svg{display:block;width:100%}
   /* each map is capped so that its card is about as tall as the card next to it */
   #m-map{max-height:400px}
-  #t-map{max-height:230px}
+  #t-map{max-height:314px}
+  #tab-training .bars{height:130px}   /* lower bars (heights stay proportional to the cost) */
   #i-map{max-height:280px}
   .legend{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
   .legend b{color:var(--ink)}
@@ -953,16 +954,17 @@ root.addEventListener('click',e=>{
 /* ---------- driver ---------- */
 function advance0(){
   if(revealed<NC){
-    showBar(revealed); revealed++; drawMap(); renderResult();
+    showBar(revealed); revealed++; sel=null; selectTour(revealed-1);   // highlight the tour just built
     $('badge').textContent='rollout '+revealed+' / '+NC;
     $('phase').innerHTML='<span class="step">Building the tours.</span> A different start '
-      +'customer gives a different tour, so a different cost. Same instance, N attempts in parallel.';
+      +'customer gives a different tour, so a different cost. Same instance, N attempts in parallel. '
+      +'Highlighted: tour τ<sub>'+revealed+'</sub>, which starts from customer '+revealed+'.';
     if(revealed===NC){ done=true; }
     highlight('inference','rollout');
     return;
   }
   if(done && !finished){
-    finished=true; highlightBest(); drawMap(); renderResult(); highlight('inference','best');
+    finished=true; highlightBest(); selectTour(null); highlight('inference','best');
     $('phase').innerHTML='<span class="step">Best of N.</span> The answer is the '
       +'cheapest of the N tours; the others are thrown away.';
     clearInterval(timer); timer=null; $('play').textContent='▶ Play';
@@ -986,9 +988,9 @@ function advance(){ const k=revealed+'|'+finished; advance0(); if(revealed+'|'+f
 function back(){
   if(nsteps===0) return;
   if(timer) play();
-  const n=nsteps-1, s=sel;
+  const n=nsteps-1;
   reset(); for(let i=0;i<n;i++) advance();
-  if(s!==null) selectTour(s);
+  
 }
 backBtn.onclick=back;
 reset();
