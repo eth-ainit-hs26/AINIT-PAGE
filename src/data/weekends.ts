@@ -734,7 +734,7 @@ export const weekends: Weekend[] = [
         // Trading Bot. The PDF of the cold intro and the business cases was this row's first chip until 2026-12-10, when
         // it became the button "Introductory slides" at the top of the page (`intro` above).
         links: [
-          { label: 'Press Start, five games', url: viz(3, 'arcade') },
+          { label: 'Press Start, six games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
         ],
       },
