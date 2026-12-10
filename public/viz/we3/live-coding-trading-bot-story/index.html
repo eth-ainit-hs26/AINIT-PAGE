@@ -319,7 +319,7 @@ sup { top: -0.55em; }
 .tb-ah .tb-gl { line-height: 0; }
 .tb-ah svg { width: var(--tb-gly); height: var(--tb-gly); }
 .tb-ah.a0 { color: var(--run); }
-.tb-ah.a1 { color: #9A5E00; }
+.tb-ah.a1 { color: #4B5160; }
 .tb-sh, .tb-eh { color: var(--ink2); letter-spacing: 0.06em; }
 .tb-sv { display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; min-width: 0; }
 .tb-sv .ob-van { gap: 3px; }
@@ -427,7 +427,7 @@ sup { top: -0.55em; }
   border-radius: 50%; border: 2.5px solid var(--ink); box-shadow: 0 3px 0 0 var(--ink); color: #FFFFFF; line-height: 0;
 }
 .s2l-sa svg { width: 62%; height: 62%; }
-.s2l-sa.a0 { background: var(--run); } .s2l-sa.a1 { background: var(--service); color: var(--ink); }
+.s2l-sa.a0 { background: var(--run); } .s2l-sa.a1 { background: var(--service); color: #FFFFFF; }
 .s2l-cashc { position: relative; z-index: 1; line-height: 0; }
 .s2l-cash {
   display: inline-block; padding: 4px 6px 3px; border-radius: 999px; border: 2px solid var(--ink); color: #FFFFFF; font-weight: 700;
@@ -555,6 +555,14 @@ sup { top: -0.55em; }
 }
 /* the name of a policy over its column may take two lines */
 .tb-col .tb-eh { white-space: normal; text-align: center; line-height: 1.05; }
+
+/* Round 20.4 to 20.9 (REQUESTS.md, 2026-12-10): a state is a pair of price tiles (notation.js, face); a day of an
+   episode keeps its reward's tint and shows its action as a disc of the action's colour (BUY blue, WAIT grey). */
+.ob-van.tbs .tbs-svg { display: block; }
+.runs-cell .runs-act { display: inline-flex; align-items: center; justify-content: center; width: 78%; height: 78%; border-radius: 50%;
+  color: #FFFFFF; box-shadow: 0 0 0 1.5px var(--ink); line-height: 0; }
+.runs-cell .runs-act.a0 { background: var(--run); } .runs-cell .runs-act.a1 { background: var(--service); }
+.runs-cell .runs-act svg { width: 74%; height: 74%; }
 </style>
 <style>/* lc-0kit.css */
 /* lc-0kit.css: the parts shared by the scenes of "The Trading Bot: the story" (2026-12-09), a copy of Ship or Fix's
@@ -567,9 +575,9 @@ sup { top: -0.55em; }
   --lc-stable: #2EC4B6; --lc-stable-soft: #D2F4F0; --lc-stable-ink: #0B776D;
   --lc-buggy: #D81B60; --lc-buggy-soft: #FBD3E1; --lc-buggy-ink: #B3124E;
   --lc-ship: #2F6BFF; --lc-ship-soft: #E1E9FF; --lc-ship-ink: #2456D6;
-  --lc-fix: #FF9E1B; --lc-fix-soft: #FFEFD6; --lc-fix-ink: #A35F00;
+  --lc-fix: #6B7280; --lc-fix-soft: #ECEDF1; --lc-fix-ink: #4B5160;
   /* the policies, as the live coding page colours them: greedy violet, always fix yellow, the computer's navy */
-  --lc-greedy: #7A3FE0; --lc-always: #FFC736; --lc-comp: #1E1442;
+  --lc-greedy: #7A3FE0; --lc-always: #FF7F27; --lc-comp: #1E1442;
   /* the boxes of the table (2026-12-04): P lavender (hue #A494F6), REWARD petrol; borders 3.86:1 and 5.36:1 on white,
      the names 7.0:1 and 5.36:1 on white, 5.95:1 and 4.53:1 on their fills */
   --lc-p-fill: #EDEAFD; --lc-p-line: #8771DE; --lc-p-ink: #6044B5;
@@ -796,12 +804,12 @@ html.fx-still .lc-mrow, html.fx-still .lc-mdp .lc-mc { transition: none; }
 /* ==== The Trading Bot (2026-12-09). */
 /* money paid: crimson with white words (COLOR.md, money) */
 .lc-rw.loss { background: var(--loss); color: #FFFFFF; }
-/* a price: a bar of its level's height (LOW 1, MEDIUM 2, HIGH 3) beside its name, and its dollars */
+/* a price: its level's tile (round 20.4; a bar before) beside its name, and its dollars */
 .lc-price { display: inline-flex; align-items: flex-end; gap: 0.4em; font-family: var(--px); font-weight: 800; line-height: 1; white-space: nowrap;
   font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); color: var(--ink); }
-.lc-pbar { display: inline-flex; align-items: flex-end; height: 1.5em; }
-.lc-pbar > i { display: block; width: 0.62em; border: 2px solid var(--ink); border-radius: 2px; background: #4A4268; }
-.lc-price.L1 .lc-pbar > i { height: 0.5em; } .lc-price.L2 .lc-pbar > i { height: 1em; } .lc-price.L3 .lc-pbar > i { height: 1.5em; }
+.lc-price { align-items: center; }
+.lc-pbar { display: inline-flex; line-height: 0; }
+.lc-pbar svg { width: 1.6em; height: 1.6em; }
 .lc-pdol { font-family: var(--sign); font-weight: 400; color: var(--ink2); margin-left: 0.2em; }
 .lc-price.big { font-size: calc(calc(16px * var(--tx)) * var(--fz, 1)); }
 /* the table of P: the state column, a gap, tomorrow's LOW, MEDIUM, HIGH (the grid above) */
@@ -1121,6 +1129,13 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
   .lc-partcol { flex-direction: column; align-items: center; }
   .lc-mach .lc-machr .lc-code { font-size: 8.5px; }
 }
+/* 2026-12-10 (round 20.4): the states as pairs of price tiles are wider than the van's sketches were; at 1180 x 820
+   scene 210 scrolled sideways by 36 px. Up to 1300 px wide the row's gaps and the pairs in STATES are smaller. */
+@media (min-width: 561px) and (max-width: 1300px) {
+  .lc-parts { gap: 8px; }
+  .lc-part4 { column-gap: 8px; }
+  .lc-part4 .tbs-svg { width: 46px; height: auto; }
+}
 </style>
 <style>/* lc-3s2.css */
 /* lc-3s2.css: chapter 2, scenes 300 to 340 (lc-3s2.js). */
@@ -1238,8 +1253,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   --fz: 1.24; --lh: 0.8;
   --bg: #FFF4DF; --box: #FFFFFF; --white: #FFFFFF; --ink: #1E1442; --ink2: #5A5378; --hi: #1E1442; --press: #D9CFF0;
   --yellow: #FFC736; --orange: #FF8A2A; --pink: #F2386F; --violet: #7A3FE0; --cyan: #19B6E8; --ring: #F2386F;
-  --run: #2F6BFF; --service: #FF9E1B; --replace: #F2386F;
-  --run-soft: #E1E9FF; --service-soft: #FFEFD6; --replace-soft: #FFE0EA;
+  --run: #2F6BFF; --service: #6B7280; --replace: #F2386F;
+  --run-soft: #E1E9FF; --service-soft: #ECEDF1; --replace-soft: #FFE0EA;
   /* Colour-blind safe since 2026-11-19 (COLOR.md): the van's states run cool to hot in the marquee's own hues,
      turquoise, yellow, orange, raspberry, each pair apart under protanopia, deuteranopia and tritanopia (until then
      a traffic light whose green and red merged for a deuteranope); money won petrol, money lost crimson, both dark
@@ -1310,7 +1325,7 @@ button { font-family: var(--px); color: var(--ink); }
 .ob-chip { border: 2.5px solid var(--ink); border-radius: 999px; background: #FFFFFF; font-weight: 700; letter-spacing: 0.02em; padding: 0.42em 0.8em 0.38em; }
 .ob-chip .dot { border: 2px solid var(--ink); border-radius: 50%; }
 .ob-chip.a0 { background: var(--run); color: #FFFFFF; border-color: var(--ink); }
-.ob-chip.a1 { background: var(--service); color: var(--ink); border-color: var(--ink); }
+.ob-chip.a1 { background: var(--service); color: #FFFFFF; border-color: var(--ink); }
 .ob-chip.a2 { background: var(--replace); color: #FFFFFF; border-color: var(--ink); }
 .ob-van .gauge { border: 2.5px solid var(--ink); border-radius: 999px; background: #FFFFFF; padding: 3px 6px; gap: 3px; }
 .ob-van .gauge i { width: 10px; height: 10px; border-radius: 50%; border: 0; background: #E4DDF2; opacity: 1; }
@@ -1344,7 +1359,7 @@ button { font-family: var(--px); color: var(--ink); }
 .s1-act.a0 { background: var(--run-soft); } .s1-act.a1 { background: var(--service-soft); } .s1-act.a2 { background: var(--replace-soft); }
 .s1-act.a0, .s1-act.a1, .s1-act.a2 { border-color: var(--ink); }
 .s1-act .name { font-family: var(--disp); }
-.s1-act.a0 .name, .s1-act.a0 .big-glyph { color: #2456D6; } .s1-act.a1 .name, .s1-act.a1 .big-glyph { color: #A35F00; } .s1-act.a2 .name, .s1-act.a2 .big-glyph { color: #D1245A; }
+.s1-act.a0 .name, .s1-act.a0 .big-glyph { color: #2456D6; } .s1-act.a1 .name, .s1-act.a1 .big-glyph { color: #4B5160; } .s1-act.a2 .name, .s1-act.a2 .big-glyph { color: #D1245A; }
 .s1-cap, .s2-name, .s2-wk, .s2-strat-h, .s2-runlab, .s3a-cap, .s3a-tlab, .s3b-pcap, .s3b-bacap, .s3b-ccap, .s3c-cap, .s3d-ccap, .s3d-ut,
 .s3d-sk, .s3d-we, .tb-cap, .tb-zcap, .tb-sh, .tb-eh, .s2-tdname, .s3c-tt { font-weight: 700; letter-spacing: 0.06em; }
 .s1-td .name { font-family: var(--disp); }
@@ -1380,7 +1395,7 @@ button { font-family: var(--px); color: var(--ink); }
 .tb-sum { background: #FFF8EA; }
 .tb-n { font-weight: 700; }
 .tb-ah { font-family: var(--sign); }
-.tb-ah.a0 { color: #2456D6; } .tb-ah.a1 { color: #A35F00; } .tb-ah.a2 { color: #D1245A; }
+.tb-ah.a0 { color: #2456D6; } .tb-ah.a1 { color: #4B5160; } .tb-ah.a2 { color: #D1245A; }
 .tb-bar { border: 2px solid var(--ink); border-radius: 999px; background: #FFFFFF; }
 .tb-c.lit { background: var(--yellow); }
 .tb-zn { font-family: var(--sign); }
@@ -1390,18 +1405,18 @@ button { font-family: var(--px); color: var(--ink); }
 .s3a-ph { border: 3px dashed var(--ink2); border-radius: 14px; font-family: var(--sign); }
 .s3a-pad { border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 0 var(--ink); }
 .s3a-key { border: 2.5px solid var(--ink); border-radius: 999px; font-weight: 700; }
-.s3a-key.a0 { background: var(--run); color: #FFFFFF; } .s3a-key.a1 { background: var(--service); color: var(--ink); border-color: var(--ink); } .s3a-key.a2 { background: var(--replace); color: #FFFFFF; }
+.s3a-key.a0 { background: var(--run); color: #FFFFFF; } .s3a-key.a1 { background: var(--service); color: #FFFFFF; border-color: var(--ink); } .s3a-key.a2 { background: var(--replace); color: #FFFFFF; }
 .s3a-mc { border: 2px solid var(--ink); border-radius: 4px; }
-.s3a-mc.a0 { background: var(--run); color: #FFFFFF; } .s3a-mc.a1 { background: var(--service); color: var(--ink); border-color: var(--ink); } .s3a-mc.a2 { background: var(--replace); color: #FFFFFF; }
+.s3a-mc.a0 { background: var(--run); color: #FFFFFF; } .s3a-mc.a1 { background: var(--service); color: #FFFFFF; border-color: var(--ink); } .s3a-mc.a2 { background: var(--replace); color: #FFFFFF; }
 .s3a-try.best .s3a-tav { background: var(--yellow); border-radius: 6px; }
 .s3a-av { font-family: var(--sign); }
 .s3b-tag { border: 2.5px dashed var(--ink); border-radius: 10px; background: #FFFFFF; font-weight: 600; }
 .s3b-ruler { border: 3px solid var(--ink); border-radius: 10px; overflow: visible; }
 .s3b-seg + .s3b-seg { border-left: 3px solid var(--ink); }
-.s3b-seg.a1 { color: var(--ink); }
+.s3b-seg.a1 { color: #FFFFFF; }
 .s3b-seg:first-child { border-radius: 7px 0 0 7px; } .s3b-seg:last-child { border-radius: 0 7px 7px 0; }
 .s3b-slot { border: 2.5px dashed var(--ink2); border-radius: 12px; }
-.s3b-got.a0 { color: #2456D6; } .s3b-got.a1 { color: #A35F00; } .s3b-got.a2 { color: #D1245A; }
+.s3b-got.a0 { color: #2456D6; } .s3b-got.a1 { color: #4B5160; } .s3b-got.a2 { color: #D1245A; }
 .s3b-lit, .s3c-lit, .s3d-lit, .s3d-new { outline: 4px solid var(--pink); outline-offset: 4px; }
 .s3b-cn b { font-family: var(--sign); }
 .s3c-brace polyline { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
@@ -1515,6 +1530,16 @@ button { font-family: var(--px); color: var(--ink); }
 /* The names in the six places under the roulette (sec3b-policy.css) were sized for Barlow Condensed; Righteous has
    no bold, and REPLACE left its place by 3.7 px. Rubik's bold, a little smaller. */
 .s3p-slot .s3p-name { font-family: var(--px); font-weight: 700; letter-spacing: 0; font-size: calc(calc(7.4px * var(--tx)) * var(--fz, 1)); }
+
+/* Round 20.6 and 20.9 (REQUESTS.md, 2026-12-10): yellow is MEDIUM's tile, so a value is never lit in yellow: averages,
+   lit cells, the winner and the day in play are cream with a pink ring; yellow stays on buttons, the pager and steps. */
+.s2-avg, .s2-avgl, .s2-glab.s2-win .s2-gname, .s3a-try.best .s3a-tav, .s3c-gname, .s3d-gname, .s3d-mtop { background: #FFF1C9; }
+.s3c-new, .s3d-sg { background: #FFF1C9; box-shadow: inset 0 0 0 2px var(--pink); }
+.s3c-dot { fill: #FFFFFF; stroke: var(--pink); }
+.s3d-ptf { fill: #FFF1C9; }
+.tb-c.lit, .s2l-sw.s2l-lit { background: #FFF1C9; box-shadow: inset 0 0 0 3px var(--pink); }
+.runs-cell.rt-cur { box-shadow: 0 0 0 6px var(--pink); }
+.lc-bandl { background: #FFFFFF; }
 </style>
 <style>/* katex.css */
 /* katex.css: the stylesheet of KaTeX 0.16.11 (MIT licence, font/katex-LICENSE.txt), katex.min.css unchanged but
@@ -1604,33 +1629,8 @@ button { font-family: var(--px); color: var(--ink); }
 .ob-card .press { animation: fx-press 1.6s ease-in-out infinite; }
 @keyframes fx-press { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.35; scale: 0.96; } }
 
-/* Idle life: the vans of a few scenes run their engines. HEALTHY hums, WORN sags, SHAKY rattles, FAILING shakes and
-   smokes; exhaust puffs leave every one of them. The loops move the picture inside the van, never the van itself. */
-.fx-idle .ob-van { position: relative; }
-.fx-idle .ob-van > .ob-art { display: inline-block; transform-origin: 50% 100%; animation: fx-hum 1.6s ease-in-out infinite; }
-.fx-idle .ob-van.w1 > .ob-art { animation-name: fx-sag; animation-duration: 2.2s; }
-.fx-idle .ob-van.w2 > .ob-art { animation-name: fx-rattle; animation-duration: 0.9s; }
-.fx-idle .ob-van.w3 > .ob-art { animation-name: fx-shake; animation-duration: 0.62s; }
-.fx-idle .ob-van:nth-child(2) > .ob-art { animation-delay: -0.4s; }
-.fx-idle .ob-van:nth-child(3) > .ob-art { animation-delay: -0.8s; }
-@keyframes fx-hum { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2.5px; } }
-@keyframes fx-sag { 0%, 100% { translate: 0 0; rotate: 0deg; } 40% { translate: 0 -2px; rotate: -0.8deg; } 70% { translate: 0 0.5px; rotate: 0.6deg; } }
-@keyframes fx-rattle { 0%, 100% { translate: 0 0; rotate: 0deg; } 20% { translate: 0 -2px; rotate: -1.6deg; } 45% { translate: 0 0; rotate: 1.2deg; }
-  70% { translate: 0 -1px; rotate: -0.8deg; } }
-@keyframes fx-shake { 0%, 100% { translate: 0 0; rotate: 0deg; } 15% { translate: -1.5px -1.5px; rotate: -2.4deg; } 35% { translate: 1.5px 0; rotate: 2deg; }
-  55% { translate: -1px -2px; rotate: -1.6deg; } 75% { translate: 1px 0; rotate: 1.4deg; } }
-.fx-puffs { position: absolute; left: 1%; bottom: 22%; width: 0; height: 0; pointer-events: none; }
-.fx-puffs i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #CFC9DE;
-  border: 2px solid rgba(30, 20, 66, 0.25); opacity: 0; animation: fx-puff 2.1s ease-out infinite; }
-.fx-puffs i:nth-child(2) { animation-delay: 0.7s; }
-.fx-puffs i:nth-child(3) { animation-delay: 1.4s; }
-@keyframes fx-puff { 0% { opacity: 0; translate: 0 0; scale: 0.3; } 12% { opacity: 0.9; } 100% { opacity: 0; translate: -10px -26px; scale: 1.5; } }
-.fx-idle .ob-van.w2 .fx-puffs i { background: #B5AECB; }
-.fx-idle .ob-van.w3 .fx-puffs i { background: #8E86A8; animation-duration: 1.3s; }
-.fx-idle .ob-van.w3 .fx-puffs { left: 8%; bottom: 72%; }
-@keyframes fx-smoke { 0% { opacity: 0; translate: 0 0; scale: 0.4; } 15% { opacity: 0.95; } 100% { opacity: 0; translate: 4px -34px; scale: 1.9; } }
-.fx-idle .ob-van.w3 .fx-puffs i { animation-name: fx-smoke; }
-/* The stage card's van idles with puffs once it has arrived. */
+/* Round 20.5 (REQUESTS.md 20.5, 2026-12-10): the states of a few scenes no longer idle (hum, sag, rattle, shake by
+   Old Bessie's wear) nor give off exhaust puffs: a relic of the van. */
 .ob-card .road .ob-van { position: relative; }
 
 /* A die is tossed: it crouches, flies up spinning about its centre, lands with a squash and a small hop, and settles.
@@ -1657,13 +1657,11 @@ html.fx-off .ob-ring { animation: ob-ring 0.6s cubic-bezier(.2,.7,.2,1) both; }
 html.fx-off .ob-card.ob-box { padding-bottom: calc(28px * var(--tx)); }
 
 /* Stops: no loop and no CSS motion under &instant or reduced motion. */
-html.fx-still .fx-bulbs i::after, html.fx-still .fx-idle .ob-van > .ob-art, html.fx-still .fx-puffs i, html.fx-still .ob-card .press,
+html.fx-still .fx-bulbs i::after, html.fx-still .ob-card .press,
 html.fx-still .ob-card .drive, html.fx-still .fx-drive .wh, html.fx-still .ob-die.tumble, html.fx-still .ob-ring { animation: none; }
-html.fx-still .fx-puffs { display: none; }
 html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .fx-bulbs i::after, .fx-idle .ob-van > .ob-art, .fx-puffs i, .ob-card .press, .ob-card .drive, .fx-drive .wh, .ob-die.tumble, .ob-ring { animation: none; }
-  .fx-puffs { display: none; }
+  .fx-bulbs i::after, .ob-card .press, .ob-card .drive, .fx-drive .wh, .ob-die.tumble, .ob-ring { animation: none; }
   .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 }
 </style>
@@ -2902,17 +2900,20 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
    transition dynamics of sec1.js), so the skin's rules for them apply as on Old Bessie.
 
    A state is a string key "LOW,MEDIUM": yesterday's price, today's price (the code's tuple ("LOW", "MEDIUM")). Its
-   picture: a small chart of two bars, yesterday (light) and today (dark), their heights LOW, MEDIUM, HIGH, an arrow
-   from one top to the other (petrol when the price rose, crimson when it fell). Under or beside it its words,
-   "LOW, MEDIUM".
+   picture since round 20.4 (REQUESTS.md 20.4, 2026-12-10; two bars before): a pair of tiles in a light frame,
+   yesterday's then today's, with a small arrow between them. A price level's tile is a rounded square of one colour
+   with a white shape: LOW turquoise #2EC4B6 with a down triangle, MEDIUM yellow #FFC736 with a navy bar, HIGH
+   raspberry #D81B60 with an up triangle (the same primitives as ../../shared/sof-notation.js, copied). Under or beside
+   it its words, "LOW, MEDIUM".
 
    window.TBN
      PRICES, STATES, ACTIONS    the names, in the code's order (block1_mdp.py)
-     A[action]                  the class index of an action: BUY 0 (blue), WAIT 1 (orange), the colours of Ship or
-                                Fix's SHIP and FIX (COLOR.md)
+     A[action]                  the class index of an action: BUY 0 (blue #2F6BFF), WAIT 1 (slate grey #6B7280 since
+                                round 20.4: orange was too near MEDIUM's yellow; COLOR.md)
+     tile(level, px), pairBg(y, t), LEVELC   a price level's tile, a state's two colours as a CSS background, the colours
      parse(key) -> [y, t]       the two parts of a state key; words(key) "LOW, MEDIUM"
      tex(src), money(x, places), num(x, d), fmt(kind, x), wfmt(x), weights(T, gamma)
-     face(key, w, opts)         the state's picture, an SVG string w px wide
+     face(key, w, opts)         the state's picture, the pair of tiles, an SVG string 1.35 w px wide
      glyph(action, px)          the line glyph of an action: BUY a cart, WAIT a pause sign
      die(px), dieEl(px)         the die of the transition dynamics (only in its box, as on Ship or Fix)
      q(cls)                     the plain pink question mark of page 2
@@ -2920,7 +2921,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
                                 words), opts.row (the words beside the picture)
      actionChip, actionButton, arrow, column, table, runs, avgBox, road, dynamics, hop: as in sof-notation.js, for 4
                                 states and 2 actions; road names the time step DAY; runs tints a day's cell by its
-                                reward (petrol won, crimson lost, white $0) */
+                                reward (petrol won, crimson lost, white $0) and draws the action as a disc of its
+                                own colour with its white glyph (round 20.9) */
 (function () {
   "use strict";
   var D = document, NAVY = "#1E1442", PINK = "#F2386F";
@@ -2929,7 +2931,6 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var ACTIONS = ["BUY", "WAIT"];
   var A = { BUY: 0, WAIT: 1 };
   var LEVEL = { LOW: 1, MEDIUM: 2, HIGH: 3 };
-  var COL = { UP: "#0E7490", DOWN: "#C21848", YDAY: "#DCD5EC", TODAY: "#4A4268" };
 
   function parse(key) { return String(key).split(","); }
   function words(key) { return parse(key).join(", "); }
@@ -2966,31 +2967,57 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="' + w + '" height="' + h + '" class="smooth' +
       (cls ? " " + cls : "") + '" aria-hidden="true">' + body + "</svg>";
   }
-  /* The price pair: two bars on a baseline (yesterday light, today dark), an arrow over them from one top to the
-     other. x0: the left edge of the chart. viewBox units: the baseline at y 66, a level 15 high. */
-  function pairArt(y, t, x0) {
-    var base = 66, h = function (p) { return 15 * LEVEL[p]; }, s = [];
-    var yb = base - h(y), tb = base - h(t), up = LEVEL[t] > LEVEL[y];
-    s.push('<path d="M' + (x0 - 2) + " " + base + " H" + (x0 + 54) + '" stroke="' + NAVY + '" stroke-width="3" stroke-linecap="round"/>');
-    s.push('<rect x="' + (x0 + 3) + '" y="' + yb + '" width="19" height="' + h(y) + '" rx="2.5" fill="' + COL.YDAY + '" stroke="' + NAVY + '" stroke-width="2.6"/>');
-    s.push('<rect x="' + (x0 + 29) + '" y="' + tb + '" width="19" height="' + h(t) + '" rx="2.5" fill="' + COL.TODAY + '" stroke="' + NAVY + '" stroke-width="2.6"/>');
-    var c = up ? COL.UP : COL.DOWN, ax0 = x0 + 12.5, ay0 = yb - 7, ax1 = x0 + 38.5, ay1 = tb - 7;
-    var ang = Math.atan2(ay1 - ay0, ax1 - ax0), hx = ax1 - 7 * Math.cos(ang), hy = ay1 - 7 * Math.sin(ang);
-    var px = 5 * Math.sin(ang), py = -5 * Math.cos(ang);
-    s.push('<path d="M' + ax0 + " " + ay0 + " L" + hx.toFixed(1) + " " + hy.toFixed(1) + '" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round"/>');
-    s.push('<path d="M' + ax1 + " " + ay1 + " L" + (hx + px).toFixed(1) + " " + (hy + py).toFixed(1) + " L" + (hx - px).toFixed(1) + " " + (hy - py).toFixed(1) +
-      ' Z" fill="' + c + '" stroke="' + c + '" stroke-width="1.6" stroke-linejoin="round"/>');
+  var LEVELC = {
+    LOW: { fill: "#2EC4B6", soft: "#D2F4F0", ink: "#0B776D" },
+    MEDIUM: { fill: "#FFC736", soft: "#FFF4C6", ink: "#8A6500" },
+    HIGH: { fill: "#D81B60", soft: "#FBD3E1", ink: "#B3124E" }
+  };
+  /* One tile as SVG elements, its corner at (x, y), z units wide (the shapes are drawn on a grid of 22). */
+  function tileG(level, x, y, z) {
+    var k = z / 22, c = LEVELC[level] || { fill: "#FFFFFF" }, s = [];
+    function P(px, py) { return (x + px * k).toFixed(2) + " " + (y + py * k).toFixed(2); }
+    s.push('<rect x="' + (x + 0.75 * k).toFixed(2) + '" y="' + (y + 0.75 * k).toFixed(2) + '" width="' + (20.5 * k).toFixed(2) +
+      '" height="' + (20.5 * k).toFixed(2) + '" rx="' + (4.6 * k).toFixed(2) + '" fill="' + c.fill + '" stroke="' + NAVY + '" stroke-width="' + (1.5 * k).toFixed(2) + '"/>');
+    var tri = 'fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="' + (1.1 * k).toFixed(2) + '" stroke-linejoin="round"';
+    if (level === "LOW") s.push('<path d="M' + P(4.6, 6.6) + " L" + P(17.4, 6.6) + " L" + P(11, 16.2) + ' Z" ' + tri + "/>");
+    else if (level === "HIGH") s.push('<path d="M' + P(4.6, 15.4) + " L" + P(17.4, 15.4) + " L" + P(11, 5.8) + ' Z" ' + tri + "/>");
+    else if (level === "MEDIUM") s.push('<rect x="' + (x + 4.6 * k).toFixed(2) + '" y="' + (y + 9 * k).toFixed(2) + '" width="' + (12.8 * k).toFixed(2) +
+      '" height="' + (4 * k).toFixed(2) + '" rx="' + (1.2 * k).toFixed(2) + '" fill="' + NAVY + '"/>');
     return s.join("");
   }
-  /* The picture of a state: a white sticker with a navy outline and a hard navy shadow. */
+  /* A price level's tile alone, an SVG string px wide. */
+  function tile(level, px) {
+    var s = px || 22;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" width="' + s + '" height="' + s + '" class="smooth tb-tile" aria-hidden="true">' +
+      tileG(level, 0, 0, 22) + "</svg>";
+  }
+  /* A state's two halves for a cell too small for its tiles: yesterday's colour left, today's right. */
+  function pairBg(y, t) {
+    var a = (LEVELC[y] || {}).fill || "#FFFFFF", b = (LEVELC[t] || {}).fill || "#FFFFFF";
+    return "linear-gradient(90deg, " + a + " 0 50%, " + b + " 50% 100%)";
+  }
+  /* The pair: a light frame, yesterday's tile, a small arrow, today's tile (viewBox 58 x 28); opts.caps: the words
+     YESTERDAY and TODAY under the tiles (viewBox 58 x 37). w: the width in px. */
+  function pairSvg(y, t, w, opts) {
+    opts = opts || {};
+    var H = opts.caps ? 37 : 28, s = [];
+    s.push('<rect x="0.8" y="0.8" width="56.4" height="' + (H - 1.6) + '" rx="6" fill="#FFFFFF" stroke="#C9C1E0" stroke-width="1.6"/>');
+    s.push(tileG(y, 3, 3, 22));
+    s.push('<path d="M27.4 10.6 L30.6 14 L27.4 17.4" fill="none" stroke="' + NAVY + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>');
+    s.push(tileG(t, 33, 3, 22));
+    if (opts.caps) {
+      var f = ' font-family="Rubik, sans-serif" font-weight="700" font-size="4.6" letter-spacing="0.2" fill="#5A5378" text-anchor="middle"';
+      s.push('<text x="14" y="32.6"' + f + ">YESTERDAY</text>");
+      s.push('<text x="44" y="32.6"' + f + ">TODAY</text>");
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 ' + H + '" width="' + w + '" height="' + Math.round(w * H / 58) +
+      '" class="smooth tb-pair" aria-hidden="true">' + s.join("") + "</svg>";
+  }
+  /* The picture of a state since round 20.4: the pair of tiles, 1.35 times the width asked for (the callers ask for
+     the size of a square picture). opts.caps: YESTERDAY and TODAY under the tiles. */
   function face(key, w, opts) {
     var p = parse(key);
-    var W = 76, H = 84, s = [];
-    s.push('<rect x="4" y="4" width="' + (W - 10) + '" height="' + (H - 10) + '" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7"/>');
-    s.push('<rect x="8" y="8" width="' + (W - 10) + '" height="' + (H - 10) + '" rx="11" fill="' + NAVY + '"/>');
-    s.push('<rect x="4" y="4" width="' + (W - 10) + '" height="' + (H - 10) + '" rx="11" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="3"/>');
-    s.push(pairArt(p[0], p[1], 12));
-    return svg("0 0 " + W + " " + H, w, Math.round(w * H / W), s.join(""), "tbs-svg");
+    return pairSvg(p[0], p[1], Math.round((w || 64) * 1.35), opts).replace('class="smooth tb-pair"', 'class="smooth tb-pair tbs-svg"');
   }
   /* The line glyphs of the actions, in currentColor: BUY a cart, WAIT a pause sign. */
   var GLYPH = {
@@ -3189,7 +3216,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
      petrol, money lost crimson, $0 white: COLOR.md, money), the return G1 at the end. */
   function runCell(s, a, r) {
     var c = el("span", "runs-cell tbr-" + (r > 0 ? "gain" : r < 0 ? "loss" : "zero"));
-    c.innerHTML = glyph(a, 16);
+    c.innerHTML = '<span class="runs-act a' + A[a] + '">' + glyph(a, 16) + "</span>";
     c.title = words(s) + ": " + a + ", " + money(r);
     return c;
   }
@@ -3389,7 +3416,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   }
 
   window.TBN = {
-    PRICES: PRICES, STATES: STATES, ACTIONS: ACTIONS, A: A, LEVEL: LEVEL, COL: COL, NAVY: NAVY,
+    PRICES: PRICES, STATES: STATES, ACTIONS: ACTIONS, A: A, LEVEL: LEVEL, tile: tile, pairBg: pairBg, LEVELC: LEVELC, NAVY: NAVY,
     parse: parse, words: words, tex: tex, money: money, num: num, fmt: fmt, wfmt: wfmt, weights: weights,
     face: face, glyph: glyph, die: die, dieEl: dieEl, q: q,
     stateHead: stateHead, actionChip: actionChip, actionButton: actionButton, arrow: arrow,
@@ -3422,7 +3449,8 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
    K.art      the pictures, SVG strings: bot(w) the trading bot, chart(w) a price chart, laptop(px), arrow(px), loop(px)
    K.st(key, opts)            a state: its picture and its words (window.TBN.stateHead), opts.row: words beside it
    K.act(a, opts)             an action chip (.ob-chip.a0, .a1)
-   K.price(level, opts)       a price chip: a bar of the level's height and its name, opts.dollars: and its price
+   K.price(level, opts)       a price chip: the level's tile (round 20.4, a bar before) and its name, opts.dollars:
+                              and its price
    K.rw(x, opts)              a reward as a pill: petrol for money won, crimson for money paid, white for $0
    K.spinner(probs, opts)     a wheel (the roulette); K.spin(sp, k, api, opts), K.rest(sp, k, f), K.setAngle(sp, a)
    K.ptable(opts)             the table of P: one row per state, the probabilities of tomorrow's price in the box of P
@@ -3464,7 +3492,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
 
   var COL = {
     BUY: { fill: "#2F6BFF", soft: "#E1E9FF", ink: "#2456D6", cls: "a0" },
-    WAIT: { fill: "#FF9E1B", soft: "#FFEFD6", ink: "#A35F00", cls: "a1" },
+    WAIT: { fill: "#6B7280", soft: "#ECEDF1", ink: "#4B5160", cls: "a1" },
     P: { fill: "#EDEAFD", line: "#8771DE", ink: "#6044B5" },
     DOLLARS: { fill: "#E2EEF2", line: "#0E7490", ink: "#0E7490" }
   };
@@ -3541,7 +3569,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     opts = opts || {};
     var c = el("span", "lc-price L" + window.TBN.LEVEL[level] + (opts.cls ? " " + opts.cls : ""));
     var b = el("span", "lc-pbar");
-    b.appendChild(el("i"));
+    b.innerHTML = window.TBN.tile(level, 22);
     c.appendChild(b);
     c.appendChild(el("span", "lc-pname", level));
     if (opts.dollars) c.appendChild(el("span", "lc-pdol", money(M.DOLLARS[level])));
@@ -3588,7 +3616,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   }
   function spinner(probs, opts) {
     opts = opts || {};
-    var colors = opts.colors || [COL.BUY.fill, COL.WAIT.fill], inks = opts.inks || ["#FFFFFF", NAVY];
+    var colors = opts.colors || [COL.BUY.fill, COL.WAIT.fill], inks = opts.inks || ["#FFFFFF", "#FFFFFF"];
     var size = opts.size || 150, R = 50, t = 0, slots = [], labels = [], body = [];
     probs.forEach(function (p, i) {
       var t0 = t, t1 = t + 360 * p;
@@ -4975,7 +5003,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
   M.STATES.forEach(function (s) { THETA[s] = [0, 0]; SHOWN[s] = K.softmax(THETA[s]).map(function (p) { return +p.toFixed(2); }); });
   var S0 = M.START, P0 = K.softmax(THETA[S0]);
   var SEED_SPIN = 1, SPIN = K.landing(P0, K.rng(SEED_SPIN)());
-  var WHEEL = { colors: [K.COL.BUY.fill, K.COL.WAIT.fill], inks: ["#FFFFFF", K.NAVY] };
+  var WHEEL = { colors: [K.COL.BUY.fill, K.COL.WAIT.fill], inks: ["#FFFFFF", "#FFFFFF"] };
   function tx(s) { return OB.tex(s); }
   /* each row's SUM: the sum of the exact probabilities, 1 */
   function sums1(T) { M.STATES.forEach(function (s) { T.sum(s, 1); }); }
@@ -5222,7 +5250,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
    beat and cut (every beat shown). Every motion that this file starts runs through the engine's timeline
    (OB.animate), so that Next, Back, the pager and a deep link end it at once: the particles of a burst die with the
    burst's motion, the transforms that an entrance or a pop sets are cleared in its done. The idle life (the vans bob,
-   the marquee's bulbs chase, smoke rises from FAILING) is CSS, off under &instant and prefers-reduced-motion.
+   the marquee's bulbs chase) is CSS, off under &instant and prefers-reduced-motion.
 
    Switches: OB.fx.off = true (or the hash flag &nojuice) turns the whole layer off and the pages move as they did;
    OB.fx.config holds the sizes and the durations. The sections call OB.fx.burst, OB.fx.toss, OB.fx.celebrate and
@@ -5495,10 +5523,10 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
           var y = q < 0.7 ? -16 * (1 - io3(q / 0.7)) : 3.2 * Math.sin((q - 0.7) / 0.3 * Math.PI);
           e.style.translate = "0 " + y.toFixed(2) + "px";
           e.style.opacity = String(clamp(q * 3));
-          if (bd && q >= 0.72 && !sent) { sent = true; shake(e, 3.5, 560); var c = centre(e); if (c) BURST.puff({ x: c.x - c.w * 0.25, y: c.y, dir: Math.PI * 1.15 }, 6); }
+          if (bd && q >= 0.72 && !sent) { sent = true; shake(e, 3.5, 560); }
         } else if (kind === "van") {
           /* a van drives in from the left, wheels turning, and rocks on its springs as it stops */
-          if (!sent) { sent = true; e.classList.add("fx-drive"); var c0 = centre(e); if (c0) BURST.puff({ x: c0.x - c0.w * 0.8, y: c0.y + c0.h * 0.15, dir: Math.PI }, 3); }
+          if (!sent) { sent = true; e.classList.add("fx-drive"); }
           var m = clamp(q / 0.78), x = -70 * (1 - out3(m)), rk = q > 0.7 ? -3.2 * wobble((q - 0.7) / 0.3 * 0.9) : 0;
           e.style.translate = x.toFixed(2) + "px 0";
           e.style.rotate = rk.toFixed(2) + "deg";
@@ -5621,14 +5649,7 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     if (sec.fxDone) return;
     sec.fxDone = true;
     Array.prototype.slice.call(sec.querySelectorAll(IDLE)).forEach(function (box) { box.classList.add("fx-idle"); });
-    Array.prototype.slice.call(sec.querySelectorAll(".fx-idle .ob-van")).forEach(function (v) {
-      if (v.querySelector(".fx-puffs")) return;
-      var pf = doc.createElement("span");
-      pf.className = "fx-puffs";
-      pf.setAttribute("aria-hidden", "true");
-      for (var i = 0; i < 3; i++) pf.appendChild(doc.createElement("i"));
-      v.appendChild(pf);
-    });
+    /* Round 20.5 (REQUESTS.md 20.5, 2026-12-10): no exhaust puffs on the states, a relic of Old Bessie's van. */
     var card = sec.querySelector(".ob-card");
     if (card && !card.querySelector(".fx-bulbs")) {
       ["top", "bottom"].forEach(function (side) {
@@ -5686,12 +5707,6 @@ window.LC_LINKS = { iface: "../live-coding-trading-bot/", story: "../live-coding
     });
     if (van) {
       van.classList.add("fx-drive");
-      for (var j = 0; j < 6; j++) (function (j) {
-        OB.at(120 + j * 210, function () {
-          var r = van.getBoundingClientRect();
-          if (r.width) BURST.puff({ x: r.left + r.width * 0.06, y: r.top + r.height * 0.72, dir: Math.PI * 1.05 }, 2);
-        });
-      })(j);
       OB.at(1400, function () { van.classList.remove("fx-drive"); });
     }
   }
