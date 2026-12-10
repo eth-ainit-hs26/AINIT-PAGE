@@ -853,7 +853,15 @@ export const weekends: Weekend[] = [
         links: [{ label: 'Car Racing', url: viz(3, 'car-racing') }],
       },
       // The tab gives the project intro two hours, 11:00 and 12:00, since 2026-11-19.
-      { time: '11:00', title: 'Project intro: Reinforcement learning for vehicle routing', type: 'project' },
+      {
+        time: '11:00',
+        title: 'Project intro: Reinforcement learning for vehicle routing',
+        type: 'project',
+        links: [
+          { label: 'Project Notebook', url: colab('w3-project-public', 'project3_student.ipynb') },
+          { label: 'Project Visualization', url: viz(3, 'project') },
+        ],
+      },
       { time: '12:00', title: 'Project intro: Reinforcement learning for vehicle routing', type: 'project' },
     ],
     resources: [
@@ -868,7 +876,8 @@ export const weekends: Weekend[] = [
       { group: 'Coding exercises', label: 'proto-REINFORCE: Last-Minute Pricing, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2c_last_minute_pricing_backward_pass_student.ipynb') },
       { group: 'Coding exercises', label: 'Project preparation', url: colab('w3-cx-public', '09_cx_project_prep_student.ipynb') },
       { group: 'Project', label: 'RL vehicle routing: project description', url: SOON },
-      { group: 'Project', label: 'RL vehicle routing: Colab notebook', url: SOON },
+      { group: 'Project', label: 'RL vehicle routing: Colab notebook', url: colab('w3-project-public', 'project3_student.ipynb') },
+      { group: 'Project', label: 'RL vehicle routing: Project visualization', url: viz(3, 'project') },
       { group: 'CX solutions', label: 'MDPs', url: colab('w3-cx-public', '04_cx_mdps_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_1a_old_bessie_episodes_and_returns_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1b_old_bessie_forward_pass_solutions.ipynb') },
