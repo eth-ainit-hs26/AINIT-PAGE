@@ -613,6 +613,8 @@ html.fx-still .gl-ph { transition: none; }
 .gl-dots { display: block; width: 100%; max-width: calc(170px * var(--tx)); height: auto; overflow: visible; }
 .gl-axis { stroke: var(--ink2); stroke-width: 2; stroke-linecap: round; }
 .gl-dot { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2; }
+.gl-dot.gain { fill: var(--gain); }   /* round 20.6: a return in the colour of its sign, as the bars of picture 2 */
+.gl-dot.loss { fill: var(--loss); }
 .gl-avgl { stroke: #FFB81F; stroke-width: 4; stroke-linecap: round; }
 .gl-avgt { fill: #FFB81F; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 
@@ -4041,7 +4043,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var x = X(v), lane = 0;
       while (placed.some(function (p) { return p.lane === lane && Math.abs(p.x - x) < 11.5; })) lane++;
       placed.push({ x: x, lane: lane });
-      var c = svg("circle", { cx: x, cy: 32 - lane * 11, r: 5.2, class: "gl-dot" });
+      /* the colour of the return's sign, as the bars of picture 2 and page 2's dots (round 20.6, 2026-12-10) */
+      var c = svg("circle", { cx: x, cy: 32 - lane * 11, r: 5.2, class: "gl-dot " + (Math.round(v) > 0 ? "gain" : Math.round(v) < 0 ? "loss" : "") });
       s.appendChild(c);
       return c;
     });

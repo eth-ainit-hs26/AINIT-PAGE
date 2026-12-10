@@ -361,7 +361,7 @@ sup { top: -0.55em; }
 .cw-pbar { display: block; position: absolute; left: 4px; bottom: 5px; height: 6px; border-radius: 3px; background: var(--violet); max-width: 34px; }
 .cw-tl.k-p { height: 34px; }
 .cw-tc.icon.habit { position: relative; }
-.cw-tc.icon.habit::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 2px; height: 5px; border-radius: 3px; background: var(--yellow); border: 1.5px solid var(--ink); }
+.cw-tc.icon.habit::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 2px; height: 5px; border-radius: 3px; background: var(--wear0); border: 1.5px solid var(--ink); }   /* HABIT's turquoise (yellow until round 20.9) */
 
 /* The strip of the 96 weights. */
 .cw-strip { display: flex; flex-direction: column; align-items: center; }
@@ -385,7 +385,7 @@ sup { top: -0.55em; }
 .cw-bachip:empty { display: none; }
 .cw-bachip.w { background: #FFFFFF; font-family: var(--px); font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); }
 .cw-bnum { font-family: var(--sign); font-size: 25px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
-.cw-avgbox .cw-bnum { color: var(--violet); }
+.cw-avgbox .cw-bnum { color: var(--gain); }   /* round 20.6: an average return in money won's petrol (violet until then) */
 
 /* The households. */
 .cw-mosw { display: flex; flex-direction: column; align-items: center; }
@@ -401,6 +401,7 @@ sup { top: -0.55em; }
 .cw-mc.o1 { background: var(--yellow); }
 .cw-mc.o2 { background: var(--wear0); }
 .cw-mg { width: 46px; text-align: right; font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.cw-mg.cw-mgn { color: var(--gain); }   /* a household's return G1 in petrol, as its bar and the average (round 20.6) */
 .cw-mhead .cw-mg .katex { font-size: 11px; }
 .cw-mmore { font-size: 9px; font-weight: 700; color: var(--ink2); text-align: center; padding-top: 3px; }
 .cw-legend { display: flex; gap: 12px; margin-top: 5px; font-family: var(--sign); font-size: calc(calc(7.5px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.04em; color: var(--ink2); }
@@ -410,11 +411,11 @@ sup { top: -0.55em; }
 /* The histogram. */
 .cw-histw { position: relative; display: flex; flex-direction: column; align-items: center; }
 .cw-hist { display: block; overflow: visible; }
-.cw-hbar { fill: var(--violet); }
+.cw-hbar { fill: var(--gain); }   /* round 20.6: returns in petrol, money won (violet until then) */
 .cw-haxis { stroke: var(--ink); stroke-width: 2; }
 .cw-htk { font-family: var(--px); font-size: 10px; font-weight: 700; fill: var(--ink2); text-anchor: middle; }
-.cw-hmark { stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 4 3; }
-.cw-hlab { position: absolute; top: -14px; transform: translateX(-50%); font-weight: 700; font-size: 11px; color: var(--pink); white-space: nowrap; }
+.cw-hmark { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 4 3; }   /* navy on the petrol bars (pink until round 20.6) */
+.cw-hlab { position: absolute; top: -14px; transform: translateX(-50%); font-weight: 700; font-size: 11px; color: var(--gain); white-space: nowrap; }   /* the average in the petrol of its box (pink until round 20.6) */
 
 /* The diagram of the forward and backward pass. */
 .cw-dwrap { position: relative; display: flex; justify-content: center; width: 100%; }
@@ -539,7 +540,7 @@ sup { top: -0.55em; }
 .cw-tp { font-weight: 700; font-size: calc(calc(8.5px * var(--tx)) * var(--fz, 1)); color: var(--gain); font-variant-numeric: tabular-nums lining-nums; }
 .cw-ttag { position: absolute; top: -10px; right: -8px; font-family: var(--sign); font-size: 10px; letter-spacing: 0.05em; background: var(--yellow);
   border: 2px solid var(--ink); border-radius: 999px; padding: 3px 7px 2px; }
-.cw-tile.hab { background: #FFF3C4; }
+.cw-tile.hab { background: var(--wear0-soft); }   /* a habit in HABIT's turquoise (pale yellow until round 20.9) */
 .cw-tile.muted { opacity: 0.55; }
 .cw-tile.cand { border-style: dashed; }
 
@@ -549,11 +550,14 @@ sup { top: -0.55em; }
 .cw-boxf { font-family: var(--sign); font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.05em; color: var(--ink2); text-align: center; }
 .cw-habbox { padding: 12px 16px 10px; display: flex; flex-direction: column; gap: 8px; }
 .cw-habs { display: flex; gap: 10px; }
-.cw-hab { position: relative; display: flex; flex-direction: column; align-items: center; width: 60px; padding: 6px 0 5px; border-radius: 10px; background: #FFF3C4; border: 2px solid var(--ink); }
-.cw-hab.new { background: var(--wear0-soft); }
+/* A habit in HABIT's turquoise (soft), a new habit in full turquoise with navy words (round 20.9; until then a habit
+   stood on pale yellow, near USED's yellow, and only a new habit was turquoise). Its profit in petrol, money won. */
+.cw-hab { position: relative; display: flex; flex-direction: column; align-items: center; width: 60px; padding: 6px 0 5px; border-radius: 10px; background: var(--wear0-soft); border: 2px solid var(--ink); }
+.cw-hab.new { background: var(--wear0); }
 .cw-habw { position: relative; display: flex; flex-direction: column; align-items: center; }
 .cw-hi { font-size: 30px; line-height: 1.1; }
-.cw-hp { font-weight: 700; font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); font-variant-numeric: tabular-nums lining-nums; }
+.cw-hp { font-weight: 700; font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); font-variant-numeric: tabular-nums lining-nums; color: var(--gain); }
+.cw-hab.new .cw-hp { color: var(--ink); }
 .cw-hfrom { position: absolute; bottom: -22px; white-space: nowrap; font-family: var(--sign); font-size: 9px; letter-spacing: 0.04em; color: var(--wear0-ink); }
 .cw-ticket.big { min-width: 190px; padding: 12px 26px 14px; }
 .cw-ticket.big .cw-tk-ic { font-size: 54px; }
@@ -561,7 +565,8 @@ sup { top: -0.55em; }
   color: #FFFFFF; background: var(--gain); border: 3px solid var(--ink); border-radius: 8px; padding: 6px 10px 4px; box-shadow: 3px 3px 0 0 var(--ink); }
 .cw-coupbox { padding: 12px 18px 10px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .cw-cline { font-size: calc(calc(15px * var(--tx)) * var(--fz, 1)); }
-.cw-rnum, .cw-gnum { font-weight: 700; font-size: 1.15em; background: var(--yellow); border-radius: 4px; padding: 0 0.2em; }
+/* A reward and a return: petrol, money won, on the cream of a lit value (round 20.6; until then navy on USED's yellow). */
+.cw-rnum, .cw-gnum { font-weight: 700; font-size: 1.15em; background: #FFF1C9; color: var(--gain); border-radius: 4px; padding: 0 0.2em; }
 
 /* 120: one quarter. */
 .cw-qstrip { display: grid; grid-template-columns: repeat(12, 88px); gap: 6px; }
@@ -575,7 +580,7 @@ sup { top: -0.55em; }
 .cw-qhab { font-family: var(--sign); font-size: 9.5px; letter-spacing: 0.03em; color: var(--ink2); }
 .cw-qr { font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); white-space: nowrap; }
 /* the number only: a rule on every span would also reach the spans of KaTeX's r_t and make it bold */
-.cw-qr > span:not(.katex) { font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.cw-qr > span:not(.katex) { font-weight: 700; font-variant-numeric: tabular-nums lining-nums; color: var(--gain); }   /* petrol since round 20.6 */
 .cw-gbox { margin-top: 18px; padding: 12px 24px; font-size: calc(calc(16px * var(--tx)) * var(--fz, 1)); display: flex; align-items: center; gap: 4px; }
 .cw-gunit { font-family: var(--sign); font-size: 0.6em; letter-spacing: 0.05em; margin-left: 8px; color: var(--ink2); }
 
@@ -679,8 +684,8 @@ sup { top: -0.55em; }
   border-right: 1.5px solid var(--line, #DCD5EC); }
 .cw-pys { border-bottom: 1.5px solid var(--line, #DCD5EC); }
 .cw-pyp { border-bottom: 3px solid var(--ink); font-weight: 700; font-size: 11.5px; color: var(--gain); font-variant-numeric: tabular-nums lining-nums; }
-.cw-pys.hab { background: var(--yellow); }
-.cw-pys.new { background: var(--wear0-soft); }
+.cw-pys.hab { background: var(--wear0-soft); }   /* a habit in HABIT's turquoise, a new one full (USED's yellow and soft turquoise until round 20.9) */
+.cw-pys.new { background: var(--wear0); }
 .cw-pyblk .cw-pycol:nth-child(2) .cw-pys, .cw-pyblk .cw-pycol:nth-child(2) .cw-pyp { border-left: 3px solid var(--ink); }
 .cw-pyblk .cw-pycol:last-child .cw-pys, .cw-pyblk .cw-pycol:last-child .cw-pyp { border-right: 3px solid var(--ink); }
 .cw-pycol.act { cursor: pointer; }
@@ -1137,7 +1142,7 @@ sup { top: -0.55em; }
 /* Cross 2: z, E, theta and the probabilities. */
 .cw-c2-ic { position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font-size: 21px; line-height: 1;
   border-radius: 6px 6px 0 0; }
-.cw-c2-ic.hab::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 0; height: 4px; border-radius: 2px; background: var(--yellow);
+.cw-c2-ic.hab::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 0; height: 4px; border-radius: 2px; background: var(--wear0);
   border: 1.5px solid var(--ink); }
 .cw-c2-ic.lit { background: #FFF3C4; }
 .cw-c2-e, .cw-c2-th, .cw-c2-p { position: relative; display: flex; align-items: center; justify-content: center; background: #FFFFFF;
@@ -1187,7 +1192,7 @@ sup { top: -0.55em; }
 .cw-ctl .cw-bachip { font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); }
 .cw-ctv { font-family: var(--sign); font-size: 21px; line-height: 1; text-align: center; padding: 7px 4px 6px; border-radius: 6px; color: var(--ink);
   font-variant-numeric: tabular-nums lining-nums; transition: background-color 0.3s; }
-.cw-ctv.r2 { color: var(--violet); }
+.cw-ctv.r2 { color: var(--gain); }   /* the average return, petrol as in its box (violet until round 20.6) */
 .cw-ctn { display: inline-block; }
 .cw-ctv.lit { background: var(--yellow); }
 
@@ -1198,12 +1203,12 @@ sup { top: -0.55em; }
 .cw-ctri { fill: rgba(255, 199, 54, 0.4); stroke: none; }
 .cw-cleg { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
 .cw-cleg.gain { stroke: var(--gain); }
-.cw-cleg.loss { stroke: var(--pink); }
+.cw-cleg.loss { stroke: var(--loss); }
 .cw-cleg.lit { stroke-width: 6.5; }
 .cw-clab { font-family: var(--px); font-weight: 700; font-size: 17px; fill: var(--ink); text-anchor: middle; }
 .cw-clab.l { text-anchor: start; }
 .cw-clab.gain { fill: var(--gain); }
-.cw-clab.loss { fill: var(--pink); }
+.cw-clab.loss { fill: var(--loss); }
 .cw-cpt { stroke: var(--ink); stroke-width: 3; }
 .cw-cpt.b { fill: #FFFFFF; }
 .cw-cpt.a { fill: var(--yellow); }
@@ -1272,9 +1277,9 @@ sup { top: -0.55em; }
 .cw-hpl .cw-bachip { font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); }
 .cw-hpn { font-family: var(--px); font-weight: 700; font-size: 17px; line-height: 1.35; text-align: right; min-width: 3.3em; padding: 0 3px;
   border-radius: 4px; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; color: var(--ink); }
-.cw-hpn.r2 { color: var(--violet); }
+.cw-hpn.r2 { color: var(--gain); }   /* round 20.6, as .cw-ctv.r2 */
 .cw-hpn.gain { color: var(--gain); }
-.cw-hpn.loss { color: var(--pink); }
+.cw-hpn.loss { color: var(--loss); }
 /* The triangle of the hop in the panel (cw-4learn.js, tri()). */
 .cw-ut { display: block; overflow: visible; flex: 0 0 auto; }
 .cw-utax { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: miter; }
@@ -1283,11 +1288,11 @@ sup { top: -0.55em; }
 .cw-utri { fill: rgba(255, 199, 54, 0.4); stroke: none; }
 .cw-utleg { stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
 .cw-utleg.gain { stroke: var(--gain); }
-.cw-utleg.loss { stroke: var(--pink); }
+.cw-utleg.loss { stroke: var(--loss); }
 .cw-utl { font-family: var(--px); font-weight: 700; font-size: 14px; fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums lining-nums; }
 .cw-utl.s { text-anchor: start; }
 .cw-utl.gain { fill: var(--gain); }
-.cw-utl.loss { fill: var(--pink); }
+.cw-utl.loss { fill: var(--loss); }
 .cw-utpt { stroke: var(--ink); stroke-width: 2.5; }
 .cw-utpt.b { fill: #FFFFFF; }
 .cw-utpt.a { fill: var(--yellow); }

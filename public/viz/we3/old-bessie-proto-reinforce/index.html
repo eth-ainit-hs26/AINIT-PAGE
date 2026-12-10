@@ -308,7 +308,15 @@ sup { top: -0.55em; }
 .runs-cell.w3, .runs-swatch.w3 { background: var(--wear3); }
 .runs-bolt { position: absolute; right: 1px; top: 1px; line-height: 0; }
 .runs-bolt svg { width: calc(var(--rc) * 0.36); height: auto; display: block; }
-.runs-cell.bd svg:first-child { transform: translate(-12%, 10%); }
+.runs-cell.bd > .runs-act { transform: translate(-12%, 10%); }
+/* The action's disc (round 20.9): the action's colour with a navy ring, the glyph white (navy on SERVICE's orange). */
+.runs-act { width: 74%; height: 74%; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+.runs-act.a0 { background: var(--run); color: #FFFFFF; }
+.runs-act.a1 { background: var(--service); color: var(--ink); }
+.runs-act.a2 { background: var(--replace); color: #FFFFFF; }
+.runs-cell .runs-act svg { width: 68%; height: 68%; }
+.runs-gl .runs-act { width: 18px; height: 18px; }
 .runs-g1 { min-width: 6.2em; text-align: right; font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); line-height: 1; white-space: nowrap; flex: 0 0 auto; }
 .runs-g1h { color: var(--ink); }
 
@@ -1036,7 +1044,7 @@ html.fx-still .s3b-gentle .tb-c:not(.tb-sum) .tb-in { transition: none; }
 .s3c-face .runs-block { --rc: 13px; gap: 1px; }
 .s3c-face .runs-row { gap: 5px; }
 .s3c-face .runs-cells { padding: 0; gap: 1px; }
-.s3c-face .runs-cell svg { width: 74%; height: 74%; }
+.s3c-face .runs-cell .runs-act { width: 86%; height: 86%; border-width: 1px; }
 .s3c-face .runs-bolt svg { width: 6px; }
 .s3c-face .runs-no { width: 1.5em; font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); }
 .s3c-face .runs-g1 { min-width: 3.3em; font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); }
@@ -3711,9 +3719,15 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     return out;
   }
 
+  /* The action of a week: its glyph in a disc of the action's colour (RUN blue, SERVICE orange, REPLACE pink, the
+     colours of its chips; ../../../COLOR.md), on the cell of the state's colour. Since round 20.9 of 2026-12-10
+     (Carlos: "the colors you use to display the actions ... don't match the symbols"); until then the glyph stood in
+     navy ink on the state's colour, so a week's only colour was its state's. */
+  function actDisc(a) { return '<span class="runs-act a' + a + '">' + art.glyph(a, 16) + "</span>"; }
+
   function cell(s, a, breakdown) {
     var c = el("span", "runs-cell w" + s + (breakdown ? " bd" : ""));
-    c.innerHTML = art.glyph(a, 16);
+    c.innerHTML = actDisc(a);
     if (breakdown) c.appendChild(OB.html("span", "runs-bolt", boltSvg()));
     c.title = B.STATES[s] + ", " + B.ACTIONS[a] + (breakdown ? ", breakdown" : "");
     return c;
@@ -3849,7 +3863,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     if (opts.actions !== false) {
       for (var a = 0; a < 3; a++) {
         var ia = el("span", "runs-key");
-        ia.appendChild(OB.html("span", "runs-gl", art.glyph(a, 16)));
+        ia.appendChild(OB.html("span", "runs-gl", actDisc(a)));
         ia.appendChild(el("span", "", B.ACTIONS[a]));
         l.appendChild(ia);
       }

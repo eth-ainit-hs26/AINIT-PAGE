@@ -308,7 +308,15 @@ sup { top: -0.55em; }
 .runs-cell.w3, .runs-swatch.w3 { background: var(--wear3); }
 .runs-bolt { position: absolute; right: 1px; top: 1px; line-height: 0; }
 .runs-bolt svg { width: calc(var(--rc) * 0.36); height: auto; display: block; }
-.runs-cell.bd svg:first-child { transform: translate(-12%, 10%); }
+.runs-cell.bd > .runs-act { transform: translate(-12%, 10%); }
+/* The action's disc (round 20.9): the action's colour with a navy ring, the glyph white (navy on SERVICE's orange). */
+.runs-act { width: 74%; height: 74%; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+.runs-act.a0 { background: var(--run); color: #FFFFFF; }
+.runs-act.a1 { background: var(--service); color: var(--ink); }
+.runs-act.a2 { background: var(--replace); color: #FFFFFF; }
+.runs-cell .runs-act svg { width: 68%; height: 68%; }
+.runs-gl .runs-act { width: 18px; height: 18px; }
 .runs-g1 { min-width: 6.2em; text-align: right; font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); line-height: 1; white-space: nowrap; flex: 0 0 auto; }
 .runs-g1h { color: var(--ink); }
 
@@ -485,7 +493,7 @@ sup { top: -0.55em; }
 .s2-goal { --band: calc(12px + 8px * var(--tx)); --lane: 58px; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 8px 14px; width: 100%; max-width: 1060px; align-items: end; }
 .s2-glab { display: flex; align-items: center; gap: 10px; }
 .s2-gcells { --rc: 13px; display: flex; flex-direction: column; border: 2px solid var(--ink); background: var(--ink); gap: 2px; }
-.s2-gcells .runs-cell svg { width: 80%; height: 80%; }
+.s2-gcells .runs-cell .runs-act { width: 86%; height: 86%; }
 .s2-gname { font-size: calc(calc(8.5px * var(--tx)) * var(--fz, 1)); line-height: calc(1.5 * var(--lh, 1)); max-width: 9.5em; padding: 2px 4px; }
 .s2-glab.s2-win .s2-gname { background: var(--yellow); }
 .s2-gblock { line-height: 0; }
@@ -734,6 +742,26 @@ html.fx-still .s2g-cur, html.fx-off .s2g-cur { animation: none; }
   .s2g-bk { font-size: calc(6.5px * var(--fz, 1)); }
   .s2g-bv { font-size: calc(11px * var(--fz, 1)); }
   .s2g-scr { padding: 12px 14px 14px; }
+}
+
+/* ==== Round 20.6 and 20.9 (2026-12-10; Carlos: "the colors don't match the values"): an amount keeps the colour of its
+   sign from its episode to its dot, the average's bar and the badge, money won petrol (--gain), lost crimson (--loss)
+   (../../../COLOR.md). The badge stays gold, the colour of the expected return as a concept; its value sits on a
+   white pill in the colour of its sign (petrol 5.4:1 and crimson 5.8:1 on white; on the gold they would be near 3:1). */
+.s2-dot.s2-dot.gain { background: rgba(14, 116, 144, 0.78); }
+.s2-dot.s2-dot.loss { background: rgba(194, 24, 72, 0.78); }
+.s2-avg.s2-avg.gain { background: var(--gain); }
+.s2-avg.s2-avg.loss { background: var(--loss); }
+.s2g-g1.s2g-g1.gain { color: var(--gain); }
+.s2g-g1.s2g-g1.loss { color: var(--loss); }
+.s2g-badge.s2g-badge .s2g-bv { background: #FFFFFF; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 10px 3px; }
+.s2g-badge.s2g-badge.mini .s2g-bv { padding: 2px 7px 1px; border-width: 1.5px; }
+.s2g-badge.gain .s2g-bv { color: var(--gain); }
+.s2g-badge.loss .s2g-bv { color: var(--loss); }
+@media (max-width: 560px) {
+  /* the white pill keeps clear of the kicker and the bulbs on a phone's smaller badge */
+  .s2g-badge.s2g-badge:not(.mini) { padding: 13px 10px 12px; gap: 4px; }
+  .s2g-badge.s2g-badge:not(.mini) .s2g-bv { padding: 2px 7px 1px; border-width: 1.5px; }
 }
 </style>
 <style>/* sec2l.css */
@@ -1201,6 +1229,8 @@ html.fx-still .gl-ph { transition: none; }
 .gl-dots { display: block; width: 100%; max-width: calc(170px * var(--tx)); height: auto; overflow: visible; }
 .gl-axis { stroke: var(--ink2); stroke-width: 2; stroke-linecap: round; }
 .gl-dot { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2; }
+.gl-dot.gain { fill: var(--gain); }   /* round 20.6: a return in the colour of its sign, as the bars of picture 2 */
+.gl-dot.loss { fill: var(--loss); }
 .gl-avgl { stroke: #FFB81F; stroke-width: 4; stroke-linecap: round; }
 .gl-avgt { fill: #FFB81F; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 
@@ -3235,9 +3265,15 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     return out;
   }
 
+  /* The action of a week: its glyph in a disc of the action's colour (RUN blue, SERVICE orange, REPLACE pink, the
+     colours of its chips; ../../../COLOR.md), on the cell of the state's colour. Since round 20.9 of 2026-12-10
+     (Carlos: "the colors you use to display the actions ... don't match the symbols"); until then the glyph stood in
+     navy ink on the state's colour, so a week's only colour was its state's. */
+  function actDisc(a) { return '<span class="runs-act a' + a + '">' + art.glyph(a, 16) + "</span>"; }
+
   function cell(s, a, breakdown) {
     var c = el("span", "runs-cell w" + s + (breakdown ? " bd" : ""));
-    c.innerHTML = art.glyph(a, 16);
+    c.innerHTML = actDisc(a);
     if (breakdown) c.appendChild(OB.html("span", "runs-bolt", boltSvg()));
     c.title = B.STATES[s] + ", " + B.ACTIONS[a] + (breakdown ? ", breakdown" : "");
     return c;
@@ -3373,7 +3409,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     if (opts.actions !== false) {
       for (var a = 0; a < 3; a++) {
         var ia = el("span", "runs-key");
-        ia.appendChild(OB.html("span", "runs-gl", art.glyph(a, 16)));
+        ia.appendChild(OB.html("span", "runs-gl", actDisc(a)));
         ia.appendChild(el("span", "", B.ACTIONS[a]));
         l.appendChild(ia);
       }
@@ -5193,6 +5229,10 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   if (!OB || !B || !D || !K || !W || !OB.runs) { if (window.console) console.error("sec2c: bessie.js, sec2-data.js, sec2-kit.js, sec2-words.js or runs.js is missing"); return; }
   var el = OB.el, art = OB.art, S = D.STRATS, N = D.GOAL_N, A = D.AXIS, ONE = D.ONE;
 
+  /* The colour of an amount (round 20.6 and 20.9, 2026-12-10; Carlos: "the colors don't match the values"): money won
+     petrol (gain), lost crimson (loss), as OB.money rounds it to places decimals (../../../COLOR.md). A return keeps
+     its colour from its episode to its dot, the average's bar and the badge. */
+  function sgn(x, places) { var r = +x.toFixed(places || 0); return r > 0 ? "gain" : r < 0 ? "loss" : "zero"; }
   function xPct(g) { return ((g - A.lo) / (A.hi - A.lo) * 100).toFixed(3) + "%"; }
   /* A dot's height in its lane, spread by the episode's number (no randomness): 10% to 90% of the lane. */
   function yPct(i) { return (10 + ((i * 53) % 97) / 96 * 80).toFixed(2) + "%"; }
@@ -5263,19 +5303,20 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     var dw = el("div", "s2-dw");
     L.dl.appendChild(dw);
     L.ds = s.g1.map(function (v, i) {
-      var d = el("span", "s2-dot");
+      var d = el("span", "s2-dot " + sgn(v));
       d.style.left = xPct(v);
       d.style.top = yPct(i);
       dw.appendChild(d);
       return d;
     });
     L.dots.appendChild(L.dl);
-    L.bar = el("span", "s2-avg");
+    L.bar = el("span", "s2-avg " + sgn(s.avg));
     L.bar.style.left = xPct(s.avg);
     L.dots.appendChild(L.bar);
     arena.appendChild(L.dots);
     L.bc = el("div", "s2g-bc" + l);
     L.badge = K.badge(W.badge(k), W.plain(k));
+    L.badge.classList.add(sgn(s.avg));
     L.bc.appendChild(L.badge);
     arena.appendChild(L.bc);
     L.parts = [L.lab, L.bw, L.dots, L.bc];
@@ -5288,7 +5329,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       L.die = art.dieEl(0, 2.2);
       L.die.classList.add("s2g-die");
       L.one.appendChild(L.die);
-      L.g1 = OB.html("span", "s2g-g1", OB.tex(W.one(k)));
+      L.g1 = OB.html("span", "s2g-g1 " + sgn(o.run.G1, 2), OB.tex(W.one(k)));
       L.one.appendChild(L.g1);
       arena.appendChild(L.one);
       L.slot = el("span", "s2g-slotm");
@@ -5779,7 +5820,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       for (var st = 0; st < 4; st++) cells.appendChild(OB.runs.cell(st, s.policy[st], false));
       r.appendChild(cells);
       var v = el("span", "s2l-lavg");
-      v.appendChild(K.badge(W.badge(k), null, { mini: true }));
+      var mb = K.badge(W.badge(k), null, { mini: true });
+      mb.classList.add(D.STRATS[k].avg < -0.5 ? "loss" : D.STRATS[k].avg >= 0.5 ? "gain" : "zero");   /* round 20.6 */
+      v.appendChild(mb);
       r.appendChild(v);
       r.title = s.name;
       w.appendChild(r);
@@ -5954,7 +5997,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var x = X(v), lane = 0;
       while (placed.some(function (p) { return p.lane === lane && Math.abs(p.x - x) < 11.5; })) lane++;
       placed.push({ x: x, lane: lane });
-      var c = svg("circle", { cx: x, cy: 32 - lane * 11, r: 5.2, class: "gl-dot" });
+      /* the colour of the return's sign, as the bars of picture 2 and page 2's dots (round 20.6, 2026-12-10) */
+      var c = svg("circle", { cx: x, cy: 32 - lane * 11, r: 5.2, class: "gl-dot " + (Math.round(v) > 0 ? "gain" : Math.round(v) < 0 ? "loss" : "") });
       s.appendChild(c);
       return c;
     });
