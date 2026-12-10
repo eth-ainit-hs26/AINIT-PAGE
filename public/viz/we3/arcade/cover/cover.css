@@ -1,5 +1,5 @@
 /* Cabinet Row: the cover of PRESS START as a daylight arcade hall (design round of 2026-11-17).
-   A lit sign with bulbs says PRESS START; three arcade cabinets stand on a chequered floor, one per game, each with
+   A lit sign with bulbs says PRESS START; arcade cabinets (four since 2026-12-10) stand on a chequered floor, one per game, each with
    its name on a lit marquee, its subtitle over the screen, the game's own scene on the screen, a control panel and
    a card that says how the game goes. The selected cabinet steps out under a warm light, its marquee and its PLAY
    button lit, its screen awake. Bungee for the signs, Rubik for the words (both SIL OFL, fonts/). Words grow by 1.4
@@ -16,7 +16,7 @@
   --violet: #7A3FE0;
   --sign: 'Bungee', 'Arial Black', 'Helvetica Neue', sans-serif;
   --text: 'Rubik', 'Helvetica Neue', Arial, sans-serif;
-  --cw: min(21vw, 30vh, 260px);
+  --cw: min(19.5vw, 30vh, 250px);
   --cgap: clamp(16px, 2.6vw, 40px);
   --fl: 92px;
 }
@@ -109,7 +109,7 @@ a, button { touch-action: manipulation; }
 /* ==== the row of cabinets ==== */
 .row {
   margin-top: auto;
-  display: grid; grid-template-columns: repeat(3, var(--cw)); column-gap: var(--cgap);
+  display: grid; grid-template-columns: repeat(4, var(--cw)); column-gap: var(--cgap);
   align-items: end;
   padding: 22px 0 calc(var(--fl) - 34px);
 }
@@ -222,7 +222,7 @@ a, button { touch-action: manipulation; }
 @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-8px); } }
 @keyframes wiggle { 0%, 100% { translate: 0 0; } 25% { translate: -3px 0; } 75% { translate: 3px 0; } }
 
-/* ==== tablets: two cabinets a row, the third centred under them; phones: one ==== */
+/* ==== tablets: two cabinets a row (an odd last one centred under them); phones: one ==== */
 @media (max-width: 900px) {
   :root { --cw: min(250px, calc((100vw - 52px) / 2)); --cgap: 20px; }
   .floor { display: none; }

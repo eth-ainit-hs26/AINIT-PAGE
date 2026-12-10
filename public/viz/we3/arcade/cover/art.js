@@ -3,7 +3,8 @@
    repair-or-replace/js/art.js; the dog, the ghosts, the bone, the kennel, the trees, bushes and flowers from
    anymal/js/art.js; the plane (with its passengers), the tower and the windsock from last-minute-pricing/js/art.js.
    Changes: text inside a drawing is optional (opts.text false leaves the sign blank), each plane gets ids of its own,
-   the kennel's sign is set larger. New: the three scenes (CoverArt.scene). */
+   the kennel's sign is set larger. New: the scenes (CoverArt.scene). Since 2026-12-10 the price tiles and the bot of
+   trading-bot/js/art.js, and a fourth scene, "trading" (a price board and the bot). */
 (function () {
   "use strict";
   var INK = "#22314D";
@@ -237,6 +238,72 @@
     return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C22 15 25 18 38 20 C25 22 22 25 20 38 C18 25 15 22 2 20 C15 18 18 15 20 2 Z" fill="' + (color || "#FFC531") + '" stroke="' + INK + '" stroke-width="2"/></svg>';
   }
 
+  /* ==== Trading Bot (2026-12-10): the price tiles and the bot, copied from trading-bot/js/art.js ==== */
+  var TILE = {
+    LOW: { fill: "#2EC4B6", dark: "#1A9A8E", soft: "#D2F4F0", ink: "#0B776D", mark: "#FFFFFF" },
+    MEDIUM: { fill: "#FFC736", dark: "#D9A514", soft: "#FFF4C6", ink: "#8A6500", mark: INK },
+    HIGH: { fill: "#D81B60", dark: "#A8124A", soft: "#FBD3E1", ink: "#B3124E", mark: "#FFFFFF" }
+  };
+  var SHAPE = {
+    LOW: '<path d="M11.5 14 H28.5 L20 27.5 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>',
+    MEDIUM: '<rect x="10.5" y="17" width="19" height="6.5" rx="3.2" fill="' + INK + '"/>',
+    HIGH: '<path d="M11.5 26.5 H28.5 L20 13 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>'
+  };
+  /* a price tile, viewBox 40 x 40 */
+  function priceTile(p) {
+    var t = TILE[p];
+    return '<svg viewBox="0 0 40 40" aria-hidden="true">' +
+      '<rect x="2" y="3.5" width="36" height="35" rx="10" fill="' + t.dark + '"/>' +
+      '<rect x="2" y="1.5" width="36" height="34" rx="10" fill="' + t.fill + '" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<path d="M9 7.5 q3 -2.5 8 -2.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>' +
+      SHAPE[p] + '</svg>';
+  }
+
+  /* the bot, viewBox 120 x 150, facing us; mood "happy", "sad", "wow" or plain */
+  function bot(mood) {
+    var eyes, mouth;
+    if (mood === "happy") {
+      eyes = '<path d="M38 56 q6 -8 12 0 M70 56 q6 -8 12 0" fill="none" stroke="#7FE7FF" stroke-width="4.5" stroke-linecap="round"/>';
+      mouth = '<path d="M48 68 q12 10 24 0" fill="none" stroke="#7FE7FF" stroke-width="4" stroke-linecap="round"/>';
+    } else if (mood === "sad") {
+      eyes = '<path d="M38 52 l12 4 M82 52 l-12 4" fill="none" stroke="#7FE7FF" stroke-width="4.5" stroke-linecap="round"/>';
+      mouth = '<path d="M48 72 q12 -9 24 0" fill="none" stroke="#7FE7FF" stroke-width="4" stroke-linecap="round"/>';
+    } else if (mood === "wow") {
+      eyes = '<circle cx="44" cy="54" r="6" fill="#7FE7FF"/><circle cx="76" cy="54" r="6" fill="#7FE7FF"/>';
+      mouth = '<circle cx="60" cy="70" r="4.5" fill="none" stroke="#7FE7FF" stroke-width="3.5"/>';
+    } else {
+      eyes = '<rect x="39" y="49" width="10" height="11" rx="4" fill="#7FE7FF"/><rect x="71" y="49" width="10" height="11" rx="4" fill="#7FE7FF"/>';
+      mouth = '<path d="M50 69 h20" stroke="#7FE7FF" stroke-width="4" stroke-linecap="round"/>';
+    }
+    return '<svg viewBox="0 0 120 150" aria-hidden="true">' +
+      '<ellipse cx="60" cy="146" rx="40" ry="4" fill="' + INK + '" opacity="0.15"/>' +
+      '<path d="M60 8 V22" stroke="' + INK + '" stroke-width="3.5"/>' +
+      '<circle cx="60" cy="8" r="6" fill="#FF8A3D" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="10" y="44" width="10" height="24" rx="5" fill="#B9A8FF" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="100" y="44" width="10" height="24" rx="5" fill="#B9A8FF" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="18" y="22" width="84" height="66" rx="22" fill="#EEF1FB" stroke="' + INK + '" stroke-width="3.5"/>' +
+      '<rect x="28" y="36" width="64" height="44" rx="14" fill="' + INK + '"/>' +
+      eyes + mouth +
+      '<path d="M26 34 q6 -8 18 -8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="44" y="88" width="32" height="8" fill="#B9A8FF" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect class="tb-body" x="26" y="94" width="68" height="46" rx="14" fill="#7C6CF2" stroke="' + INK + '" stroke-width="3.5"/>' +
+      '<rect x="44" y="104" width="32" height="18" rx="6" fill="#EEF1FB" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<circle cx="53" cy="113" r="3" fill="#2EC4B6"/><circle cx="67" cy="113" r="3" fill="#FF8A3D"/>' +
+      '</svg>';
+  }
+
+  /* the price board of the cover: four days of prices joined by a line, viewBox 180 x 120 */
+  function board() {
+    var pts = [["LOW", 20, 88], ["MEDIUM", 62, 58], ["HIGH", 104, 28], ["MEDIUM", 146, 58]], s = "", line = "";
+    pts.forEach(function (q) { line += q[1] + "," + q[2] + " "; });
+    s += '<rect x="3" y="5" width="174" height="112" rx="14" fill="#C9D3E6"/>';
+    s += '<rect x="3" y="3" width="174" height="110" rx="14" fill="#FFFFFF" stroke="' + INK + '" stroke-width="4"/>';
+    s += '<rect x="10" y="14" width="160" height="26" rx="7" fill="#FDEAF1"/><rect x="10" y="44" width="160" height="28" rx="7" fill="#FFF8DE"/><rect x="10" y="76" width="160" height="28" rx="7" fill="#E5F8F6"/>';
+    s += '<polyline points="' + line.trim() + '" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    pts.forEach(function (q) { s += place(priceTile(q[0]), q[1] - 15, q[2] - 15, 30, 30); });
+    return '<svg viewBox="0 0 180 120" aria-hidden="true">' + s + '</svg>';
+  }
+
   /* ==== sky ==== */
   function cloud() {
     return '<svg viewBox="0 0 160 70" aria-hidden="true"><path d="M24 62 q-20 0 -20 -16 q0 -16 20 -16 q2 -22 28 -22 q18 0 26 14 q8 -10 22 -8 q22 4 20 24 q20 0 20 12 q0 12 -18 12 z" fill="#FFFFFF"/></svg>';
@@ -266,6 +333,9 @@
       s += g("cv-h1", place(dog(), 132, 86, 156, 130));
       s += g("cv-h2", place(ghost(0), 240, 16, 68, 68) + place(ghost(1, true), 176, 0, 50, 50));
       s += place(flower("#FF8FB8"), 280, 180, 17, 28) + place(flower("#FFFFFF"), 297, 186, 15, 25);
+    } else if (name === "trading") {
+      s += place(board(), 8, 34, 186, 124);
+      s += g("cv-h1", place(bot("happy"), 196, 66, 116, 145));
     } else if (name === "pricing") {
       s += place(tower(), 6, 40, 48, 128) + place(windsock(), 268, 114, 44, 57);
       s += g("cv-h1", place(plane({ pax: [0, 2, 3] }), 18, 92, 300, 129));
@@ -283,6 +353,9 @@
       s += place(bone(), 4, 146, 54, 34);
       s += g("cv-h2", place(ghost(1, true), 150, 2, 64, 64));
       s += g("cv-h1", place(dog(), 34, 44, 160, 133));
+    } else if (name === "trading") {
+      s += place(spark("#FFFFFF"), 18, 26, 22, 22);
+      s += g("cv-h1", place(bot("happy"), 52, 20, 124, 155));
     } else if (name === "pricing") {
       s += place(cloud(), 4, 120, 80, 35) + place(cloud(), 150, 18, 64, 28);
       s += g("cv-h1", '<g transform="rotate(-11 110 96)">' + place(plane({ pax: [0, 2, 3], shadow: false }), -6, 44, 232, 99) + '</g>');
@@ -310,7 +383,7 @@
 
   window.CoverArt = {
     INK: INK, place: place, van: van, garage: garage, dog: dog, ghost: ghost, bone: bone, kennel: kennel, tree: tree,
-    bush: bush, flower: flower, plane: plane, tower: tower, windsock: windsock,
+    bush: bush, flower: flower, plane: plane, tower: tower, windsock: windsock, priceTile: priceTile, bot: bot, board: board,
     spark: spark, cloud: cloud, hills: hills, star: star, scene: scene,
     hero: hero, plant: plant, gamepad: gamepad
   };
