@@ -909,6 +909,11 @@ a.srow__title--link:hover {
   border-color: var(--eth-blue);
   color: var(--eth-blue);
 }
+/* The big button of a weekend's introductory slides (Carlos, 2026-12-10: "a big chip"). */
+.btn--big {
+  font-size: 1.05rem;
+  padding: 16px 30px;
+}
 .btn:disabled {
   opacity: 0.4;
   cursor: default;

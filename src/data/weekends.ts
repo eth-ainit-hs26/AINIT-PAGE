@@ -699,6 +699,13 @@ export const weekends: Weekend[] = [
     project: 'Reinforcement learning for vehicle routing',
     summary:
       'This weekend introduces reinforcement learning: Markov decision processes (MDPs), episodes and returns, and proto-REINFORCE, first with a table of action preferences, then with representations. Guest lecture on Friday afternoon.',
+    // The button "Introductory slides" at the top of the page since 2026-12-10, at Carlos's dictation (w3-cx-private
+    // REQUESTS.md G.6: "move the cold intro slides to the very top. Put a big chip indicating introductory slides"):
+    // one PDF made by w3-cx-private 00_cold_intro/merge.py, Aristotle, "Groundhog Day", the slide on what
+    // reinforcement learning is, the business cases of RL (07_business_cases), and on its last page the links to the
+    // five visualizations in the order of the lectures (Old Bessie 1, 2 and 3, Coupon of the Week, Car Racing). It was
+    // the first chip of the Friday 08:15 row until then.
+    intro: { label: 'Introductory slides', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
     // Agenda from the Syllabus tab of the master spreadsheet, read on 2026-11-14 (Carlos that day: "update the schedule
     // to what I have so far, because I'm changing the schedule for that weekend") and again on 2026-11-19, when he asked
     // to bring the site in line with the tab ("Sync it"). Each day's first row stays at 08:15, the Vorlesungsverzeichnis
@@ -721,14 +728,12 @@ export const weekends: Weekend[] = [
         time: '08:15',
         title: 'Motivation and introduction to MDPs',
         type: 'lecture',
-        // The cold intro of the weekend: since 2026-12-10 Aristotle (two passages of the Nicomachean Ethics), then
-        // "Groundhog Day" (w3-cx-private 00_cold_intro), since 2026-12-09 a slide on what reinforcement learning is,
-        // then the business cases of RL (07_business_cases), one PDF made by 00_cold_intro/merge.py. Then "Old Bessie 1:
-        // MDPs" (w3-cx-private 02_old_bessie): states, actions, transition dynamics, for Old Bessie, Last-Minute Pricing
-        // and ANYmal. Between them since 2026-12-10, at Carlos's "The chip with the arcade games is gone from the weekend
-        // agenda. put it back", the arcade "Press Start" (w3-cx-private 01_arcade), four games with The Trading Bot.
+        // "Old Bessie 1: MDPs" (w3-cx-private 02_old_bessie): states, actions, transition dynamics, for Old Bessie,
+        // Last-Minute Pricing and ANYmal. Before it since 2026-12-10, at Carlos's "The chip with the arcade games is gone
+        // from the weekend agenda. put it back", the arcade "Press Start" (w3-cx-private 01_arcade), four games with The
+        // Trading Bot. The PDF of the cold intro and the business cases was this row's first chip until 2026-12-10, when
+        // it became the button "Introductory slides" at the top of the page (`intro` above).
         links: [
-          { label: 'Aristotle, Groundhog Day and business cases of RL', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
           { label: 'Press Start, five games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
         ],
@@ -836,8 +841,16 @@ export const weekends: Weekend[] = [
         ],
       },
       { time: '10:00', title: 'Coffee break outside the classroom, until 10:30', type: 'break' },
-      // "Epilogue" since 2026-11-19, from the tab; until then "More preparation for the project".
-      { time: '10:30', title: 'Epilogue', type: 'lecture' },
+      // "Car Racing: a little car learns to drive" (w3-cx-private 13_car_racing_viz) since 2026-12-10, at Carlos's
+      // "Publish it on Saturday 10:30 AM. Drop the epilogue": PPO learns Gymnasium's CarRacing from pixels with a policy
+      // network, the notebook of w3-cx-private 12_car_racing (public in w3-cx-public) explained. The row was "Epilogue"
+      // from 2026-11-19, from the tab; until then "More preparation for the project".
+      {
+        time: '10:30',
+        title: 'RL with neural networks: PPO',
+        type: 'lecture',
+        links: [{ label: 'Car Racing', url: viz(3, 'car-racing') }],
+      },
       // The tab gives the project intro two hours, 11:00 and 12:00, since 2026-11-19.
       { time: '11:00', title: 'Project intro: Reinforcement learning for vehicle routing', type: 'project' },
       { time: '12:00', title: 'Project intro: Reinforcement learning for vehicle routing', type: 'project' },

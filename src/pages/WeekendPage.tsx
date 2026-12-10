@@ -138,6 +138,21 @@ export function WeekendPage() {
             )}
           </dl>
           <p className="wdetail-head__summary">{weekend.summary}</p>
+          {/* The weekend's introductory slides, one PDF, first thing on the page (Carlos, 2026-12-10). */}
+          {weekend.intro && (
+            <div className="wdetail-head__cta">
+              <a
+                className="btn btn--big"
+                href={weekend.intro.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...(downloadKind(weekend.intro.url) ? { download: '' } : {})}
+              >
+                {weekend.intro.label}
+                {downloadKind(weekend.intro.url) === 'pdf' ? ' (PDF)' : ''}
+              </a>
+            </div>
+          )}
           {/*
             The whole weekend in one ZIP, numbered in the order to work through
             it (Carlos, 2026-11-11). At the top, so it is the first thing a
