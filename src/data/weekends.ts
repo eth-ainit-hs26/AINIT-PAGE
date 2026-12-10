@@ -721,12 +721,13 @@ export const weekends: Weekend[] = [
         time: '08:15',
         title: 'Motivation and introduction to MDPs',
         type: 'lecture',
-        // The cold intro of the weekend, "Groundhog Day" (w3-cx-private 00_cold_intro), since 2026-12-09 a slide on
-        // what reinforcement learning is, then the business cases of RL (07_business_cases), one PDF made by
-        // 00_cold_intro/merge.py. Then "Old Bessie 1: MDPs" (w3-cx-private 02_old_bessie): states, actions, transition
-        // dynamics, for Old Bessie, Last-Minute Pricing and ANYmal.
+        // The cold intro of the weekend: since 2026-12-10 Aristotle (two passages of the Nicomachean Ethics), then
+        // "Groundhog Day" (w3-cx-private 00_cold_intro), since 2026-12-09 a slide on what reinforcement learning is,
+        // then the business cases of RL (07_business_cases), one PDF made by 00_cold_intro/merge.py. Then "Old Bessie 1:
+        // MDPs" (w3-cx-private 02_old_bessie): states, actions, transition dynamics, for Old Bessie, Last-Minute Pricing
+        // and ANYmal.
         links: [
-          { label: 'Groundhog Day and business cases of RL', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
+          { label: 'Aristotle, Groundhog Day and business cases of RL', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
         ],
       },
