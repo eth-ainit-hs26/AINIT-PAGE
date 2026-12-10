@@ -5,7 +5,8 @@
    Changes: text inside a drawing is optional (opts.text false leaves the sign blank), each plane gets ids of its own,
    the kennel's sign is set larger. New: the scenes (CoverArt.scene). Since 2026-12-10 the price tiles and the bot of
    trading-bot/js/art.js, and a fourth scene, "trading" (a price board and the bot). Since the same day the window faces, the rocket,
-   its pad and the toolbox of ship-or-fix/js/art.js, and a fifth scene, "ship" (the STABLE window and the rocket). */
+   its pad and the toolbox of ship-or-fix/js/art.js, and a fifth scene, "ship" (the STABLE window and the rocket). Since
+   the same day the stone and the bot of nim/js/art.js, and a sixth scene, "nim" (three heaps and the bot). */
 (function () {
   "use strict";
   var INK = "#22314D";
@@ -399,6 +400,82 @@
     return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l4.1 8.4 9.2 1.3-6.7 6.5 1.6 9.2L16 23.6l-8.2 4.3 1.6-9.2-6.7-6.5 9.2-1.3z" fill="' + (on === false ? "#DCE5F1" : "#FFC531") + '" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/></svg>';
   }
 
+  /* ==== Nim (since 2026-12-10, from nim/js/art.js) ==== */
+  var NIM_NAVY = "#1E1442";
+  var NIM_COL = { BOT: { fill: "#F2386F", dark: "#B81E4F" }, PICK: { fill: "#FFC736" } };
+  var NIM_STONES = [
+    { fill: "#B9C2D3", dark: "#8F9AB0" }, { fill: "#C9BBA8", dark: "#A08E77" },
+    { fill: "#A8B8B4", dark: "#7F948F" }, { fill: "#C4B6CC", dark: "#9A88A6" }, { fill: "#BCC6B0", dark: "#94A085" }
+  ];
+  function svg(vb, body, cls) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" class="' + (cls || "") + '" aria-hidden="true">' + body + "</svg>";
+  }
+  /* a heap of n stones, viewBox 100 x (16 + 44 n), the bottom stone first; top: the k of the topmost stone's tone */
+  function nimHeap(n, k) {
+    var h = 16 + 44 * n, s = "";
+    for (var i = 0; i < n; i++) s += place(nimStone(k + i * 3), 0, h - 64 - i * 44, 100, 64);
+    return '<svg viewBox="0 0 100 ' + h + '" aria-hidden="true" overflow="visible">' + s + "</svg>";
+  }
+  /* a stone, viewBox 100 x 64; k picks the tone and the shape */
+  function nimStone(k) {
+    var t = NIM_STONES[((k % NIM_STONES.length) + NIM_STONES.length) % NIM_STONES.length];
+    var shapes = [
+      "M12 38 C8 20 26 8 50 8 C76 8 94 18 90 38 C88 54 70 58 50 58 C28 58 14 54 12 38 Z",
+      "M10 36 C10 18 30 10 52 9 C74 8 92 20 90 36 C88 52 72 58 48 58 C26 58 10 52 10 36 Z",
+      "M14 40 C6 24 24 10 46 9 C70 8 94 16 90 36 C87 52 68 58 48 58 C30 58 18 52 14 40 Z"
+    ];
+    var d = shapes[k % shapes.length];
+    return svg("0 0 100 64",
+      '<path d="' + d + '" transform="translate(0 4)" fill="' + t.dark + '"/>' +
+      '<path d="' + d + '" fill="' + t.fill + '" stroke="' + NIM_NAVY + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M26 22 Q36 15 52 15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>' +
+      '<circle cx="68" cy="38" r="3" fill="' + t.dark + '" opacity="0.7"/><circle cx="58" cy="44" r="2" fill="' + t.dark + '" opacity="0.6"/>',
+      "nm-stone-svg");
+  }
+
+  /* the bot, viewBox 120 x 132: a boulder with a screen for a face; mood "plain", "think", "happy", "sad", "wow" */
+  function nimBot(mood) {
+    var c = NIM_COL.BOT, eye = "#FFE3EC", face;
+    if (mood === "happy") {
+      face = '<path d="M40 62 q7 -9 14 0 M66 62 q7 -9 14 0" fill="none" stroke="' + eye + '" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M48 74 q12 11 24 0" fill="none" stroke="' + eye + '" stroke-width="4.5" stroke-linecap="round"/>';
+    } else if (mood === "sad") {
+      face = '<path d="M40 57 l13 4 M80 57 l-13 4" fill="none" stroke="' + eye + '" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M48 79 q12 -10 24 0" fill="none" stroke="' + eye + '" stroke-width="4.5" stroke-linecap="round"/>';
+    } else if (mood === "think") {
+      face = '<ellipse cx="47" cy="60" rx="5" ry="6" fill="' + eye + '"/><ellipse cx="73" cy="60" rx="5" ry="6" fill="' + eye + '"/>' +
+        '<circle cx="49" cy="57" r="2" fill="' + NIM_NAVY + '"/><circle cx="75" cy="57" r="2" fill="' + NIM_NAVY + '"/>' +
+        '<circle cx="50" cy="77" r="3" fill="' + eye + '" class="nm-dot d1"/><circle cx="60" cy="77" r="3" fill="' + eye + '" class="nm-dot d2"/>' +
+        '<circle cx="70" cy="77" r="3" fill="' + eye + '" class="nm-dot d3"/>';
+    } else if (mood === "wow") {
+      face = '<circle cx="47" cy="60" r="7" fill="' + eye + '"/><circle cx="73" cy="60" r="7" fill="' + eye + '"/>' +
+        '<circle cx="47" cy="60" r="2.6" fill="' + NIM_NAVY + '"/><circle cx="73" cy="60" r="2.6" fill="' + NIM_NAVY + '"/>' +
+        '<ellipse cx="60" cy="78" rx="5" ry="6" fill="' + eye + '"/>';
+    } else {
+      face = '<ellipse cx="47" cy="60" rx="5" ry="6.5" fill="' + eye + '"/><ellipse cx="73" cy="60" rx="5" ry="6.5" fill="' + eye + '"/>' +
+        '<path d="M50 75 q10 6 20 0" fill="none" stroke="' + eye + '" stroke-width="4.5" stroke-linecap="round"/>';
+    }
+    var o = 'stroke="' + NIM_NAVY + '" stroke-width="4" stroke-linejoin="round"';
+    return svg("0 0 120 132",
+      '<ellipse cx="60" cy="126" rx="44" ry="5" fill="' + NIM_NAVY + '" opacity="0.16"/>' +
+      /* the antenna with its light */
+      '<path d="M60 22 V8" stroke="' + NIM_NAVY + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle class="nm-bulb" cx="60" cy="8" r="6" fill="' + NIM_COL.PICK.fill + '" stroke="' + NIM_NAVY + '" stroke-width="3"/>' +
+      /* the arms: two little stones */
+      '<path d="M6 82 C2 72 10 66 18 68 C26 70 26 82 20 88 C14 92 8 90 6 82 Z" fill="#B9C2D3" ' + o + '/>' +
+      '<path d="M114 82 C118 72 110 66 102 68 C94 70 94 82 100 88 C106 92 112 90 114 82 Z" fill="#B9C2D3" ' + o + '/>' +
+      /* the boulder */
+      '<path d="M22 64 C18 34 36 20 60 20 C86 20 104 34 100 66 C98 104 82 120 60 120 C36 120 22 102 22 64 Z" fill="#8F9AB0"/>' +
+      '<path d="M20 62 C16 32 34 18 60 18 C86 18 104 32 100 62 C98 100 82 116 60 116 C36 116 22 98 20 62 Z" fill="#C3CBDA" ' + o + '/>' +
+      '<path d="M32 36 Q42 26 58 25" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75"/>' +
+      '<circle cx="34" cy="98" r="3" fill="#8F9AB0"/><circle cx="88" cy="96" r="2.4" fill="#8F9AB0"/><circle cx="80" cy="106" r="1.8" fill="#8F9AB0"/>' +
+      /* the screen */
+      '<rect x="32" y="44" width="56" height="46" rx="14" fill="' + c.fill + '" ' + o + '/>' +
+      '<rect x="36" y="48" width="48" height="38" rx="11" fill="' + c.dark + '"/>' + face +
+      '<path d="M40 52 q4 -2 10 -2" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>',
+      "nm-bot-svg");
+  }
+
   /* ==== the three scenes, viewBox 320 x 220, the ground at y 212 ====
      opts.text false: no letters inside the drawings; opts.trim true: the hero alone with a prop or two */
   function g(cls, inner) { return '<g class="cv-h ' + cls + '">' + inner + '</g>'; }
@@ -423,6 +500,10 @@
       s += place(sofToolbox(), 112, 160, 66, 46);
       s += place(sofPad(), 196, 186, 112, 24);
       s += g("cv-h1", place(sofRocket(true), 212, 36, 80, 154));
+    } else if (name === "nim") {
+      s += place(nimHeap(3, 0), 10, 122, 52, 83) + place(nimHeap(4, 1), 66, 99, 52, 106) + place(nimHeap(5, 2), 122, 76, 52, 129);
+      s += '<rect x="2" y="202" width="182" height="10" rx="5" fill="#C98A4B" stroke="' + INK + '" stroke-width="3"/>';
+      s += g("cv-h1", place(nimBot("happy"), 192, 74, 120, 132));
     } else if (name === "pricing") {
       s += place(tower(), 6, 40, 48, 128) + place(windsock(), 268, 114, 44, 57);
       s += g("cv-h1", place(plane({ pax: [0, 2, 3] }), 18, 92, 300, 129));
@@ -447,6 +528,10 @@
       s += place(spark("#FFFFFF"), 18, 26, 22, 22);
       s += place(sofFace("STABLE"), 6, 70, 130, 100);
       s += g("cv-h1", place(sofRocket(true), 140, 10, 70, 135));
+    } else if (name === "nim") {
+      s += place(spark("#FFFFFF"), 18, 26, 22, 22);
+      s += place(nimHeap(3, 0), 8, 86, 56, 85) + place(nimStone(4), 152, 140, 56, 36);
+      s += g("cv-h1", place(nimBot("happy"), 66, 18, 120, 132));
     } else if (name === "pricing") {
       s += place(cloud(), 4, 120, 80, 35) + place(cloud(), 150, 18, 64, 28);
       s += g("cv-h1", '<g transform="rotate(-11 110 96)">' + place(plane({ pax: [0, 2, 3], shadow: false }), -6, 44, 232, 99) + '</g>');
@@ -475,7 +560,7 @@
   window.CoverArt = {
     INK: INK, place: place, van: van, garage: garage, dog: dog, ghost: ghost, bone: bone, kennel: kennel, tree: tree,
     bush: bush, flower: flower, plane: plane, tower: tower, windsock: windsock, priceTile: priceTile, bot: bot, board: board,
-    sofFace: sofFace, sofRocket: sofRocket, sofPad: sofPad, sofToolbox: sofToolbox,
+    sofFace: sofFace, sofRocket: sofRocket, sofPad: sofPad, sofToolbox: sofToolbox, nimStone: nimStone, nimBot: nimBot, nimHeap: nimHeap,
     spark: spark, cloud: cloud, hills: hills, star: star, scene: scene,
     hero: hero, plant: plant, gamepad: gamepad
   };
