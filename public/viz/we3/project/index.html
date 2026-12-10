@@ -76,7 +76,10 @@
   .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;
            color:var(--muted);margin:0 0 10px}
   svg{display:block;width:100%}
-  #m-map{max-height:400px}   /* the map card is then as tall as the probability card */
+  /* each map is capped so that its card is about as tall as the card next to it */
+  #m-map{max-height:400px}
+  #t-map{max-height:230px}
+  #i-map{max-height:280px}
   .legend{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
   .legend b{color:var(--ink)}
   .phase{font-size:13px;margin:10px 0 0;min-height:38px;color:var(--ink)}
