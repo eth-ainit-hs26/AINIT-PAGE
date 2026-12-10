@@ -16,8 +16,8 @@
   --violet: #7A3FE0;
   --sign: 'Bungee', 'Arial Black', 'Helvetica Neue', sans-serif;
   --text: 'Rubik', 'Helvetica Neue', Arial, sans-serif;
-  --cw: min(11.6vw, 30vh, 190px);
-  --cgap: clamp(12px, 1.8vw, 32px);
+  --cw: min(7.0vw, 24vh, 118px);
+  --cgap: clamp(8px, 1.0vw, 16px);
   --fl: 92px;
 }
 @media (min-width: 1080px) and (min-height: 740px) {
@@ -109,7 +109,7 @@ a, button { touch-action: manipulation; }
 /* ==== the row of cabinets ==== */
 .row {
   margin-top: auto;
-  display: grid; grid-template-columns: repeat(7, var(--cw)); column-gap: var(--cgap);
+  display: grid; grid-template-columns: repeat(10, var(--cw)); column-gap: var(--cgap);
   align-items: end;
   padding: 22px 0 calc(var(--fl) - 34px);
 }

@@ -1,0 +1,227 @@
+/* game.css: DOUBLE OR NOTHING, the game screen. Built on ../kit/kit.css (fonts, --tx, the top bar, .k-btn, the coach,
+   the end card), in the layout of the Ship or Fix css/game.css. The quiz show is .don-field: the prize ladder on the
+   left, the stage with the host and the question card on the right; on a phone the ladder on top, the stage under it.
+   Light only. Colours: ../../COLOR.md, Double or Nothing. */
+
+body.k-game.don { height: 100vh; height: 100dvh; overflow: hidden; }
+
+.don-stage-root {
+  position: relative; flex: 1 1 auto; min-height: 0; width: 100%; max-width: 1440px; margin: 0 auto;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 10px; padding: 12px 18px 16px;
+}
+
+/* ---- the HUD: QUESTION and SAFE CASH ---- */
+.don-hud { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: stretch; }
+.don-pill {
+  display: flex; align-items: center; gap: 12px;
+  background: #FFFFFF; border-radius: 18px; box-shadow: 0 4px 0 var(--k-edge); padding: 7px 16px; transition: transform 160ms;
+}
+.don-pill-ic { width: calc(30px * var(--tx)); height: calc(30px * var(--tx)); flex: 0 0 auto; display: grid; place-items: center; font-size: calc(24px * var(--tx)); }
+.don-pill-ic svg { width: 100%; height: 100%; display: block; }
+.don-pill-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.don-lab-s { font-family: var(--k-display); font-size: max(13px, calc(11px * var(--tx))); letter-spacing: 0.06em; color: var(--k-ink-2); line-height: 1.1; }
+.don-val { display: flex; align-items: center; gap: 10px; }
+.don-num { font-family: var(--k-display); font-size: calc(23px * var(--tx)); line-height: 1.05; white-space: nowrap; }
+.don-of { font-family: var(--k-display); font-size: calc(16px * var(--tx)); color: var(--k-ink-2); }
+.don-q { flex: 1 1 auto; }
+.don-q.practice .don-num { display: none; }
+.don-safe { flex: 0 0 auto; }
+.don-safe .don-num { min-width: 3em; color: var(--k-gold-dark); }
+.don-bump { animation: don-bump 420ms ease-out; }
+@keyframes don-bump { 30% { transform: scale(1.08); } }
+.don-pips { display: flex; gap: 6px; }
+.don-pips i { width: calc(18px * var(--tx)); height: calc(18px * var(--tx)); border-radius: 50%; background: #E3EAF4; box-shadow: inset 0 0 0 2px #CFD9E7; }
+.don-pips i.now { background: #FFFFFF; box-shadow: inset 0 0 0 3px var(--k-gold-dark); }
+.don-pips i.ANSWER { background: #2F6BFF; box-shadow: none; }
+.don-pips i.STOP { background: #FF9E1B; box-shadow: none; }
+
+/* ---- the quiz show floor ---- */
+.don-field {
+  position: relative; overflow: hidden; min-height: 0; border-radius: 22px;
+  box-shadow: 0 0 0 4px #FFFFFF, 0 10px 24px rgba(34, 49, 77, 0.16);
+  background: radial-gradient(130% 80% at 50% 0%, #3A2A6E 0%, #2A1E54 55%, #201642 100%);
+  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr); gap: 16px; padding: 16px;
+}
+.don-field.don-flash::after { content: ""; position: absolute; inset: 0; background: #C0262D; opacity: 0.32; animation: don-flash 0.4s ease-out; pointer-events: none; z-index: 9; }
+@keyframes don-flash { from { opacity: 0.45; } to { opacity: 0; } }
+
+/* ---- the prize ladder ---- */
+.don-ladder-wrap {
+  position: relative; z-index: 2; min-height: 0; display: flex; flex-direction: column; gap: 6px;
+  background: rgba(255, 255, 255, 0.07); border: 3px solid rgba(255, 255, 255, 0.18); border-radius: 18px; padding: 8px 10px 10px;
+}
+.don-ladder-head {
+  align-self: center; font-family: var(--k-display); font-size: max(13px, calc(12px * var(--tx))); letter-spacing: 0.08em;
+  color: #2A1E54; background: var(--k-gold); border-radius: 999px; padding: 3px 16px;
+}
+.don-ladder { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: calc(5px * var(--tx)); }
+.don-rung {
+  position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 10px;
+  padding: 2px 10px 2px 14px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.22);
+  transition: background 220ms, border-color 220ms, transform 220ms, box-shadow 220ms;
+}
+.don-rung-ic { width: calc(26px * var(--tx)); height: calc(26px * var(--tx)); flex: 0 0 auto; display: grid; place-items: center; }
+.don-rung-ic svg { width: 100%; height: 100%; display: block; }
+.don-rung-amt { font-family: var(--k-display); font-size: calc(21px * var(--tx)); color: #FFFFFF; line-height: 1; }
+.don-rung-tag { margin-left: auto; font-family: var(--k-display); font-size: max(12px, calc(11px * var(--tx))); letter-spacing: 0.06em; color: #2A1E54; background: var(--k-gold); border-radius: 999px; padding: 2px 10px; }
+.don-here { position: absolute; left: -2px; top: 50%; translate: -100% -50%; color: var(--k-gold); font-size: calc(22px * var(--tx)); opacity: 0; transition: opacity 180ms; }
+.don-rung.ahead { opacity: 0.68; }
+.don-rung.done { background: rgba(255, 197, 49, 0.22); border-color: rgba(255, 197, 49, 0.55); }
+.don-rung.lit {
+  background: linear-gradient(180deg, #FFD761 0%, #FFC531 100%); border-color: var(--k-gold-dark);
+  box-shadow: 0 0 0 3px rgba(255, 197, 49, 0.4), 0 6px 18px rgba(255, 197, 49, 0.5); transform: scale(1.03); z-index: 3;
+}
+.don-rung.lit .don-rung-amt { color: #2A1E54; }
+.don-rung.lit .don-here { opacity: 1; animation: don-point 0.9s ease-in-out infinite; }
+@keyframes don-point { 50% { translate: -115% -50%; } }
+.don-rung.bust { background: #C0262D; border-color: #8E1C22; }
+.don-rung.bust .don-rung-amt { color: #FFFFFF; }
+.don-rung.win {
+  background: linear-gradient(180deg, #FFE27A 0%, #FFC531 100%); border-color: var(--k-gold-dark);
+  box-shadow: 0 0 0 4px rgba(255, 197, 49, 0.55), 0 0 26px rgba(255, 197, 49, 0.8); transform: scale(1.05); z-index: 4;
+}
+.don-rung.win .don-rung-amt, .don-rung.win .don-rung-tag { color: #2A1E54; }
+.don-rung.win .don-here { opacity: 1; }
+.don-rung[data-rung="4"] { border-style: dashed; border-color: rgba(255, 197, 49, 0.7); }
+.don-rung[data-rung="4"].win, .don-rung[data-rung="4"].lit { border-style: solid; }
+
+/* ---- the stage: the beam, the question card, the host ---- */
+.don-stage {
+  position: relative; z-index: 2; min-height: 0;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 6px;
+}
+.don-beam { position: absolute; left: 50%; top: -10px; translate: -50% 0; width: 70%; height: 72%; opacity: 0.75; pointer-events: none; z-index: 0; }
+.don-beam svg { width: 100%; height: 100%; display: block; }
+.don-qcard { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; }
+.don-cap { font-family: var(--k-display); font-size: max(13px, calc(12px * var(--tx))); letter-spacing: 0.06em; color: #2A1E54; background: var(--k-gold); border-radius: 999px; padding: 1px 12px; }
+.don-diff { display: flex; align-items: center; gap: 8px; }
+.don-diff-word { font-family: var(--k-display); font-size: max(13px, calc(12px * var(--tx))); letter-spacing: 0.05em; color: #FFFFFF; border-radius: 999px; padding: 1px 10px; }
+.don-diff-word.d0 { background: #22A35A; }
+.don-diff-word.d1 { background: #E08A00; }
+.don-diff-word.d2 { background: #E0562A; }
+.don-diff-word.d3 { background: #C0262D; }
+.don-diff-bar { width: calc(76px * var(--tx)); height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+.don-diff-bar i { display: block; height: 100%; width: 25%; border-radius: 999px; transition: width 260ms; }
+.don-diff-bar i.d0 { background: #35D07A; }
+.don-diff-bar i.d1 { background: #FFB43C; }
+.don-diff-bar i.d2 { background: #FF7B3C; }
+.don-diff-bar i.d3 { background: #FF5765; }
+.don-card-holder { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; transform-origin: 50% 40%; }
+.don-card-holder svg { display: block; height: min(100%, calc(210px * var(--tx))); width: auto; max-width: 100%; }
+.don-host { position: relative; z-index: 2; align-self: end; width: calc(118px * var(--tx)); max-width: 42%; }
+.don-host svg { display: block; width: 100%; height: 100%; }
+
+/* ---- the message line and the two moves ---- */
+.don-msg {
+  justify-self: center; max-width: 100%; min-height: calc(1.3em + 16px);
+  display: flex; align-items: center; justify-content: center;
+  background: #FFFFFF; border-radius: 999px; box-shadow: 0 4px 0 var(--k-edge);
+  padding: 8px 24px; font-weight: 800; font-size: calc(15px * var(--tx)); text-align: center;
+}
+.don-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.don-act { position: relative; justify-content: flex-start; gap: 12px; min-height: calc(54px * var(--tx)); padding: 10px 16px; font-size: calc(24px * var(--tx)); border-radius: 18px; }
+.don-act-ANSWER { --b: #2F6BFF; --bd: #1F4FCC; }
+.don-act-STOP { --b: #FF9E1B; --bd: #C27400; color: var(--k-ink); text-shadow: none; }
+.don-act .don-ic {
+  flex: 0 0 auto; width: calc(34px * var(--tx)); height: calc(34px * var(--tx)); border-radius: 50%;
+  background: #FFFFFF; color: var(--b); display: grid; place-items: center; box-shadow: inset 0 -3px 0 rgba(34, 49, 77, 0.14);
+}
+.don-act .don-ic svg { width: 62%; height: 62%; display: block; }
+.don-act-sub {
+  margin-left: auto; font-family: var(--k-text); font-weight: 800; font-size: calc(15px * var(--tx));
+  color: var(--k-ink); text-shadow: none; background: #FFFFFF; border-radius: 999px; padding: 4px 14px; white-space: nowrap;
+}
+.don-act kbd {
+  position: absolute; top: -9px; left: -7px; font-family: var(--k-display); font-size: max(14px, calc(10px * var(--tx)));
+  color: var(--k-ink); text-shadow: none; background: #FFFFFF; border: 2px solid var(--k-ink); border-radius: 8px; padding: 0 7px; line-height: 1.35;
+}
+.don-conf { position: fixed; z-index: 80; width: 12px; height: 12px; pointer-events: none; }
+.don-conf svg { width: 100%; height: 100%; display: block; }
+
+/* ---- the end card: the other players on the same quiz ---- */
+.don-vs { margin: 2px 0 6px; }
+.don-vs-cap { font-family: var(--k-display); font-size: max(14px, calc(11px * var(--tx))); letter-spacing: 0.06em; color: var(--k-ink-2); }
+.don-vs-row { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.don-vs-cell {
+  position: relative; flex: 1 1 0; max-width: 170px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  background: var(--k-soft); border: 2px solid var(--k-edge); border-radius: 14px; padding: 5px 8px 6px;
+}
+.don-vs-cell.win { border-color: var(--k-gold); background: #FFF7DA; }
+.don-vs-you { box-shadow: inset 0 0 0 2px #7A3FE0; }
+.don-vs-name { font-family: var(--k-display); font-size: max(14px, calc(11px * var(--tx))); letter-spacing: 0.04em; white-space: nowrap; }
+.don-vs-money { font-family: var(--k-display); font-weight: 400; font-size: calc(20px * var(--tx)); color: var(--k-gold-dark); }
+.don-crown { position: absolute; top: -13px; right: -6px; width: 26px; height: 26px; rotate: 14deg; }
+.don-crown svg { width: 100%; height: 100%; display: block; }
+
+/* ---- the title screen ---- */
+.don-title { display: none; }
+.don-stage-root[data-mode="title"] { grid-template-rows: minmax(0, 1fr); }
+.don-stage-root[data-mode="title"] .don-hud,
+.don-stage-root[data-mode="title"] .don-msg,
+.don-stage-root[data-mode="title"] .don-acts,
+.don-stage-root[data-mode="title"] .don-ladder-wrap,
+.don-stage-root[data-mode="title"] .don-cap,
+.don-stage-root[data-mode="title"] .don-diff { display: none; }
+.don-stage-root[data-mode="title"] .don-field { grid-template-columns: 1fr; }
+.don-stage-root[data-mode="title"] .don-stage { position: absolute; right: 4%; bottom: 3%; width: 30%; height: 60%; }
+.don-stage-root[data-mode="title"] .don-title {
+  display: flex; position: absolute; z-index: 20; left: 50%; top: 5%; translate: -50% 0;
+  width: min(820px, 92%); flex-direction: column; align-items: center; gap: 12px; text-align: center;
+}
+.don-logo {
+  margin: 0; display: flex; flex-direction: column; align-items: center;
+  font-family: var(--k-display); font-weight: 400; line-height: 0.98; letter-spacing: 0.02em; color: #FFFFFF;
+  text-shadow:
+    4px 0 0 #22314D, -4px 0 0 #22314D, 0 4px 0 #22314D, 0 -4px 0 #22314D,
+    3px 3px 0 #22314D, -3px -3px 0 #22314D, 3px -3px 0 #22314D, -3px 3px 0 #22314D,
+    0 9px 0 #22314D, 0 12px 14px rgba(34, 49, 77, 0.3);
+}
+.don-logo .l1 { font-size: min(calc(50px * var(--tx)), 11vw); color: #B7A3FF; }
+.don-logo .l2 { font-size: min(calc(78px * var(--tx)), 17vw); color: #FFC531; }
+.don-ribbon {
+  font-family: var(--k-display); font-size: calc(19px * var(--tx)); letter-spacing: 0.08em;
+  color: #2A1E54; background: var(--k-gold); padding: 6px 24px; border-radius: 10px; rotate: -2deg; box-shadow: 0 4px 0 #D9A514;
+}
+.don-tagline { font-weight: 800; font-size: calc(16px * var(--tx)); background: #FFFFFF; border-radius: 16px; padding: 10px 20px; box-shadow: 0 4px 0 var(--k-edge); max-width: 100%; }
+.don-title-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 4px; }
+.don-title-best { font-family: var(--k-display); font-size: calc(15px * var(--tx)); color: #FFFFFF; background: rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 3px 14px; }
+
+/* ---- phones: the ladder on top, the stage under it ---- */
+@media (max-width: 560px) {
+  .don-stage-root { padding: 8px 10px 10px; gap: 8px; }
+  .don-pill { padding: 6px 10px; gap: 8px; }
+  .don-pips { gap: 3px; }
+  .don-pips i { width: 13px; height: 13px; }
+  .don-field { grid-template-columns: 1fr; grid-template-rows: minmax(0, 0.95fr) minmax(0, 1fr); gap: 8px; padding: 8px; }
+  .don-ladder-wrap { padding: 6px; }
+  .don-ladder { flex-direction: row; gap: 4px; }
+  .don-rung { flex-direction: column; justify-content: center; gap: 2px; padding: 4px 2px; text-align: center; }
+  .don-rung-tag { margin-left: 0; font-size: 10px; padding: 1px 6px; }
+  .don-rung-amt { font-size: 16px; }
+  .don-here { display: none; }
+  .don-ladder-head { font-size: 12px; }
+  .don-host { width: 84px; }
+  .don-card-holder svg { height: min(100%, 150px); }
+  .don-msg { border-radius: 16px; padding: 6px 12px; }
+  .don-acts { gap: 8px; }
+  .don-act { flex-direction: column; gap: 4px; padding: 8px 4px 10px; font-size: 20px; }
+  .don-act-sub { margin-left: 0; font-size: 14px; padding: 2px 8px; white-space: normal; }
+  .don-act kbd { display: none; }
+  .don-stage-root[data-mode="title"] .don-field { grid-template-rows: 1fr; }
+  .don-stage-root[data-mode="title"] .don-stage { right: 50%; translate: 50% 0; width: 66%; height: 34%; }
+  .don-vs-row { gap: 5px; }
+  .don-vs-cell { padding: 4px 4px 5px; }
+  .don-vs-name { font-size: 14px; white-space: normal; }
+}
+@media (max-height: 560px) {
+  body.k-game.don { height: auto; overflow: auto; }
+  .don-stage-root { min-height: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .don-bump { animation: none !important; }
+  .don-rung.lit .don-here { animation: none !important; }
+  .don-field.don-flash::after { animation: none !important; opacity: 0; }
+}
+.don .k-end-actions { margin-top: 10px; gap: 10px; }
+.don .k-end-big { line-height: 1; }

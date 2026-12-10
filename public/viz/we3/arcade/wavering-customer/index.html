@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wavering Customer</title>
+  <link rel="stylesheet" href="../kit/kit.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="k-game wc">
+  <header class="k-top">
+    <a class="k-tbtn arcade-link" href="../index.html" title="Back to the arcade"><span aria-hidden="true">&#9664; </span><span class="k-long">BACK TO THE </span>ARCADE</a>
+    <div id="scene-title" class="k-title">WAVERING CUSTOMER</div>
+    <div class="k-tools">
+      <button id="music-toggle" class="k-tbtn" type="button" aria-label="Sound" aria-pressed="false">SOUND</button>
+      <span class="fs-host" data-fullscreen></span>
+    </div>
+  </header>
+
+  <main id="stage" class="wc-stage" data-mode="title"></main>
+
+  <!-- the rules: rules.js, the MDP of 04_mdps' customer_transition -->
+  <script src="js/rules.js"></script>
+  <!-- the shared kit: coach, end card, pops -->
+  <script src="../kit/kit.js"></script>
+  <!-- sound -->
+  <script src="js/sfx.js"></script>
+  <script src="../kit/music.js"></script>
+  <script src="js/tracks.js"></script>
+  <script src="js/music-ui.js"></script>
+  <!-- the game -->
+  <script src="js/art.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/fullscreen.js"></script>
+</body>
+</html>

@@ -526,6 +526,124 @@
   /* ==== the three scenes, viewBox 320 x 220, the ground at y 212 ====
      opts.text false: no letters inside the drawings; opts.trim true: the hero alone with a prop or two */
   function g(cls, inner) { return '<g class="cv-h ' + cls + '">' + inner + '</g>'; }
+  /* ---- Golden Goose cover (from golden-goose/cover-scene.js) ---- */
+  var GG_GOLD = "#FFC531", GG_GOLDDK = "#E3A100";
+  function ggGoose() {
+    var o = 'stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"';
+    return '<svg viewBox="0 0 140 130" aria-hidden="true">' +
+      '<ellipse cx="70" cy="124" rx="48" ry="5" fill="' + INK + '" opacity="0.15"/>' +
+      '<path d="M46 118 L40 130 M46 118 L52 130 M46 118 L34 129" stroke="' + GG_GOLDDK + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<path d="M74 118 L68 130 M74 118 L80 130 M74 118 L62 129" stroke="' + GG_GOLDDK + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<path d="M18 78 Q14 54 40 46 Q66 36 96 52 Q116 62 112 90 Q108 118 66 118 Q26 118 18 78 Z" fill="#FFFFFF" ' + o + '/>' +
+      '<path d="M18 72 Q4 66 -2 76 Q8 80 20 84 Z" fill="#FFFFFF" ' + o + '/>' +
+      '<path d="M44 66 Q70 54 100 68 Q78 86 54 82 Q44 76 44 66 Z" fill="' + GG_GOLD + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M54 68 Q70 65 86 70" fill="none" stroke="' + GG_GOLDDK + '" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M94 56 Q116 48 120 24" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>' +
+      '<path d="M94 56 Q116 48 120 24" fill="none" ' + o + ' stroke-width="4"/>' +
+      '<circle cx="121" cy="20" r="14" fill="#FFFFFF" ' + o + '/>' +
+      '<path d="M133 15 L152 19 L133 26 Z" fill="' + GG_GOLD + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="124" cy="16" r="3.2" fill="' + INK + '"/><circle cx="125.4" cy="14.8" r="1.1" fill="#FFFFFF"/>' +
+      '</svg>';
+  }
+  function ggNest() {
+    return '<svg viewBox="0 0 110 56" aria-hidden="true">' +
+      '<path d="M55 0 C68 12 73 26 73 33 A18 20 0 0 1 37 33 C37 26 42 12 55 0 Z" fill="' + GG_GOLD + '" stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round"/>' +
+      '<path d="M46 28 a9 11 0 0 0 7 9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>' +
+      '<circle cx="48" cy="14" r="2.2" fill="#FFFFFF" opacity="0.85"/>' +
+      '<path d="M8 20 Q55 44 102 20 Q106 40 55 50 Q4 40 8 20 Z" fill="#C99A52"/>' +
+      '<path d="M8 16 Q55 36 102 16" fill="none" stroke="#F0DCA8" stroke-width="8" stroke-linecap="round"/></svg>';
+  }
+  function ggBarn() {
+    var o = 'stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"';
+    return '<svg viewBox="0 0 120 100" aria-hidden="true">' +
+      '<rect x="14" y="44" width="92" height="52" rx="4" fill="#E0452F" ' + o + '/>' +
+      '<path d="M6 46 L60 12 L114 46 Z" fill="#C8371F" ' + o + '/>' +
+      '<path d="M60 12 L106 42" stroke="#FF7A5E" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M48 96 V64 a12 12 0 0 1 24 0 V96 Z" fill="#FFE7BF" ' + o + '/>' +
+      '<path d="M60 64 V96 M48 80 H72" stroke="#C99A52" stroke-width="2.6"/>' +
+      '<rect x="24" y="54" width="16" height="14" rx="3" fill="#FFE7BF" ' + o + '/>' +
+      '<rect x="80" y="54" width="16" height="14" rx="3" fill="#FFE7BF" ' + o + '/></svg>';
+  }
+  function ggCoin() {
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="' + GG_GOLD + '" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="20" cy="20" r="10" fill="none" stroke="' + GG_GOLDDK + '" stroke-width="2.6"/>' +
+      '<path d="M13 14 a9 9 0 0 1 5 -4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  }
+
+  /* ---- Wavering Customer cover (a shop front and a happy shopper) ---- */
+  function custShop() {
+    var o = 'stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"';
+    var s = '<svg viewBox="0 0 150 150" aria-hidden="true">';
+    s += '<rect x="8" y="42" width="134" height="108" rx="6" fill="#FDF3E0" ' + o + '/>';
+    s += '<rect x="24" y="98" width="102" height="52" fill="#EAD9B6" ' + o + '/>';
+    s += '<rect x="24" y="98" width="102" height="12" fill="#D8C090" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<path d="M2 42 H148 V60 Q130 74 112 60 Q94 74 76 60 Q58 74 40 60 Q22 74 4 60 Z" fill="#12B5C9" ' + o + '/>';
+    var stripes = ["#12B5C9", "#FFFFFF", "#12B5C9", "#FFFFFF", "#12B5C9", "#FFFFFF"];
+    for (var i = 0; i < stripes.length; i += 1) {
+      if (i % 2 === 1) s += '<path d="M' + (4 + i * 24) + ' 42 H' + (28 + i * 24) + ' V60 Q' + (16 + i * 24) + ' 70 ' + (4 + i * 24) + ' 60 Z" fill="#FFFFFF" opacity="0.9"/>';
+    }
+    s += '<rect x="42" y="14" width="66" height="24" rx="6" fill="#FFFFFF" ' + o + '/>';
+    s += '<text x="75" y="32" text-anchor="middle" font-family="Lilita One, system-ui, sans-serif" font-size="16" fill="' + INK + '">SHOP</text>';
+    s += '<circle cx="110" cy="124" r="10" fill="#FF9E1B" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<text x="110" y="129" text-anchor="middle" font-family="Lilita One, system-ui, sans-serif" font-size="11" fill="#7A3B00">$</text>';
+    return s + '</svg>';
+  }
+  function custShopper() {
+    var o = 'stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round"';
+    var skin = "#F6C89B", coat = "#12B5C9", hair = "#4A3220";
+    return '<svg viewBox="0 0 120 140" aria-hidden="true">' +
+      '<ellipse cx="58" cy="134" rx="40" ry="5" fill="' + INK + '" opacity="0.15"/>' +
+      '<path d="M24 140 V104 Q24 78 58 78 Q92 78 92 104 V140 Z" fill="' + coat + '" ' + o + '/>' +
+      '<path d="M42 82 h32 v8 h-32 z" fill="#FFFFFF" ' + o + '/>' +
+      '<rect x="49" y="70" width="18" height="12" fill="#E0A878"/>' +
+      '<path d="M32 46 Q32 22 58 22 Q84 22 84 46 Q84 70 58 74 Q32 70 32 46 Z" fill="' + skin + '" ' + o + '/>' +
+      '<path d="M32 44 Q36 20 58 20 Q80 20 84 44 Q76 36 58 36 Q40 36 32 44 Z" fill="' + hair + '" ' + o + '/>' +
+      '<ellipse cx="41" cy="56" rx="4" ry="5" fill="#F4A9A0" opacity="0.6"/><ellipse cx="75" cy="56" rx="4" ry="5" fill="#F4A9A0" opacity="0.6"/>' +
+      '<circle cx="48" cy="52" r="3.8" fill="' + INK + '"/><circle cx="68" cy="52" r="3.8" fill="' + INK + '"/>' +
+      '<circle cx="49.2" cy="50.6" r="1.2" fill="#FFFFFF"/><circle cx="69.2" cy="50.6" r="1.2" fill="#FFFFFF"/>' +
+      '<path d="M47 62 q11 10 22 0" fill="none" stroke="' + INK + '" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<g transform="translate(84 98)"><rect x="0" y="6" width="26" height="30" rx="3" fill="' + GG_GOLD + '" stroke="' + INK + '" stroke-width="3.2"/>' +
+      '<path d="M6 8 Q6 -2 13 -2 Q20 -2 20 8" fill="none" stroke="' + INK + '" stroke-width="3"/></g>' +
+      '</svg>';
+  }
+
+  /* ---- Double or Nothing cover (from double-or-nothing handoff) ---- */
+  function quizLadder() {
+    var amts = ["$100", "$200", "$400"], s = "";
+    s += '<rect x="5" y="8" width="140" height="166" rx="16" fill="#3A2A6E" stroke="' + INK + '" stroke-width="4"/>';
+    s += '<rect x="14" y="16" width="122" height="150" rx="11" fill="#2A1E54"/>';
+    s += '<rect x="20" y="22" width="110" height="30" rx="8" fill="#FFC531" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<path d="M40 37 l4 -9 4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 z" fill="#FFFFFF" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    s += '<text x="92" y="43" text-anchor="middle" font-family="Lilita One, system-ui, sans-serif" font-size="17" fill="#2A1E54">$800</text>';
+    for (var i = 0; i < 3; i += 1) {
+      var y = 60 + i * 34, lit = i === 0;
+      s += '<rect x="20" y="' + y + '" width="110" height="28" rx="8" fill="' + (lit ? "#FFD761" : "rgba(255,255,255,0.12)") + '" stroke="' + (lit ? "#D9A514" : "rgba(255,255,255,0.3)") + '" stroke-width="' + (lit ? 3 : 2) + '"/>';
+      s += '<circle cx="36" cy="' + (y + 14) + '" r="8" fill="#FFC531" stroke="' + INK + '" stroke-width="2"/><text x="36" y="' + (y + 18) + '" text-anchor="middle" font-family="Lilita One, system-ui, sans-serif" font-size="10" fill="#B4870C">$</text>';
+      s += '<text x="84" y="' + (y + 19) + '" text-anchor="middle" font-family="Lilita One, system-ui, sans-serif" font-size="15" fill="' + (lit ? "#2A1E54" : "#FFFFFF") + '">' + amts[2 - i] + '</text>';
+    }
+    s += '<path d="M12 74 l10 -6 0 12 z" fill="#FFC531" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    return '<svg viewBox="0 0 150 180" aria-hidden="true">' + s + '</svg>';
+  }
+  function quizHost() {
+    var o = 'stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round"';
+    var skin = "#F6C89B", hair = "#5A3A22", suit = "#5B2DB0";
+    return '<svg class="cv-host" viewBox="0 0 120 150" aria-hidden="true">' +
+      '<ellipse cx="60" cy="145" rx="42" ry="5" fill="' + INK + '" opacity="0.15"/>' +
+      '<path d="M26 150 V118 Q26 94 60 94 Q94 94 94 118 V150 Z" fill="' + suit + '" ' + o + '/>' +
+      '<path d="M60 94 L49 118 L60 126 L71 118 Z" fill="#FFFFFF" ' + o + '/>' +
+      '<path d="M54 110 L60 116 L66 110 L64 122 H56 Z" fill="#FFC531" stroke="' + INK + '" stroke-width="2"/>' +
+      '<path d="M49 96 L60 108 L49 116 Z M71 96 L60 108 L71 116 Z" fill="#FFFFFF" ' + o + '/>' +
+      '<rect x="52" y="84" width="16" height="12" fill="#E0A878"/>' +
+      '<path d="M34 54 Q34 28 60 28 Q86 28 86 54 Q86 80 60 84 Q34 80 34 54 Z" fill="' + skin + '" ' + o + '/>' +
+      '<path d="M34 50 Q38 26 60 26 Q82 26 86 50 Q78 42 60 42 Q42 42 34 50 Z" fill="' + hair + '" ' + o + '/>' +
+      '<ellipse cx="39" cy="62" rx="4.5" ry="5.5" fill="#F4A9A0" opacity="0.6"/><ellipse cx="81" cy="62" rx="4.5" ry="5.5" fill="#F4A9A0" opacity="0.6"/>' +
+      '<circle cx="50" cy="59" r="4.2" fill="' + INK + '"/><circle cx="70" cy="59" r="4.2" fill="' + INK + '"/>' +
+      '<circle cx="51.4" cy="57.4" r="1.4" fill="#FFFFFF"/><circle cx="71.4" cy="57.4" r="1.4" fill="#FFFFFF"/>' +
+      '<path d="M48 70 q12 11 24 0" fill="none" stroke="' + INK + '" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<g transform="rotate(18 96 106)"><rect x="92" y="94" width="9" height="26" rx="4" fill="#9AA7BC" stroke="' + INK + '" stroke-width="2.6"/>' +
+      '<circle cx="96.5" cy="90" r="10" fill="' + INK + '"/></g></svg>';
+  }
+
   function scene(name, opts) {
     var o = opts || {}, s = "", tx = o.text !== false;
     if (name === "bessie") {
@@ -558,6 +676,17 @@
     } else if (name === "pricing") {
       s += place(tower(), 6, 40, 48, 128) + place(windsock(), 268, 114, 44, 57);
       s += g("cv-h1", place(plane({ pax: [0, 2, 3] }), 18, 92, 300, 129));
+    } else if (name === "goose") {
+      s += place(ggBarn(), 4, 70, 118, 98);
+      s += place(ggNest(), 8, 170, 104, 53);
+      s += place(ggCoin(), 274, 24, 38, 38);
+      s += g("cv-h1", place(ggGoose(), 150, 70, 158, 147));
+    } else if (name === "customer") {
+      s += place(custShop(), 2, 20, 150, 150);
+      s += g("cv-h1", place(custShopper(), 182, 72, 128, 149));
+    } else if (name === "quiz") {
+      s += place(quizLadder(), 8, 26, 158, 190);
+      s += g("cv-h1", place(quizHost(), 196, 60, 120, 150));
     }
     return '<svg class="cv-scene cv-' + name + '" viewBox="0 0 320 220" aria-hidden="true" overflow="visible">' + s + '</svg>';
   }

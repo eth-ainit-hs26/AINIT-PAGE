@@ -1,0 +1,284 @@
+/* game.css: GOLDEN GOOSE, the game screen (2026-12-10). Built on ../kit/kit.css (fonts, --tx, the top bar, .k-btn, the
+   coach, the end card), in the layout of SHIP OR FIX's css/game.css. The farm is .gg-field: the board of the 13 weeks
+   on the left, the goose this week and the nest, barn and the butcher's cart on the right; on a phone the board on top
+   and the farm under it. Light only. Colours: ../../COLOR.md (GOOSE turquoise, SOLD grey, KEEP blue, SELL amber). */
+
+body.k-game.gg { height: 100vh; height: 100dvh; overflow: hidden; }
+
+.gg-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+  padding: 12px 18px 16px;
+}
+
+/* ---- the HUD: WEEK and MONEY ---- */
+.gg-hud { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: stretch; }
+.gg-pill {
+  display: flex; align-items: center; gap: 12px;
+  background: #FFFFFF; border-radius: 18px; box-shadow: 0 4px 0 var(--k-edge);
+  padding: 7px 16px; transition: transform 160ms;
+}
+.gg-pill > svg { width: calc(30px * var(--tx)); height: calc(30px * var(--tx)); flex: 0 0 auto; }
+.gg-pill-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.gg-lab-s { font-family: var(--k-display); font-size: max(13px, calc(11px * var(--tx))); letter-spacing: 0.06em; color: var(--k-ink-2); line-height: 1.1; }
+.gg-val { display: flex; align-items: center; gap: 10px; }
+.gg-num { font-family: var(--k-display); font-size: calc(23px * var(--tx)); line-height: 1.05; white-space: nowrap; }
+.gg-num.neg { color: var(--k-red); }
+.gg-of { font-family: var(--k-display); font-size: calc(16px * var(--tx)); color: var(--k-ink-2); }
+.gg-week { flex: 1 1 auto; }
+.gg-week.practice .gg-num { display: none; }
+.gg-money { flex: 0 0 auto; }
+.gg-money .gg-num { min-width: 3em; }
+.gg-bump { animation: gg-bump 420ms ease-out; }
+@keyframes gg-bump { 30% { transform: scale(1.08); } }
+.gg-pips { display: flex; gap: 5px; }
+.gg-pips i { width: calc(15px * var(--tx)); height: calc(15px * var(--tx)); border-radius: 50%; background: #E3EAF4; box-shadow: inset 0 0 0 2px #CFD9E7; }
+.gg-pips i.now { background: #FFFFFF; box-shadow: inset 0 0 0 3px var(--k-gold-dark); }
+.gg-pips i.KEEP { background: #2F6BFF; box-shadow: none; }
+.gg-pips i.SELL { background: #FF9E1B; box-shadow: none; }
+.gg-pips i.sold { background: #C3CBDA; box-shadow: inset 0 0 0 2px #9AA7BC; }
+
+/* ---- the farmyard ---- */
+.gg-field {
+  position: relative; overflow: hidden; min-height: 0;
+  border-radius: 22px;
+  box-shadow: 0 0 0 4px #FFFFFF, 0 10px 24px rgba(34, 49, 77, 0.16);
+  background: linear-gradient(180deg, #EAF7D8 0%, #F3FAE6 70%, #E4F0C8 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+}
+.gg-window {
+  position: absolute; left: 0; right: 0; top: 0; height: 44%; overflow: hidden;
+  background: linear-gradient(180deg, #9ED8FF 0%, #CDEEFF 100%);
+  border-bottom: 6px solid #FFFFFF; box-shadow: 0 3px 0 #DDEBC4;
+}
+.gg-hills { position: absolute; left: 0; right: 0; bottom: 0; height: 48%; }
+.gg-hills svg, .gg-cloud svg { display: block; width: 100%; height: 100%; }
+.gg-cloud { position: absolute; width: 14%; min-width: 70px; aspect-ratio: 160 / 70; left: 100%; animation: gg-drift 90s linear infinite; }
+.gg-cloud.c1 { top: 10%; animation-delay: -30s; }
+.gg-cloud.c2 { top: 30%; width: 10%; animation-delay: -72s; opacity: 0.9; }
+@keyframes gg-drift { from { transform: translateX(0); } to { transform: translateX(-1400%); } }
+.gg-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; background: #E8CF94; border-top: 3px solid #D4B877; }
+
+/* the board of the weeks */
+.gg-board {
+  position: relative; z-index: 2; min-height: 0;
+  display: flex; flex-direction: column; gap: 6px;
+  background: #FFFFFF; border: 4px solid var(--k-ink); border-radius: 18px;
+  box-shadow: 0 6px 0 var(--k-ink), 0 14px 24px rgba(34, 49, 77, 0.18);
+  padding: 8px 12px 6px;
+}
+.gg-board-head {
+  align-self: flex-start;
+  font-family: var(--k-display); font-size: max(14px, calc(13px * var(--tx))); letter-spacing: 0.08em;
+  color: #FFFFFF; background: var(--k-ink); border-radius: 999px; padding: 3px 14px;
+}
+.gg-plot {
+  position: relative; flex: 1 1 auto; min-height: 0;
+  display: grid;
+  grid-template-rows: calc(42px * var(--tx)) repeat(2, minmax(0, 1fr)) auto;
+  column-gap: 0;
+}
+.gg-lane { grid-column: 2 / -1; border-radius: 12px; margin: 2px 0; }
+.gg-lane-GOOSE { background: #E5F8F6; }
+.gg-lane-SOLD { background: #ECEFF4; }
+.gg-lab { grid-column: 1; display: flex; align-items: center; padding-right: 10px; }
+.gg-col { grid-row: 1 / -1; border-radius: 10px; margin: 0 1px; }
+.gg-col.today { background: rgba(255, 197, 49, 0.3); box-shadow: inset 0 0 0 3px var(--k-gold); }
+.gg-trade { grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative; z-index: 2; }
+.gg-wnum { grid-row: 4; text-align: center; font-family: var(--k-display); font-size: max(12px, calc(11px * var(--tx))); color: var(--k-ink-2); padding: 2px 0 0; }
+.gg-wnum.today { color: var(--k-ink); }
+.gg-wcap { grid-column: 1; grid-row: 4; font-family: var(--k-display); font-size: max(13px, calc(11px * var(--tx))); color: var(--k-ink-2); padding-top: 2px; letter-spacing: 0.06em; }
+.gg-line { grid-column: 2 / -1; grid-row: 2 / 4; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.gg-line polyline { stroke: var(--k-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.gg-pts { display: contents; }
+.gg-pt { z-index: 4; display: grid; place-items: center; min-width: 0; min-height: 0; }
+.gg-pt .gg-st-pic { width: min(calc(46px * var(--tx)), 94%); }
+
+/* a state: the signboard, the word beside it where asked */
+.gg-st { display: inline-flex; align-items: center; gap: 8px; line-height: 1; }
+.gg-st-pic { display: block; width: calc(40px * var(--tx)); aspect-ratio: 132 / 102; flex: 0 0 auto; }
+.gg-st-pic svg { display: block; width: 100%; height: 100%; }
+.gg-pt .gg-st { width: 100%; justify-content: center; }
+.gg-st-word { font-family: var(--k-display); font-size: calc(15px * var(--tx)); letter-spacing: 0.03em; }
+.gg-s-GOOSE .gg-st-word { color: #0B776D; }
+.gg-s-SOLD .gg-st-word { color: #5A6578; }
+
+/* the trades row: a chip per week played, the money under it */
+.gg-chip {
+  display: inline-grid; place-items: center;
+  width: calc(24px * var(--tx)); height: calc(24px * var(--tx)); border-radius: 50%;
+  color: #FFFFFF; border: 2px solid var(--k-ink); flex: 0 0 auto;
+}
+.gg-chip svg { width: 64%; height: 64%; display: block; }
+.gg-chip.KEEP { background: #2F6BFF; }
+.gg-chip.SELL { background: #FF9E1B; color: var(--k-ink); }
+.gg-chip.auto { background: #C3CBDA; }
+.gg-chip-r { font-family: var(--k-display); font-size: max(13px, calc(10px * var(--tx))); white-space: nowrap; color: var(--k-ink-2); }
+.gg-chip-r.up { color: var(--k-green-text); }
+
+/* the yard: the goose this week, the nest, the barn and the butcher's cart */
+.gg-desk { position: relative; z-index: 2; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.gg-now {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: #FFFFFF; border: 4px solid var(--k-ink); border-radius: 18px;
+  box-shadow: 0 6px 0 var(--k-ink); padding: 8px 10px 10px;
+}
+.gg-now[data-state="GOOSE"] { background: #F2FCFA; }
+.gg-now[data-state="SOLD"] { background: #F3F5F8; }
+.gg-cap { font-family: var(--k-display); font-size: max(14px, calc(12px * var(--tx))); letter-spacing: 0.06em; color: var(--k-ink); background: var(--k-gold); border-radius: 999px; padding: 1px 10px; }
+.gg-holder { display: flex; justify-content: center; transform-origin: 50% 50%; }
+.gg-st.gg-big { flex-direction: column; gap: 4px; }
+.gg-st.gg-big .gg-st-pic { width: calc(112px * var(--tx)); }
+.gg-st.gg-big .gg-st-word { font-size: calc(20px * var(--tx)); }
+.gg-says { font-weight: 800; font-size: max(14px, calc(13px * var(--tx))); color: var(--k-ink-2); }
+.gg-yard { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; justify-content: space-around; gap: 8px; padding: 0 4px 2px; }
+.gg-prop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.gg-nestbox { width: calc(100px * var(--tx)); max-width: 30%; }
+.gg-nest { width: 100%; aspect-ratio: 120 / 60; }
+.gg-eggs { position: absolute; bottom: 36%; left: 50%; translate: -50% 0; width: 44%; aspect-ratio: 44 / 56; }
+.gg-egg-drop { width: 100%; height: 100%; }
+.gg-nest svg, .gg-cartbox svg, .gg-egg-drop svg, .gg-barn svg { display: block; width: 100%; height: 100%; }
+.gg-barn { width: calc(104px * var(--tx)); max-width: 32%; aspect-ratio: 120 / 100; opacity: 0.96; align-self: flex-end; margin-bottom: 2px; }
+.gg-cartbox { width: calc(96px * var(--tx)); max-width: 30%; aspect-ratio: 110 / 86; }
+.gg-flycoin { position: fixed; z-index: 80; width: 28px; height: 28px; pointer-events: none; }
+.gg-flycoin svg { width: 100%; height: 100%; display: block; }
+
+/* ---- the message line and the two moves ---- */
+.gg-msg {
+  justify-self: center; max-width: 100%;
+  min-height: calc(1.3em + 16px);
+  display: flex; align-items: center; justify-content: center;
+  background: #FFFFFF; border-radius: 999px; box-shadow: 0 4px 0 var(--k-edge);
+  padding: 8px 24px; font-weight: 800; font-size: calc(15px * var(--tx)); text-align: center;
+}
+.gg-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gg-act { position: relative; justify-content: flex-start; gap: 12px; min-height: calc(54px * var(--tx)); padding: 10px 16px; font-size: calc(24px * var(--tx)); border-radius: 18px; }
+.gg-act-KEEP { --b: #2F6BFF; --bd: #1F4FCC; }
+.gg-act-SELL { --b: #FF9E1B; --bd: #C27400; color: var(--k-ink); text-shadow: none; }
+.gg-act .gg-ic {
+  flex: 0 0 auto; width: calc(34px * var(--tx)); height: calc(34px * var(--tx)); border-radius: 50%;
+  background: #FFFFFF; color: var(--b); display: grid; place-items: center; box-shadow: inset 0 -3px 0 rgba(34, 49, 77, 0.14);
+}
+.gg-act .gg-ic svg { width: 62%; height: 62%; display: block; }
+.gg-act-sub {
+  margin-left: auto; font-family: var(--k-text); font-weight: 800; font-size: calc(15px * var(--tx));
+  color: var(--k-ink); text-shadow: none; background: #FFFFFF; border-radius: 999px; padding: 4px 14px; white-space: nowrap;
+}
+.gg-act kbd {
+  position: absolute; top: -9px; left: -7px;
+  font-family: var(--k-display); font-size: max(14px, calc(10px * var(--tx)));
+  color: var(--k-ink); text-shadow: none; background: #FFFFFF;
+  border: 2px solid var(--k-ink); border-radius: 8px; padding: 0 7px; line-height: 1.35;
+}
+
+/* ---- the end card: the other teams on the same weeks ---- */
+.gg-vs { margin: 2px 0 6px; }
+.gg-vs-cap { font-family: var(--k-display); font-size: max(14px, calc(11px * var(--tx))); letter-spacing: 0.06em; color: var(--k-ink-2); }
+.gg-vs-row { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.gg-vs-cell {
+  position: relative; flex: 1 1 0; max-width: 170px;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  background: var(--k-soft); border: 2px solid var(--k-edge); border-radius: 14px; padding: 5px 8px 6px;
+}
+.gg-vs-cell.win { border-color: var(--k-gold); background: #FFF7DA; }
+.gg-vs-you { box-shadow: inset 0 0 0 2px #0B776D; }
+.gg-vs-name { font-family: var(--k-display); font-size: max(14px, calc(11px * var(--tx))); letter-spacing: 0.04em; white-space: nowrap; }
+.gg-vs-money { font-family: var(--k-display); font-weight: 400; font-size: calc(20px * var(--tx)); color: var(--k-green-text); }
+.gg-crown { position: absolute; top: -13px; right: -6px; width: 26px; height: 26px; rotate: 14deg; }
+.gg-crown svg { width: 100%; height: 100%; display: block; }
+.k-chip .gg-chip { width: 1.5em; height: 1.5em; }
+.k-chip .gg-chip svg { width: 64%; height: 64%; }
+
+/* ---- the title screen ---- */
+.gg-title { display: none; }
+.gg-stage[data-mode="title"] { grid-template-rows: minmax(0, 1fr); }
+.gg-stage[data-mode="title"] .gg-hud,
+.gg-stage[data-mode="title"] .gg-msg,
+.gg-stage[data-mode="title"] .gg-acts,
+.gg-stage[data-mode="title"] .gg-board,
+.gg-stage[data-mode="title"] .gg-cap,
+.gg-stage[data-mode="title"] .gg-says { display: none; }
+.gg-stage[data-mode="title"] .gg-field { grid-template-columns: 1fr; }
+.gg-stage[data-mode="title"] .gg-desk { position: absolute; right: 4%; bottom: 3%; width: 26%; height: 50%; }
+.gg-stage[data-mode="title"] .gg-now { padding: 8px; }
+.gg-stage[data-mode="title"] .gg-st.gg-big .gg-st-word { display: none; }
+.gg-stage[data-mode="title"] .gg-title {
+  display: flex; position: absolute; z-index: 20; left: 50%; top: 4%; translate: -50% 0;
+  width: min(820px, 92%); flex-direction: column; align-items: center; gap: 12px; text-align: center;
+}
+.gg-logo {
+  margin: 0; display: flex; flex-direction: column; align-items: center;
+  font-family: var(--k-display); font-weight: 400; line-height: 0.98; letter-spacing: 0.02em; color: #FFFFFF;
+  text-shadow:
+    4px 0 0 #22314D, -4px 0 0 #22314D, 0 4px 0 #22314D, 0 -4px 0 #22314D,
+    3px 3px 0 #22314D, -3px -3px 0 #22314D, 3px -3px 0 #22314D, -3px 3px 0 #22314D,
+    0 9px 0 #22314D, 0 12px 14px rgba(34, 49, 77, 0.3);
+}
+.gg-logo .l1 { font-size: min(calc(52px * var(--tx)), 12vw); color: #FFE08A; }
+.gg-logo .l2 { font-size: min(calc(80px * var(--tx)), 18vw); color: #FFC531; }
+.gg-ribbon {
+  font-family: var(--k-display); font-size: calc(19px * var(--tx)); letter-spacing: 0.08em;
+  color: var(--k-ink); background: #FFC531; padding: 6px 24px; border-radius: 10px; rotate: -2deg; box-shadow: 0 4px 0 #D4A017;
+}
+.gg-tagline { font-weight: 800; font-size: calc(16px * var(--tx)); background: #FFFFFF; border-radius: 16px; padding: 10px 20px; box-shadow: 0 4px 0 var(--k-edge); max-width: 100%; }
+.gg-title-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 4px; }
+.gg-title-best { font-family: var(--k-display); font-size: calc(15px * var(--tx)); color: var(--k-ink); background: rgba(255, 255, 255, 0.85); border-radius: 999px; padding: 3px 14px; }
+
+/* ---- phones: the board on top, the yard under it ---- */
+@media (max-width: 560px) {
+  .gg-stage { padding: 8px 10px 10px; gap: 8px; }
+  .gg-pill { padding: 6px 10px; gap: 8px; }
+  .gg-pips { gap: 2px; }
+  .gg-pips i { width: 11px; height: 11px; }
+  .gg-field { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px; padding: 8px; }
+  .gg-board { padding: 6px 6px 4px; border-width: 3px; }
+  .gg-board-head { display: none; }
+  .gg-plot { grid-template-rows: 34px repeat(2, minmax(0, 1fr)) auto; }
+  .gg-lab .gg-st-word { display: none; }
+  .gg-lab .gg-st-pic { width: 28px; }
+  .gg-lab { padding-right: 4px; }
+  .gg-wcap { display: none; }
+  .gg-pt .gg-st-pic { width: min(calc(34px * var(--tx)), 96%); }
+  .gg-chip { width: 19px; height: 19px; }
+  .gg-chip-r { font-size: 12px; letter-spacing: -0.04em; }
+  .gg-plus { display: none; }
+  .gg-desk { flex-direction: row; align-items: stretch; gap: 8px; }
+  .gg-now { flex: 1 1 52%; padding: 6px; border-width: 3px; justify-content: center; }
+  .gg-st.gg-big .gg-st-pic { width: 76px; }
+  .gg-st.gg-big .gg-st-word { font-size: 16px; }
+  .gg-says { display: none; }
+  .gg-yard { flex: 1 1 48%; }
+  .gg-barn { display: none; }
+  .gg-nestbox { max-width: 44%; }
+  .gg-cartbox { max-width: 44%; }
+  .gg-msg { border-radius: 16px; padding: 6px 12px; }
+  .gg-acts { gap: 8px; }
+  .gg-act { flex-direction: column; gap: 4px; padding: 8px 4px 10px; font-size: 20px; }
+  .gg-act-sub { margin-left: 0; font-size: 14px; padding: 2px 8px; white-space: normal; }
+  .gg-act kbd { display: none; }
+  .gg-stage[data-mode="title"] .gg-field { grid-template-rows: 1fr; }
+  .gg-stage[data-mode="title"] .gg-desk { right: 50%; translate: 50% 0; width: 72%; height: 32%; }
+  .gg-vs-row { gap: 5px; }
+  .gg-vs-cell { padding: 4px 4px 5px; }
+  .gg-vs-name { font-size: 14px; white-space: normal; }
+}
+@media (max-height: 560px) {
+  body.k-game.gg { height: auto; overflow: auto; }
+  .gg-stage { min-height: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gg-cloud { animation-play-state: paused !important; }
+  .gg-bump { animation: none !important; }
+}
+.gg .k-end-actions { margin-top: 10px; gap: 10px; }
+.gg .k-end-big { line-height: 1; }
