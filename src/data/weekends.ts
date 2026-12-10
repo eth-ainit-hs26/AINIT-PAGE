@@ -729,7 +729,7 @@ export const weekends: Weekend[] = [
         // agenda. put it back", the arcade "Press Start" (w3-cx-private 01_arcade), four games with The Trading Bot.
         links: [
           { label: 'Aristotle, Groundhog Day and business cases of RL', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
-          { label: 'Press Start, four games', url: viz(3, 'arcade') },
+          { label: 'Press Start, five games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
         ],
       },

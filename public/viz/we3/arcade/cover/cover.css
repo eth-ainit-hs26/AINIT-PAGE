@@ -1,5 +1,5 @@
 /* Cabinet Row: the cover of PRESS START as a daylight arcade hall (design round of 2026-11-17).
-   A lit sign with bulbs says PRESS START; arcade cabinets (four since 2026-12-10) stand on a chequered floor, one per game, each with
+   A lit sign with bulbs says PRESS START; arcade cabinets (five since 2026-12-10) stand on a chequered floor, one per game, each with
    its name on a lit marquee, its subtitle over the screen, the game's own scene on the screen, a control panel and
    a card that says how the game goes. The selected cabinet steps out under a warm light, its marquee and its PLAY
    button lit, its screen awake. Bungee for the signs, Rubik for the words (both SIL OFL, fonts/). Words grow by 1.4
@@ -16,8 +16,8 @@
   --violet: #7A3FE0;
   --sign: 'Bungee', 'Arial Black', 'Helvetica Neue', sans-serif;
   --text: 'Rubik', 'Helvetica Neue', Arial, sans-serif;
-  --cw: min(19.5vw, 30vh, 250px);
-  --cgap: clamp(16px, 2.6vw, 40px);
+  --cw: min(16.6vw, 30vh, 236px);
+  --cgap: clamp(12px, 1.8vw, 32px);
   --fl: 92px;
 }
 @media (min-width: 1080px) and (min-height: 740px) {
@@ -109,7 +109,7 @@ a, button { touch-action: manipulation; }
 /* ==== the row of cabinets ==== */
 .row {
   margin-top: auto;
-  display: grid; grid-template-columns: repeat(4, var(--cw)); column-gap: var(--cgap);
+  display: grid; grid-template-columns: repeat(5, var(--cw)); column-gap: var(--cgap);
   align-items: end;
   padding: 22px 0 calc(var(--fl) - 34px);
 }
@@ -142,8 +142,8 @@ a, button { touch-action: manipulation; }
     1.7px 1.7px 0 var(--ink), -1.7px -1.7px 0 var(--ink), 1.7px -1.7px 0 var(--ink), -1.7px 1.7px 0 var(--ink),
     0 4px 0 var(--ink);
 }
-.nm .l { font-size: calc(18px * var(--tx)); white-space: nowrap; }
-.nm .l.s { font-size: calc(12.5px * var(--tx)); margin-bottom: 2px; }
+.nm .l { font-size: min(calc(18px * var(--tx)), calc(var(--cw) * 0.105)); white-space: nowrap; }
+.nm .l.s { font-size: min(calc(12.5px * var(--tx)), calc(var(--cw) * 0.073)); margin-bottom: 2px; }
 .nm b { font-weight: 400; color: var(--gold); }
 .nm b.r { color: #FF6A4D; }
 .bez {

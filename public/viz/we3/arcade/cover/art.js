@@ -4,7 +4,8 @@
    anymal/js/art.js; the plane (with its passengers), the tower and the windsock from last-minute-pricing/js/art.js.
    Changes: text inside a drawing is optional (opts.text false leaves the sign blank), each plane gets ids of its own,
    the kennel's sign is set larger. New: the scenes (CoverArt.scene). Since 2026-12-10 the price tiles and the bot of
-   trading-bot/js/art.js, and a fourth scene, "trading" (a price board and the bot). */
+   trading-bot/js/art.js, and a fourth scene, "trading" (a price board and the bot). Since the same day the window faces, the rocket,
+   its pad and the toolbox of ship-or-fix/js/art.js, and a fifth scene, "ship" (the STABLE window and the rocket). */
 (function () {
   "use strict";
   var INK = "#22314D";
@@ -304,6 +305,87 @@
     return '<svg viewBox="0 0 180 120" aria-hidden="true">' + s + '</svg>';
   }
 
+  /* ==== Ship or Fix (2026-12-10): the window faces, the rocket, its pad and the toolbox, copied from
+     ship-or-fix/js/art.js (the faces are the live coding's, 08_live_coding/source/shared/sof-notation.js) ==== */
+  var NAVY = "#1E1442";
+  var SOF = {
+    STABLE: { fill: "#2EC4B6" }, BUGGY: { fill: "#D81B60" },
+    SHIP: { fill: "#2F6BFF", dark: "#1F4FCC" }, FIX: { fill: "#FF9E1B", dark: "#C27400" }
+  };
+  function sofSvg(vb, body) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + body + "</svg>"; }
+  function sofStar(x, y, r, fill) {
+    return '<path d="M' + x + " " + (y - r) + " Q" + x + " " + y + " " + (x + r) + " " + y + " Q" + x + " " + y + " " + x + " " + (y + r) +
+      " Q" + x + " " + y + " " + (x - r) + " " + y + " Q" + x + " " + y + " " + x + " " + (y - r) + ' Z" fill="' + (fill || "#FFC736") +
+      '" stroke="' + NAVY + '" stroke-width="1.4" stroke-linejoin="round"/>';
+  }
+  function sofBug(x, y, sc, rot) {
+    var st = 'stroke="' + NAVY + '"';
+    return '<g transform="translate(' + x + " " + y + ") rotate(" + rot + ") scale(" + sc + ')">' +
+      '<path d="M-5 -2 L-11 -6 M-6 3 L-12 3.5 M-5 7.5 L-10 11.5 M5 -2 L11 -6 M6 3 L12 3.5 M5 7.5 L10 11.5" ' + st +
+      ' stroke-width="2" stroke-linecap="round" fill="none"/>' +
+      '<path d="M-1.6 -11 Q-4 -16 -7 -16.4 M1.6 -11 Q4 -16 7 -16.4" ' + st + ' stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="-7" cy="-16.4" r="1.4" fill="' + NAVY + '"/><circle cx="7" cy="-16.4" r="1.4" fill="' + NAVY + '"/>' +
+      '<circle cx="0" cy="-8" r="4.8" fill="' + NAVY + '"/>' +
+      '<ellipse cx="0" cy="3.2" rx="7.6" ry="9" fill="' + SOF.BUGGY.fill + '" ' + st + ' stroke-width="2"/>' +
+      '<path d="M0 -5.6 V12" ' + st + ' stroke-width="1.6"/>' +
+      '<circle cx="-3.5" cy="1.4" r="1.7" fill="' + NAVY + '"/><circle cx="3.6" cy="5.8" r="1.5" fill="' + NAVY + '"/>' +
+      '<circle cx="-2.9" cy="7.6" r="1.2" fill="' + NAVY + '"/><circle cx="3.1" cy="-0.2" r="1.1" fill="' + NAVY + '"/>' +
+      '<circle cx="-1.8" cy="-8.9" r="1.35" fill="#FFFFFF"/><circle cx="1.8" cy="-8.9" r="1.35" fill="#FFFFFF"/>' +
+      "</g>";
+  }
+  function sofFace(state, opts) {
+    opts = opts || {};
+    var mini = !!opts.mini, c = SOF[state] || SOF.STABLE;
+    var o = 'stroke="' + NAVY + '" stroke-width="3" stroke-linejoin="round"';
+    var s = [];
+    s.push('<rect x="6" y="6" width="116" height="86" rx="13" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>');
+    s.push('<rect x="10" y="10" width="116" height="86" rx="13" fill="' + NAVY + '"/>');
+    s.push('<rect x="6" y="6" width="116" height="86" rx="13" fill="#FFFFFF" ' + o + "/>");
+    s.push('<path data-fill="1" d="M6 19 Q6 6 19 6 H109 Q122 6 122 19 V26 H6 Z" fill="' + c.fill + '" ' + o + "/>");
+    [18, 29, 40].forEach(function (x) { s.push('<circle cx="' + x + '" cy="16" r="3.3" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="1.7"/>'); });
+    if (state === "BUGGY") {
+      s.push('<path d="M47 47 L56 56 M56 47 L47 56 M72 47 L81 56 M81 47 L72 56" stroke="' + NAVY + '" stroke-width="3.2" stroke-linecap="round"/>');
+      s.push('<path d="M50 70 Q53.5 65.5 57 70 T64 70 T71 70 T78 70" fill="none" stroke="' + NAVY + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>');
+      s.push('<path d="M89 41 Q94 49 89 53 Q84 49 89 41 Z" fill="#8FD8FF" stroke="' + NAVY + '" stroke-width="1.7" stroke-linejoin="round"/>');
+      if (!mini) s.push('<path d="M114 27 L106 41 L113 50 L105 63" fill="none" stroke="' + NAVY + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+      if (mini) s.push(sofBug(101, 73, 1.05, 24));
+      else s.push(sofBug(101, 75, 0.95, 24), sofBug(24, 52, 0.82, -32));
+    } else {
+      s.push('<ellipse cx="52" cy="51" rx="3.8" ry="5.4" fill="' + NAVY + '"/><ellipse cx="76" cy="51" rx="3.8" ry="5.4" fill="' + NAVY + '"/>');
+      s.push('<circle cx="53.4" cy="48.5" r="1.4" fill="#FFFFFF"/><circle cx="77.4" cy="48.5" r="1.4" fill="#FFFFFF"/>');
+      s.push('<path d="M50 63 Q64 77 78 63" fill="none" stroke="' + NAVY + '" stroke-width="3.4" stroke-linecap="round"/>');
+      s.push('<ellipse cx="41" cy="62" rx="5.2" ry="3.1" fill="#FF8FB1" opacity="0.8"/><ellipse cx="87" cy="62" rx="5.2" ry="3.1" fill="#FF8FB1" opacity="0.8"/>');
+      if (!mini) s.push(sofStar(103, 44, 6.5), sofStar(26, 76, 5), sofStar(108, 78, 3.6, "#FFFFFF"));
+    }
+    return sofSvg("0 0 132 102", s.join(""));
+  }
+  function sofRocket(flame) {
+    var c = SOF.SHIP, i = 'stroke="' + NAVY + '" stroke-width="3" stroke-linejoin="round"';
+    return sofSvg("0 0 80 120",
+      (flame ? '<path class="sf-flame" d="M30 92 Q40 126 50 92 Z" fill="#FFC736" stroke="#FF6B2C" stroke-width="3" stroke-linejoin="round"/>' : "") +
+      '<path d="M22 64 L8 88 L24 86 Z" fill="' + c.dark + '" ' + i + '/>' +
+      '<path d="M58 64 L72 88 L56 86 Z" fill="' + c.dark + '" ' + i + '/>' +
+      '<path d="M40 4 C58 18 62 46 56 90 H24 C18 46 22 18 40 4 Z" fill="' + c.fill + '" ' + i + '/>' +
+      '<path d="M30 20 Q34 12 40 9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>' +
+      '<circle cx="40" cy="44" r="10" fill="#EAF6FF" ' + i + '/><circle cx="37" cy="41" r="3" fill="#FFFFFF"/>' +
+      '<rect x="26" y="86" width="28" height="8" rx="3" fill="' + NAVY + '"/>');
+  }
+  function sofPad() {
+    return sofSvg("0 0 120 26",
+      '<rect x="4" y="4" width="112" height="12" rx="5" fill="#C9D3E6" stroke="' + NAVY + '" stroke-width="3"/>' +
+      '<path d="M18 16 L12 24 M102 16 L108 24" stroke="' + NAVY + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M30 10 H42 M54 10 H66 M78 10 H90" stroke="#FFC736" stroke-width="3" stroke-linecap="round"/>');
+  }
+  function sofToolbox() {
+    var c = SOF.FIX, i = 'stroke="' + NAVY + '" stroke-width="3" stroke-linejoin="round"';
+    return sofSvg("0 0 100 70",
+      '<path d="M34 18 V8 H66 V18" fill="none" stroke="' + NAVY + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<rect x="6" y="18" width="88" height="46" rx="8" fill="' + c.fill + '" ' + i + '/>' +
+      '<path d="M6 34 H94" stroke="' + NAVY + '" stroke-width="3"/>' +
+      '<rect x="42" y="29" width="16" height="10" rx="3" fill="#FFFFFF" ' + i + '/>' +
+      '<path d="M14 24 Q20 21 28 21" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>');
+  }
+
   /* ==== sky ==== */
   function cloud() {
     return '<svg viewBox="0 0 160 70" aria-hidden="true"><path d="M24 62 q-20 0 -20 -16 q0 -16 20 -16 q2 -22 28 -22 q18 0 26 14 q8 -10 22 -8 q22 4 20 24 q20 0 20 12 q0 12 -18 12 z" fill="#FFFFFF"/></svg>';
@@ -336,6 +418,11 @@
     } else if (name === "trading") {
       s += place(board(), 8, 34, 186, 124);
       s += g("cv-h1", place(bot("happy"), 196, 66, 116, 145));
+    } else if (name === "ship") {
+      s += place(sofFace("STABLE"), 4, 52, 166, 128);
+      s += place(sofToolbox(), 112, 160, 66, 46);
+      s += place(sofPad(), 196, 186, 112, 24);
+      s += g("cv-h1", place(sofRocket(true), 212, 36, 80, 154));
     } else if (name === "pricing") {
       s += place(tower(), 6, 40, 48, 128) + place(windsock(), 268, 114, 44, 57);
       s += g("cv-h1", place(plane({ pax: [0, 2, 3] }), 18, 92, 300, 129));
@@ -356,6 +443,10 @@
     } else if (name === "trading") {
       s += place(spark("#FFFFFF"), 18, 26, 22, 22);
       s += g("cv-h1", place(bot("happy"), 52, 20, 124, 155));
+    } else if (name === "ship") {
+      s += place(spark("#FFFFFF"), 18, 26, 22, 22);
+      s += place(sofFace("STABLE"), 6, 70, 130, 100);
+      s += g("cv-h1", place(sofRocket(true), 140, 10, 70, 135));
     } else if (name === "pricing") {
       s += place(cloud(), 4, 120, 80, 35) + place(cloud(), 150, 18, 64, 28);
       s += g("cv-h1", '<g transform="rotate(-11 110 96)">' + place(plane({ pax: [0, 2, 3], shadow: false }), -6, 44, 232, 99) + '</g>');
@@ -384,6 +475,7 @@
   window.CoverArt = {
     INK: INK, place: place, van: van, garage: garage, dog: dog, ghost: ghost, bone: bone, kennel: kennel, tree: tree,
     bush: bush, flower: flower, plane: plane, tower: tower, windsock: windsock, priceTile: priceTile, bot: bot, board: board,
+    sofFace: sofFace, sofRocket: sofRocket, sofPad: sofPad, sofToolbox: sofToolbox,
     spark: spark, cloud: cloud, hills: hills, star: star, scene: scene,
     hero: hero, plant: plant, gamepad: gamepad
   };
