@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Project 3: POMO training and inference</title>
+<title>Project 3: POMO training, inference and masking</title>
 <!--
   Project 3 (weekend 3): how POMO trains and how it solves an instance, for the notebook of w3-project-private
   (project3_student.ipynb, project3_solution.ipynb), which links here. One page with two tabs, each with the
-  pseudocode and an animation; #training and #inference open a tab directly.
+  pseudocode and an animation; #training, #inference and #masking open a tab directly. The masking tab was added
+  on 2026-12-10, after explain_plots.plot_masking_step() of the notebook (Section 3.3), animated step by step.
   The two animations were visualizations/pomo_training.html and visualizations/pomo_inference.html of that
   repository, embedded in the notebook until 2026-12-10. Their code is unchanged except that each runs in its own
   function with its own id prefix (t-, i-) and highlights the pseudocode lines of its current phase.
@@ -125,18 +126,34 @@
   #tab-inference .bar .lab{font-size:11px}
   .crown{position:absolute;top:-16px;font-size:13px;opacity:0;transition:opacity .35s}
   .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+  /* masking animation */
+  select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#f9fafb}
+  .algo a{color:#2563eb}
+  .mstate{font-size:13px;line-height:1.8;margin-top:6px}
+  .capbar{display:inline-block;width:90px;height:9px;border:1px solid var(--line);border-radius:5px;vertical-align:middle;overflow:hidden}
+  .capbar span{display:block;height:100%;background:#2563eb;transition:width .4s}
+  .sw{display:inline-block;width:11px;height:11px;border:1.5px solid;border-radius:50%;vertical-align:middle;margin:0 4px 0 8px}
+  .sw:first-child{margin-left:0}
+  table.mt{border-collapse:collapse;margin-top:10px;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums}
+  table.mt th,table.mt td{border:1px solid #e5e7eb;padding:3px 8px;text-align:center}
+  table.mt th{background:#f9fafb;color:var(--muted);font-weight:600}
+  table.mt tr.chosen td{background:#dcfce7;font-weight:700}
+  table.mt .ninf{color:#dc2626;font-weight:700}
+  table.mt .why{color:var(--muted);font-size:11px}
 </style>
 </head>
 <body>
-  <h1>Project 3: POMO training and inference</h1>
+  <h1>Project 3: POMO training, inference and masking</h1>
   <p class="lead">How the actor of Project 3 learns to solve the capacitated vehicle routing problem (CVRP) with
-    POMO, and how the trained actor then solves a new instance. Each tab gives the pseudocode, with the step of the
-    notebook that implements each line, and an animation on a toy instance with 8 customers. While the animation
+    POMO, how the trained actor then solves a new instance, and how masking keeps every tour feasible. Each tab
+    gives the pseudocode, with the step of the notebook that implements each line, and an animation on a toy instance
+    with 8 customers. While the animation
     plays, the lines of the pseudocode it is showing are highlighted.</p>
 
   <nav class="tabs">
     <a href="#training" data-tab="training">Training</a>
     <a href="#inference" data-tab="inference">Inference</a>
+    <a href="#masking" data-tab="masking">Masking</a>
   </nav>
 
   <!-- ============================== TRAINING ============================== -->
@@ -152,7 +169,7 @@
         <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><span class="kw">for</span> every instance <i class="v">j</i> and every start <i class="v">i</i> ∈ {1, …, <i class="v">N</i>}, <span class="kw">in parallel</span>:</td><td class="ref">group state, <i class="v">B</i> × <i class="v">N</i> tours</td></tr>
         <tr data-ph="rollout"><td class="n">6</td><td class="code i3"><i class="v">τ<sub>j</sub><sup>i</sup></i> ← (0, <i class="v">i</i>) <span class="cm">  depot first, then customer <i class="v">i</i>: both actions are forced</span></td><td class="ref">steps 2 and 3</td></tr>
         <tr data-ph="rollout"><td class="n">7</td><td class="code i3"><span class="kw">while</span> <i class="v">τ<sub>j</sub><sup>i</sup></i> is not finished:</td><td class="ref">step 4</td></tr>
-        <tr data-ph="rollout"><td class="n">8</td><td class="code i4"><span class="kw">sample</span> the next node <i class="v">a</i> ~ <i class="v">π<sub>θ</sub></i>( · | <i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  infeasible nodes are masked</span></td><td class="ref">steps 4b and 4c</td></tr>
+        <tr data-ph="rollout"><td class="n">8</td><td class="code i4"><span class="kw">sample</span> the next node <i class="v">a</i> ~ <i class="v">π<sub>θ</sub></i>( · | <i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  infeasible nodes are <a href="#masking">masked</a></span></td><td class="ref">steps 4b and 4c</td></tr>
         <tr data-ph="rollout"><td class="n">9</td><td class="code i4">append <i class="v">a</i> to <i class="v">τ<sub>j</sub><sup>i</sup></i>, and record its probability</td><td class="ref">steps 4d and 4e</td></tr>
         <tr data-ph="returns"><td class="n">10</td><td class="code i3"><i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) ← −cost(<i class="v">τ<sub>j</sub><sup>i</sup></i>)</td><td class="ref">step 5a, from <code>env.step</code></td></tr>
         <tr data-ph="baseline"><td class="n">11</td><td class="code i2"><i class="v">b<sub>j</sub></i> ← <sup>1</sup>⁄<sub><i class="v">N</i></sub> Σ<sub><i class="v">i</i></sub> <i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  the baseline of instance <i class="v">j</i></span></td><td class="ref">step 5c</td></tr>
@@ -243,7 +260,7 @@
         <tr data-ph="rollout"><td class="n">2</td><td class="code"><span class="kw">for</span> every start <i class="v">i</i> ∈ {1, …, <i class="v">N</i>}, <span class="kw">in parallel</span>:</td><td class="ref">group state, <i class="v">N</i> tours</td></tr>
         <tr data-ph="rollout"><td class="n">3</td><td class="code i1"><i class="v">τ<sup>i</sup></i> ← (0, <i class="v">i</i>) <span class="cm">  depot first, then customer <i class="v">i</i>: both actions are forced</span></td><td class="ref">steps 2 and 3</td></tr>
         <tr data-ph="rollout"><td class="n">4</td><td class="code i1"><span class="kw">while</span> <i class="v">τ<sup>i</sup></i> is not finished:</td><td class="ref">step 4</td></tr>
-        <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><i class="v">a</i> ← <span class="kw">argmax</span><sub><i class="v">a</i></sub> <i class="v">π<sub>θ</sub></i>(<i class="v">a</i> | <i class="v">τ<sup>i</sup></i>) <span class="cm">  greedy: the most probable feasible node</span></td><td class="ref">steps 4a and 4b</td></tr>
+        <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><i class="v">a</i> ← <span class="kw">argmax</span><sub><i class="v">a</i></sub> <i class="v">π<sub>θ</sub></i>(<i class="v">a</i> | <i class="v">τ<sup>i</sup></i>) <span class="cm">  greedy: the most probable <a href="#masking">feasible</a> node</span></td><td class="ref">steps 4a and 4b</td></tr>
         <tr data-ph="rollout"><td class="n">6</td><td class="code i2">append <i class="v">a</i> to <i class="v">τ<sup>i</sup></i></td><td class="ref">steps 5 and 6</td></tr>
         <tr data-ph="rollout"><td class="n">7</td><td class="code i1"><i class="v">R</i>(<i class="v">τ<sup>i</sup></i>) ← −cost(<i class="v">τ<sup>i</sup></i>)</td><td class="ref">from <code>env.step</code></td></tr>
         <tr data-ph="best"><td class="n">8</td><td class="code"><i class="v">k</i>* ← <span class="kw">argmax</span><sub><i class="v">i</i></sub> <i class="v">R</i>(<i class="v">τ<sup>i</sup></i>) <span class="cm">  the cheapest of the <i class="v">N</i> tours</span></td><td class="ref">step 7</td></tr>
@@ -293,6 +310,60 @@
       <div id="i-result"></div>
     </div>
   </div>
+  </section>
+
+  <!-- ============================== MASKING ============================== -->
+  <section id="tab-masking" hidden>
+    <div class="algo">
+      <h2>Masking at one decoding step</h2>
+      <table>
+        <tr><td class="n"></td><td class="code"><span class="kw">State</span> of a tour <i class="v">τ</i>: the current node, the visited customers, the remaining capacity rem, finished or not</td><td class="ref">Section 4.1: <code>GROUP_STATE</code></td></tr>
+        <tr data-ph="scores"><td class="n">1</td><td class="code">the decoder gives every node <i class="v">n</i> = 0, …, <i class="v">N</i> a score <i class="v">u<sub>n</sub></i> <span class="cm">  from the graph, the current node and rem</span></td><td class="ref">decoder, <code>grouped_actor.py</code></td></tr>
+        <tr data-ph="mask"><td class="n">2</td><td class="code">mask<sub><i class="v">n</i></sub> ← −∞ if customer <i class="v">n</i> is already visited, 0 otherwise</td><td class="ref"><code>move_to</code>: Status 5, Status Edit 2b</td></tr>
+        <tr data-ph="mask"><td class="n">3</td><td class="code">mask<sub>0</sub> ← −∞ if the vehicle is at the depot <span class="cm">  no empty routes</span></td><td class="ref"><code>move_to</code>: Status 5, Status Edit 1</td></tr>
+        <tr data-ph="mask"><td class="n">4</td><td class="code">mask<sub><i class="v">n</i></sub> ← −∞ if the demand <i class="v">d<sub>n</sub></i> &gt; rem</td><td class="ref"><code>move_to</code>: Status Edit 2a and 2c</td></tr>
+        <tr data-ph="mask"><td class="n">5</td><td class="code">mask<sub>0</sub> ← 0 if <i class="v">τ</i> is finished <span class="cm">  a finished tour stays at the depot</span></td><td class="ref"><code>move_to</code>: Status Edit 2d</td></tr>
+        <tr data-ph="softmax"><td class="n">6</td><td class="code"><i class="v">p<sub>n</sub></i> ← softmax(<i class="v">u</i> + mask)<sub><i class="v">n</i></sub> <span class="cm">  a masked node gets probability exactly 0</span></td><td class="ref">decoder, <code>grouped_actor.py</code></td></tr>
+        <tr data-ph="softmax"><td class="n">7</td><td class="code">choose the next node <i class="v">a</i>: <span class="kw">sample</span> from <i class="v">p</i> in training, <span class="kw">argmax</span> at inference</td><td class="ref"><code>TRAIN</code> 4c, <code>solve_with_POMO_actor</code> 4b</td></tr>
+        <tr data-ph="move"><td class="n">8</td><td class="code">move to <i class="v">a</i>: a customer is marked visited and rem ← rem − <i class="v">d<sub>a</sub></i>; at the depot rem ← capacity</td><td class="ref"><code>env.step</code> → <code>move_to</code>: Status 1 to 4</td></tr>
+      </table>
+      <div class="note">
+        <p><b>In the code.</b> <code>move_to</code> builds the mask of the next step right after each move and stores it in <code>ninf_mask</code>; the decoder adds it to the scores before the softmax. Since exp(−∞) = 0, a masked node can never be chosen, in training or at inference, and the actor never has to learn the rules of the CVRP.</p>
+        <p>The scores here are toy values (closer nodes score higher; the depot lower, the more capacity is left), not the output of a trained model. The animation takes the argmax, as at inference.</p>
+      </div>
+    </div>
+
+    <p class="sub">Synthetic data, same fixed 8-customer instance (capacity 30) as the other tabs. Follow one tour
+       τ<sub>j</sub> decision by decision: score, mask, softmax, move.</p>
+    <div class="controls">
+      <button id="m-play" class="primary">▶ Play</button>
+      <button id="m-step">Step ▸</button>
+      <button id="m-reset">⟲ Reset</button>
+      <span class="chip">speed</span>
+      <input id="m-speed" type="range" min="1" max="5" value="3"/>
+      <span class="chip">start customer j</span>
+      <select id="m-start"></select>
+      <span class="badge" id="m-badge">action 3</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2 id="m-maptitle">1 · the state of tour τ</h2>
+        <svg id="m-map" viewBox="0 0 100 86"></svg>
+        <div class="mstate" id="m-state"></div>
+        <div class="legend">
+          <span class="sw" style="background:#cde2fb;border-color:#2563eb"></span>feasible
+          <span class="sw" style="background:#e5e7eb;border-color:#9ca3af"></span>masked
+          <span class="sw" style="background:#dcfce7;border-color:#16a34a"></span>chosen
+          · the ring marks the vehicle; <b>d</b> is the demand of a customer.
+        </div>
+      </div>
+      <div class="card">
+        <h2>2 · scores, mask and probabilities of the next node</h2>
+        <svg id="m-bars" viewBox="0 0 560 235"></svg>
+        <div class="phase" id="m-phase"></div>
+        <table class="mt" id="m-table"></table>
+      </div>
+    </div>
   </section>
 
 <script>
@@ -858,12 +929,225 @@ reset();
 return {pause(){ if(timer){ play(); } }};
 })();
 
-/* ---------- tabs: #training (default) and #inference; switching pauses the hidden animation ---------- */
+/* ========== masking animation: one tour, decision by decision (score, mask, softmax, move) ========== */
+const anim_masking = (function(){
+const root=document.getElementById('tab-masking'), $=id=>document.getElementById('m-'+id);
+const NS='http://www.w3.org/2000/svg';
+/* same toy instance as the other tabs */
+const PTS=[[50,42],[18,18],[40,12],[66,15],[85,30],[80,62],[55,74],[28,66],[12,44]];
+const DEM=[0,9,8,10,7,9,8,10,9], CAP=30, NC=8, N1=NC+1;
+const dist=(a,b)=>Math.hypot(PTS[a][0]-PTS[b][0],PTS[a][1]-PTS[b][1]);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function softmax(u){const m=Math.max(...u.filter(x=>x>-Infinity));
+  const e=u.map(x=>x>-Infinity?Math.exp(x-m):0), s=e.reduce((a,b)=>a+b,0); return e.map(x=>x/s);}
+
+/* The decisions of tour τ_j after the two forced actions (0, j), with the mask rules of GROUP_STATE.move_to:
+   a visited customer is masked; the depot is masked while the vehicle is at it; a customer whose demand exceeds
+   the remaining capacity is masked; a finished tour (all customers visited, back at the depot) may only stay at
+   the depot. Toy scores: closer nodes score higher; the depot lower, the more capacity is left. */
+function simulate(start){
+  const rng=mulberry32(11+start);
+  let cur=start, rem=CAP-DEM[start], atDepot=false, finished=false;
+  const visited=new Set([start]), path=[0,start], steps=[];
+  for(let guard=0; guard<40; guard++){
+    const u=[], why=[];
+    for(let n=0;n<N1;n++){
+      let s=-(n===cur?25:dist(cur,n))/12 + 0.25*(rng()*2-1);
+      if(n===0) s-=1.2+3*rem/CAP;   // the depot scores lower, the more capacity is left
+      u.push(s);
+      let r=null;
+      if(n===0){ if(atDepot && !finished) r='depot'; }
+      else if(visited.has(n)) r='visited';
+      else if(DEM[n]>rem) r='demand';
+      why.push(r);
+    }
+    const mask=why.map(r=>r?-Infinity:0);
+    const p0=softmax(u), p=softmax(u.map((x,i)=>x+mask[i]));
+    const choice=p.indexOf(Math.max(...p));
+    steps.push({cur,rem,atDepot,finished,visited:new Set(visited),path:[...path],u,mask,why,p0,p,choice});
+    if(finished) break;
+    path.push(choice);                                  // move_to
+    if(choice===0){ atDepot=true; rem=CAP; } else { atDepot=false; rem-=DEM[choice]; visited.add(choice); }
+    cur=choice;
+    finished = visited.size===NC && atDepot;
+  }
+  return steps;
+}
+
+/* ---------- state ---------- */
+const PH=['scores','mask','softmax','move'];
+let start=1, steps, si, ph, timer=null;
+const speedMs=()=>({1:1500,2:1100,3:800,4:520,5:300})[$('speed').value];
+for(let j=1;j<=NC;j++){const o=document.createElement('option');o.value=j;o.textContent=j;$('start').appendChild(o);}
+
+function reset(){
+  pause(); steps=simulate(start); si=0; ph='start'; render();
+}
+function pause(){ if(timer){ clearInterval(timer); timer=null; } $('play').textContent='▶ Play'; }
+
+/* ---------- drawing ---------- */
+const reasonText=(st,n)=>({visited:'visited', depot:'at depot', demand:'d='+DEM[n]+' > '+st.rem}[st.why[n]]);
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; parent.appendChild(e); return e;}
+
+function drawMap(st){
+  const svg=$('map'); svg.innerHTML='';
+  const moved = ph==='move' && !st.finished;
+  const pos = moved ? st.choice : st.cur;
+  // tour so far
+  const path=st.path;
+  for(let i=0;i<path.length-1;i++){ const a=PTS[path[i]], b=PTS[path[i+1]];
+    el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#6b7280','stroke-width':0.8,'stroke-linecap':'round'},svg); }
+  if(ph==='softmax' || ph==='move'){ const a=PTS[st.cur], b=PTS[st.choice];
+    if(st.cur!==st.choice) el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#16a34a','stroke-width':1.3,
+      'stroke-dasharray':ph==='softmax'?'2 1.5':'none','stroke-linecap':'round'},svg); }
+  // nodes
+  const colored = ph==='mask' || ph==='softmax' || ph==='move';
+  for(let n=0;n<N1;n++){
+    let fill='#f3f4f6', stroke='#374151';
+    if(colored){ if(st.why[n]){fill='#e5e7eb';stroke='#9ca3af';} else {fill='#cde2fb';stroke='#2563eb';} }
+    if((ph==='softmax'||ph==='move') && n===st.choice){fill='#dcfce7';stroke='#16a34a';}
+    const [x,y]=PTS[n];
+    if(n===0){ let d=''; const r=3.2;
+      for(let a=0;a<10;a++){const ang=-Math.PI/2+a*Math.PI/5, rr=a%2?r*0.45:r; d+=(a?'L':'M')+(x+rr*Math.cos(ang))+' '+(y+rr*Math.sin(ang))+' ';}
+      el('path',{d:d+'Z',fill:colored?fill:'#dc2626',stroke:colored?stroke:'#7f1d1d','stroke-width':0.5},svg);
+      el('text',{x:x,y:y+8.2,'font-size':3,'text-anchor':'middle',fill:'#6b7280'},svg,'depot');
+    } else {
+      el('circle',{cx:x,cy:y,r:2.6,fill:fill,stroke:stroke,'stroke-width':0.6},svg);
+      el('text',{x:x,y:y-5.6,'font-size':3.4,'text-anchor':'middle',fill:'#374151','font-weight':600},svg,n);
+      el('text',{x:x,y:y+7.9,'font-size':2.6,'text-anchor':'middle',fill:'#6b7280'},svg,'d='+DEM[n]);
+    }
+  }
+  el('circle',{cx:PTS[pos][0],cy:PTS[pos][1],r:4.3,fill:'none',stroke:'#111827','stroke-width':0.7},svg);
+}
+
+function drawBars(st){
+  const svg=$('bars'); svg.innerHTML='';
+  const W=560,H=235,padL=36,padR=8,padT=30,padB=44;
+  const defs=el('defs',{},svg), pat=el('pattern',{id:'m-hatch',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+  el('rect',{width:6,height:6,fill:'#e5e7eb'},pat); el('line',{x1:0,y1:0,x2:0,y2:6,stroke:'#9ca3af','stroke-width':2.2},pat);
+  const top=Math.max(...st.p0, ...(ph==='softmax'||ph==='move'?st.p:[]))*1.22;
+  const Y=v=>padT+(1-v/top)*(H-padT-padB), slot=(W-padL-padR)/N1, bw=slot*0.56;
+  el('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'#1e1e1e','stroke-width':1.5},svg);
+  el('text',{x:4,y:padT-14,'font-size':10,fill:'#6b7280'},svg,ph==='scores'||ph==='mask'?'softmax(u), no mask':'softmax(u + mask)');
+  const after = ph==='softmax'||ph==='move';
+  for(let n=0;n<N1;n++){
+    const cx=padL+slot*(n+0.5), masked=!!st.why[n];
+    let v, fill;
+    if(!after){ v=st.p0[n]; fill=(ph==='mask'&&masked)?'url(#m-hatch)':'#93c5fd'; }
+    else { v=st.p[n]; fill= n===st.choice ? '#16a34a' : '#2563eb'; }
+    const y=Y(v);
+    if(v>0) el('rect',{x:cx-bw/2,y:y,width:bw,height:H-padB-y,fill:fill,rx:2},svg);
+    // labels above the bar
+    if(ph==='mask' && masked){
+      el('text',{x:cx,y:y-14,'font-size':10,'text-anchor':'middle',fill:'#dc2626','font-weight':700},svg,'−∞');
+      el('text',{x:cx,y:y-4,'font-size':8.5,'text-anchor':'middle',fill:'#6b7280'},svg,reasonText(st,n));
+    } else if(after && masked){
+      el('text',{x:cx,y:H-padB-16,'font-size':10,'text-anchor':'middle',fill:'#6b7280','font-weight':700},svg,'0');
+      el('text',{x:cx,y:H-padB-5,'font-size':8.5,'text-anchor':'middle',fill:'#9ca3af'},svg,reasonText(st,n));
+    } else {
+      el('text',{x:cx,y:y-4,'font-size':10,'text-anchor':'middle',fill:'#374151'},svg,v.toFixed(2));
+      if(after && n===st.choice) el('text',{x:cx,y:y-16,'font-size':10,'text-anchor':'middle',fill:'#16a34a','font-weight':700},svg,'▼ chosen');
+    }
+    el('text',{x:cx,y:H-padB+15,'font-size':11,'text-anchor':'middle',fill:'#1e1e1e','font-weight':600},svg,n===0?'0 depot':n);
+    if(n>0) el('text',{x:cx,y:H-padB+29,'font-size':9.5,'text-anchor':'middle',fill:'#6b7280'},svg,'d='+DEM[n]);
+  }
+}
+
+function drawTable(st){
+  const showMask = ph!=='start' && ph!=='scores', showP = ph==='softmax'||ph==='move';
+  let h='<tr><th>node</th><th>demand d</th><th>score u</th><th>mask</th><th>p</th></tr>';
+  for(let n=0;n<N1;n++){
+    const masked=!!st.why[n], chosen=showP && n===st.choice;
+    h+='<tr'+(chosen?' class="chosen"':'')+'><td>'+(n===0?'0 (depot)':n)+'</td><td>'+DEM[n]+'</td><td>'+st.u[n].toFixed(2)+'</td>'
+      +'<td>'+(showMask?(masked?'<span class="ninf">−∞</span> <span class="why">'+reasonText(st,n)+'</span>':'0'):'')+'</td>'
+      +'<td>'+(showP?st.p[n].toFixed(2):'')+'</td></tr>';
+  }
+  $('table').innerHTML=h;
+}
+
+function stateText(st){
+  const moved = ph==='move' && !st.finished, c=st.choice;
+  const tour = (moved ? [...st.path, c] : st.path).join(' → ');
+  let rem = moved ? (c===0 ? CAP : st.rem-DEM[c]) : st.rem;
+  let remTxt = moved ? (c===0 ? st.rem+' → refilled to '+CAP : st.rem+' − '+DEM[c]+' = '+rem) : String(rem);
+  const fin = moved ? ([...st.visited].length+(c>0?1:0)===NC && c===0) : st.finished;
+  return '<div><b>tour so far:</b> '+tour+'</div>'
+    +'<div><b>remaining capacity:</b> '+remTxt+' <span class="capbar"><span style="width:'+(rem/CAP*100)+'%"></span></span> of '+CAP+'</div>'
+    +'<div><b>finished:</b> '+(fin?'yes, all customers visited and back at the depot':'no')+'</div>';
+}
+
+function list(a){ return a.length===1 ? String(a[0]) : a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+function phaseText(st){
+  const j=start, c=st.choice;
+  if(ph==='start') return '<span class="step">Start.</span> Actions 1 and 2 are forced: tour τ<sub>'+j+'</sub> is (0, '+j+'). '
+    +'From action 3 on, the decoder decides. Press <span class="step">Play</span> or <span class="step">Step</span>.';
+  if(ph==='scores') return '<span class="step">1 · Scores.</span> The decoder scores every node from the context: the graph, '
+    +'the current node '+(st.cur===0?'(the depot)':st.cur)+' and the remaining capacity '+st.rem+'. Without a mask, the softmax would give '
+    +'some probability to every node, including nodes the vehicle cannot visit.';
+  if(ph==='mask'){
+    if(st.finished) return '<span class="step">2 · Mask.</span> The tour is finished: every customer is visited and the vehicle is back '
+      +'at the depot. All customers are masked, and the depot is unmasked again so the tour can stay there.';
+    const v=[],d=[]; for(let n=1;n<N1;n++){ if(st.why[n]==='visited') v.push(n); if(st.why[n]==='demand') d.push(n); }
+    const parts=[];
+    if(v.length) parts.push((v.length>1?'customers ':'customer ')+list(v)+' (already visited)');
+    if(d.length) parts.push((d.length>1?'customers ':'customer ')+list(d)+' (demand larger than the remaining capacity '+st.rem+')');
+    if(st.why[0]==='depot') parts.push('the depot (the vehicle is at the depot, and an empty route is not allowed)');
+    return '<span class="step">2 · Mask.</span> −∞ for '+list(parts)+'. Every other node gets 0'
+      +(st.why[0]?'':', including the depot: the vehicle may return to refill')+'.';
+  }
+  if(ph==='softmax') return '<span class="step">3 · Softmax.</span> softmax(u + mask): the masked nodes get probability exactly 0, '
+    +'and the feasible nodes share all of it. Greedy decoding takes the most probable node, '+(c===0?'the depot':'customer '+c)
+    +'; in training the next node is sampled from these probabilities.';
+  if(st.finished) return '<span class="step">4 · Stay.</span> The finished tour stays at the depot (probability 1, no cost) until every tour '
+    +'of the group is finished. Press <span class="step">Play</span> to watch again, or choose another start customer.';
+  if(c===0) return '<span class="step">4 · Move.</span> The vehicle returns to the depot: its capacity is refilled to '+CAP
+    +' and a new route starts. At the next step the depot is masked.';
+  return '<span class="step">4 · Move.</span> The vehicle visits customer '+c+': it is marked visited, and its demand '
+    +DEM[c]+' is subtracted from the remaining capacity.';
+}
+
+function render(){
+  const st=steps[si];
+  $('badge').textContent='action '+(si+3)+(st.finished?' (finished)':'');
+  $('maptitle').innerHTML='1 · the state of tour τ<sub>'+start+'</sub>';
+  drawMap(st); drawBars(st); drawTable(st);
+  $('state').innerHTML=stateText(st);
+  $('phase').innerHTML=phaseText(st);
+  highlight('masking', ph==='start'?null:ph);
+}
+
+/* ---------- driver ---------- */
+function advance(){
+  if(ph==='start'){ ph='scores'; }
+  else if(ph!=='move'){ ph=PH[PH.indexOf(ph)+1]; }
+  else if(si<steps.length-1){ si++; ph='scores'; }
+  else { pause(); return; }
+  render();
+  if(ph==='move' && si===steps.length-1) pause();
+}
+function play(){
+  if(timer){ pause(); return; }
+  if(ph==='move' && si===steps.length-1){ si=0; ph='start'; render(); }
+  $('play').textContent='⏸ Pause';
+  timer=setInterval(advance, speedMs());
+}
+$('play').onclick=play;
+$('step').onclick=()=>{ if(timer) pause(); advance(); };
+$('reset').onclick=reset;
+$('speed').oninput=()=>{ if(timer){ clearInterval(timer); timer=setInterval(advance,speedMs()); } };
+$('start').onchange=()=>{ start=+$('start').value; reset(); };
+reset();
+return {pause};
+})();
+/* ---------- tabs: #training (default), #inference and #masking; switching pauses the hidden animations ---------- */
+const ANIMS={training:anim_training, inference:anim_inference, masking:anim_masking};
 function showTab(){
-  const tab = location.hash==='#inference' ? 'inference' : 'training';
+  const h=location.hash.slice(1), tab = h in ANIMS ? h : 'training';
   document.querySelectorAll('section').forEach(s=>{ s.hidden = s.id!=='tab-'+tab; });
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on', a.dataset.tab===tab));
-  (tab==='training' ? anim_inference : anim_training).pause();
+  for(const t in ANIMS) if(t!==tab) ANIMS[t].pause();
 }
 window.addEventListener('hashchange', showTab);
 showTab();
