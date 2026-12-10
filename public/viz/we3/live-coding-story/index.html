@@ -383,7 +383,11 @@ sup { top: -0.55em; }
   display: inline-flex; align-items: center; justify-content: center;
   color: var(--ink); line-height: 0;
 }
-.runs-cell svg { width: 58%; height: 58%; }
+.runs-cell svg { width: 74%; height: 74%; padding: 9%; box-sizing: border-box; border-radius: 50%; }
+/* Round 20.9: the action's glyph on a disc in the colour of its chip (SHIP blue with a white rocket, FIX orange with a
+   navy wrench, as .s2l-sa and the policy's chips); the cell's ground is the state's colour. */
+.runs-cell.a0 svg { background: var(--run); color: #FFFFFF; }
+.runs-cell.a1 svg { background: var(--service); color: var(--ink); }
 .runs-cell.w0 { background: var(--wear0); }
 .runs-cell.w3 { background: var(--wear3); }
 .runs-g1 { min-width: 6.2em; text-align: right; font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); line-height: 1; white-space: nowrap; flex: 0 0 auto; }
@@ -452,8 +456,8 @@ sup { top: -0.55em; }
 .s2l-sum .s2l-term { position: relative; z-index: 1; padding: 2px 4px; border-radius: 8px; color: var(--ink2); border: 2px dashed #C9C1DD; background: rgba(255, 255, 255, 0.55); }
 .s2l-sum .s2l-term.s2l-tied { border-style: solid; border-color: currentColor; background: #FFFFFF; }
 .s2l-sum .s2l-term.gain { color: var(--gain); } .s2l-sum .s2l-term.loss { color: var(--loss); }
-.s2l-sum .s2l-plus { justify-self: start; margin-left: -0.42em; color: var(--s2-or-text); position: relative; z-index: 1; }
-.s2l-sum .s2l-gname { justify-self: end; padding-right: 10px; color: var(--s2-or-text); }
+.s2l-sum .s2l-plus { justify-self: start; margin-left: -0.42em; color: var(--ink2); position: relative; z-index: 1; }
+.s2l-sum .s2l-gname { justify-self: end; padding-right: 10px; color: var(--ink); }  /* round 20.6: ink; orange is FIX here */
 .s2l-total { font-size: calc(calc(21px * var(--tx)) * var(--fz, 1)); white-space: nowrap; }
 .s2l-total .s2l-sumv { font-size: 1.22em; }
 .s2l-q { font-family: var(--sign); color: var(--pink); font-size: 0.95em; }
@@ -927,6 +931,12 @@ html.fx-still .lc-pick > *, html.fx-still .lc-wstack .lc-spin text { transition:
   .lc-brow { flex-direction: column; gap: 10px; }
   .lc-sess { width: 100%; max-width: 320px; }
 }
+
+/* Round 20.11: the chip to the arcade's game, scene 100. */
+.lc-arc { align-self: center; display: inline-flex; align-items: center; margin-top: 10px; padding: 6px 16px;
+  font-size: calc(14px * var(--tx)); text-decoration: none; background: var(--yellow); color: var(--ink); }
+.lc-arc:hover { background: #FFD65E; }
+.lc-arc:focus-visible { outline: 4px solid var(--pink); outline-offset: 4px; }
 </style>
 <style>/* lc-2s1.css */
 /* lc-2s1.css: chapter 1, scenes 200 to 240 (lc-2s1.js). */
@@ -1455,8 +1465,8 @@ button { font-family: var(--px); color: var(--ink); }
 .ob-card .press { animation: fx-press 1.6s ease-in-out infinite; }
 @keyframes fx-press { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.35; scale: 0.96; } }
 
-/* Idle life: the vans of a few scenes run their engines. HEALTHY hums, WORN sags, SHAKY rattles, FAILING shakes and
-   smokes; exhaust puffs leave every one of them. The loops move the picture inside the van, never the van itself. */
+/* Idle life: the vans of a few scenes run their engines. HEALTHY hums, WORN sags, SHAKY rattles, FAILING shakes
+   (Round 20.5: no puff, smoke or exhaust on any state). The loops move the picture inside the van, never the van itself. */
 .fx-idle .ob-van { position: relative; }
 .fx-idle .ob-van > .ob-art { display: inline-block; transform-origin: 50% 100%; animation: fx-hum 1.6s ease-in-out infinite; }
 .fx-idle .ob-van.w1 > .ob-art { animation-name: fx-sag; animation-duration: 2.2s; }
@@ -1470,18 +1480,6 @@ button { font-family: var(--px); color: var(--ink); }
   70% { translate: 0 -1px; rotate: -0.8deg; } }
 @keyframes fx-shake { 0%, 100% { translate: 0 0; rotate: 0deg; } 15% { translate: -1.5px -1.5px; rotate: -2.4deg; } 35% { translate: 1.5px 0; rotate: 2deg; }
   55% { translate: -1px -2px; rotate: -1.6deg; } 75% { translate: 1px 0; rotate: 1.4deg; } }
-.fx-puffs { position: absolute; left: 1%; bottom: 22%; width: 0; height: 0; pointer-events: none; }
-.fx-puffs i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #CFC9DE;
-  border: 2px solid rgba(30, 20, 66, 0.25); opacity: 0; animation: fx-puff 2.1s ease-out infinite; }
-.fx-puffs i:nth-child(2) { animation-delay: 0.7s; }
-.fx-puffs i:nth-child(3) { animation-delay: 1.4s; }
-@keyframes fx-puff { 0% { opacity: 0; translate: 0 0; scale: 0.3; } 12% { opacity: 0.9; } 100% { opacity: 0; translate: -10px -26px; scale: 1.5; } }
-.fx-idle .ob-van.w2 .fx-puffs i { background: #B5AECB; }
-.fx-idle .ob-van.w3 .fx-puffs i { background: #8E86A8; animation-duration: 1.3s; }
-.fx-idle .ob-van.w3 .fx-puffs { left: 8%; bottom: 72%; }
-@keyframes fx-smoke { 0% { opacity: 0; translate: 0 0; scale: 0.4; } 15% { opacity: 0.95; } 100% { opacity: 0; translate: 4px -34px; scale: 1.9; } }
-.fx-idle .ob-van.w3 .fx-puffs i { animation-name: fx-smoke; }
-/* The stage card's van idles with puffs once it has arrived. */
 .ob-card .road .ob-van { position: relative; }
 
 /* A die is tossed: it crouches, flies up spinning about its centre, lands with a squash and a small hop, and settles.
@@ -1508,13 +1506,11 @@ html.fx-off .ob-ring { animation: ob-ring 0.6s cubic-bezier(.2,.7,.2,1) both; }
 html.fx-off .ob-card.ob-box { padding-bottom: calc(28px * var(--tx)); }
 
 /* Stops: no loop and no CSS motion under &instant or reduced motion. */
-html.fx-still .fx-bulbs i::after, html.fx-still .fx-idle .ob-van > .ob-art, html.fx-still .fx-puffs i, html.fx-still .ob-card .press,
+html.fx-still .fx-bulbs i::after, html.fx-still .fx-idle .ob-van > .ob-art, html.fx-still .ob-card .press,
 html.fx-still .ob-card .drive, html.fx-still .fx-drive .wh, html.fx-still .ob-die.tumble, html.fx-still .ob-ring { animation: none; }
-html.fx-still .fx-puffs { display: none; }
 html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .fx-bulbs i::after, .fx-idle .ob-van > .ob-art, .fx-puffs i, .ob-card .press, .ob-card .drive, .fx-drive .wh, .ob-die.tumble, .ob-ring { animation: none; }
-  .fx-puffs { display: none; }
+  .fx-bulbs i::after, .fx-idle .ob-van > .ob-art, .ob-card .press, .ob-card .drive, .fx-drive .wh, .ob-die.tumble, .ob-ring { animation: none; }
   .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 }
 </style>
@@ -2287,7 +2283,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     "....TTTTT...........TTTTT.....",
     "gggggggggggggggggggggggggggggg"
   ];
-  /* Decals: [row, col, char]. WORN a scratch; SHAKY also a dent and rust; FAILING also a crack, a drip and smoke. */
+  /* Decals: [row, col, char]. WORN a scratch; SHAKY also a dent and rust; FAILING also a crack, a drip and grey marks. */
   var DECALS = [
     [],
     [[8, 5, "K"], [8, 6, "K"], [9, 7, "K"], [9, 8, "K"]],
@@ -2585,7 +2581,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   function vanBody(wear, body, dark) {
     var o = 'stroke="' + NAVY + '" stroke-width="3" stroke-linejoin="round"';
     var s = [];
-    if (wear >= 3) s.push('<g fill="#FFFFFF" ' + o + '><circle cx="10" cy="10" r="5"/><circle cx="17" cy="5.5" r="3.6"/></g>');
+    /* Round 20.5: no smoke cloud above the van of the worst state. */
     /* the white sticker edge */
     s.push('<g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"><rect x="8" y="8" width="70" height="38" rx="7"/>' +
       '<path d="M76 46 V22 Q76 18 80 18 H94 Q99 18 102 22 L109 31 Q112 35 112 39 V46 Z"/><circle cx="28" cy="47" r="9"/><circle cx="92" cy="47" r="9"/></g>');
@@ -3118,7 +3114,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   /* ---------------------------------------------------------------------------------------------------------------
      Episodes as runs.js draws them. */
   function runCell(s, a) {
-    var c = el("span", "runs-cell w" + W[s]);
+    var c = el("span", "runs-cell w" + W[s] + " a" + A[a]);
     c.innerHTML = glyph(a, 16);
     c.title = s + ", " + a;
     return c;
@@ -3352,7 +3348,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
 </script>
 <script>/* links.js */
 /* links.js, written by tools/build.py --site: the course site's addresses. */
-window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
+window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/", arcade: "../arcade/ship-or-fix/" };
 </script>
 <script>/* lc-0kit.js */
 /* lc-0kit.js: the kit of "Ship or Fix: the story", the page that tells the MDP Ship or Fix and opens each of the three
@@ -4200,6 +4196,14 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
       root.appendChild(row);
       P.say2 = OB.html("p", "ob-say", "Sound familiar? A new feature earns money now and can bring bugs. A buggy product earns less.");
       root.appendChild(P.say2);
+      /* Round 20.11: the arcade's game of Ship or Fix, in a new tab. */
+      var play = el("a", "ob-btn lc-arc");
+      play.href = (window.LC_LINKS && window.LC_LINKS.arcade) || "../01_arcade/ship-or-fix/index.html";
+      play.target = "_blank";
+      play.rel = "noopener";
+      play.textContent = "Play Ship or Fix in the arcade";
+      play.setAttribute("aria-label", "Play Ship or Fix in the arcade, in a new tab");
+      root.appendChild(play);
     },
     beat: function (k, api) {
       var P = this.parts;
@@ -5345,7 +5349,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
    beat and cut (every beat shown). Every motion that this file starts runs through the engine's timeline
    (OB.animate), so that Next, Back, the pager and a deep link end it at once: the particles of a burst die with the
    burst's motion, the transforms that an entrance or a pop sets are cleared in its done. The idle life (the vans bob,
-   the marquee's bulbs chase, smoke rises from FAILING) is CSS, off under &instant and prefers-reduced-motion.
+   the marquee's bulbs chase) is CSS, off under &instant and prefers-reduced-motion.
 
    Switches: OB.fx.off = true (or the hash flag &nojuice) turns the whole layer off and the pages move as they did;
    OB.fx.config holds the sizes and the durations. The sections call OB.fx.burst, OB.fx.toss, OB.fx.celebrate and
@@ -5372,7 +5376,7 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     cap: 240             // particles at most on the screen
   };
   var COL = { yellow: "#FFC736", orange: "#FF8A2A", pink: "#F2386F", violet: "#7A3FE0", cyan: "#19B6E8",
-    green: "#2EC4B6", navy: "#1E1442", white: "#FFFFFF", gold: "#FFB81F", goldDark: "#C98A00", smoke: "#B9B3CC" };
+    green: "#2EC4B6", navy: "#1E1442", white: "#FFFFFF", gold: "#FFB81F", goldDark: "#C98A00" };
   var PARTY = [COL.yellow, COL.orange, COL.pink, COL.violet, COL.cyan, COL.green];
 
   /* Curves, in linear time t from 0 to 1. The engine hands its ticks a cubic in-and-out p; lin(p) undoes it. */
@@ -5527,10 +5531,6 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
         life: [1.2, 1.7], size: [4, 7], spin: 12, fade: 0.7, jitter: Math.min(60, (c.w || 0) / 3) }, n || 46);
       emit({ x: c.x, y: c.y, kind: "star", colors: [COL.yellow, COL.white, COL.pink], speed: [200, 420], drag: 0.9, life: [0.5, 0.8], size: [5, 9], spin: 6 }, 14);
     },
-    puff: function (c, n) {
-      emit({ x: c.x, y: c.y, kind: "dot", colors: [COL.smoke, "#CFC9DE", "#A9A2BF"], speed: [30, 90], angle: c.dir === undefined ? Math.PI : c.dir,
-        spread: 0.7, grav: -60, drag: 0.95, life: [0.6, 0.95], size: [4, 7], grow: 2.4, fade: 0.25, alpha: 0.85, stagger: c.stagger || 0 }, n || 4);
-    },
     dust: function (c, small) {
       /* kicked up sideways from the floor line, it settles there: never below the die's floor */
       emit({ x: c.x, y: c.y, kind: "dot", colors: ["#D9D1C2", "#CBBFA8", "#B9B3CC"], speed: [50, 150], angle: -Math.PI / 2, spread: Math.PI * 0.85, grav: 110, drag: 0.9,
@@ -5618,10 +5618,10 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
           var y = q < 0.7 ? -16 * (1 - io3(q / 0.7)) : 3.2 * Math.sin((q - 0.7) / 0.3 * Math.PI);
           e.style.translate = "0 " + y.toFixed(2) + "px";
           e.style.opacity = String(clamp(q * 3));
-          if (bd && q >= 0.72 && !sent) { sent = true; shake(e, 3.5, 560); var c = centre(e); if (c) BURST.puff({ x: c.x - c.w * 0.25, y: c.y, dir: Math.PI * 1.15 }, 6); }
+          if (bd && q >= 0.72 && !sent) { sent = true; shake(e, 3.5, 560); }
         } else if (kind === "van") {
           /* a van drives in from the left, wheels turning, and rocks on its springs as it stops */
-          if (!sent) { sent = true; e.classList.add("fx-drive"); var c0 = centre(e); if (c0) BURST.puff({ x: c0.x - c0.w * 0.8, y: c0.y + c0.h * 0.15, dir: Math.PI }, 3); }
+          if (!sent) { sent = true; e.classList.add("fx-drive"); }
           var m = clamp(q / 0.78), x = -70 * (1 - out3(m)), rk = q > 0.7 ? -3.2 * wobble((q - 0.7) / 0.3 * 0.9) : 0;
           e.style.translate = x.toFixed(2) + "px 0";
           e.style.rotate = rk.toFixed(2) + "deg";
@@ -5744,14 +5744,6 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     if (sec.fxDone) return;
     sec.fxDone = true;
     Array.prototype.slice.call(sec.querySelectorAll(IDLE)).forEach(function (box) { box.classList.add("fx-idle"); });
-    Array.prototype.slice.call(sec.querySelectorAll(".fx-idle .ob-van")).forEach(function (v) {
-      if (v.querySelector(".fx-puffs")) return;
-      var pf = doc.createElement("span");
-      pf.className = "fx-puffs";
-      pf.setAttribute("aria-hidden", "true");
-      for (var i = 0; i < 3; i++) pf.appendChild(doc.createElement("i"));
-      v.appendChild(pf);
-    });
     var card = sec.querySelector(".ob-card");
     if (card && !card.querySelector(".fx-bulbs")) {
       ["top", "bottom"].forEach(function (side) {
@@ -5809,12 +5801,6 @@ window.LC_LINKS = { iface: "../live-coding/", story: "../live-coding-story/" };
     });
     if (van) {
       van.classList.add("fx-drive");
-      for (var j = 0; j < 6; j++) (function (j) {
-        OB.at(120 + j * 210, function () {
-          var r = van.getBoundingClientRect();
-          if (r.width) BURST.puff({ x: r.left + r.width * 0.06, y: r.top + r.height * 0.72, dir: Math.PI * 1.05 }, 2);
-        });
-      })(j);
       OB.at(1400, function () { van.classList.remove("fx-drive"); });
     }
   }
