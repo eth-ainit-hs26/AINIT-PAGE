@@ -725,9 +725,11 @@ export const weekends: Weekend[] = [
         // "Groundhog Day" (w3-cx-private 00_cold_intro), since 2026-12-09 a slide on what reinforcement learning is,
         // then the business cases of RL (07_business_cases), one PDF made by 00_cold_intro/merge.py. Then "Old Bessie 1:
         // MDPs" (w3-cx-private 02_old_bessie): states, actions, transition dynamics, for Old Bessie, Last-Minute Pricing
-        // and ANYmal.
+        // and ANYmal. Between them since 2026-12-10, at Carlos's "The chip with the arcade games is gone from the weekend
+        // agenda. put it back", the arcade "Press Start" (w3-cx-private 01_arcade), four games with The Trading Bot.
         links: [
           { label: 'Aristotle, Groundhog Day and business cases of RL', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
+          { label: 'Press Start, four games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
         ],
       },
