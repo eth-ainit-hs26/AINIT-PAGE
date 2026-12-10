@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Project 3: POMO training and inference</title>
+<!--
+  Project 3 (weekend 3): how POMO trains and how it solves an instance, for the notebook of w3-project-private
+  (project3_student.ipynb, project3_solution.ipynb), which links here. One page with two tabs, each with the
+  pseudocode and an animation; #training and #inference open a tab directly.
+  The two animations were visualizations/pomo_training.html and visualizations/pomo_inference.html of that
+  repository, embedded in the notebook until 2026-12-10. Their code is unchanged except that each runs in its own
+  function with its own id prefix (t-, i-) and highlights the pseudocode lines of its current phase.
+  Self-contained: no libraries, no network.
+-->
+<style>
+  :root{
+    --bg:#ffffff; --ink:#1e1e1e; --muted:#6b7280; --line:#d1d5db;
+    --good:#16a34a; --bad:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);margin:0;padding:18px 22px;max-width:1280px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 2px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:900px;line-height:1.5}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  /* tabs */
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 16px}
+  .tabs a{font-size:14px;font-weight:600;padding:8px 16px;color:var(--muted);text-decoration:none;
+          border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;margin-bottom:-1px}
+  .tabs a:hover{color:var(--ink)}
+  .tabs a.on{color:#2563eb;border-color:var(--line);background:#fff}
+  section[hidden]{display:none}
+  /* pseudocode */
+  .algo{border:1px solid var(--line);border-radius:12px;padding:12px 16px 10px;margin-bottom:18px;background:#fcfcfd}
+  .algo h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#dc2626;margin:0 0 8px}
+  .algo table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+  .algo td{padding:2px 8px;vertical-align:top}
+  .algo td.n{width:28px;color:#9ca3af;text-align:right;font-variant-numeric:tabular-nums;padding-left:0}
+  .algo td.code{white-space:normal}
+  .algo td.ref{width:250px;color:var(--muted);font-size:12px;text-align:right;white-space:nowrap}
+  .algo td.ref code{font-size:11.5px}
+  .algo tr{transition:background .25s}
+  .algo tr.on{background:#eef2ff}
+  .algo tr.on td.n{color:#2563eb;font-weight:700}
+  .algo .kw{font-weight:700}
+  .algo .cm{color:var(--muted)}
+  .algo .i1{padding-left:22px}.algo .i2{padding-left:44px}.algo .i3{padding-left:66px}.algo .i4{padding-left:88px}
+  .algo .note{font-size:12.5px;color:#4b5563;margin:10px 0 0;line-height:1.55}
+  .algo .note p{margin:4px 0}
+  .algo code,.diff code{background:#eef2ff;padding:1px 5px;border-radius:4px;font-size:12px}
+  table.diff{border-collapse:collapse;font-size:13px;margin:10px 0 4px;width:100%}
+  table.diff th,table.diff td{border:1px solid #e5e7eb;padding:5px 9px;text-align:left;vertical-align:top}
+  table.diff th{background:#f9fafb;color:var(--muted);font-weight:600}
+  i.v{font-family:Georgia,"Times New Roman",serif;font-size:1.06em}
+  /* animations (shared) */
+  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  button{font:inherit;font-size:13px;padding:7px 14px;border:1px solid var(--line);
+         border-radius:8px;background:#f9fafb;cursor:pointer}
+  button:hover{background:#eef2ff;border-color:#a5b4fc}
+  button.primary{background:#2563eb;color:#fff;border-color:#2563eb}
+  button.primary:hover{background:#1d4ed8}
+  .chip{font-size:13px;color:var(--muted)}
+  .badge{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+         padding:3px 12px;font-weight:600;font-size:13px}
+  .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+  @media (max-width:900px){ .grid{grid-template-columns:1fr} .algo td.ref{display:none} }
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;
+           color:var(--muted);margin:0 0 10px}
+  svg{display:block;width:100%}
+  .legend{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .legend b{color:var(--ink)}
+  .phase{font-size:13px;margin:10px 0 0;min-height:38px;color:var(--ink)}
+  .phase .step{font-weight:700;color:#2563eb}
+  .bars{display:flex;gap:14px;align-items:flex-end;height:170px;margin:24px 0 30px;
+        border-bottom:2px solid var(--ink);padding:0 8px;position:relative}
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+       position:relative;height:100%}
+  .bar .fill{width:60%;background:#cbd5e1;border-radius:5px 5px 0 0;transition:height .5s,background .4s;
+             display:flex;align-items:flex-start;justify-content:center}
+  .bar .val{font-size:11px;color:#fff;font-weight:700;margin-top:3px}
+  .bar .lab{position:absolute;bottom:-20px;font-size:12px;color:var(--muted);font-weight:600}
+  [data-tour]{cursor:pointer}
+  .bar,table.gs tr,table.summary tr{transition:opacity .25s}
+  .dim{opacity:.28}
+  .hint{font-size:12px;color:var(--muted)}
+  /* training animation */
+  table.gs{border-collapse:collapse;margin-top:4px;font-variant-numeric:tabular-nums}
+  table.gs td{width:24px;height:24px;text-align:center;border:1px solid #e5e7eb;
+              font-size:12px;color:#9ca3af;transition:background .25s,color .25s}
+  table.gs td.filled{color:var(--ink);font-weight:600}
+  table.gs td.depot{background:#fef3c7}
+  table.gs td.cust{background:#eff6ff}
+  table.gs td.pad{background:#f3f4f6;color:#cbd5e1}
+  table.gs .rowlab{width:50px;border:none;text-align:left;font-size:11px;font-weight:600}
+  .actlab{font-size:11px;color:var(--muted);height:16px;text-align:center}
+  .baseline{position:absolute;left:0;right:0;border-top:2px dashed #111;opacity:0;transition:opacity .4s}
+  .baseline span{position:absolute;right:2px;top:-17px;font-size:11px;background:#111;color:#fff;
+                 padding:1px 6px;border-radius:4px}
+  .adv{position:absolute;top:-16px;font-size:12px;font-weight:700;opacity:0;transition:opacity .35s}
+  table.summary{border-collapse:collapse;margin-top:26px;font-size:13px;width:100%}
+  table.summary th,table.summary td{border:1px solid #e5e7eb;padding:5px 8px;text-align:center;
+       font-variant-numeric:tabular-nums}
+  table.summary th{background:#f9fafb;color:var(--muted);font-weight:600}
+  .formula{font-size:13px;background:#f9fafb;border:1px solid var(--line);border-radius:8px;
+           padding:8px 12px;margin-top:12px;color:#374151}
+  table.cm{border-collapse:collapse;font-variant-numeric:tabular-nums}
+  table.cm th{font-size:10px;color:var(--muted);font-weight:600;width:26px;height:24px;text-align:center}
+  table.cm td.corner{border:none}
+  table.cm td.cmcell{width:28px;height:25px;text-align:center;border:1px solid #e5e7eb;
+       font-size:11px;color:#374151;background:#f8fafc;transition:background .25s,color .25s}
+  table.cm td.cmcell.used{background:#fde68a;color:#92400e;font-weight:700}
+  .rewardcalc{font-size:14px;line-height:2}
+  .rewardcalc .seq{margin-bottom:8px}
+  .rewardcalc .node{display:inline-block;min-width:20px;text-align:center;font-weight:700}
+  .rewardcalc .node.dep{color:#dc2626}
+  .rewardcalc .leg{font-size:11px;color:#92400e;background:#fde68a;border-radius:4px;padding:1px 5px}
+  .rewardcalc .sumline{font-size:13px;line-height:1.8}
+  .rewardcalc code{background:#eef2ff;padding:1px 5px;border-radius:4px;font-size:12px}
+  /* inference animation */
+  #tab-inference .bars{gap:10px;padding:0 6px}
+  #tab-inference .bar .fill{width:64%;transition:height .4s,background .4s}
+  #tab-inference .bar .val{font-size:10px}
+  #tab-inference .bar .lab{font-size:11px}
+  .crown{position:absolute;top:-16px;font-size:13px;opacity:0;transition:opacity .35s}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+  <h1>Project 3: POMO training and inference</h1>
+  <p class="lead">How the actor of Project 3 learns to solve the capacitated vehicle routing problem (CVRP) with
+    POMO, and how the trained actor then solves a new instance. Each tab gives the pseudocode, with the step of the
+    notebook that implements each line, and an animation on a toy instance with 8 customers. While the animation
+    plays, the lines of the pseudocode it is showing are highlighted.</p>
+
+  <nav class="tabs">
+    <a href="#training" data-tab="training">Training</a>
+    <a href="#inference" data-tab="inference">Inference</a>
+  </nav>
+
+  <!-- ============================== TRAINING ============================== -->
+  <section id="tab-training">
+    <div class="algo">
+      <h2>POMO training</h2>
+      <table>
+        <tr><td class="n"></td><td class="code"><span class="kw">Initialize</span> the parameters <i class="v">θ</i> of the actor <i class="v">π<sub>θ</sub></i> and a learning-rate schedule <i class="v">α<sub>t</sub></i> &gt; 0</td><td class="ref">Section 5.3: <code>ACTOR</code>, optimizer, scheduler</td></tr>
+        <tr><td class="n">1</td><td class="code"><span class="kw">for</span> epoch <i class="v">t</i> = 1, 2, …, <i class="v">T</i>:</td><td class="ref">Section 5.4: training loop</td></tr>
+        <tr><td class="n">2</td><td class="code i1">create a new dataloader of random instances</td><td class="ref"><code>DATALOADER</code></td></tr>
+        <tr><td class="n">3</td><td class="code i1"><span class="kw">for each</span> batch of <i class="v">B</i> instances, all with <i class="v">N</i> customers:</td><td class="ref"><code>TRAIN</code></td></tr>
+        <tr data-ph="rollout"><td class="n">4</td><td class="code i2">encode the instances once, and reset the group environment</td><td class="ref">step 1</td></tr>
+        <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><span class="kw">for</span> every instance <i class="v">j</i> and every start <i class="v">i</i> ∈ {1, …, <i class="v">N</i>}, <span class="kw">in parallel</span>:</td><td class="ref">group state, <i class="v">B</i> × <i class="v">N</i> tours</td></tr>
+        <tr data-ph="rollout"><td class="n">6</td><td class="code i3"><i class="v">τ<sub>j</sub><sup>i</sup></i> ← (0, <i class="v">i</i>) <span class="cm">  depot first, then customer <i class="v">i</i>: both actions are forced</span></td><td class="ref">steps 2 and 3</td></tr>
+        <tr data-ph="rollout"><td class="n">7</td><td class="code i3"><span class="kw">while</span> <i class="v">τ<sub>j</sub><sup>i</sup></i> is not finished:</td><td class="ref">step 4</td></tr>
+        <tr data-ph="rollout"><td class="n">8</td><td class="code i4"><span class="kw">sample</span> the next node <i class="v">a</i> ~ <i class="v">π<sub>θ</sub></i>( · | <i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  infeasible nodes are masked</span></td><td class="ref">steps 4b and 4c</td></tr>
+        <tr data-ph="rollout"><td class="n">9</td><td class="code i4">append <i class="v">a</i> to <i class="v">τ<sub>j</sub><sup>i</sup></i>, and record its probability</td><td class="ref">steps 4d and 4e</td></tr>
+        <tr data-ph="returns"><td class="n">10</td><td class="code i3"><i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) ← −cost(<i class="v">τ<sub>j</sub><sup>i</sup></i>)</td><td class="ref">step 5a, from <code>env.step</code></td></tr>
+        <tr data-ph="baseline"><td class="n">11</td><td class="code i2"><i class="v">b<sub>j</sub></i> ← <sup>1</sup>⁄<sub><i class="v">N</i></sub> Σ<sub><i class="v">i</i></sub> <i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  the baseline of instance <i class="v">j</i></span></td><td class="ref">step 5c</td></tr>
+        <tr data-ph="advantage"><td class="n">12</td><td class="code i2">∇<sub><i class="v">θ</i></sub><i class="v">J</i>(<i class="v">θ</i>) ← <sup>1</sup>⁄<sub><i class="v">NB</i></sub> Σ<sub><i class="v">i</i></sub> Σ<sub><i class="v">j</i></sub> (<i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) − <i class="v">b<sub>j</sub></i>) ∇<sub><i class="v">θ</i></sub> log <i class="v">p<sub>θ</sub></i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>)</td><td class="ref">steps 5b, 5c and 5d</td></tr>
+        <tr data-ph="gradient"><td class="n">13</td><td class="code i2"><i class="v">θ</i> ← <i class="v">θ</i> + <i class="v">α<sub>t</sub></i> ∇<sub><i class="v">θ</i></sub><i class="v">J</i>(<i class="v">θ</i>) <span class="cm">  gradient ascent</span></td><td class="ref">step 5e</td></tr>
+        <tr><td class="n">14</td><td class="code i1">update the learning rate, and evaluate the actor on new random instances</td><td class="ref"><code>lr_stepper</code>, <code>EVAL</code></td></tr>
+      </table>
+      <div class="note">
+        <p><b>Notation.</b> <i class="v">τ<sub>j</sub><sup>i</sup></i> is the tour of instance <i class="v">j</i> that starts at customer <i class="v">i</i>; a 0 in the middle of a tour is a return to the depot.
+          <i class="v">p<sub>θ</sub></i>(<i class="v">τ</i>) is the product of the probabilities recorded in line 9, so log <i class="v">p<sub>θ</sub></i>(<i class="v">τ</i>) is the sum of their logarithms.</p>
+        <p><b>In the code.</b> The <i class="v">N</i> tours of an instance finish at different times; a finished tour stays at the depot (probability 1, no cost) until every tour of the batch is finished.
+          Lines 12 and 13 are one step of the optimizer: it minimizes the loss −mean((<i class="v">R</i> − <i class="v">b</i>) · log <i class="v">p<sub>θ</sub></i>), which is the same as gradient ascent on <i class="v">J</i>(<i class="v">θ</i>).</p>
+      </div>
+    </div>
+
+    <p class="sub">Synthetic data, one fixed 8-customer instance. Watch one batch turn into one gradient step,
+       then watch the actor get better epoch after epoch.</p>
+    <div class="controls">
+    <button id="t-play" class="primary">▶ Play</button>
+    <button id="t-step">Step ▸</button>
+    <button id="t-reset">⟲ Reset</button>
+    <span class="chip">speed</span>
+    <input id="t-speed" type="range" min="1" max="5" value="3"/>
+    <span class="badge" id="t-epochBadge">epoch 1 / 12</span>
+    <span class="hint">Tip: click a tour (line, row, bar) to highlight it; click it again or the empty map to clear.</span>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: instance + group-state matrix -->
+    <div class="card">
+      <h2>1 · group environment: N tours in parallel</h2>
+      <svg id="t-map" viewBox="0 0 100 86"></svg>
+      <div class="actlab" id="t-actlab">&nbsp;</div>
+      <table class="gs" id="t-gs"></table>
+      <div class="legend">
+        Each <b>row</b> is one tour <b>τ<sub>j</sub></b>, forced to start from customer <b>j</b>
+        (POMO). Action&nbsp;1 sends everyone to the depot&nbsp;<b>0</b>; action&nbsp;2 is the forced
+        distinct start. A <b>0</b> in the middle = back to the depot, new route; finished rows are
+        <span style="color:#cbd5e1">padded with 0</span>.
+      </div>
+    </div>
+
+    <!-- RIGHT: returns / baseline / advantage -->
+    <div class="card">
+      <h2>2 · baseline &amp; advantage: the training signal</h2>
+      <div class="bars" id="t-bars"></div>
+      <div class="formula" id="t-formula">
+        return&nbsp; 𝓡(τ<sub>j</sub>) = −cost(τ<sub>j</sub>) &nbsp;·&nbsp;
+        baseline&nbsp; b = mean cost of the group &nbsp;·&nbsp;
+        advantage&nbsp; A<sub>j</sub> = b − cost(τ<sub>j</sub>)
+      </div>
+      <div class="phase" id="t-phase">Press <span class="step">Play</span> to start a rollout.</div>
+      <table class="summary" id="t-summary"></table>
+    </div>
+  </div>
+
+  <!-- reward computation from the cost matrix -->
+  <div class="card" style="margin-top:18px">
+    <h2>3 · reward = − tour cost  (summed from the cost matrix)</h2>
+    <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start">
+      <div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:5px">
+          cost matrix C[i][j], fuel between locations (depot = 0)</div>
+        <table class="cm" id="t-cm"></table>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">
+          <span id="t-rcCap">best tour of this epoch, scored leg by leg</span></div>
+        <div id="t-rewardCalc" class="rewardcalc">Run a rollout to see the calculation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM: cost curve over epochs -->
+  <div class="card" style="margin-top:18px">
+    <h2>4 · average tour cost over epochs</h2>
+    <svg id="t-curve" viewBox="0 0 600 140" style="height:150px"></svg>
+  </div>
+  </section>
+
+  <!-- ============================== INFERENCE ============================== -->
+  <section id="tab-inference" hidden>
+    <div class="algo">
+      <h2>POMO inference (greedy)</h2>
+      <table>
+        <tr><td class="n"></td><td class="code"><span class="kw">Input:</span> the trained parameters <i class="v">θ</i>, and an instance with <i class="v">N</i> customers <span class="cm">  no gradient: <i class="v">θ</i> stays fixed</span></td><td class="ref">Section 6.2: <code>solve_with_POMO_actor</code></td></tr>
+        <tr data-ph="rollout"><td class="n">1</td><td class="code">encode the instance once, and reset the group environment</td><td class="ref">step 1</td></tr>
+        <tr data-ph="rollout"><td class="n">2</td><td class="code"><span class="kw">for</span> every start <i class="v">i</i> ∈ {1, …, <i class="v">N</i>}, <span class="kw">in parallel</span>:</td><td class="ref">group state, <i class="v">N</i> tours</td></tr>
+        <tr data-ph="rollout"><td class="n">3</td><td class="code i1"><i class="v">τ<sup>i</sup></i> ← (0, <i class="v">i</i>) <span class="cm">  depot first, then customer <i class="v">i</i>: both actions are forced</span></td><td class="ref">steps 2 and 3</td></tr>
+        <tr data-ph="rollout"><td class="n">4</td><td class="code i1"><span class="kw">while</span> <i class="v">τ<sup>i</sup></i> is not finished:</td><td class="ref">step 4</td></tr>
+        <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><i class="v">a</i> ← <span class="kw">argmax</span><sub><i class="v">a</i></sub> <i class="v">π<sub>θ</sub></i>(<i class="v">a</i> | <i class="v">τ<sup>i</sup></i>) <span class="cm">  greedy: the most probable feasible node</span></td><td class="ref">steps 4a and 4b</td></tr>
+        <tr data-ph="rollout"><td class="n">6</td><td class="code i2">append <i class="v">a</i> to <i class="v">τ<sup>i</sup></i></td><td class="ref">steps 5 and 6</td></tr>
+        <tr data-ph="rollout"><td class="n">7</td><td class="code i1"><i class="v">R</i>(<i class="v">τ<sup>i</sup></i>) ← −cost(<i class="v">τ<sup>i</sup></i>)</td><td class="ref">from <code>env.step</code></td></tr>
+        <tr data-ph="best"><td class="n">8</td><td class="code"><i class="v">k</i>* ← <span class="kw">argmax</span><sub><i class="v">i</i></sub> <i class="v">R</i>(<i class="v">τ<sup>i</sup></i>) <span class="cm">  the cheapest of the <i class="v">N</i> tours</span></td><td class="ref">step 7</td></tr>
+        <tr data-ph="best"><td class="n">9</td><td class="code"><span class="kw">return</span> <i class="v">τ<sup>k*</sup></i> and its cost</td><td class="ref">step 7</td></tr>
+      </table>
+      <div class="note">
+        <p><b>Compared with training</b> (lines 4 to 10 of the training pseudocode), three things change:</p>
+        <table class="diff">
+          <tr><th></th><th>Training</th><th>Inference</th></tr>
+          <tr><td><b>Next node</b></td><td>sampled from <i class="v">π<sub>θ</sub></i></td><td>the argmax of <i class="v">π<sub>θ</sub></i> (greedy rollout)</td></tr>
+          <tr><td><b>Gradient</b></td><td>computed, to update <i class="v">θ</i></td><td>none: <i class="v">θ</i> stays fixed (<code>torch.no_grad()</code>)</td></tr>
+          <tr><td><b>The <i class="v">N</i> tours</b></td><td>their average return is the baseline</td><td>only the best one is kept</td></tr>
+        </table>
+        <p>Starting from every customer is what makes POMO inference strong: the best of <i class="v">N</i> greedy tours can only be as good as or better than a single greedy tour.</p>
+      </div>
+    </div>
+
+    <p class="sub">Synthetic data, same fixed 8-customer instance as the training tab. How a trained
+       actor solves one instance: N greedy rollouts in parallel, keep the cheapest (best of N).</p>
+    <div class="controls">
+    <button id="i-play" class="primary">▶ Play</button>
+    <button id="i-step">Step ▸</button>
+    <button id="i-reset">⟲ Reset</button>
+    <span class="chip">speed</span>
+    <input id="i-speed" type="range" min="1" max="5" value="3"/>
+    <span class="badge" id="i-badge">rollout 0 / 8</span>
+    <span class="hint">Tip: click a tour (line or bar) to highlight it; click it again or the empty map to clear.</span>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: instance + N greedy rollouts -->
+    <div class="card">
+      <h2>1 · inference: N greedy rollouts, one per start</h2>
+      <svg id="i-map" viewBox="0 0 100 86"></svg>
+      <div class="legend">
+        At test time the encoder runs <b>once</b>, then the decoder is rolled out <b>N times in parallel</b>,
+        each forced to start from a different customer. Every step takes the <b>argmax</b> (greedy, no
+        sampling). No search: it is one forward pass through the network.
+      </div>
+    </div>
+
+    <!-- RIGHT: costs of the N rollouts, best-of-N -->
+    <div class="card">
+      <h2>2 · best of N: keep the cheapest tour</h2>
+      <div class="bars" id="i-bars"></div>
+      <div class="phase" id="i-phase">Press <span class="step">Play</span> to roll out the trained actor.</div>
+      <div id="i-result"></div>
+    </div>
+  </div>
+  </section>
+
+<script>
+/* ---------- pseudocode highlighting: the lines whose data-ph is the animation's current phase ---------- */
+function highlight(tab, phase){
+  document.querySelectorAll('#tab-'+tab+' .algo tr[data-ph]').forEach(tr=>
+    tr.classList.toggle('on', phase!==null && tr.dataset.ph===phase));
+}
+</script>
+<script>
+/* ========== training animation (was visualizations/pomo_training.html) ========== */
+const anim_training = (function(){
+const P='t-', root=document.getElementById('tab-training');
+const $=id=>document.getElementById(P+id);
+/* ---------- tiny seeded RNG ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---------- fixed instance: depot + 8 customers ---------- */
+const PTS = [ [50,42],[18,18],[40,12],[66,15],[85,30],[80,62],[55,74],[28,66],[12,44] ]; // 0=depot, 1..8
+const DEM = [0,9,8,10,7,9,8,10,9]; // demands
+const CAP = 30;                    // vehicle capacity -> forces ~3 routes
+const NC  = 8;                     // customers
+const TCOL = ['#2563eb','#7c3aed','#0891b2','#db2777','#d97706','#0d9488','#4338ca','#9333ea'];
+
+function dist(a,b){const dx=PTS[a][0]-PTS[b][0],dy=PTS[a][1]-PTS[b][1];return Math.hypot(dx,dy);}
+
+/* build one tour forced to start at customer `start`, greediness grows with (1-T) */
+function buildTour(start, T, rng){
+  const seq=[0], unvis=new Set(); for(let i=1;i<=NC;i++) unvis.add(i);
+  let load=CAP, cur=0;
+  const go=n=>seq.push(n);
+  // forced first customer (action 2)
+  go(start); load-=DEM[start]; unvis.delete(start); cur=start;
+  while(unvis.size){
+    // early-training mistake: an untrained policy wastes trips back to the depot.
+    // probability shrinks with temperature T, so later epochs stop doing it -> cheaper tours.
+    if(cur!==0 && load<CAP && rng()<T*0.35){ go(0); load=CAP; cur=0; }
+    let cand=[...unvis];
+    // pick next: mostly nearest-neighbour, a little random early on
+    let next;
+    if(rng()> T*0.6){ cand.sort((a,b)=>dist(cur,a)-dist(cur,b)); next=cand[0]; }
+    else { next=cand[(rng()*cand.length)|0]; }
+    if(DEM[next]>load){ go(0); load=CAP; cur=0; }
+    go(next); load-=DEM[next]; unvis.delete(next); cur=next;
+  }
+  if(seq[seq.length-1]!==0) go(0);
+  return seq;
+}
+function tourCost(seq){let c=0;for(let i=0;i<seq.length-1;i++)c+=dist(seq[i],seq[i+1]);return c;}
+
+/* one epoch -> N tours (rows), costs, baseline */
+function makeEpoch(epoch, rng){
+  const T=Math.max(0.0, 1.0-epoch*0.078);            // "temperature" decays as the actor learns
+  // the actor improves: for each forced start, sample several candidate tours and keep a
+  // better-ranked one as exploration (T) drops -> real tour cost falls smoothly over epochs.
+  const rows=[];
+  for(let j=1;j<=NC;j++){
+    const K=16, cands=[];
+    for(let k=0;k<K;k++) cands.push(buildTour(j,T,rng));
+    cands.sort((a,b)=>tourCost(a)-tourCost(b));
+    const idx=Math.min(K-1, Math.round((K-1)*Math.pow(T,0.8)));
+    rows.push(cands[idx]);
+  }
+  // real cost = sum of the cost-matrix legs of the tour (exactly what the cost matrix below sums to)
+  const costs=rows.map(tourCost);
+  const b=costs.reduce((s,x)=>s+x,0)/NC;             // baseline = mean cost of the group
+  const W=Math.max(...rows.map(r=>r.length));
+  return {rows,costs,b,W,T};
+}
+
+/* ---------- state ---------- */
+let rng, epoch, ep, col, phase, timer, history;
+let sel=null, mapUpto=0, scored=false;   // sel = index of the highlighted tour (null = none)
+const PHASES=['rollout','returns','baseline','advantage','gradient'];
+const MAX_EPOCHS=12;               // training stops after this many epochs
+const speedMs=()=>({1:1400,2:1000,3:680,4:430,5:260})[$('speed').value];
+
+function reset(){
+  clearInterval(timer); timer=null;
+  rng=mulberry32(7); epoch=1; history=[]; sel=null;
+  startEpoch();
+  $('play').textContent='▶ Play';
+  drawCurve();
+}
+function startEpoch(){
+  ep=makeEpoch(epoch,rng); col=0; phase='rollout'; scored=false;
+  $('epochBadge').textContent='epoch '+epoch+' / '+MAX_EPOCHS;
+  buildMatrix(); buildBars(); drawMap(0); buildCostMatrix();
+  $('rewardCalc').innerHTML='Tours are still being built…';
+  setPhaseText('rollout');
+  renderSummary(false);
+  styleSel();
+}
+
+/* ---------- matrix ---------- */
+function buildMatrix(){
+  const gs=$('gs'); gs.innerHTML='';
+  for(let j=0;j<NC;j++){
+    const tr=document.createElement('tr'); tr.dataset.tour=j;
+    const lab=document.createElement('td'); lab.className='rowlab';
+    lab.innerHTML='τ<sub>'+(j+1)+'</sub>'; lab.style.color=TCOL[j];
+    tr.appendChild(lab);
+    for(let k=0;k<ep.W;k++){const td=document.createElement('td');td.id=P+`c${j}_${k}`;td.textContent='·';tr.appendChild(td);}
+    gs.appendChild(tr);
+  }
+}
+function revealColumn(k){
+  for(let j=0;j<NC;j++){
+    const td=$(`c${j}_${k}`); const row=ep.rows[j];
+    if(k<row.length){
+      const v=row[k]; td.textContent=v; td.classList.add('filled');
+      td.classList.add(v===0?'depot':'cust');
+    } else { td.textContent=0; td.classList.add('pad'); }
+  }
+  const labels=['','Action 1 (forced: depot)','Action 2 (forced: start j)'];
+  $('actlab').textContent = labels[k+1] || ('Action '+(k+1)+' (actor decides)');
+}
+
+/* ---------- map ---------- */
+function drawMap(upto){
+  mapUpto=upto;
+  const svg=$('map'); svg.innerHTML='';
+  const NS='http://www.w3.org/2000/svg';
+  // tours (faded), best highlighted; a selected tour overrides this and is drawn on top
+  const best=ep.costs.indexOf(Math.min(...ep.costs));
+  const order=[...ep.rows.keys()].filter(j=>j!==sel); if(sel!==null) order.push(sel);
+  order.forEach(j=>{ const seq=ep.rows[j];
+    const n=Math.min(upto,seq.length);
+    if(n<2) return;
+    let d='M '+PTS[seq[0]][0]+' '+PTS[seq[0]][1];
+    for(let i=1;i<n;i++) d+=' L '+PTS[seq[i]][0]+' '+PTS[seq[i]][1];
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',d); p.setAttribute('fill','none');
+    p.setAttribute('stroke',TCOL[j]);
+    if(sel!==null){
+      p.setAttribute('stroke-width',j===sel?1.8:0.6);
+      p.setAttribute('opacity',j===sel?1:0.1);
+    } else {
+      const isBest=(phase!=='rollout'&&j===best);
+      p.setAttribute('stroke-width',isBest?1.6:0.7);
+      p.setAttribute('opacity',isBest?1:(phase==='rollout'?0.55:0.22));
+    }
+    p.dataset.tour=j;
+    p.setAttribute('stroke-linejoin','round'); p.setAttribute('stroke-linecap','round');
+    svg.appendChild(p);
+  });
+  // nodes
+  for(let i=0;i<PTS.length;i++){
+    if(i===0){
+      const s=document.createElementNS(NS,'path');
+      const x=PTS[0][0],y=PTS[0][1],r=2.6;
+      let d='';for(let a=0;a<10;a++){const ang=-Math.PI/2+a*Math.PI/5;const rr=a%2?r*0.45:r;
+        d+=(a?'L':'M')+(x+rr*Math.cos(ang))+' '+(y+rr*Math.sin(ang))+' ';}
+      s.setAttribute('d',d+'Z'); s.setAttribute('fill','#dc2626'); s.setAttribute('stroke','#7f1d1d');
+      s.setAttribute('stroke-width',0.3); svg.appendChild(s);
+    } else {
+      const c=document.createElementNS(NS,'circle');
+      c.setAttribute('cx',PTS[i][0]);c.setAttribute('cy',PTS[i][1]);c.setAttribute('r',2);
+      c.setAttribute('fill','#374151'); svg.appendChild(c);
+      const t=document.createElementNS(NS,'text');
+      t.setAttribute('x',PTS[i][0]);t.setAttribute('y',PTS[i][1]-3);
+      t.setAttribute('font-size','3.4');t.setAttribute('text-anchor','middle');
+      t.setAttribute('fill','#6b7280');t.textContent=i;svg.appendChild(t);
+    }
+  }
+}
+
+/* ---------- cost matrix & reward ---------- */
+function buildCostMatrix(){
+  const cm=$('cm'); let h='<tr><td class="corner"></td>';
+  for(let j=0;j<=NC;j++) h+='<th>'+j+'</th>'; h+='</tr>';
+  for(let i=0;i<=NC;i++){
+    h+='<tr><th>'+i+'</th>';
+    for(let j=0;j<=NC;j++){
+      const v=(i===j)?0:dist(i,j);
+      h+='<td id="'+P+'cm'+i+'_'+j+'" class="cmcell">'+(i===j?'0':v.toFixed(0))+'</td>';
+    }
+    h+='</tr>';
+  }
+  cm.innerHTML=h;
+}
+function renderReward(best){
+  buildCostMatrix();                       // reset highlights
+  const isBest=best===ep.costs.indexOf(Math.min(...ep.costs));
+  $('rcCap').innerHTML=(isBest?'best tour of this epoch':'selected tour')
+    +' (τ<sub>'+(best+1)+'</sub>), scored leg by leg';
+  const seq=ep.rows[best]; const legs=[]; let sum=0;
+  for(let k=0;k<seq.length-1;k++){
+    const a=seq[k], b2=seq[k+1], c=dist(a,b2); sum+=c; legs.push(c);
+    const cell=$('cm'+a+'_'+b2); if(cell) cell.classList.add('used');
+  }
+  let s='<div class="seq">';
+  seq.forEach((n,i)=>{ s+='<span class="node'+(n===0?' dep':'')+'">'+n+'</span>';
+    if(i<seq.length-1) s+=' <span class="leg">'+legs[i].toFixed(0)+'</span>→ '; });
+  s+='</div>';
+  s+='<div class="sumline">cost = '+legs.map(l=>l.toFixed(0)).join(' + ')+' = <b>'+sum.toFixed(1)+'</b></div>';
+  s+='<div class="sumline">reward&nbsp; 𝓡 = −cost = <b style="color:var(--bad)">−'+sum.toFixed(1)+'</b></div>';
+  s+='<div style="font-size:12px;color:var(--muted);margin-top:6px">The environment looks up each leg '
+    +'(i→j) in the cost matrix and sums them. '
+    +'This is the value plotted as τ<sub>'+(best+1)+'</sub> in panel 2.</div>';
+  $('rewardCalc').innerHTML=s;
+}
+
+/* ---------- bars ---------- */
+function buildBars(){
+  const bars=$('bars'); bars.innerHTML='';
+  const maxC=Math.max(...ep.costs)*1.12;
+  ep.costs.forEach((c,j)=>{
+    const bar=document.createElement('div'); bar.className='bar';
+    const adv=document.createElement('div'); adv.className='adv'; adv.id=P+'adv'+j;
+    const fill=document.createElement('div'); fill.className='fill'; fill.id=P+'fill'+j;
+    fill.style.height='0%';
+    const val=document.createElement('div'); val.className='val'; val.id=P+'val'+j;
+    const lab=document.createElement('div'); lab.className='lab';
+    lab.innerHTML='τ<sub>'+(j+1)+'</sub>'; lab.style.color=TCOL[j];
+    fill.appendChild(val); bar.appendChild(adv); bar.appendChild(fill); bar.appendChild(lab);
+    bar.dataset.cost=c; bar.dataset.max=maxC; bar.dataset.tour=j;
+    bars.appendChild(bar);
+  });
+  // baseline element
+  const bl=document.createElement('div'); bl.className='baseline'; bl.id=P+'baseline';
+  bl.innerHTML='<span>baseline b</span>'; bars.appendChild(bl);
+}
+function showReturns(){
+  ep.costs.forEach((c,j)=>{
+    const maxC=parseFloat(root.querySelector('.bar').dataset.max);
+    const h=Math.max(4,(c/maxC)*100);
+    const fill=$('fill'+j); fill.style.height=h+'%';
+    $('val'+j).textContent=c.toFixed(1);
+  });
+  scored=true;
+  renderReward(sel!==null?sel:ep.costs.indexOf(Math.min(...ep.costs)));   // show how the best (or selected) tour's reward is summed
+}
+function showBaseline(){
+  const maxC=parseFloat(root.querySelector('.bar').dataset.max);
+  const bl=$('baseline');
+  bl.style.bottom=((ep.b/maxC)*100)+'%'; bl.style.opacity=1;
+  bl.querySelector('span').textContent='baseline b = '+ep.b.toFixed(1);
+}
+function showAdvantage(){
+  ep.costs.forEach((c,j)=>{
+    const good=c<ep.b;                       // cheaper than average -> reinforce
+    const fill=$('fill'+j);
+    fill.style.background=good?'var(--good)':'var(--bad)';
+    const adv=$('adv'+j);
+    const A=ep.b-c;                          // advantage in return terms
+    adv.textContent=(A>=0?'▲ +':'▼ ')+A.toFixed(1);
+    adv.style.color=good?'var(--good)':'var(--bad)';
+    adv.style.opacity=1;
+  });
+  renderSummary(true);
+}
+
+/* ---------- summary table ---------- */
+function renderSummary(full){
+  const t=$('summary');
+  let h='<tr><th>tour</th><th>cost</th><th>𝓡 = −cost</th>'+(full?'<th>A = b−cost</th><th>effect</th>':'')+'</tr>';
+  ep.costs.forEach((c,j)=>{
+    const A=ep.b-c, good=c<ep.b;
+    h+='<tr data-tour="'+j+'"><td style="color:'+TCOL[j]+';font-weight:600">τ'+(j+1)+'</td>'
+      +'<td>'+c.toFixed(1)+'</td><td>'+(-c).toFixed(1)+'</td>'
+      +(full?('<td style="color:'+(good?'#16a34a':'#dc2626')+'">'+(A>=0?'+':'')+A.toFixed(1)+'</td>'
+              +'<td style="color:'+(good?'#16a34a':'#dc2626')+'">'+(good?'reinforce ▲':'discourage ▼')+'</td>'):'')
+      +'</tr>';
+  });
+  if(full) h+='<tr><td>mean</td><td><b>'+ep.b.toFixed(1)+'</b></td><td colspan="3" style="color:#6b7280">b is the group baseline</td></tr>';
+  t.innerHTML=h;
+  styleSel();
+}
+
+/* ---------- tour selection ---------- */
+function styleSel(){
+  root.querySelectorAll('.bar[data-tour], tr[data-tour]').forEach(el=>
+    el.classList.toggle('dim', sel!==null && +el.dataset.tour!==sel));
+}
+function selectTour(j){
+  sel=(j===null||sel===j)?null:j;
+  styleSel(); drawMap(mapUpto);
+  if(scored) renderReward(sel!==null?sel:ep.costs.indexOf(Math.min(...ep.costs)));
+}
+root.addEventListener('click',e=>{
+  const el=e.target.closest('[data-tour]');
+  if(el) selectTour(+el.dataset.tour);
+  else if(e.target.closest('#map')) selectTour(null);
+});
+
+/* ---------- phase text ---------- */
+function setPhaseText(p){
+  const el=$('phase');
+  const txt={
+    rollout:'<span class="step">Rollout.</span> Each tour is built action by action; the matrix fills column by column.',
+    returns:'<span class="step">Returns.</span> Every finished tour is scored: cheaper tour → higher return 𝓡 = −cost.',
+    baseline:'<span class="step">Baseline.</span> b = the average cost of the N tours of this instance, a fair yardstick.',
+    advantage:'<span class="step">Advantage.</span> Cheaper than b → reinforce (green); more expensive → discourage (red).',
+    gradient:'<span class="step">Gradient ascent.</span> θ ← θ + α∇J. Next epoch the actor is a little better → the whole group shifts cheaper.'
+  }[p];
+  el.innerHTML=txt;
+  highlight('training',p);
+}
+
+/* ---------- cost curve ---------- */
+function drawCurve(){
+  const svg=$('curve'); const NS='http://www.w3.org/2000/svg'; svg.innerHTML='';
+  const W=600,H=140,padL=34,padB=22,padT=24,padR=10;
+  const xs=history.map(d=>d.epoch);
+  const maxE=MAX_EPOCHS;
+  // tight autoscale: zoom the y-axis to the data range so the decline reads as steep
+  const bs=history.map(d=>d.b);
+  let lo=bs.length?Math.min(...bs):200, hi=bs.length?Math.max(...bs):300;
+  if(hi-lo<1){ lo-=10; hi+=10; }
+  const pad=(hi-lo)*0.18;
+  const maxC=hi+pad, minC=lo-pad;
+  const X=e=>padL+(e-1)/(maxE-1)*(W-padL-padR);
+  const Y=c=>padT+(1-(c-minC)/(maxC-minC))*(H-padT-padB);
+  // axes
+  const ax=document.createElementNS(NS,'path');
+  ax.setAttribute('d',`M ${padL} ${padT} L ${padL} ${H-padB} L ${W-padR} ${H-padB}`);
+  ax.setAttribute('fill','none');ax.setAttribute('stroke','#9ca3af');ax.setAttribute('stroke-width',1);svg.appendChild(ax);
+  const yl=document.createElementNS(NS,'text');yl.setAttribute('x',padL);yl.setAttribute('y',padT-12);yl.setAttribute('text-anchor','middle');
+  yl.setAttribute('font-size','10');yl.setAttribute('fill','#6b7280');yl.textContent='cost';svg.appendChild(yl);
+  // honest y-axis: show the (zoomed) top and bottom values
+  [[maxC,padT+3],[minC,H-padB]].forEach(([v,yy])=>{
+    const t=document.createElementNS(NS,'text');t.setAttribute('x',padL-4);t.setAttribute('y',yy);
+    t.setAttribute('font-size','9');t.setAttribute('fill','#9ca3af');t.setAttribute('text-anchor','end');
+    t.textContent=v.toFixed(0);svg.appendChild(t);});
+  const xl=document.createElementNS(NS,'text');xl.setAttribute('x',W-padR);xl.setAttribute('y',H-6);
+  xl.setAttribute('font-size','10');xl.setAttribute('fill','#6b7280');xl.setAttribute('text-anchor','end');
+  xl.textContent='epoch';svg.appendChild(xl);
+  if(history.length){
+    let d='';history.forEach((pt,i)=>{d+=(i?'L':'M')+X(pt.epoch)+' '+Y(pt.b)+' ';});
+    const line=document.createElementNS(NS,'path');line.setAttribute('d',d);line.setAttribute('fill','none');
+    line.setAttribute('stroke','#2563eb');line.setAttribute('stroke-width',2);svg.appendChild(line);
+    history.forEach(pt=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',X(pt.epoch));
+      c.setAttribute('cy',Y(pt.b));c.setAttribute('r',2.6);c.setAttribute('fill','#2563eb');svg.appendChild(c);});
+  }
+}
+
+/* ---------- driver ---------- */
+function advance(){
+  if(phase==='rollout'){
+    revealColumn(col); drawMap(col+1); col++;
+    if(col>=ep.W){ phase='returns'; }
+    return;
+  }
+  if(phase==='returns'){ showReturns(); drawMap(99); setPhaseText('returns'); phase='baseline'; return; }
+  if(phase==='baseline'){ showBaseline(); setPhaseText('baseline'); phase='advantage'; return; }
+  if(phase==='advantage'){ showAdvantage(); setPhaseText('advantage'); phase='gradient'; return; }
+  if(phase==='gradient'){
+    setPhaseText('gradient');
+    history.push({epoch:epoch,b:ep.b}); drawCurve();
+    if(epoch>=MAX_EPOCHS){             // stopping criterion: fixed number of epochs
+      phase='finished'; highlight('training',null);
+      clearInterval(timer); timer=null; $('play').textContent='▶ Play';
+      $('phase').innerHTML+=' <span class="step">Training finished</span> after '
+        +MAX_EPOCHS+' epochs. Press Play to start again.';
+      return;
+    }
+    epoch++; phase='done';
+    return;
+  }
+  if(phase==='finished') return;
+  if(phase==='done'){ startEpoch(); }
+}
+function step(){ advance(); }
+function play(){
+  if(timer){ clearInterval(timer); timer=null; $('play').textContent='▶ Play'; return; }
+  if(phase==='finished') reset();
+  $('play').textContent='⏸ Pause';
+  timer=setInterval(advance, speedMs());
+}
+$('play').onclick=play;
+$('step').onclick=()=>{ if(timer){play();} step(); };
+$('reset').onclick=reset;
+$('speed').oninput=()=>{ if(timer){ clearInterval(timer); timer=setInterval(advance,speedMs()); } };
+reset();
+return {pause(){ if(timer){ play(); } }};
+})();
+
+/* ========== inference animation (was visualizations/pomo_inference.html) ========== */
+const anim_inference = (function(){
+const P='i-', root=document.getElementById('tab-inference');
+const $=id=>document.getElementById(P+id);
+/* ---------- tiny seeded RNG ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---------- fixed instance: depot + 8 customers (same as training demo) ---------- */
+const PTS=[[50,42],[18,18],[40,12],[66,15],[85,30],[80,62],[55,74],[28,66],[12,44]];
+const DEM=[0,9,8,10,7,9,8,10,9], CAP=30, NC=8;
+const TCOL=['#2563eb','#7c3aed','#0891b2','#db2777','#d97706','#0d9488','#4338ca','#9333ea'];
+const dist=(a,b)=>Math.hypot(PTS[a][0]-PTS[b][0],PTS[a][1]-PTS[b][1]);
+
+/* greedy (trained-actor) tour forced to start at `start`: nearest-neighbour, depot when full */
+function greedyTour(start){
+  const seq=[0], unvis=new Set(); for(let i=1;i<=NC;i++) unvis.add(i);
+  let load=CAP, cur=0; const go=n=>seq.push(n);
+  go(start); load-=DEM[start]; unvis.delete(start); cur=start;
+  while(unvis.size){
+    let cand=[...unvis]; cand.sort((a,b)=>dist(cur,a)-dist(cur,b)); let next=cand[0];
+    if(DEM[next]>load){ go(0); load=CAP; cur=0; }
+    go(next); load-=DEM[next]; unvis.delete(next); cur=next;
+  }
+  if(seq[seq.length-1]!==0) go(0);
+  return seq;
+}
+const tourCost=s=>{let c=0;for(let i=0;i<s.length-1;i++)c+=dist(s[i],s[i+1]);return c;};
+/* split a tour 0..0 into its routes (each starts and ends at the depot 0) */
+function toRoutes(seq){const routes=[]; let r=[0];
+  for(let i=1;i<seq.length;i++){ r.push(seq[i]); if(seq[i]===0){ routes.push(r); r=[0]; } }
+  if(r.length>1) routes.push(r); return routes;}
+
+/* the N rollouts of the trained actor on this instance */
+const ROLLOUTS=[]; for(let j=1;j<=NC;j++){const s=greedyTour(j);ROLLOUTS.push({s,c:tourCost(s)});}
+const BEST=ROLLOUTS.reduce((bi,r,i,a)=>r.c<a[bi].c?i:bi,0);
+const MAXC=Math.max(...ROLLOUTS.map(r=>r.c))*1.12;
+
+/* ---------- state ---------- */
+let revealed, done, timer, finished=false, sel=null;   // sel = index of the highlighted tour (null = none)
+const speedMs=()=>({1:1100,2:780,3:560,4:380,5:230})[$('speed').value];
+
+function reset(){
+  clearInterval(timer); timer=null; revealed=0; done=false; finished=false; sel=null;
+  $('play').textContent='▶ Play';
+  $('badge').textContent='rollout 0 / '+NC;
+  $('phase').innerHTML='Press <span class="step">Play</span> to roll out the trained actor.';
+  buildBars(); drawMap(); renderResult(); highlight('inference',null);
+}
+
+/* ---------- map ---------- */
+function drawMap(){
+  const svg=$('map'); const NS='http://www.w3.org/2000/svg'; svg.innerHTML='';
+  // a selected tour is drawn on top, bold, with the others faded
+  const order=[...Array(revealed).keys()].filter(j=>j!==sel); if(sel!==null && sel<revealed) order.push(sel);
+  order.forEach(j=>{
+    const seq=ROLLOUTS[j].s; let d='M '+PTS[seq[0]][0]+' '+PTS[seq[0]][1];
+    for(let i=1;i<seq.length;i++) d+=' L '+PTS[seq[i]][0]+' '+PTS[seq[i]][1];
+    const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none');
+    p.setAttribute('stroke',TCOL[j]); p.setAttribute('stroke-linejoin','round'); p.setAttribute('stroke-linecap','round');
+    if(sel!==null){
+      p.setAttribute('stroke-width',j===sel?1.8:0.6);
+      p.setAttribute('opacity',j===sel?1:0.1);
+    } else {
+      const isBest=done && j===BEST;
+      p.setAttribute('stroke-width',isBest?1.8:0.7);
+      p.setAttribute('opacity', done ? (isBest?1:0) : 0.6);   // at the end show only the winning trajectory
+    }
+    p.dataset.tour=j;
+    svg.appendChild(p);
+  });
+  // nodes
+  for(let i=0;i<PTS.length;i++){
+    if(i===0){
+      const x=PTS[0][0],y=PTS[0][1],r=2.8; let d='';
+      for(let a=0;a<10;a++){const ang=-Math.PI/2+a*Math.PI/5;const rr=a%2?r*0.45:r;
+        d+=(a?'L':'M')+(x+rr*Math.cos(ang))+' '+(y+rr*Math.sin(ang))+' ';}
+      const s=document.createElementNS(NS,'path'); s.setAttribute('d',d+'Z');
+      s.setAttribute('fill','#dc2626'); s.setAttribute('stroke','#7f1d1d'); s.setAttribute('stroke-width',0.3);
+      svg.appendChild(s);
+    } else {
+      const c=document.createElementNS(NS,'circle'); c.setAttribute('cx',PTS[i][0]);c.setAttribute('cy',PTS[i][1]);
+      c.setAttribute('r',2); c.setAttribute('fill','#374151'); svg.appendChild(c);
+      const t=document.createElementNS(NS,'text'); t.setAttribute('x',PTS[i][0]);t.setAttribute('y',PTS[i][1]-3);
+      t.setAttribute('font-size','3.4');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#6b7280');
+      t.textContent=i; svg.appendChild(t);
+    }
+  }
+}
+
+/* ---------- bars ---------- */
+function buildBars(){
+  const bars=$('bars'); bars.innerHTML='';
+  for(let j=0;j<NC;j++){
+    const bar=document.createElement('div'); bar.className='bar'; bar.dataset.tour=j;
+    const crown=document.createElement('div'); crown.className='crown'; crown.id=P+'crown'+j; crown.textContent='👑';
+    const fill=document.createElement('div'); fill.className='fill'; fill.id=P+'fill'+j; fill.style.height='0%';
+    const val=document.createElement('div'); val.className='val'; val.id=P+'val'+j;
+    const lab=document.createElement('div'); lab.className='lab'; lab.innerHTML='τ<sub>'+(j+1)+'</sub>';
+    lab.style.color=TCOL[j];
+    fill.appendChild(val); bar.appendChild(crown); bar.appendChild(fill); bar.appendChild(lab);
+    bars.appendChild(bar);
+  }
+}
+function showBar(j){
+  const h=Math.max(4,(ROLLOUTS[j].c/MAXC)*100);
+  const fill=$('fill'+j); fill.style.height=h+'%';
+  fill.style.background=TCOL[j];
+  $('val'+j).textContent=ROLLOUTS[j].c.toFixed(0);
+}
+function highlightBest(){
+  for(let j=0;j<NC;j++){
+    const fill=$('fill'+j);
+    fill.style.background = j===BEST ? 'var(--good)' : '#cbd5e1';
+  }
+  $('crown'+BEST).style.opacity=1;
+}
+
+/* ---------- result panel: returned solution and/or selected tour ---------- */
+function routesHtml(j,title){
+  let h='<div style="margin-top:8px;font-size:13px;line-height:1.9">'
+    +'<div style="color:var(--muted);font-size:12px;margin-bottom:2px">'+title+' (one line = one vehicle route):</div>';
+  toRoutes(ROLLOUTS[j].s).forEach((rt,k)=>{ h+='<div><b style="color:'+TCOL[j]+'">route '+(k+1)+':</b> '
+    +rt.join(' → ')+'</div>'; });
+  return h+'</div>';
+}
+function renderResult(){
+  let rh='';
+  if(finished){
+    rh+='<div style="margin-top:10px"><span class="pill" style="background:#dcfce7;color:#166534">'
+      +'returned solution: τ<sub>'+(BEST+1)+'</sub> · cost '+ROLLOUTS[BEST].c.toFixed(0)+'</span></div>';
+    if(sel===null || sel===BEST) rh+=routesHtml(BEST,'winning trajectory');
+  }
+  if(sel!==null && sel<revealed && !(finished && sel===BEST)){
+    rh+='<div style="margin-top:10px"><span class="pill" style="background:#eef2ff;color:'+TCOL[sel]+'">'
+      +'selected: τ<sub>'+(sel+1)+'</sub> · cost '+ROLLOUTS[sel].c.toFixed(0)+'</span></div>';
+    rh+=routesHtml(sel,'selected trajectory');
+  }
+  $('result').innerHTML=rh;
+}
+
+/* ---------- tour selection ---------- */
+function selectTour(j){
+  sel=(j===null||sel===j)?null:j;
+  root.querySelectorAll('.bar[data-tour]').forEach(el=>
+    el.classList.toggle('dim', sel!==null && +el.dataset.tour!==sel));
+  drawMap(); renderResult();
+}
+root.addEventListener('click',e=>{
+  const el=e.target.closest('[data-tour]');
+  if(el) selectTour(+el.dataset.tour);
+  else if(e.target.closest('#map')) selectTour(null);
+});
+
+/* ---------- driver ---------- */
+function advance(){
+  if(revealed<NC){
+    showBar(revealed); revealed++; drawMap(); renderResult();
+    $('badge').textContent='rollout '+revealed+' / '+NC;
+    $('phase').innerHTML='<span class="step">Rolling out.</span> Each start gives a '
+      +'different greedy tour, so a different cost. Same instance, N attempts in parallel.';
+    if(revealed===NC){ done=true; }
+    highlight('inference','rollout');
+    return;
+  }
+  if(done && !finished){
+    finished=true; highlightBest(); drawMap(); renderResult(); highlight('inference','best');
+    $('phase').innerHTML='<span class="step">Best of N.</span> Inference returns the '
+      +'cheapest of the N tours. The other rollouts are discarded.';
+    clearInterval(timer); timer=null; $('play').textContent='▶ Play';
+  }
+}
+function play(){
+  if(timer){ clearInterval(timer); timer=null; $('play').textContent='▶ Play'; return; }
+  if(finished){ reset(); }
+  $('play').textContent='⏸ Pause';
+  timer=setInterval(advance, speedMs());
+}
+$('play').onclick=play;
+$('step').onclick=()=>{ if(timer){play();} advance(); };
+$('reset').onclick=reset;
+$('speed').oninput=()=>{ if(timer){ clearInterval(timer); timer=setInterval(advance,speedMs()); } };
+reset();
+return {pause(){ if(timer){ play(); } }};
+})();
+
+/* ---------- tabs: #training (default) and #inference; switching pauses the hidden animation ---------- */
+function showTab(){
+  const tab = location.hash==='#inference' ? 'inference' : 'training';
+  document.querySelectorAll('section').forEach(s=>{ s.hidden = s.id!=='tab-'+tab; });
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on', a.dataset.tab===tab));
+  (tab==='training' ? anim_inference : anim_training).pause();
+}
+window.addEventListener('hashchange', showTab);
+showTab();
+</script>
+</body>
+</html>
