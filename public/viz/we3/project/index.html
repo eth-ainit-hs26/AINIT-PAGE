@@ -811,13 +811,18 @@ const DEM=[0,9,8,10,7,9,8,10,9], CAP=30, NC=8;
 const TCOL=['#2563eb','#7c3aed','#0891b2','#db2777','#d97706','#0d9488','#4338ca','#9333ea'];
 const dist=(a,b)=>Math.hypot(PTS[a][0]-PTS[b][0],PTS[a][1]-PTS[b][1]);
 
-/* greedy (trained-actor) tour forced to start at `start`: nearest-neighbour, depot when full */
+/* greedy (trained-actor) tour forced to start at `start`: the nearest customer, by a slightly perturbed distance
+   (a toy actor is not a perfect nearest-neighbour rule), back to the depot when the vehicle is full. The fixed
+   seeds per start (0 = no perturbation) make the 8 tours, and their costs, all different. */
+const NOISE=[0,0,7,0,89,7,232,10];
 function greedyTour(start){
+  const rng=mulberry32(NOISE[start-1]*100+start);
   const seq=[0], unvis=new Set(); for(let i=1;i<=NC;i++) unvis.add(i);
   let load=CAP, cur=0; const go=n=>seq.push(n);
   go(start); load-=DEM[start]; unvis.delete(start); cur=start;
   while(unvis.size){
-    let cand=[...unvis]; cand.sort((a,b)=>dist(cur,a)-dist(cur,b)); let next=cand[0];
+    const sc={}; for(const a of unvis) sc[a]=NOISE[start-1] ? dist(cur,a)*(1+0.8*rng()) : dist(cur,a);
+    let cand=[...unvis]; cand.sort((a,b)=>sc[a]-sc[b]); let next=cand[0];
     if(DEM[next]>load){ go(0); load=CAP; cur=0; }
     go(next); load-=DEM[next]; unvis.delete(next); cur=next;
   }
