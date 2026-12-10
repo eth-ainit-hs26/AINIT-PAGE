@@ -798,9 +798,10 @@ export const weekends: Weekend[] = [
         ],
       },
       {
-        time: '15:00',
+        time: '14:30',
         title: 'proto-REINFORCE',
         type: 'exercise',
+        // At 15:00 until 2026-12-10 (Carlos that day: "the CX Proto Rainforest starts at 2:30, not at 3 p.m.").
         // The forward and backward pass of Old Bessie (on the 12:00 row until 2026-12-09) and of Last-Minute Pricing.
         links: [
           { label: 'Old Bessie, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1b_old_bessie_forward_pass_student.ipynb') },
@@ -809,9 +810,9 @@ export const weekends: Weekend[] = [
           { label: 'Last-Minute Pricing, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2c_last_minute_pricing_backward_pass_student.ipynb') },
         ],
       },
-      // "at 3:30 we leave this for extra coding exercise, so participants can simply continue working in the exercises
-      // we had during the morning" (2026-12-09); the coffee break at Polysnack was here until then.
-      { time: '15:30', title: 'Extra coding exercise: continue the exercises of the day', type: 'exercise' },
+      // The coffee break again since 2026-12-10 (Carlos: "There is no extra coding exercise. That's the coffee
+      // break."); an extra coding exercise stood here from 2026-12-09.
+      { time: '15:30', title: 'Coffee break at Polysnack, until 16:00', type: 'break' },
       { time: '16:00', title: 'Guest lecture: Alina Dubatovka', type: 'lecture' },
     ],
     saturday: [
