@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Project 3: POMO training, inference and masking</title>
+<title>Project 3: learning to route delivery vehicles with POMO</title>
 <!--
   Project 3 (weekend 3): how POMO trains and how it solves an instance, for the notebook of w3-project-private
   (project3_student.ipynb, project3_solution.ipynb), which links here. One page with two tabs, each with the
-  pseudocode and an animation; #training, #inference and #masking open a tab directly. The masking tab was added
-  on 2026-12-10, after explain_plots.plot_masking_step() of the notebook (Section 3.3), animated step by step.
+  animation, then the pseudocode; #decoding (the default), #training and #inference open a tab directly. The
+  decoding tab (added on 2026-12-10 as "Masking", #masking still opens it) animates explain_plots.plot_masking_step()
+  of the notebook (Section 3.3) step by step. Every animation has a Back button: it replays from the start.
   The two animations were visualizations/pomo_training.html and visualizations/pomo_inference.html of that
   repository, embedded in the notebook until 2026-12-10. Their code is unchanged except that each runs in its own
   function with its own id prefix (t-, i-) and highlights the pseudocode lines of its current phase.
@@ -23,7 +24,11 @@
   body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
        color:var(--ink);background:var(--bg);margin:0;padding:18px 22px;max-width:1280px;margin:0 auto}
   h1{font-size:22px;margin:0 0 2px}
-  .lead{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:900px;line-height:1.5}
+  .lead{font-size:15px;margin:0 0 16px;max-width:920px;line-height:1.55;color:#374151}
+  .lead p{margin:0 0 8px}
+  .intro{font-size:15px;line-height:1.55;color:#374151;max-width:920px;margin:2px 0 14px}
+  h3.algohead{font-size:17px;margin:30px 0 2px}
+  .algosub{font-size:13px;color:var(--muted);margin:0 0 10px}
   .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
   /* tabs */
   .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 16px}
@@ -59,6 +64,7 @@
   button{font:inherit;font-size:13px;padding:7px 14px;border:1px solid var(--line);
          border-radius:8px;background:#f9fafb;cursor:pointer}
   button:hover{background:#eef2ff;border-color:#a5b4fc}
+  button:disabled{opacity:.45;cursor:default;background:#f9fafb;border-color:var(--line)}
   button.primary{background:#2563eb;color:#fff;border-color:#2563eb}
   button.primary:hover{background:#1d4ed8}
   .chip{font-size:13px;color:var(--muted)}
@@ -143,179 +149,71 @@
 </style>
 </head>
 <body>
-  <h1>Project 3: POMO training, inference and masking</h1>
-  <p class="lead">How the actor of Project 3 learns to solve the capacitated vehicle routing problem (CVRP) with
-    POMO, how the trained actor then solves a new instance, and how masking keeps every tour feasible. Each tab
-    gives the pseudocode, with the step of the notebook that implements each line, and an animation on a toy instance
-    with 8 customers. While the animation
-    plays, the lines of the pseudocode it is showing are highlighted.</p>
+  <h1>Project 3: learning to route delivery vehicles with POMO</h1>
+  <div class="lead">
+    <p>A delivery vehicle starts at a depot and has to visit every customer exactly once. Each customer needs a
+      certain amount of goods, its <b>demand</b>, and the vehicle can carry only so much, its <b>capacity</b>; so
+      now and then it drives back to the depot to refill. The goal is to serve all customers at the lowest total
+      cost. This is the <b>capacitated vehicle routing problem</b> (CVRP).</p>
+    <p>In Project 3 a neural network, the <b>actor</b>, solves it by building a tour one stop at a time.
+      <b>POMO</b> is the way the actor is trained and used: for every instance it builds not one tour but
+      <i>N</i> tours in parallel, one starting from each of the <i>N</i> customers, and compares them.</p>
+    <p>The three tabs follow that order. <b>Decoding</b> shows how one tour is built, <b>Training</b> how the
+      actor learns from a group of tours, and <b>Inference</b> how the trained actor solves a new instance. All
+      three use the same toy instance: a depot (★) and 8 customers, with a vehicle capacity of 30. Each tab ends
+      with the algorithm in pseudocode, with pointers to the code in the notebook.</p>
+  </div>
 
   <nav class="tabs">
-    <a href="#training" data-tab="training">Training</a>
-    <a href="#inference" data-tab="inference">Inference</a>
-    <a href="#masking" data-tab="masking">Masking</a>
+    <a href="#decoding" data-tab="decoding">1 · Decoding</a>
+    <a href="#training" data-tab="training">2 · Training</a>
+    <a href="#inference" data-tab="inference">3 · Inference</a>
   </nav>
 
-  <!-- ============================== TRAINING ============================== -->
-  <section id="tab-training">
-    <div class="algo">
-      <h2>POMO training</h2>
-      <table>
-        <tr><td class="n"></td><td class="code"><span class="kw">Initialize</span> the parameters <i class="v">θ</i> of the actor <i class="v">π<sub>θ</sub></i> and a learning-rate schedule <i class="v">α<sub>t</sub></i> &gt; 0</td><td class="ref">Section 5.3: <code>ACTOR</code>, optimizer, scheduler</td></tr>
-        <tr><td class="n">1</td><td class="code"><span class="kw">for</span> epoch <i class="v">t</i> = 1, 2, …, <i class="v">T</i>:</td><td class="ref">Section 5.4: training loop</td></tr>
-        <tr><td class="n">2</td><td class="code i1">create a new dataloader of random instances</td><td class="ref"><code>DATALOADER</code></td></tr>
-        <tr><td class="n">3</td><td class="code i1"><span class="kw">for each</span> batch of <i class="v">B</i> instances, all with <i class="v">N</i> customers:</td><td class="ref"><code>TRAIN</code></td></tr>
-        <tr data-ph="rollout"><td class="n">4</td><td class="code i2">encode the instances once, and reset the group environment</td><td class="ref">step 1</td></tr>
-        <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><span class="kw">for</span> every instance <i class="v">j</i> and every start <i class="v">i</i> ∈ {1, …, <i class="v">N</i>}, <span class="kw">in parallel</span>:</td><td class="ref">group state, <i class="v">B</i> × <i class="v">N</i> tours</td></tr>
-        <tr data-ph="rollout"><td class="n">6</td><td class="code i3"><i class="v">τ<sub>j</sub><sup>i</sup></i> ← (0, <i class="v">i</i>) <span class="cm">  depot first, then customer <i class="v">i</i>: both actions are forced</span></td><td class="ref">steps 2 and 3</td></tr>
-        <tr data-ph="rollout"><td class="n">7</td><td class="code i3"><span class="kw">while</span> <i class="v">τ<sub>j</sub><sup>i</sup></i> is not finished:</td><td class="ref">step 4</td></tr>
-        <tr data-ph="rollout"><td class="n">8</td><td class="code i4"><span class="kw">sample</span> the next node <i class="v">a</i> ~ <i class="v">π<sub>θ</sub></i>( · | <i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  infeasible nodes are <a href="#masking">masked</a></span></td><td class="ref">steps 4b and 4c</td></tr>
-        <tr data-ph="rollout"><td class="n">9</td><td class="code i4">append <i class="v">a</i> to <i class="v">τ<sub>j</sub><sup>i</sup></i>, and record its probability</td><td class="ref">steps 4d and 4e</td></tr>
-        <tr data-ph="returns"><td class="n">10</td><td class="code i3"><i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) ← −cost(<i class="v">τ<sub>j</sub><sup>i</sup></i>)</td><td class="ref">step 5a, from <code>env.step</code></td></tr>
-        <tr data-ph="baseline"><td class="n">11</td><td class="code i2"><i class="v">b<sub>j</sub></i> ← <sup>1</sup>⁄<sub><i class="v">N</i></sub> Σ<sub><i class="v">i</i></sub> <i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  the baseline of instance <i class="v">j</i></span></td><td class="ref">step 5c</td></tr>
-        <tr data-ph="advantage"><td class="n">12</td><td class="code i2">∇<sub><i class="v">θ</i></sub><i class="v">J</i>(<i class="v">θ</i>) ← <sup>1</sup>⁄<sub><i class="v">NB</i></sub> Σ<sub><i class="v">i</i></sub> Σ<sub><i class="v">j</i></sub> (<i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) − <i class="v">b<sub>j</sub></i>) ∇<sub><i class="v">θ</i></sub> log <i class="v">p<sub>θ</sub></i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>)</td><td class="ref">steps 5b, 5c and 5d</td></tr>
-        <tr data-ph="gradient"><td class="n">13</td><td class="code i2"><i class="v">θ</i> ← <i class="v">θ</i> + <i class="v">α<sub>t</sub></i> ∇<sub><i class="v">θ</i></sub><i class="v">J</i>(<i class="v">θ</i>) <span class="cm">  gradient ascent</span></td><td class="ref">step 5e</td></tr>
-        <tr><td class="n">14</td><td class="code i1">update the learning rate, and evaluate the actor on new random instances</td><td class="ref"><code>lr_stepper</code>, <code>EVAL</code></td></tr>
-      </table>
-      <div class="note">
-        <p><b>Notation.</b> <i class="v">τ<sub>j</sub><sup>i</sup></i> is the tour of instance <i class="v">j</i> that starts at customer <i class="v">i</i>; a 0 in the middle of a tour is a return to the depot.
-          <i class="v">p<sub>θ</sub></i>(<i class="v">τ</i>) is the product of the probabilities recorded in line 9, so log <i class="v">p<sub>θ</sub></i>(<i class="v">τ</i>) is the sum of their logarithms.</p>
-        <p><b>In the code.</b> The <i class="v">N</i> tours of an instance finish at different times; a finished tour stays at the depot (probability 1, no cost) until every tour of the batch is finished.
-          Lines 12 and 13 are one step of the optimizer: it minimizes the loss −mean((<i class="v">R</i> − <i class="v">b</i>) · log <i class="v">p<sub>θ</sub></i>), which is the same as gradient ascent on <i class="v">J</i>(<i class="v">θ</i>).</p>
-      </div>
-    </div>
-
-    <p class="sub">Synthetic data, one fixed 8-customer instance. Watch one batch turn into one gradient step,
-       then watch the actor get better epoch after epoch.</p>
+  <!-- ============================== DECODING ============================== -->
+  <section id="tab-decoding">
+    <p class="intro">At every step the actor looks at where the vehicle is and how much it still carries, and gives
+      every location a <b>score</b>. Some locations are impossible: customers already served, customers whose demand
+      no longer fits in the vehicle, and the depot when the vehicle is already there. These are <b>masked</b>: they
+      get probability zero, so they can never be chosen. The other scores are turned into <b>probabilities</b>,
+      and the actor picks the next stop. Press <b>Step</b> to follow one tour decision by decision: score, mask,
+      probabilities, move. The tour starts with two fixed moves, to the depot and then to the start customer you
+      choose.</p>
     <div class="controls">
-    <button id="t-play" class="primary">▶ Play</button>
-    <button id="t-step">Step ▸</button>
-    <button id="t-reset">⟲ Reset</button>
-    <span class="chip">speed</span>
-    <input id="t-speed" type="range" min="1" max="5" value="3"/>
-    <span class="badge" id="t-epochBadge">epoch 1 / 12</span>
-    <span class="hint">Tip: click a tour (line, row, bar) to highlight it; click it again or the empty map to clear.</span>
-  </div>
-
-  <div class="grid">
-    <!-- LEFT: instance + group-state matrix -->
-    <div class="card">
-      <h2>1 · group environment: N tours in parallel</h2>
-      <svg id="t-map" viewBox="0 0 100 86"></svg>
-      <div class="actlab" id="t-actlab">&nbsp;</div>
-      <table class="gs" id="t-gs"></table>
-      <div class="legend">
-        Each <b>row</b> is one tour <b>τ<sub>j</sub></b>, forced to start from customer <b>j</b>
-        (POMO). Action&nbsp;1 sends everyone to the depot&nbsp;<b>0</b>; action&nbsp;2 is the forced
-        distinct start. A <b>0</b> in the middle = back to the depot, new route; finished rows are
-        <span style="color:#cbd5e1">padded with 0</span>.
+      <button id="m-play" class="primary">▶ Play</button>
+      <button id="m-back" disabled>◂ Back</button>
+      <button id="m-step">Step ▸</button>
+      <button id="m-reset">⟲ Reset</button>
+      <span class="chip">speed</span>
+      <input id="m-speed" type="range" min="1" max="5" value="3"/>
+      <span class="chip">start customer j</span>
+      <select id="m-start"></select>
+      <span class="badge" id="m-badge">action 3</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2 id="m-maptitle">1 · where the vehicle is</h2>
+        <svg id="m-map" viewBox="0 0 100 86"></svg>
+        <div class="mstate" id="m-state"></div>
+        <div class="legend">
+          <span class="sw" style="background:#cde2fb;border-color:#2563eb"></span>feasible
+          <span class="sw" style="background:#e5e7eb;border-color:#9ca3af"></span>masked
+          <span class="sw" style="background:#dcfce7;border-color:#16a34a"></span>chosen
+          · the ring marks the vehicle; <b>d</b> is the demand of a customer.
+        </div>
+      </div>
+      <div class="card">
+        <h2>2 · how likely is each next stop?</h2>
+        <svg id="m-bars" viewBox="0 0 560 235"></svg>
+        <div class="phase" id="m-phase"></div>
+        <table class="mt" id="m-table"></table>
       </div>
     </div>
-
-    <!-- RIGHT: returns / baseline / advantage -->
-    <div class="card">
-      <h2>2 · baseline &amp; advantage: the training signal</h2>
-      <div class="bars" id="t-bars"></div>
-      <div class="formula" id="t-formula">
-        return&nbsp; 𝓡(τ<sub>j</sub>) = −cost(τ<sub>j</sub>) &nbsp;·&nbsp;
-        baseline&nbsp; b = mean cost of the group &nbsp;·&nbsp;
-        advantage&nbsp; A<sub>j</sub> = b − cost(τ<sub>j</sub>)
-      </div>
-      <div class="phase" id="t-phase">Press <span class="step">Play</span> to start a rollout.</div>
-      <table class="summary" id="t-summary"></table>
-    </div>
-  </div>
-
-  <!-- reward computation from the cost matrix -->
-  <div class="card" style="margin-top:18px">
-    <h2>3 · reward = − tour cost  (summed from the cost matrix)</h2>
-    <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start">
-      <div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:5px">
-          cost matrix C[i][j], fuel between locations (depot = 0)</div>
-        <table class="cm" id="t-cm"></table>
-      </div>
-      <div style="flex:1;min-width:260px">
-        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">
-          <span id="t-rcCap">best tour of this epoch, scored leg by leg</span></div>
-        <div id="t-rewardCalc" class="rewardcalc">Run a rollout to see the calculation.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BOTTOM: cost curve over epochs -->
-  <div class="card" style="margin-top:18px">
-    <h2>4 · average tour cost over epochs</h2>
-    <svg id="t-curve" viewBox="0 0 600 140" style="height:150px"></svg>
-  </div>
-  </section>
-
-  <!-- ============================== INFERENCE ============================== -->
-  <section id="tab-inference" hidden>
+    <h3 class="algohead">The algorithm, step by step</h3>
+    <p class="algosub">The right column points to the code in the notebook: its sections and the numbered steps of the
+      functions you implement.</p>
     <div class="algo">
-      <h2>POMO inference (greedy)</h2>
-      <table>
-        <tr><td class="n"></td><td class="code"><span class="kw">Input:</span> the trained parameters <i class="v">θ</i>, and an instance with <i class="v">N</i> customers <span class="cm">  no gradient: <i class="v">θ</i> stays fixed</span></td><td class="ref">Section 6.2: <code>solve_with_POMO_actor</code></td></tr>
-        <tr data-ph="rollout"><td class="n">1</td><td class="code">encode the instance once, and reset the group environment</td><td class="ref">step 1</td></tr>
-        <tr data-ph="rollout"><td class="n">2</td><td class="code"><span class="kw">for</span> every start <i class="v">i</i> ∈ {1, …, <i class="v">N</i>}, <span class="kw">in parallel</span>:</td><td class="ref">group state, <i class="v">N</i> tours</td></tr>
-        <tr data-ph="rollout"><td class="n">3</td><td class="code i1"><i class="v">τ<sup>i</sup></i> ← (0, <i class="v">i</i>) <span class="cm">  depot first, then customer <i class="v">i</i>: both actions are forced</span></td><td class="ref">steps 2 and 3</td></tr>
-        <tr data-ph="rollout"><td class="n">4</td><td class="code i1"><span class="kw">while</span> <i class="v">τ<sup>i</sup></i> is not finished:</td><td class="ref">step 4</td></tr>
-        <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><i class="v">a</i> ← <span class="kw">argmax</span><sub><i class="v">a</i></sub> <i class="v">π<sub>θ</sub></i>(<i class="v">a</i> | <i class="v">τ<sup>i</sup></i>) <span class="cm">  greedy: the most probable <a href="#masking">feasible</a> node</span></td><td class="ref">steps 4a and 4b</td></tr>
-        <tr data-ph="rollout"><td class="n">6</td><td class="code i2">append <i class="v">a</i> to <i class="v">τ<sup>i</sup></i></td><td class="ref">steps 5 and 6</td></tr>
-        <tr data-ph="rollout"><td class="n">7</td><td class="code i1"><i class="v">R</i>(<i class="v">τ<sup>i</sup></i>) ← −cost(<i class="v">τ<sup>i</sup></i>)</td><td class="ref">from <code>env.step</code></td></tr>
-        <tr data-ph="best"><td class="n">8</td><td class="code"><i class="v">k</i>* ← <span class="kw">argmax</span><sub><i class="v">i</i></sub> <i class="v">R</i>(<i class="v">τ<sup>i</sup></i>) <span class="cm">  the cheapest of the <i class="v">N</i> tours</span></td><td class="ref">step 7</td></tr>
-        <tr data-ph="best"><td class="n">9</td><td class="code"><span class="kw">return</span> <i class="v">τ<sup>k*</sup></i> and its cost</td><td class="ref">step 7</td></tr>
-      </table>
-      <div class="note">
-        <p><b>Compared with training</b> (lines 4 to 10 of the training pseudocode), three things change:</p>
-        <table class="diff">
-          <tr><th></th><th>Training</th><th>Inference</th></tr>
-          <tr><td><b>Next node</b></td><td>sampled from <i class="v">π<sub>θ</sub></i></td><td>the argmax of <i class="v">π<sub>θ</sub></i> (greedy rollout)</td></tr>
-          <tr><td><b>Gradient</b></td><td>computed, to update <i class="v">θ</i></td><td>none: <i class="v">θ</i> stays fixed (<code>torch.no_grad()</code>)</td></tr>
-          <tr><td><b>The <i class="v">N</i> tours</b></td><td>their average return is the baseline</td><td>only the best one is kept</td></tr>
-        </table>
-        <p>Starting from every customer is what makes POMO inference strong: the best of <i class="v">N</i> greedy tours can only be as good as or better than a single greedy tour.</p>
-      </div>
-    </div>
-
-    <p class="sub">Synthetic data, same fixed 8-customer instance as the training tab. How a trained
-       actor solves one instance: N greedy rollouts in parallel, keep the cheapest (best of N).</p>
-    <div class="controls">
-    <button id="i-play" class="primary">▶ Play</button>
-    <button id="i-step">Step ▸</button>
-    <button id="i-reset">⟲ Reset</button>
-    <span class="chip">speed</span>
-    <input id="i-speed" type="range" min="1" max="5" value="3"/>
-    <span class="badge" id="i-badge">rollout 0 / 8</span>
-    <span class="hint">Tip: click a tour (line or bar) to highlight it; click it again or the empty map to clear.</span>
-  </div>
-
-  <div class="grid">
-    <!-- LEFT: instance + N greedy rollouts -->
-    <div class="card">
-      <h2>1 · inference: N greedy rollouts, one per start</h2>
-      <svg id="i-map" viewBox="0 0 100 86"></svg>
-      <div class="legend">
-        At test time the encoder runs <b>once</b>, then the decoder is rolled out <b>N times in parallel</b>,
-        each forced to start from a different customer. Every step takes the <b>argmax</b> (greedy, no
-        sampling). No search: it is one forward pass through the network.
-      </div>
-    </div>
-
-    <!-- RIGHT: costs of the N rollouts, best-of-N -->
-    <div class="card">
-      <h2>2 · best of N: keep the cheapest tour</h2>
-      <div class="bars" id="i-bars"></div>
-      <div class="phase" id="i-phase">Press <span class="step">Play</span> to roll out the trained actor.</div>
-      <div id="i-result"></div>
-    </div>
-  </div>
-  </section>
-
-  <!-- ============================== MASKING ============================== -->
-  <section id="tab-masking" hidden>
-    <div class="algo">
-      <h2>Masking at one decoding step</h2>
+      <h2>Decoding: one step of building a tour</h2>
       <table>
         <tr><td class="n"></td><td class="code"><span class="kw">State</span> of a tour <i class="v">τ</i>: the current node, the visited customers, the remaining capacity rem, finished or not</td><td class="ref">Section 4.1: <code>GROUP_STATE</code></td></tr>
         <tr data-ph="scores"><td class="n">1</td><td class="code">the decoder gives every node <i class="v">n</i> = 0, …, <i class="v">N</i> a score <i class="v">u<sub>n</sub></i> <span class="cm">  from the graph, the current node and rem</span></td><td class="ref">decoder, <code>grouped_actor.py</code></td></tr>
@@ -332,39 +230,175 @@
         <p>The scores here are toy values (closer nodes score higher; the depot lower, the more capacity is left), not the output of a trained model. The animation takes the argmax, as at inference.</p>
       </div>
     </div>
+  </section>
 
-    <p class="sub">Synthetic data, same fixed 8-customer instance (capacity 30) as the other tabs. Follow one tour
-       τ<sub>j</sub> decision by decision: score, mask, softmax, move.</p>
+  <!-- ============================== TRAINING ============================== -->
+  <section id="tab-training" hidden>
+    <p class="intro">How does the actor get better? For the same instance it builds a group of tours, one from each
+      customer, and compares the cost of each tour with the <b>average cost of the group</b>. Tours cheaper than
+      the average are made more likely, tours more expensive than the average less likely. Repeated over many
+      instances, the actor's tours get cheaper. Press <b>Play</b> to watch one round of training, an
+      <b>epoch</b>, after another; here the actor trains on the same toy instance again and again.</p>
     <div class="controls">
-      <button id="m-play" class="primary">▶ Play</button>
-      <button id="m-step">Step ▸</button>
-      <button id="m-reset">⟲ Reset</button>
-      <span class="chip">speed</span>
-      <input id="m-speed" type="range" min="1" max="5" value="3"/>
-      <span class="chip">start customer j</span>
-      <select id="m-start"></select>
-      <span class="badge" id="m-badge">action 3</span>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <h2 id="m-maptitle">1 · the state of tour τ</h2>
-        <svg id="m-map" viewBox="0 0 100 86"></svg>
-        <div class="mstate" id="m-state"></div>
-        <div class="legend">
-          <span class="sw" style="background:#cde2fb;border-color:#2563eb"></span>feasible
-          <span class="sw" style="background:#e5e7eb;border-color:#9ca3af"></span>masked
-          <span class="sw" style="background:#dcfce7;border-color:#16a34a"></span>chosen
-          · the ring marks the vehicle; <b>d</b> is the demand of a customer.
-        </div>
+    <button id="t-play" class="primary">▶ Play</button>
+    <button id="t-back" disabled>◂ Back</button>
+    <button id="t-step">Step ▸</button>
+    <button id="t-reset">⟲ Reset</button>
+    <span class="chip">speed</span>
+    <input id="t-speed" type="range" min="1" max="5" value="3"/>
+    <span class="badge" id="t-epochBadge">epoch 1 / 12</span>
+    <span class="hint">Tip: click a tour (line, row, bar) to highlight it; click it again or the empty map to clear.</span>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: instance + group-state matrix -->
+    <div class="card">
+      <h2>1 · N tours in parallel, one from each customer</h2>
+      <svg id="t-map" viewBox="0 0 100 86"></svg>
+      <div class="actlab" id="t-actlab">&nbsp;</div>
+      <table class="gs" id="t-gs"></table>
+      <div class="legend">
+        Each <b>row</b> is one tour <b>τ<sub>j</sub></b>: the list of stops, in order. Every tour starts at
+        the depot&nbsp;<b>0</b>, then goes to its own start customer <b>j</b>; after that the actor chooses.
+        A <b>0</b> in the middle is a trip back to the depot to refill. A tour that is done waits at the depot
+        (<span style="color:#cbd5e1">grey 0</span>) until all tours are done.
       </div>
-      <div class="card">
-        <h2>2 · scores, mask and probabilities of the next node</h2>
-        <svg id="m-bars" viewBox="0 0 560 235"></svg>
-        <div class="phase" id="m-phase"></div>
-        <table class="mt" id="m-table"></table>
+    </div>
+
+    <!-- RIGHT: returns / baseline / advantage -->
+    <div class="card">
+      <h2>2 · which tours were better than average?</h2>
+      <div class="bars" id="t-bars"></div>
+      <div class="formula" id="t-formula">
+        baseline&nbsp; b = average cost of the N tours &nbsp;·&nbsp;
+        advantage&nbsp; A<sub>j</sub> = b − cost(τ<sub>j</sub>) &nbsp;
+        (positive: cheaper than average)
+      </div>
+      <div class="phase" id="t-phase">Press <span class="step">Play</span> to start a rollout.</div>
+      <table class="summary" id="t-summary"></table>
+    </div>
+  </div>
+
+  <!-- reward computation from the cost matrix -->
+  <div class="card" style="margin-top:18px">
+    <h2>3 · the cost of a tour, leg by leg</h2>
+    <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start">
+      <div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:5px">
+          cost of driving from i to j (0 = depot)</div>
+        <table class="cm" id="t-cm"></table>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">
+          <span id="t-rcCap">best tour of this epoch, scored leg by leg</span></div>
+        <div id="t-rewardCalc" class="rewardcalc">Run a rollout to see the calculation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM: cost curve over epochs -->
+  <div class="card" style="margin-top:18px">
+    <h2>4 · the average cost falls as the actor learns</h2>
+    <svg id="t-curve" viewBox="0 0 600 140" style="height:150px"></svg>
+  </div>
+    <h3 class="algohead">The algorithm, step by step</h3>
+    <p class="algosub">The right column points to the code in the notebook: its sections and the numbered steps of the
+      functions you implement.</p>
+    <div class="algo">
+      <h2>POMO training</h2>
+      <table>
+        <tr><td class="n"></td><td class="code"><span class="kw">Initialize</span> the parameters <i class="v">θ</i> of the actor <i class="v">π<sub>θ</sub></i> and a learning-rate schedule <i class="v">α<sub>t</sub></i> &gt; 0</td><td class="ref">Section 5.3: <code>ACTOR</code>, optimizer, scheduler</td></tr>
+        <tr><td class="n">1</td><td class="code"><span class="kw">for</span> epoch <i class="v">t</i> = 1, 2, …, <i class="v">T</i>:</td><td class="ref">Section 5.4: training loop</td></tr>
+        <tr><td class="n">2</td><td class="code i1">create a new dataloader of random instances</td><td class="ref"><code>DATALOADER</code></td></tr>
+        <tr><td class="n">3</td><td class="code i1"><span class="kw">for each</span> batch of <i class="v">B</i> instances, all with <i class="v">N</i> customers:</td><td class="ref"><code>TRAIN</code></td></tr>
+        <tr data-ph="rollout"><td class="n">4</td><td class="code i2">encode the instances once, and reset the group environment</td><td class="ref">step 1</td></tr>
+        <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><span class="kw">for</span> every instance <i class="v">j</i> and every start <i class="v">i</i> ∈ {1, …, <i class="v">N</i>}, <span class="kw">in parallel</span>:</td><td class="ref">group state, <i class="v">B</i> × <i class="v">N</i> tours</td></tr>
+        <tr data-ph="rollout"><td class="n">6</td><td class="code i3"><i class="v">τ<sub>j</sub><sup>i</sup></i> ← (0, <i class="v">i</i>) <span class="cm">  depot first, then customer <i class="v">i</i>: both actions are forced</span></td><td class="ref">steps 2 and 3</td></tr>
+        <tr data-ph="rollout"><td class="n">7</td><td class="code i3"><span class="kw">while</span> <i class="v">τ<sub>j</sub><sup>i</sup></i> is not finished:</td><td class="ref">step 4</td></tr>
+        <tr data-ph="rollout"><td class="n">8</td><td class="code i4"><span class="kw">sample</span> the next node <i class="v">a</i> ~ <i class="v">π<sub>θ</sub></i>( · | <i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  infeasible nodes are <a href="#decoding">masked</a></span></td><td class="ref">steps 4b and 4c</td></tr>
+        <tr data-ph="rollout"><td class="n">9</td><td class="code i4">append <i class="v">a</i> to <i class="v">τ<sub>j</sub><sup>i</sup></i>, and record its probability</td><td class="ref">steps 4d and 4e</td></tr>
+        <tr data-ph="returns"><td class="n">10</td><td class="code i3"><i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) ← −cost(<i class="v">τ<sub>j</sub><sup>i</sup></i>)</td><td class="ref">step 5a, from <code>env.step</code></td></tr>
+        <tr data-ph="baseline"><td class="n">11</td><td class="code i2"><i class="v">b<sub>j</sub></i> ← <sup>1</sup>⁄<sub><i class="v">N</i></sub> Σ<sub><i class="v">i</i></sub> <i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) <span class="cm">  the baseline of instance <i class="v">j</i></span></td><td class="ref">step 5c</td></tr>
+        <tr data-ph="advantage"><td class="n">12</td><td class="code i2">∇<sub><i class="v">θ</i></sub><i class="v">J</i>(<i class="v">θ</i>) ← <sup>1</sup>⁄<sub><i class="v">NB</i></sub> Σ<sub><i class="v">i</i></sub> Σ<sub><i class="v">j</i></sub> (<i class="v">R</i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>) − <i class="v">b<sub>j</sub></i>) ∇<sub><i class="v">θ</i></sub> log <i class="v">p<sub>θ</sub></i>(<i class="v">τ<sub>j</sub><sup>i</sup></i>)</td><td class="ref">steps 5b, 5c and 5d</td></tr>
+        <tr data-ph="gradient"><td class="n">13</td><td class="code i2"><i class="v">θ</i> ← <i class="v">θ</i> + <i class="v">α<sub>t</sub></i> ∇<sub><i class="v">θ</i></sub><i class="v">J</i>(<i class="v">θ</i>) <span class="cm">  gradient ascent</span></td><td class="ref">step 5e</td></tr>
+        <tr><td class="n">14</td><td class="code i1">update the learning rate, and evaluate the actor on new random instances</td><td class="ref"><code>lr_stepper</code>, <code>EVAL</code></td></tr>
+      </table>
+      <div class="note">
+        <p><b>Notation.</b> <i class="v">τ<sub>j</sub><sup>i</sup></i> is the tour of instance <i class="v">j</i> that starts at customer <i class="v">i</i>; a 0 in the middle of a tour is a return to the depot.
+          <i class="v">p<sub>θ</sub></i>(<i class="v">τ</i>) is the product of the probabilities recorded in line 9, so log <i class="v">p<sub>θ</sub></i>(<i class="v">τ</i>) is the sum of their logarithms.</p>
+        <p><b>In the code.</b> The <i class="v">N</i> tours of an instance finish at different times; a finished tour stays at the depot (probability 1, no cost) until every tour of the batch is finished.
+          Lines 12 and 13 are one step of the optimizer: it minimizes the loss −mean((<i class="v">R</i> − <i class="v">b</i>) · log <i class="v">p<sub>θ</sub></i>), which is the same as gradient ascent on <i class="v">J</i>(<i class="v">θ</i>).</p>
       </div>
     </div>
   </section>
+
+  <!-- ============================== INFERENCE ============================== -->
+  <section id="tab-inference" hidden>
+    <p class="intro">Once trained, the actor solves a new instance without learning and without randomness. From
+      each start customer it builds one tour, always taking its most likely next stop (<b>greedy</b>), and it
+      keeps the <b>cheapest</b> of the <i>N</i> tours. That tour is its answer. Press <b>Play</b> to watch the
+      8 tours appear and the best one win.</p>
+    <div class="controls">
+    <button id="i-play" class="primary">▶ Play</button>
+    <button id="i-back" disabled>◂ Back</button>
+    <button id="i-step">Step ▸</button>
+    <button id="i-reset">⟲ Reset</button>
+    <span class="chip">speed</span>
+    <input id="i-speed" type="range" min="1" max="5" value="3"/>
+    <span class="badge" id="i-badge">rollout 0 / 8</span>
+    <span class="hint">Tip: click a tour (line or bar) to highlight it; click it again or the empty map to clear.</span>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: instance + N greedy rollouts -->
+    <div class="card">
+      <h2>1 · N tours, one from each customer</h2>
+      <svg id="i-map" viewBox="0 0 100 86"></svg>
+      <div class="legend">
+        The trained actor builds <b>N tours at the same time</b>, each from a different start customer. At every
+        step it takes its <b>most likely</b> next stop (greedy), so there is no randomness: the same instance always
+        gives the same tours. There is no search either, just one pass through the network per step.
+      </div>
+    </div>
+
+    <!-- RIGHT: costs of the N rollouts, best-of-N -->
+    <div class="card">
+      <h2>2 · keep the cheapest tour</h2>
+      <div class="bars" id="i-bars"></div>
+      <div class="phase" id="i-phase">Press <span class="step">Play</span> to roll out the trained actor.</div>
+      <div id="i-result"></div>
+    </div>
+  </div>
+    <h3 class="algohead">The algorithm, step by step</h3>
+    <p class="algosub">The right column points to the code in the notebook: its sections and the numbered steps of the
+      functions you implement.</p>
+    <div class="algo">
+      <h2>POMO inference (greedy)</h2>
+      <table>
+        <tr><td class="n"></td><td class="code"><span class="kw">Input:</span> the trained parameters <i class="v">θ</i>, and an instance with <i class="v">N</i> customers <span class="cm">  no gradient: <i class="v">θ</i> stays fixed</span></td><td class="ref">Section 6.2: <code>solve_with_POMO_actor</code></td></tr>
+        <tr data-ph="rollout"><td class="n">1</td><td class="code">encode the instance once, and reset the group environment</td><td class="ref">step 1</td></tr>
+        <tr data-ph="rollout"><td class="n">2</td><td class="code"><span class="kw">for</span> every start <i class="v">i</i> ∈ {1, …, <i class="v">N</i>}, <span class="kw">in parallel</span>:</td><td class="ref">group state, <i class="v">N</i> tours</td></tr>
+        <tr data-ph="rollout"><td class="n">3</td><td class="code i1"><i class="v">τ<sup>i</sup></i> ← (0, <i class="v">i</i>) <span class="cm">  depot first, then customer <i class="v">i</i>: both actions are forced</span></td><td class="ref">steps 2 and 3</td></tr>
+        <tr data-ph="rollout"><td class="n">4</td><td class="code i1"><span class="kw">while</span> <i class="v">τ<sup>i</sup></i> is not finished:</td><td class="ref">step 4</td></tr>
+        <tr data-ph="rollout"><td class="n">5</td><td class="code i2"><i class="v">a</i> ← <span class="kw">argmax</span><sub><i class="v">a</i></sub> <i class="v">π<sub>θ</sub></i>(<i class="v">a</i> | <i class="v">τ<sup>i</sup></i>) <span class="cm">  greedy: the most probable <a href="#decoding">feasible</a> node</span></td><td class="ref">steps 4a and 4b</td></tr>
+        <tr data-ph="rollout"><td class="n">6</td><td class="code i2">append <i class="v">a</i> to <i class="v">τ<sup>i</sup></i></td><td class="ref">steps 5 and 6</td></tr>
+        <tr data-ph="rollout"><td class="n">7</td><td class="code i1"><i class="v">R</i>(<i class="v">τ<sup>i</sup></i>) ← −cost(<i class="v">τ<sup>i</sup></i>)</td><td class="ref">from <code>env.step</code></td></tr>
+        <tr data-ph="best"><td class="n">8</td><td class="code"><i class="v">k</i>* ← <span class="kw">argmax</span><sub><i class="v">i</i></sub> <i class="v">R</i>(<i class="v">τ<sup>i</sup></i>) <span class="cm">  the cheapest of the <i class="v">N</i> tours</span></td><td class="ref">step 7</td></tr>
+        <tr data-ph="best"><td class="n">9</td><td class="code"><span class="kw">return</span> <i class="v">τ<sup>k*</sup></i> and its cost</td><td class="ref">step 7</td></tr>
+      </table>
+      <div class="note">
+        <p><b>Compared with training</b> (lines 4 to 10 of the training pseudocode), three things change:</p>
+        <table class="diff">
+          <tr><th></th><th>Training</th><th>Inference</th></tr>
+          <tr><td><b>Next node</b></td><td>sampled from <i class="v">π<sub>θ</sub></i></td><td>the argmax of <i class="v">π<sub>θ</sub></i> (greedy rollout)</td></tr>
+          <tr><td><b>Gradient</b></td><td>computed, to update <i class="v">θ</i></td><td>none: <i class="v">θ</i> stays fixed (<code>torch.no_grad()</code>)</td></tr>
+          <tr><td><b>The <i class="v">N</i> tours</b></td><td>their average return is the baseline</td><td>only the best one is kept</td></tr>
+        </table>
+        <p>Starting from every customer is what makes POMO inference strong: the best of <i class="v">N</i> greedy tours can only be as good as or better than a single greedy tour.</p>
+      </div>
+    </div>
+  </section>
+
 
 <script>
 /* ---------- pseudocode highlighting: the lines whose data-ph is the animation's current phase ---------- */
@@ -442,7 +476,7 @@ const PHASES=['rollout','returns','baseline','advantage','gradient'];
 const MAX_EPOCHS=12;               // training stops after this many epochs
 const speedMs=()=>({1:1400,2:1000,3:680,4:430,5:260})[$('speed').value];
 
-function reset(){
+function reset0(){
   clearInterval(timer); timer=null;
   rng=mulberry32(7); epoch=1; history=[]; sel=null;
   startEpoch();
@@ -625,7 +659,7 @@ function renderSummary(full){
   ep.costs.forEach((c,j)=>{
     const A=ep.b-c, good=c<ep.b;
     h+='<tr data-tour="'+j+'"><td style="color:'+TCOL[j]+';font-weight:600">τ'+(j+1)+'</td>'
-      +'<td>'+c.toFixed(1)+'</td><td>'+(-c).toFixed(1)+'</td>'
+      +(phase==='rollout' ? '<td>…</td><td>…</td>' : '<td>'+c.toFixed(1)+'</td><td>'+(-c).toFixed(1)+'</td>')
       +(full?('<td style="color:'+(good?'#16a34a':'#dc2626')+'">'+(A>=0?'+':'')+A.toFixed(1)+'</td>'
               +'<td style="color:'+(good?'#16a34a':'#dc2626')+'">'+(good?'reinforce ▲':'discourage ▼')+'</td>'):'')
       +'</tr>';
@@ -655,11 +689,11 @@ root.addEventListener('click',e=>{
 function setPhaseText(p){
   const el=$('phase');
   const txt={
-    rollout:'<span class="step">Rollout.</span> Each tour is built action by action; the matrix fills column by column.',
-    returns:'<span class="step">Returns.</span> Every finished tour is scored: cheaper tour → higher return 𝓡 = −cost.',
-    baseline:'<span class="step">Baseline.</span> b = the average cost of the N tours of this instance, a fair yardstick.',
-    advantage:'<span class="step">Advantage.</span> Cheaper than b → reinforce (green); more expensive → discourage (red).',
-    gradient:'<span class="step">Gradient ascent.</span> θ ← θ + α∇J. Next epoch the actor is a little better → the whole group shifts cheaper.'
+    rollout:'<span class="step">Build the tours.</span> All N tours are built at the same time, one stop per step: the table fills column by column. The actor samples each stop from its probabilities, so the tours differ.',
+    returns:'<span class="step">Cost.</span> Every tour gets its total cost (its reward is −cost: cheaper is better).',
+    baseline:'<span class="step">Baseline.</span> b = the average cost of the N tours. All tours solve the same instance, so the average is a fair yardstick: it tells what "good" means for this instance.',
+    advantage:'<span class="step">Compare.</span> A tour cheaper than b (green) gets a positive advantage, a more expensive one (red) a negative advantage.',
+    gradient:'<span class="step">Learn.</span> The actor\'s weights θ are nudged so that the choices of the green tours become more likely and those of the red tours less likely (θ ← θ + α∇J). In the next epoch the tours are a little cheaper on average.'
   }[p];
   el.innerHTML=txt;
   highlight('training',p);
@@ -703,13 +737,13 @@ function drawCurve(){
 }
 
 /* ---------- driver ---------- */
-function advance(){
+function advance0(){
   if(phase==='rollout'){
     revealColumn(col); drawMap(col+1); col++;
     if(col>=ep.W){ phase='returns'; }
     return;
   }
-  if(phase==='returns'){ showReturns(); drawMap(99); setPhaseText('returns'); phase='baseline'; return; }
+  if(phase==='returns'){ showReturns(); renderSummary(false); drawMap(99); setPhaseText('returns'); phase='baseline'; return; }
   if(phase==='baseline'){ showBaseline(); setPhaseText('baseline'); phase='advantage'; return; }
   if(phase==='advantage'){ showAdvantage(); setPhaseText('advantage'); phase='gradient'; return; }
   if(phase==='gradient'){
@@ -739,6 +773,19 @@ $('play').onclick=play;
 $('step').onclick=()=>{ if(timer){play();} step(); };
 $('reset').onclick=reset;
 $('speed').oninput=()=>{ if(timer){ clearInterval(timer); timer=setInterval(advance,speedMs()); } };
+/* ---------- back: replay from the start up to the previous step ---------- */
+let nsteps=0;
+const backBtn=$('back');
+function reset(){ reset0(); nsteps=0; backBtn.disabled=true; }
+function advance(){ const k=phase+'|'+epoch+'|'+col; advance0(); if(phase+'|'+epoch+'|'+col!==k) nsteps++; backBtn.disabled=nsteps===0; }
+function back(){
+  if(nsteps===0) return;
+  if(timer) play();
+  const n=nsteps-1, s=sel;
+  reset(); for(let i=0;i<n;i++) advance();
+  if(s!==null) selectTour(s);
+}
+backBtn.onclick=back;
 reset();
 return {pause(){ if(timer){ play(); } }};
 })();
@@ -785,11 +832,11 @@ const MAXC=Math.max(...ROLLOUTS.map(r=>r.c))*1.12;
 let revealed, done, timer, finished=false, sel=null;   // sel = index of the highlighted tour (null = none)
 const speedMs=()=>({1:1100,2:780,3:560,4:380,5:230})[$('speed').value];
 
-function reset(){
+function reset0(){
   clearInterval(timer); timer=null; revealed=0; done=false; finished=false; sel=null;
   $('play').textContent='▶ Play';
   $('badge').textContent='rollout 0 / '+NC;
-  $('phase').innerHTML='Press <span class="step">Play</span> to roll out the trained actor.';
+  $('phase').innerHTML='Press <span class="step">Play</span> to let the trained actor build its tours.';
   buildBars(); drawMap(); renderResult(); highlight('inference',null);
 }
 
@@ -898,20 +945,20 @@ root.addEventListener('click',e=>{
 });
 
 /* ---------- driver ---------- */
-function advance(){
+function advance0(){
   if(revealed<NC){
     showBar(revealed); revealed++; drawMap(); renderResult();
     $('badge').textContent='rollout '+revealed+' / '+NC;
-    $('phase').innerHTML='<span class="step">Rolling out.</span> Each start gives a '
-      +'different greedy tour, so a different cost. Same instance, N attempts in parallel.';
+    $('phase').innerHTML='<span class="step">Building the tours.</span> A different start '
+      +'customer gives a different tour, so a different cost. Same instance, N attempts in parallel.';
     if(revealed===NC){ done=true; }
     highlight('inference','rollout');
     return;
   }
   if(done && !finished){
     finished=true; highlightBest(); drawMap(); renderResult(); highlight('inference','best');
-    $('phase').innerHTML='<span class="step">Best of N.</span> Inference returns the '
-      +'cheapest of the N tours. The other rollouts are discarded.';
+    $('phase').innerHTML='<span class="step">Best of N.</span> The answer is the '
+      +'cheapest of the N tours; the others are thrown away.';
     clearInterval(timer); timer=null; $('play').textContent='▶ Play';
   }
 }
@@ -925,13 +972,26 @@ $('play').onclick=play;
 $('step').onclick=()=>{ if(timer){play();} advance(); };
 $('reset').onclick=reset;
 $('speed').oninput=()=>{ if(timer){ clearInterval(timer); timer=setInterval(advance,speedMs()); } };
+/* ---------- back: replay from the start up to the previous step ---------- */
+let nsteps=0;
+const backBtn=$('back');
+function reset(){ reset0(); nsteps=0; backBtn.disabled=true; }
+function advance(){ const k=revealed+'|'+finished; advance0(); if(revealed+'|'+finished!==k) nsteps++; backBtn.disabled=nsteps===0; }
+function back(){
+  if(nsteps===0) return;
+  if(timer) play();
+  const n=nsteps-1, s=sel;
+  reset(); for(let i=0;i<n;i++) advance();
+  if(s!==null) selectTour(s);
+}
+backBtn.onclick=back;
 reset();
 return {pause(){ if(timer){ play(); } }};
 })();
 
-/* ========== masking animation: one tour, decision by decision (score, mask, softmax, move) ========== */
-const anim_masking = (function(){
-const root=document.getElementById('tab-masking'), $=id=>document.getElementById('m-'+id);
+/* ========== decoding animation: one tour, decision by decision (score, mask, softmax, move) ========== */
+const anim_decoding = (function(){
+const root=document.getElementById('tab-decoding'), $=id=>document.getElementById('m-'+id);
 const NS='http://www.w3.org/2000/svg';
 /* same toy instance as the other tabs */
 const PTS=[[50,42],[18,18],[40,12],[66,15],[85,30],[80,62],[55,74],[28,66],[12,44]];
@@ -981,7 +1041,7 @@ let start=1, steps, si, ph, timer=null;
 const speedMs=()=>({1:1500,2:1100,3:800,4:520,5:300})[$('speed').value];
 for(let j=1;j<=NC;j++){const o=document.createElement('option');o.value=j;o.textContent=j;$('start').appendChild(o);}
 
-function reset(){
+function reset0(){
   pause(); steps=simulate(start); si=0; ph='start'; render();
 }
 function pause(){ if(timer){ clearInterval(timer); timer=null; } $('play').textContent='▶ Play'; }
@@ -1030,7 +1090,7 @@ function drawBars(st){
   const top=Math.max(...st.p0, ...(ph==='softmax'||ph==='move'?st.p:[]))*1.22;
   const Y=v=>padT+(1-v/top)*(H-padT-padB), slot=(W-padL-padR)/N1, bw=slot*0.56;
   el('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'#1e1e1e','stroke-width':1.5},svg);
-  el('text',{x:4,y:padT-14,'font-size':10,fill:'#6b7280'},svg,ph==='scores'||ph==='mask'?'softmax(u), no mask':'softmax(u + mask)');
+  el('text',{x:4,y:padT-14,'font-size':10,fill:'#6b7280'},svg,ph==='softmax'||ph==='move'?'probabilities with the mask':'probabilities without the mask');
   const after = ph==='softmax'||ph==='move';
   for(let n=0;n<N1;n++){
     const cx=padL+slot*(n+0.5), masked=!!st.why[n];
@@ -1111,15 +1171,15 @@ function phaseText(st){
 function render(){
   const st=steps[si];
   $('badge').textContent='action '+(si+3)+(st.finished?' (finished)':'');
-  $('maptitle').innerHTML='1 · the state of tour τ<sub>'+start+'</sub>';
+  $('maptitle').innerHTML='1 · where the vehicle is: tour τ<sub>'+start+'</sub>';
   drawMap(st); drawBars(st); drawTable(st);
   $('state').innerHTML=stateText(st);
   $('phase').innerHTML=phaseText(st);
-  highlight('masking', ph==='start'?null:ph);
+  highlight('decoding', ph==='start'?null:ph);
 }
 
 /* ---------- driver ---------- */
-function advance(){
+function advance0(){
   if(ph==='start'){ ph='scores'; }
   else if(ph!=='move'){ ph=PH[PH.indexOf(ph)+1]; }
   else if(si<steps.length-1){ si++; ph='scores'; }
@@ -1129,7 +1189,7 @@ function advance(){
 }
 function play(){
   if(timer){ pause(); return; }
-  if(ph==='move' && si===steps.length-1){ si=0; ph='start'; render(); }
+  if(ph==='move' && si===steps.length-1){ reset(); }
   $('play').textContent='⏸ Pause';
   timer=setInterval(advance, speedMs());
 }
@@ -1138,13 +1198,30 @@ $('step').onclick=()=>{ if(timer) pause(); advance(); };
 $('reset').onclick=reset;
 $('speed').oninput=()=>{ if(timer){ clearInterval(timer); timer=setInterval(advance,speedMs()); } };
 $('start').onchange=()=>{ start=+$('start').value; reset(); };
+
+/* ---------- back: replay from the start up to the previous step ---------- */
+let nsteps=0;
+const backBtn=$('back');
+function reset(){ reset0(); nsteps=0; backBtn.disabled=true; }
+function advance(){ const k=si+'|'+ph; advance0(); if(si+'|'+ph!==k) nsteps++; backBtn.disabled=nsteps===0; }
+function back(){
+  if(nsteps===0) return;
+  pause();
+  const n=nsteps-1;
+  reset(); for(let i=0;i<n;i++) advance();
+  
+}
+backBtn.onclick=back;
 reset();
 return {pause};
 })();
-/* ---------- tabs: #training (default), #inference and #masking; switching pauses the hidden animations ---------- */
-const ANIMS={training:anim_training, inference:anim_inference, masking:anim_masking};
+
+/* ---------- tabs: #decoding (default), #training, #inference; #masking is the decoding tab's name until
+   2026-12-10. Switching pauses the hidden animations. ---------- */
+const ANIMS={decoding:anim_decoding, training:anim_training, inference:anim_inference};
 function showTab(){
-  const h=location.hash.slice(1), tab = h in ANIMS ? h : 'training';
+  let h=location.hash.slice(1); if(h==='masking') h='decoding';
+  const tab = h in ANIMS ? h : 'decoding';
   document.querySelectorAll('section').forEach(s=>{ s.hidden = s.id!=='tab-'+tab; });
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on', a.dataset.tab===tab));
   for(const t in ANIMS) if(t!==tab) ANIMS[t].pause();
