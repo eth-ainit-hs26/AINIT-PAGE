@@ -6,179 +6,74 @@
   <title>SELECT A GAME</title>
   <link rel="stylesheet" href="cover/cover.css">
 </head>
-<body class="hall">
+<body class="pocket">
   <header class="top"><span class="fs-host" data-fullscreen></span></header>
-  <div class="floor" aria-hidden="true"></div>
 
   <main class="cover">
-    <h1 class="sign"><span class="txt">SELECT A GAME</span></h1>
-    <p class="tag"><span class="tag-coin" aria-hidden="true"></span>INSERT A COIN</p>
-    <nav class="row" aria-label="Games">
-      <a class="cart" href="repair-or-replace/index.html" style="--c:#E04A3A; --cd:#962519; --cl:#FFE3DD; --ct:#EC8F85">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l"><b>OLD</b> BESSIE</span></span></span>
-          <span class="bez">
-            <span class="sub">REPAIR OR REPLACE</span>
-            <span class="scr" data-scene="bessie" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>One old van, 13 weeks. Drive her, fix her or buy new!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+    <div class="head">
+      <h1 class="sign">SELECT A GAME</h1>
+      <p class="tag"><span class="tag-coin" aria-hidden="true"></span>INSERT A COIN</p>
+    </div>
+    <!-- The games, in the arcade's order: one block each, one pocket console each. To add a game, copy a block and
+         change its folder, its picture (data-scene, a scene of cover/art.js; a name without a scene shows a gamepad),
+         its colour (the shell), its name, its subtitle and its line. Nothing else needs to change. -->
+    <nav class="games" aria-label="Games">
+      <a class="cart" href="repair-or-replace/index.html" data-scene="bessie" style="--c:#E04A3A">
+        <span class="nm"><em>OLD</em> BESSIE</span>
+        <span class="sub">REPAIR OR REPLACE</span>
+        <span class="line">One old van, 13 weeks. Drive her, fix her or buy new!</span>
       </a>
-      <a class="cart" href="anymal/index.html" style="--c:#2E8BE6; --cd:#1C62AE; --cl:#DCEEFF; --ct:#7DB7F0">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l"><b class="r">ANY</b>MAL</span></span></span>
-          <span class="bez">
-            <span class="sub">TREAT HUNT</span>
-            <span class="scr" data-scene="anymal" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>One robot dog, 100 steps. Grab the treats, dodge the two ghosts!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="anymal/index.html" data-scene="anymal" style="--c:#2E8BE6">
+        <span class="nm"><em>ANY</em>MAL</span>
+        <span class="sub">TREAT HUNT</span>
+        <span class="line">One robot dog, 100 steps. Grab the treats, dodge the two ghosts!</span>
       </a>
-      <a class="cart" href="last-minute-pricing/index.html" style="--c:#F7A21B; --cd:#B86E00; --cl:#FFF0D2; --ct:#FAC572">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l s"><b>LAST-MINUTE</b></span> <span class="l">PRICING</span></span></span>
-          <span class="bez">
-            <span class="sub">FILL THE FLIGHT</span>
-            <span class="scr" data-scene="pricing" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>One plane, 5 seats, 4 days to takeoff. Pick a price each day!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="last-minute-pricing/index.html" data-scene="pricing" style="--c:#F7A21B">
+        <span class="nm"><em>LAST-MINUTE</em> PRICING</span>
+        <span class="sub">FILL THE FLIGHT</span>
+        <span class="line">One plane, 5 seats, 4 days to takeoff. Pick a price each day!</span>
       </a>
-      <a class="cart" href="trading-bot/index.html" style="--c:#7C6CF2; --cd:#5241C2; --cl:#ECE8FF; --ct:#B9A8FF">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l"><b>TRADING</b> BOT</span></span></span>
-          <span class="bez">
-            <span class="sub">BUY OR WAIT</span>
-            <span class="scr" data-scene="trading" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>One share a day, 8 days. Buy now, sell tomorrow, or wait!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="trading-bot/index.html" data-scene="trading" style="--c:#7C6CF2">
+        <span class="nm"><em>TRADING</em> BOT</span>
+        <span class="sub">BUY OR WAIT</span>
+        <span class="line">One share a day, 8 days. Buy now, sell tomorrow, or wait!</span>
       </a>
-      <a class="cart" href="ship-or-fix/index.html" style="--c:#22B573; --cd:#157A4C; --cl:#DDF6E8; --ct:#7FD9A9">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l"><b>SHIP</b> OR FIX</span></span></span>
-          <span class="bez">
-            <span class="sub">KEEP THE APP HAPPY</span>
-            <span class="scr" data-scene="ship" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>One app, 8 weeks. Ship new features or fix the bugs!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="ship-or-fix/index.html" data-scene="ship" style="--c:#22B573">
+        <span class="nm"><em>SHIP</em> OR FIX</span>
+        <span class="sub">KEEP THE APP HAPPY</span>
+        <span class="line">One app, 8 weeks. Ship new features or fix the bugs!</span>
       </a>
-      <a class="cart" href="nim/index.html" style="--c:#F2386F; --cd:#B81E4F; --cl:#FFE0EA; --ct:#F78AAB">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l"><b>NIM</b></span></span></span>
-          <span class="bez">
-            <span class="sub">TAKE THE LAST STONE</span>
-            <span class="scr" data-scene="nim" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>Three heaps, 5 rounds. Take the last stone and beat the bot!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="nim/index.html" data-scene="nim" style="--c:#F2386F">
+        <span class="nm"><em>NIM</em></span>
+        <span class="sub">TAKE THE LAST STONE</span>
+        <span class="line">Three heaps, 5 rounds. Take the last stone and beat the bot!</span>
       </a>
-      <a class="cart" href="car-racing/index.html" style="--c:#E02424; --cd:#9E1414; --cl:#FFE0E0; --ct:#F28080">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l"><b>CAR</b> RACING</span></span></span>
-          <span class="bez">
-            <span class="sub">BEAT THE CLOCK</span>
-            <span class="scr" data-scene="car" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>20 seconds on the track. Steer, speed up, brake!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="car-racing/index.html" data-scene="car" style="--c:#3F4A63">
+        <span class="nm"><em>CAR</em> RACING</span>
+        <span class="sub">BEAT THE CLOCK</span>
+        <span class="line">20 seconds on the track. Steer, speed up, brake!</span>
       </a>
-      <a class="cart" href="golden-goose/index.html" style="--c:#F6B81E; --cd:#B07908; --cl:#FFEEB8; --ct:#FAD66A">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l"><b>GOLDEN</b> GOOSE</span></span></span>
-          <span class="bez">
-            <span class="sub">KEEP OR SELL</span>
-            <span class="scr" data-scene="goose" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>One goose, 13 weeks. Keep her for eggs or sell her!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="golden-goose/index.html" data-scene="goose" style="--c:#F6B81E">
+        <span class="nm"><em>GOLDEN</em> GOOSE</span>
+        <span class="sub">KEEP OR SELL</span>
+        <span class="line">One goose, 13 weeks. Keep her for eggs or sell her!</span>
       </a>
-      <a class="cart" href="wavering-customer/index.html" style="--c:#12B5C9; --cd:#0A7E8C; --cl:#D4F3F7; --ct:#6ED6E2">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l s"><b>WAVERING</b></span> <span class="l">CUSTOMER</span></span></span>
-          <span class="bez">
-            <span class="sub">KEEP THE CUSTOMER</span>
-            <span class="scr" data-scene="customer" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>One customer, 13 weeks. Charge full or give a deal!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="wavering-customer/index.html" data-scene="customer" style="--c:#12B5C9">
+        <span class="nm"><em>WAVERING</em> CUSTOMER</span>
+        <span class="sub">KEEP THE CUSTOMER</span>
+        <span class="line">One customer, 13 weeks. Charge full or give a deal!</span>
       </a>
-      <a class="cart" href="double-or-nothing/index.html" style="--c:#6A2CB5; --cd:#491C80; --cl:#EDE3FB; --ct:#B98FE8">
-        <span class="glow" aria-hidden="true"></span>
-        <span class="cab">
-          <span class="mq"><span class="nm"><span class="l s"><b>DOUBLE</b> OR</span> <span class="l">NOTHING</span></span></span>
-          <span class="bez">
-            <span class="sub">TAKE THE MONEY?</span>
-            <span class="scr" data-scene="quiz" data-text="off"></span>
-          </span>
-          <span class="cp"><i class="stick" aria-hidden="true"></i><span class="play">PLAY</span><i class="btn" aria-hidden="true"></i></span>
-          <span class="bd">
-            <span class="card"><span class="blurb" data-sentence>Four questions. Answer to climb, or stop and cash out!</span></span>
-            <span class="door" aria-hidden="true"><i></i><i></i></span>
-          </span>
-          <span class="kick" aria-hidden="true"></span>
-        </span>
+      <a class="cart" href="double-or-nothing/index.html" data-scene="quiz" style="--c:#6A2CB5">
+        <span class="nm"><em>DOUBLE</em> OR NOTHING</span>
+        <span class="sub">TAKE THE MONEY?</span>
+        <span class="line">Four questions. Answer to climb, or stop and cash out!</span>
       </a>
     </nav>
   </main>
 
   <script src="cover/art.js"></script>
-  <script src="cover/cover.js"></script>
+  <script src="cover/dress.js"></script>
+  <script src="cover/menu.js"></script>
   <script src="cover/fullscreen.js"></script>
 </body>
 </html>
