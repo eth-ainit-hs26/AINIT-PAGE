@@ -1,5 +1,5 @@
 /* Cabinet Row: the cover of PRESS START as a daylight arcade hall (design round of 2026-11-17).
-   A lit sign with bulbs says PRESS START; arcade cabinets (six since 2026-12-10) stand on a chequered floor, one per game, each with
+   A lit sign with bulbs says PRESS START; arcade cabinets (seven since 2026-12-10) stand on a chequered floor, one per game, each with
    its name on a lit marquee, its subtitle over the screen, the game's own scene on the screen, a control panel and
    a card that says how the game goes. The selected cabinet steps out under a warm light, its marquee and its PLAY
    button lit, its screen awake. Bungee for the signs, Rubik for the words (both SIL OFL, fonts/). Words grow by 1.4
@@ -16,7 +16,7 @@
   --violet: #7A3FE0;
   --sign: 'Bungee', 'Arial Black', 'Helvetica Neue', sans-serif;
   --text: 'Rubik', 'Helvetica Neue', Arial, sans-serif;
-  --cw: min(13.6vw, 30vh, 220px);
+  --cw: min(11.6vw, 30vh, 190px);
   --cgap: clamp(12px, 1.8vw, 32px);
   --fl: 92px;
 }
@@ -109,7 +109,7 @@ a, button { touch-action: manipulation; }
 /* ==== the row of cabinets ==== */
 .row {
   margin-top: auto;
-  display: grid; grid-template-columns: repeat(6, var(--cw)); column-gap: var(--cgap);
+  display: grid; grid-template-columns: repeat(7, var(--cw)); column-gap: var(--cgap);
   align-items: end;
   padding: 22px 0 calc(var(--fl) - 34px);
 }
@@ -143,7 +143,7 @@ a, button { touch-action: manipulation; }
     0 4px 0 var(--ink);
 }
 .nm .l { font-size: min(calc(18px * var(--tx)), calc(var(--cw) * 0.105)); white-space: nowrap; }
-.nm .l.s { font-size: min(calc(12.5px * var(--tx)), calc(var(--cw) * 0.073)); margin-bottom: 2px; }
+.nm .l.s { font-size: min(calc(12.5px * var(--tx)), calc(var(--cw) * 0.085)); margin-bottom: 2px; }
 .nm b { font-weight: 400; color: var(--gold); }
 .nm b.r { color: #FF6A4D; }
 .bez {
@@ -155,8 +155,8 @@ a, button { touch-action: manipulation; }
   box-shadow: inset 7px 0 0 var(--cd);
 }
 .sub {
-  display: block; min-height: calc(10.5px * var(--tx) * 1.15 + 8px);
-  text-align: center; white-space: nowrap;
+  display: flex; align-items: center; justify-content: center; min-height: calc(10.5px * var(--tx) * 1.15 * 2 + 8px);
+  text-align: center; text-wrap: balance;
   font-family: var(--text); font-weight: 800; font-size: calc(10.5px * var(--tx)); letter-spacing: 0.06em; line-height: 1.15;
   color: #FFFFFF; text-shadow: 0 2px 0 var(--cd);
   padding: 1px 0 7px;
@@ -200,7 +200,7 @@ a, button { touch-action: manipulation; }
   box-shadow: inset 7px 0 0 var(--cd);
 }
 .card { display: block; width: 100%; background: #FFFFFF; border: 3px solid var(--ink); border-radius: 10px; padding: 8px 9px 9px; text-align: center; }
-.blurb { display: block; font-family: var(--text); font-weight: 600; font-size: calc(13px * var(--tx)); line-height: 1.2; color: var(--ink2); }
+.blurb { display: block; font-family: var(--text); font-weight: 600; font-size: min(calc(13px * var(--tx)), calc(var(--cw) * 0.118)); line-height: 1.2; color: var(--ink2); }
 .door { display: flex; gap: 12px; padding: 6px 14px; background: var(--cd); border: 3px solid var(--ink); border-radius: 6px; }
 .door i { display: block; width: 8px; height: 16px; background: #FFE07A; border: 2px solid var(--ink); border-radius: 3px; }
 .kick { display: block; width: 98%; height: 13px; margin-top: -3px; background: var(--ink); border-radius: 0 0 8px 8px; }
@@ -229,6 +229,7 @@ a, button { touch-action: manipulation; }
   .cover { padding: 24px 16px 30px; }
   .row { margin-top: 18px; grid-template-columns: repeat(2, var(--cw)); row-gap: 34px; padding: 10px 0 0; }
   .row > .cart:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: var(--cw); }
+  .sub { min-height: calc(10.5px * var(--tx) * 1.15 + 8px); }
   .cab::after { bottom: -12px; }
 }
 @media (max-width: 560px) {

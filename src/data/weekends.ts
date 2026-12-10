@@ -730,11 +730,12 @@ export const weekends: Weekend[] = [
         type: 'lecture',
         // "Old Bessie 1: MDPs" (w3-cx-private 02_old_bessie): states, actions, transition dynamics, for Old Bessie,
         // Last-Minute Pricing and ANYmal. Before it since 2026-12-10, at Carlos's "The chip with the arcade games is gone
-        // from the weekend agenda. put it back", the arcade "Press Start" (w3-cx-private 01_arcade), four games with The
-        // Trading Bot. The PDF of the cold intro and the business cases was this row's first chip until 2026-12-10, when
-        // it became the button "Introductory slides" at the top of the page (`intro` above).
+        // from the weekend agenda. put it back", the arcade "Press Start" (w3-cx-private 01_arcade): seven games since the
+        // evening of 2026-12-10 (the Trading Bot, Ship or Fix, a teaching assistant's Nim and Car Racing joined that day,
+        // Car Racing at Carlos's "Publish"). The PDF of the cold intro and the business cases was this row's first chip
+        // until 2026-12-10, when it became the button "Introductory slides" at the top of the page (`intro` above).
         links: [
-          { label: 'Press Start, six games', url: viz(3, 'arcade') },
+          { label: 'Press Start, seven games', url: viz(3, 'arcade') },
           { label: 'Old Bessie 1: MDPs', url: viz(3, 'old-bessie-mdps') },
         ],
       },

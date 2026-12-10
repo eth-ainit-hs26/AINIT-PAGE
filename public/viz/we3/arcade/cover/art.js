@@ -6,7 +6,9 @@
    the kennel's sign is set larger. New: the scenes (CoverArt.scene). Since 2026-12-10 the price tiles and the bot of
    trading-bot/js/art.js, and a fourth scene, "trading" (a price board and the bot). Since the same day the window faces, the rocket,
    its pad and the toolbox of ship-or-fix/js/art.js, and a fifth scene, "ship" (the STABLE window and the rocket). Since
-   the same day the stone and the bot of nim/js/art.js, and a sixth scene, "nim" (three heaps and the bot). */
+   the same day the stone and the bot of nim/js/art.js, and a sixth scene, "nim" (three heaps and the bot), by a teaching
+   assistant (AINIT-PAGE 23b44c2); and a seventh scene, "car": the field, a bend of the road and the red car of
+   car-racing/js/gym.js. */
 (function () {
   "use strict";
   var INK = "#22314D";
@@ -387,6 +389,51 @@
       '<path d="M14 24 Q20 21 28 21" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>');
   }
 
+  /* ==== Car Racing (2026-12-10): the field, the road and the red car of car-racing/js/gym.js (Gymnasium's
+     CarRacing-v3), seen from above, in the gym's own colours; the car is the gym's four hull polygons and four wheels ==== */
+  var GYM = { bg: "#66CC66", grass: "#66E666", road: "#666666", red: "#CC0000", kerb: "#FF0000" };
+  var GYM_HULL = [
+    [[-60, 130], [60, 130], [60, 110], [-60, 110]],
+    [[-15, 120], [15, 120], [20, 20], [-20, 20]],
+    [[25, 20], [50, -10], [50, -40], [20, -90], [-20, -90], [-50, -40], [-50, -10], [-25, 20]],
+    [[-50, -120], [50, -120], [50, -90], [-50, -90]]
+  ];
+  var GYM_WHEELS = [[-55, 80], [55, 80], [-55, -82], [55, -82]];
+  /* the car, nose up, viewBox 150 x 280 */
+  function racer() {
+    var s = '<svg viewBox="-75 -140 150 280" aria-hidden="true"><g transform="scale(1 -1)">';
+    GYM_WHEELS.forEach(function (w) {
+      s += '<rect x="' + (w[0] - 14) + '" y="' + (w[1] - 27) + '" width="28" height="54" rx="5" fill="#111111" stroke="' + INK + '" stroke-width="6"/>';
+    });
+    GYM_HULL.forEach(function (p) {
+      s += '<polygon points="' + p.map(function (q) { return q.join(","); }).join(" ") + '" fill="' + GYM.red + '" stroke="' + INK + '" stroke-width="7" stroke-linejoin="round"/>';
+    });
+    s += '<path d="M-30 -20 L-36 -45" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.55"/>';
+    return s + "</g></svg>";
+  }
+  /* a checkered flag on its pole, viewBox 60 x 90 */
+  function flag() {
+    var s = '<svg viewBox="0 0 60 90" aria-hidden="true"><path d="M8 6 V86" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M10 8 H54 V38 H10 Z" fill="#FFFFFF" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>';
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) {
+      if ((r + c) % 2 === 0) s += '<rect x="' + (10 + c * 11) + '" y="' + (8 + r * 10) + '" width="11" height="10" fill="' + INK + '"/>';
+    }
+    return s + "</svg>";
+  }
+  /* the field and a bend of the road with its kerbs, viewBox 320 x 220 */
+  var BEND = "M-40 196 C60 200 100 118 160 100 S250 40 360 38";
+  function field() {
+    var s = '<svg viewBox="0 0 320 220" aria-hidden="true"><rect x="-4" y="-4" width="328" height="228" fill="' + GYM.bg + '"/>';
+    for (var x = 0; x < 320; x += 40) for (var y = 0; y < 220; y += 40) {
+      if ((x + y) % 80 === 0) s += '<rect x="' + x + '" y="' + y + '" width="40" height="40" fill="' + GYM.grass + '"/>';
+    }
+    s += '<path d="' + BEND + '" fill="none" stroke="' + INK + '" stroke-width="66"/>' +
+      '<path d="' + BEND + '" fill="none" stroke="#FFFFFF" stroke-width="60"/>' +
+      '<path d="' + BEND + '" fill="none" stroke="' + GYM.kerb + '" stroke-width="60" stroke-dasharray="11 11"/>' +
+      '<path d="' + BEND + '" fill="none" stroke="' + GYM.road + '" stroke-width="48"/>';
+    return s + "</svg>";
+  }
+
   /* ==== sky ==== */
   function cloud() {
     return '<svg viewBox="0 0 160 70" aria-hidden="true"><path d="M24 62 q-20 0 -20 -16 q0 -16 20 -16 q2 -22 28 -22 q18 0 26 14 q8 -10 22 -8 q22 4 20 24 q20 0 20 12 q0 12 -18 12 z" fill="#FFFFFF"/></svg>';
@@ -504,6 +551,10 @@
       s += place(nimHeap(3, 0), 10, 122, 52, 83) + place(nimHeap(4, 1), 66, 99, 52, 106) + place(nimHeap(5, 2), 122, 76, 52, 129);
       s += '<rect x="2" y="202" width="182" height="10" rx="5" fill="#C98A4B" stroke="' + INK + '" stroke-width="3"/>';
       s += g("cv-h1", place(nimBot("happy"), 192, 74, 120, 132));
+    } else if (name === "car") {
+      s += place(field(), 0, 0, 320, 220);
+      s += place(flag(), 252, 112, 44, 66);
+      s += g("cv-h1", '<g transform="rotate(62 158 104)">' + place(racer(), 136, 63, 44, 82) + '</g>');
     } else if (name === "pricing") {
       s += place(tower(), 6, 40, 48, 128) + place(windsock(), 268, 114, 44, 57);
       s += g("cv-h1", place(plane({ pax: [0, 2, 3] }), 18, 92, 300, 129));
@@ -532,6 +583,9 @@
       s += place(spark("#FFFFFF"), 18, 26, 22, 22);
       s += place(nimHeap(3, 0), 8, 86, 56, 85) + place(nimStone(4), 152, 140, 56, 36);
       s += g("cv-h1", place(nimBot("happy"), 66, 18, 120, 132));
+    } else if (name === "car") {
+      s += place(flag(), 150, 8, 52, 78);
+      s += g("cv-h1", '<g transform="rotate(30 100 96)">' + place(racer(), 72, 44, 56, 104) + '</g>');
     } else if (name === "pricing") {
       s += place(cloud(), 4, 120, 80, 35) + place(cloud(), 150, 18, 64, 28);
       s += g("cv-h1", '<g transform="rotate(-11 110 96)">' + place(plane({ pax: [0, 2, 3], shadow: false }), -6, 44, 232, 99) + '</g>');
@@ -561,6 +615,7 @@
     INK: INK, place: place, van: van, garage: garage, dog: dog, ghost: ghost, bone: bone, kennel: kennel, tree: tree,
     bush: bush, flower: flower, plane: plane, tower: tower, windsock: windsock, priceTile: priceTile, bot: bot, board: board,
     sofFace: sofFace, sofRocket: sofRocket, sofPad: sofPad, sofToolbox: sofToolbox, nimStone: nimStone, nimBot: nimBot, nimHeap: nimHeap,
+    racer: racer, flag: flag, field: field,
     spark: spark, cloud: cloud, hills: hills, star: star, scene: scene,
     hero: hero, plant: plant, gamepad: gamepad
   };
