@@ -24,9 +24,9 @@
   body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
        color:var(--ink);background:var(--bg);margin:0;padding:18px 22px;max-width:1280px;margin:0 auto}
   h1{font-size:22px;margin:0 0 2px}
-  .lead{font-size:15px;margin:0 0 16px;max-width:920px;line-height:1.55;color:#374151}
+  .lead{font-size:15px;margin:0 0 16px;line-height:1.55;color:#374151}
   .lead p{margin:0 0 8px}
-  .intro{font-size:15px;line-height:1.55;color:#374151;max-width:920px;margin:2px 0 14px}
+  .intro{font-size:15px;line-height:1.55;color:#374151;margin:2px 0 14px}
   h3.algohead{font-size:17px;margin:30px 0 2px}
   .algosub{font-size:13px;color:var(--muted);margin:0 0 10px}
   .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
@@ -76,6 +76,7 @@
   .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;
            color:var(--muted);margin:0 0 10px}
   svg{display:block;width:100%}
+  #m-map{max-height:400px}   /* the map card is then as tall as the probability card */
   .legend{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
   .legend b{color:var(--ink)}
   .phase{font-size:13px;margin:10px 0 0;min-height:38px;color:var(--ink)}
@@ -176,7 +177,7 @@
       every location a <b>score</b>. Some locations are impossible: customers already served, customers whose demand
       no longer fits in the vehicle, and the depot when the vehicle is already there. These are <b>masked</b>: they
       get probability zero, so they can never be chosen. The other scores are turned into <b>probabilities</b>,
-      and the actor picks the next stop. Press <b>Step</b> to follow one tour decision by decision: score, mask,
+      and the next stop is drawn at random with these probabilities (<b>sampled</b>), as in training. Press <b>Step</b> to follow one tour decision by decision: score, mask,
       probabilities, move. The tour starts with two fixed moves, to the depot and then to the start customer you
       choose.</p>
     <div class="controls">
@@ -188,6 +189,8 @@
       <input id="m-speed" type="range" min="1" max="5" value="3"/>
       <span class="chip">start customer j</span>
       <select id="m-start"></select>
+      <button id="m-resample" title="draw another random tour from the same start">🎲 New sample</button>
+      <span class="chip" id="m-sampleNo">sample 1</span>
       <span class="badge" id="m-badge">action 3</span>
     </div>
     <div class="grid">
@@ -227,7 +230,7 @@
       </table>
       <div class="note">
         <p><b>In the code.</b> <code>move_to</code> builds the mask of the next step right after each move and stores it in <code>ninf_mask</code>; the decoder adds it to the scores before the softmax. Since exp(−∞) = 0, a masked node can never be chosen, in training or at inference, and the actor never has to learn the rules of the CVRP.</p>
-        <p>The scores here are toy values (closer nodes score higher; the depot lower, the more capacity is left), not the output of a trained model. The animation takes the argmax, as at inference.</p>
+        <p>The scores here are toy values (closer nodes score higher; the depot lower, the more capacity is left), not the output of a trained model. The animation samples the next node, as in training; press <b>New sample</b> for another tour from the same start.</p>
       </div>
     </div>
   </section>
@@ -1005,9 +1008,11 @@ function softmax(u){const m=Math.max(...u.filter(x=>x>-Infinity));
 /* The decisions of tour τ_j after the two forced actions (0, j), with the mask rules of GROUP_STATE.move_to:
    a visited customer is masked; the depot is masked while the vehicle is at it; a customer whose demand exceeds
    the remaining capacity is masked; a finished tour (all customers visited, back at the depot) may only stay at
-   the depot. Toy scores: closer nodes score higher; the depot lower, the more capacity is left. */
+   the depot. Toy scores: closer nodes score higher; the depot lower, the more capacity is left. The next node is
+   sampled from the probabilities, as in training, with a seeded generator: the same start and sample number give
+   the same tour, which the Back button relies on. */
 function simulate(start){
-  const rng=mulberry32(11+start);
+  const rng=mulberry32(11+start), draw=mulberry32(1000*sample+start);
   let cur=start, rem=CAP-DEM[start], atDepot=false, finished=false;
   const visited=new Set([start]), path=[0,start], steps=[];
   for(let guard=0; guard<40; guard++){
@@ -1024,7 +1029,8 @@ function simulate(start){
     }
     const mask=why.map(r=>r?-Infinity:0);
     const p0=softmax(u), p=softmax(u.map((x,i)=>x+mask[i]));
-    const choice=p.indexOf(Math.max(...p));
+    let choice=0, r=draw(), acc=0;                       // sample from the multinomial p
+    for(let n=0;n<N1;n++){ if(p[n]>0){ choice=n; acc+=p[n]; if(r<acc) break; } }
     steps.push({cur,rem,atDepot,finished,visited:new Set(visited),path:[...path],u,mask,why,p0,p,choice});
     if(finished) break;
     path.push(choice);                                  // move_to
@@ -1037,7 +1043,7 @@ function simulate(start){
 
 /* ---------- state ---------- */
 const PH=['scores','mask','softmax','move'];
-let start=1, steps, si, ph, timer=null;
+let start=1, sample=1, steps, si, ph, timer=null;
 const speedMs=()=>({1:1500,2:1100,3:800,4:520,5:300})[$('speed').value];
 for(let j=1;j<=NC;j++){const o=document.createElement('option');o.value=j;o.textContent=j;$('start').appendChild(o);}
 
@@ -1158,8 +1164,9 @@ function phaseText(st){
       +(st.why[0]?'':', including the depot: the vehicle may return to refill')+'.';
   }
   if(ph==='softmax') return '<span class="step">3 · Softmax.</span> softmax(u + mask): the masked nodes get probability exactly 0, '
-    +'and the feasible nodes share all of it. Greedy decoding takes the most probable node, '+(c===0?'the depot':'customer '+c)
-    +'; in training the next node is sampled from these probabilities.';
+    +'and the feasible nodes share all of it. The next stop is <b>sampled</b> from these probabilities, like rolling a '
+    +'loaded die: here '+(c===0?'the depot':'customer '+c)+', which had probability '+st.p[c].toFixed(2)
+    +(st.p[c]<Math.max(...st.p)?', not the most likely stop':'')+'. At inference the actor would take the most likely stop instead.';
   if(st.finished) return '<span class="step">4 · Stay.</span> The finished tour stays at the depot (probability 1, no cost) until every tour '
     +'of the group is finished. Press <span class="step">Play</span> to watch again, or choose another start customer.';
   if(c===0) return '<span class="step">4 · Move.</span> The vehicle returns to the depot: its capacity is refilled to '+CAP
@@ -1198,6 +1205,7 @@ $('step').onclick=()=>{ if(timer) pause(); advance(); };
 $('reset').onclick=reset;
 $('speed').oninput=()=>{ if(timer){ clearInterval(timer); timer=setInterval(advance,speedMs()); } };
 $('start').onchange=()=>{ start=+$('start').value; reset(); };
+$('resample').onclick=()=>{ sample++; $('sampleNo').textContent='sample '+sample; reset(); };
 
 /* ---------- back: replay from the start up to the previous step ---------- */
 let nsteps=0;
