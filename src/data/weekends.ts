@@ -878,6 +878,7 @@ export const weekends: Weekend[] = [
       { group: 'Project', label: 'RL vehicle routing: project description', url: SOON },
       { group: 'Project', label: 'RL vehicle routing: Colab notebook', url: colab('w3-project-public', 'project3_student.ipynb'), keepWithGames: true },
       { group: 'Project', label: 'RL vehicle routing: Project visualization', url: viz(3, 'project') },
+      { group: 'Project', label: 'RL vehicle routing: Project intro presentation', url: viz(3, 'project-intro') },
       { group: 'CX solutions', label: 'MDPs', url: colab('w3-cx-public', '04_cx_mdps_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_1a_old_bessie_episodes_and_returns_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Old Bessie, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_1b_old_bessie_forward_pass_solutions.ipynb') },
