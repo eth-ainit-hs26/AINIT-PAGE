@@ -855,6 +855,8 @@ export const weekends: Weekend[] = [
       // After it since 2026-12-11, at Carlos's "port the slides from the git_sef and put them on the website below the
       // chip of the car racing visualization": the slides that advertise the new CAS, summer 2027, as appended to the
       // SEF Flask deck, unchanged (built 2026-11-18 in git_fdd projects/admin/cas-cold-intro, every click, 18 pages).
+      // Then, since the same evening at his "Yes publish", the slides of the CAS ETH in AI and Software Development
+      // (w3-cx-private 14_cas_ais, cas-ais.pdf unchanged, every click, 21 pages).
       {
         time: '10:30',
         title: 'RL with neural networks: PPO',
@@ -862,6 +864,7 @@ export const weekends: Weekend[] = [
         links: [
           { label: 'Car Racing', url: viz(3, 'car-racing') },
           { label: 'CAS ETH in AI, Agentic and Digital Systems', url: deck(3, 'ainit-hs26-cas-ai-agentic-and-digital-systems.pdf') },
+          { label: 'CAS ETH in AI and Software Development', url: deck(3, 'ainit-hs26-cas-ai-and-software-development.pdf') },
         ],
       },
       // The tab gives the project intro two hours, 11:00 and 12:00, since 2026-11-19.
