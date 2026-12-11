@@ -556,6 +556,13 @@ h3 {
 .wdetail-head__cta {
   margin-top: 24px;
 }
+/* The introductory slides, one big button under the other (2026-12-11). */
+.wdetail-head__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
 /* The ZIP button, then the lecture notes beside it (Carlos, 2026-11-12); they wrap on a phone. */
 .wdetail-head__buttons {
   display: flex;

@@ -705,7 +705,13 @@ export const weekends: Weekend[] = [
     // reinforcement learning is, the business cases of RL (07_business_cases), and on its last page the links to the
     // five visualizations in the order of the lectures (Old Bessie 1, 2 and 3, Coupon of the Week, Car Racing). It was
     // the first chip of the Friday 08:15 row until then.
-    intro: { label: 'Introductory slides', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
+    // Under it since 2026-12-11, at Carlos's "in the downloads folder there is a small pdf slide deck about ETH juniors.
+    // Can you please upload it below the intro slides?": CAS_ETH_juniors.pdf, ten pages by ETH juniors (their mission,
+    // their AI projects, three cases, their learnings, two contacts), published unchanged.
+    intro: [
+      { label: 'Introductory slides', url: deck(3, 'ainit-hs26-weekend-3-cold-intro-and-cases.pdf') },
+      { label: 'ETH juniors', url: deck(3, 'ainit-hs26-eth-juniors.pdf') },
+    ],
     // Agenda from the Syllabus tab of the master spreadsheet, read on 2026-11-14 (Carlos that day: "update the schedule
     // to what I have so far, because I'm changing the schedule for that weekend") and again on 2026-11-19, when he asked
     // to bring the site in line with the tab ("Sync it"). Each day's first row stays at 08:15, the Vorlesungsverzeichnis
@@ -846,11 +852,17 @@ export const weekends: Weekend[] = [
       // "Publish it on Saturday 10:30 AM. Drop the epilogue": PPO learns Gymnasium's CarRacing from pixels with a policy
       // network, the notebook of w3-cx-private 12_car_racing (public in w3-cx-public) explained. The row was "Epilogue"
       // from 2026-11-19, from the tab; until then "More preparation for the project".
+      // After it since 2026-12-11, at Carlos's "port the slides from the git_sef and put them on the website below the
+      // chip of the car racing visualization": the slides that advertise the new CAS, summer 2027, as appended to the
+      // SEF Flask deck, unchanged (built 2026-11-18 in git_fdd projects/admin/cas-cold-intro, every click, 18 pages).
       {
         time: '10:30',
         title: 'RL with neural networks: PPO',
         type: 'lecture',
-        links: [{ label: 'Car Racing', url: viz(3, 'car-racing') }],
+        links: [
+          { label: 'Car Racing', url: viz(3, 'car-racing') },
+          { label: 'CAS ETH in AI, Agentic and Digital Systems', url: deck(3, 'ainit-hs26-cas-ai-agentic-and-digital-systems.pdf') },
+        ],
       },
       // The tab gives the project intro two hours, 11:00 and 12:00, since 2026-11-19.
       {

@@ -138,19 +138,22 @@ export function WeekendPage() {
             )}
           </dl>
           <p className="wdetail-head__summary">{weekend.summary}</p>
-          {/* The weekend's introductory slides, one PDF, first thing on the page (Carlos, 2026-12-10). */}
-          {weekend.intro && (
-            <div className="wdetail-head__cta">
-              <a
-                className="btn btn--big"
-                href={weekend.intro.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                {...(downloadKind(weekend.intro.url) ? { download: '' } : {})}
-              >
-                {weekend.intro.label}
-                {downloadKind(weekend.intro.url) === 'pdf' ? ' (PDF)' : ''}
-              </a>
+          {/* The weekend's introductory slides, first thing on the page (Carlos, 2026-12-10), one button under the other (2026-12-11). */}
+          {weekend.intro && weekend.intro.length > 0 && (
+            <div className="wdetail-head__cta wdetail-head__stack">
+              {weekend.intro.map((r) => (
+                <a
+                  key={r.url}
+                  className="btn btn--big"
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  {...(downloadKind(r.url) ? { download: '' } : {})}
+                >
+                  {r.label}
+                  {downloadKind(r.url) === 'pdf' ? ' (PDF)' : ''}
+                </a>
+              ))}
             </div>
           )}
           {/*

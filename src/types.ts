@@ -87,10 +87,11 @@ export interface Weekend {
   /** The weekend's slides and visualizations in one ZIP, numbered in order. */
   download?: Download;
   /**
-   * The weekend's introductory slides, one PDF: a big button at the top of the
-   * weekend's page, under the summary, off the agenda (Carlos, 2026-12-10, for
-   * weekend 3: "move the cold intro slides to the very top. Put a big chip
-   * indicating introductory slides").
+   * The weekend's introductory slides: big buttons at the top of the weekend's
+   * page, under the summary, off the agenda, one under the other (Carlos,
+   * 2026-12-10, for weekend 3: "move the cold intro slides to the very top. Put
+   * a big chip indicating introductory slides"; 2026-12-11, the ETH juniors
+   * deck: "upload it below the intro slides").
    */
-  intro?: Resource;
+  intro?: Resource[];
 }
