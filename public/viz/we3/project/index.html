@@ -6,13 +6,16 @@
 <title>Project 3: learning to route delivery vehicles with POMO</title>
 <!--
   Project 3 (weekend 3): how POMO trains and how it solves an instance, for the notebook of w3-project-private
-  (project3_student.ipynb, project3_solution.ipynb), which links here. One page with two tabs, each with the
-  animation, then the pseudocode; #decoding (the default), #training and #inference open a tab directly. The
+  (project3_student.ipynb, project3_solution.ipynb), which links here. One page with four tabs, each with the
+  animation, then the pseudocode; #decoding (the default), #training, #inference and #actor open a tab directly. The
   decoding tab (added on 2026-12-10 as "Masking", #masking still opens it) animates explain_plots.plot_masking_step()
   of the notebook (Section 3.3) step by step. Every animation has a Back button: it replays from the start.
   The two animations were visualizations/pomo_training.html and visualizations/pomo_inference.html of that
   repository, embedded in the notebook until 2026-12-10. Their code is unchanged except that each runs in its own
   function with its own id prefix (t-, i-) and highlights the pseudocode lines of its current phase.
+  The fourth tab, "Inside the actor" (#actor, added on 2026-12-11), steps through the network of
+  source/grouped_actor.py in miniature (8 numbers per embedding, 1 head, 2 encoder layers, random weights): the
+  encoder once, then the decoder at every step, including the step-cost bias of the decoder (cost_bias_mlp).
   Self-contained: no libraries, no network.
 -->
 <style>
@@ -151,6 +154,36 @@
   table.mt tr.chosen td{background:#dcfce7;font-weight:700}
   table.mt .ninf{color:#dc2626;font-weight:700}
   table.mt .why{color:var(--muted);font-size:11px}
+  /* actor animation */
+  #a-map{max-height:340px}
+  .pipe{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:12px;margin:0 0 12px}
+  .pipe .lab{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .pipe .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:#9ca3af}
+  .pipe span[data-ph]{border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:#374151;background:#fff;
+       transition:background .25s,border-color .25s}
+  .pipe span[data-ph].on{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
+  table.at{border-collapse:collapse;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums}
+  table.at th,table.at td{border:1px solid #e5e7eb;padding:3px 7px;text-align:center;white-space:nowrap}
+  table.at th{background:#f9fafb;color:var(--muted);font-weight:600}
+  table.at tr.focus td{background:#fef3c7}
+  table.at tr.mean td{background:#eef2ff}
+  table.at tr.chosen td{background:#dcfce7;font-weight:700}
+  table.at tr.off td{color:#9ca3af}
+  table.at .ninf{color:#dc2626;font-weight:700}
+  table.at .why{color:var(--muted);font-size:11px}
+  table.cm2 td{padding:3px 4px;min-width:26px}
+  table.cm2 td.on{outline:2px solid #b45309;outline-offset:-2px;font-weight:700}
+  table.cm2 tr.dem td{background:#fff}
+  .vec{display:inline-flex;gap:1px;vertical-align:middle}
+  .vec i{display:inline-block;width:11px;height:13px;border:1px solid #e5e7eb}
+  .hb{display:inline-block;width:110px;height:9px;background:#f3f4f6;border-radius:5px;vertical-align:middle;overflow:hidden}
+  .hb span{display:block;height:100%;background:#2563eb}
+  .hb span.g{background:#16a34a}
+  .sb{display:inline-block;position:relative;width:110px;height:10px;background:#f9fafb;vertical-align:middle;
+      border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb}
+  .sb::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid #6b7280}
+  .sb span{position:absolute;top:0;bottom:0}
+  .cap{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -163,9 +196,10 @@
     <p>In Project 3 a neural network, the <b>actor</b>, solves it by building a tour one stop at a time.
       <b>POMO</b> is the way the actor is trained and used: for every instance it builds not one tour but
       <i>N</i> tours in parallel, one starting from each of the <i>N</i> customers, and compares them.</p>
-    <p>The three tabs follow that order. <b>Decoding</b> shows how one tour is built, <b>Training</b> how the
-      actor learns from a group of tours, and <b>Inference</b> how the trained actor solves a new instance. All
-      three use the same toy instance: a depot (★) and 8 customers, with a vehicle capacity of 30. Each tab ends
+    <p>The first three tabs follow that order. <b>Decoding</b> shows how one tour is built, <b>Training</b> how the
+      actor learns from a group of tours, and <b>Inference</b> how the trained actor solves a new instance.
+      <b>Inside the actor</b> opens the network itself: how it turns an instance into scores. All
+      four use the same toy instance: a depot (★) and 8 customers, with a vehicle capacity of 30. Each tab ends
       with the algorithm in pseudocode, with pointers to the code in the notebook.</p>
   </div>
 
@@ -173,6 +207,7 @@
     <a href="#decoding" data-tab="decoding">1 · Decoding</a>
     <a href="#training" data-tab="training">2 · Training</a>
     <a href="#inference" data-tab="inference">3 · Inference</a>
+    <a href="#actor" data-tab="actor">4 · Inside the actor</a>
   </nav>
 
   <!-- ============================== DECODING ============================== -->
@@ -402,6 +437,76 @@
           <tr><td><b>The <i class="v">N</i> tours</b></td><td>their average return is the baseline</td><td>only the best one is kept</td></tr>
         </table>
         <p>Starting from every customer is what makes POMO inference strong: the best of <i class="v">N</i> greedy tours can only be as good as or better than a single greedy tour.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== INSIDE THE ACTOR ============================== -->
+  <section id="tab-actor" hidden>
+    <p class="intro">The other tabs treat the actor as a black box that scores every possible next stop. This tab opens
+      it. The actor is two networks. The <b>encoder</b> reads the whole instance once and describes every node by a
+      list of numbers, its <b>embedding</b>, that also reflects the node's neighbourhood. The <b>decoder</b> then runs
+      at every step of the tour: from the embeddings and the current state, it computes the probability of every
+      next stop. Press <b>Step</b> to follow one instance through the encoder, then the decoder decision by decision.
+      Choose a node to follow it through the encoder; it is also where the tour starts.</p>
+    <div class="controls">
+      <button id="a-play" class="primary">▶ Play</button>
+      <button id="a-back" disabled>◂ Back</button>
+      <button id="a-step">Step ▸</button>
+      <button id="a-reset">⟲ Reset</button>
+      <span class="chip">speed</span>
+      <input id="a-speed" type="range" min="1" max="5" value="3"/>
+      <span class="chip">follow node</span>
+      <select id="a-focus"></select>
+      <span class="badge" id="a-badge">encoder</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>1 · the instance</h2>
+        <svg id="a-map" viewBox="0 0 100 86"></svg>
+        <div class="phase" id="a-phase"></div>
+        <div class="legend">
+          <span class="sw" style="background:#fde68a;border-color:#b45309"></span>followed node
+          <span class="sw" style="background:#e5e7eb;border-color:#9ca3af"></span>masked
+          <span class="sw" style="background:#dcfce7;border-color:#16a34a"></span>chosen
+          · blue lines: attention, wider is more · the ring marks the vehicle; <b>d</b> is the demand.
+        </div>
+      </div>
+      <div class="card">
+        <h2>2 · what the network computes</h2>
+        <div class="pipe">
+          <span class="lab">Encoder · once</span>
+          <span class="row"><span data-ph="input">instance</span>→<span data-ph="features">features</span>→<span data-ph="embed">embedding</span>→<span data-ph="attn">attention + cost bias</span>→<span data-ph="update">update</span>→<span data-ph="graph">graph embedding</span></span>
+          <span class="lab">Decoder · every step</span>
+          <span class="row"><span data-ph="context">context</span>→<span data-ph="glimpse">glimpse</span>→<span data-ph="scores">scores</span>→<span data-ph="bias">+ step-cost bias</span>→<span data-ph="probs">mask, softmax</span></span>
+        </div>
+        <div id="a-detail"></div>
+      </div>
+    </div>
+    <h3 class="algohead">The algorithm, step by step</h3>
+    <p class="algosub">The right column points to the code: the actor is implemented for you in
+      <code>source/grouped_actor.py</code>, the features in <code>source/cvrp.py</code>.</p>
+    <div class="algo">
+      <h2>The actor: encoder and decoder</h2>
+      <table>
+        <tr><td class="n"></td><td class="code"><span class="kw">Input:</span> the demands <i class="v">d</i><sub>0</sub>, …, <i class="v">d<sub>N</sub></i> and the cost matrix <i class="v">c</i> of an instance</td><td class="ref"><code>ACTOR.reset</code></td></tr>
+        <tr><td class="n"></td><td class="code"><span class="kw">Encoder</span> <span class="cm">  runs once per instance</span></td><td class="ref"><code>Encoder.forward</code></td></tr>
+        <tr data-ph="features"><td class="n">1</td><td class="code i1"><span class="kw">for each</span> node <i class="v">i</i>: <i class="v">x<sub>i</sub></i> ← its demand and 12 statistics of its row and column of <i class="v">c</i> <span class="cm">  13 numbers</span></td><td class="ref"><code>compute_batched_features</code></td></tr>
+        <tr data-ph="embed"><td class="n">2</td><td class="code i1"><i class="v">h<sub>i</sub></i> ← <i class="v">W</i><sub>depot</sub><i class="v">x<sub>i</sub></i> for the depot, <i class="v">W</i><sub>node</sub><i class="v">x<sub>i</sub></i> for a customer</td><td class="ref"><code>embedding_depot</code>, <code>embedding_node</code></td></tr>
+        <tr data-ph="attn"><td class="n">3</td><td class="code i1"><span class="kw">repeat</span> <code>ENCODER_LAYER_NUM</code> times, for all <i class="v">i</i> in parallel:</td><td class="ref"><code>Encoder_Layer.forward</code></td></tr>
+        <tr data-ph="attn"><td class="n">4</td><td class="code i2"><i class="v">w<sub>ij</sub></i> ← softmax<sub><i class="v">j</i></sub>( <i class="v">q<sub>i</sub></i> · <i class="v">k<sub>j</sub></i> / √<i class="v">d<sub>k</sub></i> + MLP(<i class="v">c<sub>ij</sub></i>) ) <span class="cm">  match plus cost bias</span></td><td class="ref"><code>bias_mlp</code>, <code>multi_head_attention</code></td></tr>
+        <tr data-ph="update"><td class="n">5</td><td class="code i2"><i class="v">h<sub>i</sub></i> ← normalize(<i class="v">h<sub>i</sub></i> + Σ<sub><i class="v">j</i></sub> <i class="v">w<sub>ij</sub> v<sub>j</sub></i>), then <i class="v">h<sub>i</sub></i> ← normalize(<i class="v">h<sub>i</sub></i> + FF(<i class="v">h<sub>i</sub></i>))</td><td class="ref"><code>addAndNormalization</code>, <code>feedForward</code></td></tr>
+        <tr data-ph="graph"><td class="n">6</td><td class="code i1"><i class="v">h̄</i> ← mean of <i class="v">h</i><sub>0</sub>, …, <i class="v">h<sub>N</sub></i> <span class="cm">  the graph embedding</span></td><td class="ref"><code>ACTOR.reset</code></td></tr>
+        <tr><td class="n"></td><td class="code"><span class="kw">Decoder</span> <span class="cm">  runs at every step, for every tour of the group in parallel</span></td><td class="ref"><code>get_action_probabilities</code></td></tr>
+        <tr data-ph="context"><td class="n">7</td><td class="code i1">context ← [ <i class="v">h̄</i>, <i class="v">h</i><sub>cur</sub>, rem / capacity ] <span class="cm">  cur: the current node</span></td><td class="ref">steps 1 and 2</td></tr>
+        <tr data-ph="glimpse"><td class="n">8</td><td class="code i1"><i class="v">g</i> ← attention of the context over the nodes that are not masked</td><td class="ref"><code>multi_head_attention</code> with <code>ninf_mask</code></td></tr>
+        <tr data-ph="scores"><td class="n">9</td><td class="code i1"><i class="v">u<sub>j</sub></i> ← <i class="v">C</i> · tanh( <i class="v">g</i> · <i class="v">h<sub>j</sub></i> / √<i class="v">d</i> ) for every node <i class="v">j</i> <span class="cm">  <i class="v">C</i> = <code>LOGIT_CLIPPING</code></span></td><td class="ref">single-head attention</td></tr>
+        <tr data-ph="bias"><td class="n">10</td><td class="code i1"><i class="v">u<sub>j</sub></i> ← <i class="v">u<sub>j</sub></i> + MLP( <i class="v">c</i><sub>cur,<i class="v">j</i></sub>, <i class="v">c</i><sub><i class="v">j</i>,0</sub> ) <span class="cm">  the step-cost bias</span></td><td class="ref">step 3, <code>cost_bias_mlp</code></td></tr>
+        <tr data-ph="probs"><td class="n">11</td><td class="code i1"><i class="v">p</i> ← softmax(<i class="v">u</i> + mask) <span class="cm">  as in the <a href="#decoding">decoding</a> tab</span></td><td class="ref">step 4</td></tr>
+      </table>
+      <div class="note">
+        <p><b>Why two cost biases?</b> The encoder's bias (line 4) shapes the embeddings: a node mostly listens to the nodes that are cheap to reach. But at decision time the embeddings know the costs only in compressed form. The decoder's bias (line 10) gives each decision the exact cost of the step and of the way back to the depot. Its network starts at zero, so an untrained actor scores as if it were not there, and training decides how much it matters.</p>
+        <p><b>The toy.</b> The numbers on this page come from a miniature version of the network: 8 numbers per embedding instead of 128, 1 attention head instead of 8, 2 encoder layers instead of 6, and random weights instead of trained ones. The two cost-bias networks, and the depot's preference for coming back only when little capacity is left, are set by hand to behave like a trained actor. The shapes of the computation are those of the code; the values are not.</p>
       </div>
     </div>
   </section>
@@ -1234,9 +1339,351 @@ reset();
 return {pause};
 })();
 
-/* ---------- tabs: #decoding (default), #training, #inference; #masking is the decoding tab's name until
+/* ========== actor animation: inside the network, encoder once, then the decoder at every step ========== */
+const anim_actor = (function(){
+const root=document.getElementById('tab-actor'), $=id=>document.getElementById('a-'+id);
+const NS='http://www.w3.org/2000/svg';
+/* The toy actor: the same computation as source/grouped_actor.py, in miniature. EMBEDDING_DIM 8 instead of 128,
+   one attention head instead of 8, two encoder layers instead of 6, random weights instead of trained ones.
+   The cost-bias MLPs are replaced by hand-picked functions of the cost (an untrained MLP would output zero). */
+const PTS=[[50,42],[18,18],[40,12],[66,15],[85,30],[80,62],[55,74],[28,66],[12,44]];
+const DEM=[0,9,8,10,7,9,8,10,9], CAP=30, NC=8, N1=NC+1, MAXD=10;
+const D=8, L=2, CLIP=10;
+const COST=PTS.map(a=>PTS.map(b=>Math.hypot(a[0]-b[0],a[1]-b[1])));
+const CMAX=Math.max(...COST.flat());
+const CN=COST.map(r=>r.map(c=>c/CMAX));                      // normalized cost, in [0, 1]
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const softmax=u=>{const m=Math.max(...u.filter(x=>x>-Infinity));
+  const e=u.map(x=>x>-Infinity?Math.exp(x-m):0), s=e.reduce((a,b)=>a+b,0); return e.map(x=>x/s);};
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const matvec=(W,x)=>W.map(r=>dot(r,x));
+const add=(a,b)=>a.map((x,i)=>x+b[i]);
+function normalize(v){const m=v.reduce((a,b)=>a+b,0)/v.length;
+  const s=Math.sqrt(v.reduce((a,x)=>a+(x-m)**2,0)/v.length)+1e-6; return v.map(x=>(x-m)/s);}
+
+/* ---------- 1. node features, as cvrp.compute_batched_features ---------- */
+const FEAT_NAMES=['demand','min','mean','std','p10','p50','p90'];
+function quantile(a,q){const s=[...a].sort((x,y)=>x-y), p=q*(s.length-1), lo=Math.floor(p);
+  return lo+1<s.length ? s[lo]+(p-lo)*(s[lo+1]-s[lo]) : s[lo];}
+function stats(a){const m=a.reduce((x,y)=>x+y,0)/a.length;
+  const sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1));
+  return [Math.min(...a), m, sd, quantile(a,.1), quantile(a,.5), quantile(a,.9)];}
+// costs are symmetric in the toy, so the 6 statistics of the row (out) equal those of the column (in)
+const FEATS=PTS.map((_,n)=>{const out=CN[n].filter((_,m)=>m!==n);
+  const s=stats(out); return [DEM[n]/MAXD, ...s];});
+// the 13 features in the order of the code: demand, then (in, out) pairs of the 6 statistics
+const FEAT13=FEATS.map(f=>[f[0], ...f.slice(1).flatMap(x=>[x,x])]);
+
+/* ---------- random weights ---------- */
+const rng=mulberry32(20261211);
+const randn=()=>{const u=1-rng(), v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+const mat=(r,c,g=1)=>Array.from({length:r},()=>Array.from({length:c},()=>g*randn()/Math.sqrt(c)));
+
+/* ---------- 2. encoder ---------- */
+const W_DEPOT=mat(D,13,2), W_NODE=mat(D,13,2);
+const LAYERS=Array.from({length:L},()=>({Wq:mat(D,D),Wk:mat(D,D),Wv:mat(D,D),Wo:mat(D,D),W1:mat(2*D,D),W2:mat(D,2*D)}));
+const encBias=c=>-4*c;                                        // stands for bias_mlp(cost_ij), learned in the code
+// Remove from W_NODE the direction of the average customer's features: all customers share a large common part
+// (every cost statistic is around 0.3 to 0.7), and random weights would keep mostly that part, making all
+// embeddings look alike. A trained network learns to look at the differences; these weights do so by construction.
+{ const fbar=Array.from({length:13},(_,k)=>FEAT13.slice(1).reduce((s,f)=>s+f[k],0)/NC), nn=dot(fbar,fbar);
+  for(const r of W_NODE){ const a=dot(r,fbar)/nn; for(let k=0;k<13;k++) r[k]-=a*fbar[k]; } }
+const H0=FEAT13.map((f,n)=>matvec(n===0?W_DEPOT:W_NODE,f));
+const ENC=[]; let H=H0;
+for(const P of LAYERS){
+  const q=H.map(h=>matvec(P.Wq,h)), k=H.map(h=>matvec(P.Wk,h)), v=H.map(h=>matvec(P.Wv,h));
+  const content=q.map(qi=>k.map(kj=>dot(qi,kj)/Math.sqrt(D)));
+  const bias=CN.map(r=>r.map(encBias));
+  const A=content.map((r,i)=>softmax(r.map((x,j)=>x+bias[i][j])));
+  const Hn=H.map((h,i)=>{const o=Array(D).fill(0);
+    for(let j=0;j<N1;j++) for(let d=0;d<D;d++) o[d]+=A[i][j]*v[j][d];
+    const h1=normalize(add(h,matvec(P.Wo,o)));
+    const ff=matvec(P.W2,matvec(P.W1,h1).map(x=>Math.max(0,x)));
+    return normalize(add(h1,ff));});
+  ENC.push({content,bias,A,before:H,after:Hn}); H=Hn;
+}
+const HN=H;                                                   // node embeddings h_i
+const HBAR=Array.from({length:D},(_,d)=>HN.reduce((s,h)=>s+h[d],0)/N1);   // graph embedding
+
+/* ---------- 3. decoder ---------- */
+const DQ=mat(D,2*D+1), DK=mat(D,D), DV=mat(D,D), DO=mat(D,D);
+const DEPOT_U=rem=>-6*rem/CAP;                                // hand-picked, see decide()
+const stepBias=(cCur,cDep)=>-9*cCur-2*cDep;                   // stands for cost_bias_mlp(c(cur->j), c(j->depot))
+function decide(cur,rem,visited,atDepot){
+  const why=[]; for(let n=0;n<N1;n++){ let r=null;
+    if(n===0){ if(atDepot) r='depot'; } else if(visited.has(n)) r='visited'; else if(DEM[n]>rem) r='demand';
+    why.push(r);}
+  const mask=why.map(r=>r?-Infinity:0);
+  const ctx=[...HBAR, ...HN[cur], rem/CAP], q=matvec(DQ,ctx);
+  const g=softmax(HN.map((h,j)=>dot(q,matvec(DK,h))/Math.sqrt(D)+mask[j]));
+  const o=Array(D).fill(0); for(let j=0;j<N1;j++){const vj=matvec(DV,HN[j]); for(let d=0;d<D;d++) o[d]+=g[j]*vj[d];}
+  const mh=matvec(DO,o);
+  // u: what the random network gives (scaled down, so that it does not drown the hand-picked parts), plus a
+  // hand-picked depot term in place of what a trained actor learns from rem: return early only when little is left
+  const u=HN.map((h,j)=>CLIP*Math.tanh(0.15*dot(mh,h)/Math.sqrt(D)) + (j===0 ? DEPOT_U(rem) : 0));
+  const cCur=CN[cur], cDep=CN.map(r=>r[0]);
+  const b=cCur.map((c,j)=>stepBias(c,cDep[j]));
+  const total=u.map((x,j)=>x+b[j]);
+  const p=softmax(total.map((x,j)=>x+mask[j]));
+  let choice=0; for(let n=1;n<N1;n++) if(p[n]>p[choice]) choice=n;   // greedy, as at inference
+  return {cur,rem,why,mask,ctx,q,g,mh,u,cCur,cDep,b,total,p,choice};
+}
+function rollout(start){
+  let cur=start, rem=CAP-DEM[start], atDepot=false; const visited=new Set([start]), path=[0,start], steps=[];
+  while(!(visited.size===NC && atDepot)){
+    const s=decide(cur,rem,visited,atDepot); s.path=[...path]; s.visited=new Set(visited); steps.push(s);
+    path.push(s.choice);
+    if(s.choice===0){ atDepot=true; rem=CAP; } else { atDepot=false; rem-=DEM[s.choice]; visited.add(s.choice); }
+    cur=s.choice;
+  }
+  return {steps,path};
+}
+
+
+/* ---------- frames: the encoder once, then five phases per decision until the tour is finished ---------- */
+const ENC_PH=[{ph:'input'},{ph:'features'},{ph:'embed'}];
+for(let l=0;l<L;l++) ENC_PH.push({ph:'attn',l},{ph:'update',l});
+ENC_PH.push({ph:'graph'});
+const DEC_PH=['context','glimpse','scores','bias','probs'];
+let focus=3, frames, fi, timer=null, tour;
+const speedMs=()=>({1:2600,2:1900,3:1400,4:950,5:600})[$('speed').value];
+for(let j=1;j<=NC;j++){const o=document.createElement('option');o.value=j;o.textContent=j;$('focus').appendChild(o);}
+$('focus').value=focus;
+
+function build(){
+  tour=rollout(focus);
+  frames=[...ENC_PH];
+  tour.steps.forEach((st,k)=>DEC_PH.forEach(ph=>frames.push({ph,k})));
+  frames.push({ph:'done'});
+}
+function reset(){ pause(); build(); fi=0; render(); }
+function pause(){ if(timer){ clearInterval(timer); timer=null; } $('play').textContent='▶ Play'; }
+function advance(){ if(fi<frames.length-1){ fi++; render(); } if(fi===frames.length-1) pause(); }
+function back(){ if(fi>0){ pause(); fi--; render(); } }
+function play(){
+  if(timer){ pause(); return; }
+  if(fi===frames.length-1){ fi=0; render(); }
+  $('play').textContent='⏸ Pause';
+  timer=setInterval(advance, speedMs());
+}
+
+/* ---------- small drawing helpers ---------- */
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; parent.appendChild(e); return e;}
+const f2=x=>x===-Infinity?'−∞':(x<0?'−':'')+Math.abs(x).toFixed(2);
+const nodeName=n=>n===0?'0 (depot)':String(n);
+// a vector as a strip of coloured cells: blue for positive, orange for negative entries
+function strip(v,lab){
+  return '<span class="vec" title="'+(lab||'')+' = ['+v.map(x=>x.toFixed(2)).join(', ')+']">'+v.map(x=>{
+    const a=Math.min(1,Math.abs(x)/1.8);
+    return '<i style="background:'+(x>=0?'rgba(37,99,235,'+a+')':'rgba(234,88,12,'+a+')')+'"></i>';}).join('')+'</span>';
+}
+// a bar for a value in [0, 1]
+const pbar=(x,cls)=>'<span class="hb"><span class="'+(cls||'')+'" style="width:'+(x*100).toFixed(1)+'%"></span></span>';
+// a bar for a signed value, scaled by m: negative to the left of the middle line, positive to the right
+function sbar(x,m){
+  if(x===-Infinity) return '<span class="sb"></span>';
+  const w=Math.min(50,Math.abs(x)/m*50);
+  return '<span class="sb"><span style="'+(x<0?'right:50%;background:#fb923c':'left:50%;background:#60a5fa')+';width:'+w.toFixed(1)+'%"></span></span>';
+}
+const whyText={visited:'visited', depot:'at depot', demand:'demand too large'};
+
+/* ---------- the map ---------- */
+function drawMap(fr){
+  const svg=$('map'); svg.innerHTML='';
+  const dec=fr.k!==undefined, st=dec?tour.steps[fr.k]:null;
+  const path = fr.ph==='done' ? tour.path : dec ? st.path : [];
+  // lines: attention of the focus node (encoder), glimpse of the current node (decoder)
+  let from=null, w=null;
+  if(fr.ph==='attn'){ from=focus; w=ENC[fr.l].A[focus]; }
+  if(fr.ph==='glimpse'){ from=st.cur; w=st.g; }
+  if(w) for(let j=0;j<N1;j++){ if(j===from || w[j]<0.005) continue; const a=PTS[from], b=PTS[j];
+    el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#2563eb','stroke-opacity':0.25+0.6*Math.min(1,w[j]*3),
+      'stroke-width':0.3+6*w[j],'stroke-linecap':'round'},svg); }
+  for(let i=0;i<path.length-1;i++){ const a=PTS[path[i]], b=PTS[path[i+1]];
+    el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#6b7280','stroke-width':0.8,'stroke-linecap':'round'},svg); }
+  if(fr.ph==='probs' && st.cur!==st.choice){ const a=PTS[st.cur], b=PTS[st.choice];
+    el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#16a34a','stroke-width':1.3,'stroke-dasharray':'2 1.5','stroke-linecap':'round'},svg); }
+  const masked = dec && (fr.ph==='glimpse'||fr.ph==='probs');
+  for(let n=0;n<N1;n++){
+    const [x,y]=PTS[n];
+    let fill='#f3f4f6', stroke='#374151';
+    if(!dec && fr.ph!=='done' && n===focus){ fill='#fde68a'; stroke='#b45309'; }
+    if(masked && st.why[n]){ fill='#e5e7eb'; stroke='#9ca3af'; }
+    if(fr.ph==='probs' && n===st.choice){ fill='#dcfce7'; stroke='#16a34a'; }
+    if(n===0){ let d=''; const r=3.2;
+      for(let a=0;a<10;a++){const ang=-Math.PI/2+a*Math.PI/5, rr=a%2?r*0.45:r; d+=(a?'L':'M')+(x+rr*Math.cos(ang))+' '+(y+rr*Math.sin(ang))+' ';}
+      const plain = fill==='#f3f4f6';
+      el('path',{d:d+'Z',fill:plain?'#dc2626':fill,stroke:plain?'#7f1d1d':stroke,'stroke-width':0.5},svg);
+      el('text',{x:x,y:y+8.2,'font-size':3,'text-anchor':'middle',fill:'#6b7280'},svg,'depot');
+    } else {
+      el('circle',{cx:x,cy:y,r:2.6,fill:fill,stroke:stroke,'stroke-width':0.6},svg);
+      el('text',{x:x,y:y-5.6,'font-size':3.4,'text-anchor':'middle',fill:'#374151','font-weight':600},svg,n);
+      el('text',{x:x,y:y+7.9,'font-size':2.6,'text-anchor':'middle',fill:'#6b7280'},svg,'d='+DEM[n]);
+    }
+  }
+  if(dec) el('circle',{cx:PTS[st.cur][0],cy:PTS[st.cur][1],r:4.3,fill:'none',stroke:'#111827','stroke-width':0.7},svg);
+}
+
+/* ---------- the panel next to the map ---------- */
+function detail(fr){
+  const i=focus, rows=[];
+  const tr=(cells,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+  const th=cells=>'<tr>'+cells.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+  switch(fr.ph){
+  case 'input':{
+    let h='<table class="at cm2">'+th(['cost', ...PTS.map((_,n)=>n===0?'0':n)]);
+    for(let a=0;a<N1;a++) h+='<tr><th>'+(a===0?'0':a)+'</th>'+PTS.map((_,b)=>{
+      const c=COST[a][b], on=a===i||b===i;
+      return '<td class="'+(on?'on':'')+'" style="background:rgba(37,99,235,'+(0.06+0.5*c/CMAX).toFixed(2)+')">'+(a===b?'·':c.toFixed(0))+'</td>';}).join('')+'</tr>';
+    h+='<tr class="dem"><th>d</th>'+DEM.map((d,n)=>'<td class="'+(n===i?'on':'')+'">'+d+'</td>').join('')+'</tr></table>';
+    return h+'<div class="cap">Row <i class="v">a</i>, column <i class="v">b</i>: the cost of driving from <i class="v">a</i> to <i class="v">b</i>. Last row: the demands. Highlighted: everything about node '+i+'.</div>';
+  }
+  case 'features':{
+    let h='<table class="at">'+th(['node', ...FEAT_NAMES]);
+    FEATS.forEach((f,n)=>h+=tr([nodeName(n), ...f.map(x=>x.toFixed(2))], n===i?'focus':''));
+    return h+'</table><div class="cap">The demand is divided by the largest possible demand ('+MAXD+'), the costs by the largest cost. '
+      +'In the notebook each node has 13 features: the demand, and min, mean, std, p10, p50 and p90 of the costs <i>out of</i> the node (its row) and <i>into</i> it (its column). '
+      +'The toy costs are symmetric, so the two sets are equal and shown once.</div>';
+  }
+  case 'embed':{
+    let h='<table class="at">'+th(['node','13 features','','embedding <i class="v">h</i><sub>i</sub>']);
+    FEAT13.forEach((f,n)=>h+=tr([nodeName(n), strip(f,'features'), '→', strip(H0[n],'h'+n)], n===i?'focus':''));
+    return h+'</table><div class="cap">Each square is one number: blue positive, orange negative, darker is larger. '
+      +'The embedding has <code>EMBEDDING_DIM</code> numbers, 128 in the notebook and 8 here.</div>';
+  }
+  case 'attn':{
+    const E=ENC[fr.l], m=Math.max(...E.A[i]);
+    let h='<table class="at">'+th(['node <i class="v">j</i>','cost '+i+'→<i class="v">j</i>','match q·k','cost bias','attention weight']);
+    for(let j=0;j<N1;j++) h+=tr([nodeName(j), COST[i][j].toFixed(0), f2(E.content[i][j]), f2(E.bias[i][j]),
+      pbar(E.A[i][j]/m)+' '+E.A[i][j].toFixed(2)], j===i?'focus':'');
+    return h+'</table><div class="cap">Weight = softmax over <i class="v">j</i> of (match + cost bias). The weights of node '+i+' add up to 1. '
+      +'The cost bias is large and negative for expensive pairs, so cheap neighbours get most of the attention.</div>';
+  }
+  case 'update':{
+    const E=ENC[fr.l];
+    let h='<table class="at">'+th(['node','before layer '+(fr.l+1),'','after layer '+(fr.l+1)]);
+    for(let n=0;n<N1;n++) h+=tr([nodeName(n), strip(E.before[n],'before'), '→', strip(E.after[n],'after')], n===i?'focus':'');
+    return h+'</table>';
+  }
+  case 'graph':{
+    let h='<table class="at">'+th(['node','embedding <i class="v">h</i><sub>i</sub>']);
+    for(let n=0;n<N1;n++) h+=tr([nodeName(n), strip(HN[n],'h'+n)], n===i?'focus':'');
+    h+=tr(['<b>mean <i class="v">h̄</i></b>', strip(HBAR,'h̄')],'mean');
+    return h+'</table>';
+  }
+  case 'done':{
+    const c=tour.path.slice(1).reduce((s,n,k)=>s+COST[tour.path[k]][n],0);
+    return '<div class="mstate"><div><b>tour:</b> '+tour.path.join(' → ')+'</div><div><b>cost:</b> '+c.toFixed(0)+'</div>'
+      +'<div><b>encoder runs:</b> 1 · <b>decoder runs:</b> '+tour.steps.length+'</div></div>';
+  }
+  }
+  const st=tour.steps[fr.k];
+  switch(fr.ph){
+  case 'context':
+    return '<table class="at">'+th(['piece','values'])
+      +tr(['graph embedding <i class="v">h̄</i>', strip(HBAR,'h̄')])
+      +tr(['embedding of the current node '+st.cur, strip(HN[st.cur],'h'+st.cur)])
+      +tr(['remaining capacity / capacity', st.rem+' / '+CAP+' = '+(st.rem/CAP).toFixed(2)])
+      +tr(['<b>context</b> (all three, one after the other)', strip(st.ctx.slice(0,2*D),'context')+' '+(st.rem/CAP).toFixed(2)],'mean')
+      +'</table><div class="cap"><b>tour so far:</b> '+st.path.join(' → ')+'</div>';
+  case 'glimpse':{
+    const m=Math.max(...st.g);
+    let h='<table class="at">'+th(['node <i class="v">j</i>','mask','attention weight']);
+    for(let j=0;j<N1;j++) h+=tr([nodeName(j), st.why[j]?'<span class="ninf">−∞</span> <span class="why">'+whyText[st.why[j]]+'</span>':'0',
+      st.why[j]?'':pbar(st.g[j]/m)+' '+st.g[j].toFixed(2)], st.why[j]?'off':'');
+    return h+'</table>';
+  }
+  case 'scores':{
+    const m=Math.max(...st.u.map(Math.abs));
+    let h='<table class="at">'+th(['node <i class="v">j</i>','score <i class="v">u</i><sub>j</sub>','']);
+    for(let j=0;j<N1;j++) h+=tr([nodeName(j), f2(st.u[j]), sbar(st.u[j],m)], st.why[j]?'off':'');
+    return h+'</table><div class="cap">The scores lie between −'+CLIP+' and '+CLIP+' (<code>LOGIT_CLIPPING</code>). '
+      +'Grey: nodes that will be masked in the last step.</div>';
+  }
+  case 'bias':{
+    const m=Math.max(...st.total.map(Math.abs));
+    let h='<table class="at">'+th(['node <i class="v">j</i>','cost '+st.cur+'→<i class="v">j</i>','cost <i class="v">j</i>→0','score <i class="v">u</i><sub>j</sub>','step bias','<i class="v">u</i><sub>j</sub> + bias','']);
+    for(let j=0;j<N1;j++) h+=tr([nodeName(j), COST[st.cur][j].toFixed(0), COST[j][0].toFixed(0), f2(st.u[j]), f2(st.b[j]), f2(st.total[j]), sbar(st.total[j],m)], st.why[j]?'off':'');
+    return h+'</table><div class="cap">Grey: nodes that will be masked in the last step.</div>';
+  }
+  case 'probs':{
+    let h='<table class="at">'+th(['node <i class="v">j</i>','<i class="v">u</i><sub>j</sub> + bias','mask','probability']);
+    for(let j=0;j<N1;j++) h+=tr([nodeName(j), f2(st.total[j]),
+      st.why[j]?'<span class="ninf">−∞</span> <span class="why">'+whyText[st.why[j]]+'</span>':'0',
+      pbar(st.p[j],j===st.choice?'g':'')+' '+st.p[j].toFixed(2)], j===st.choice?'chosen':st.why[j]?'off':'');
+    return h+'</table>';
+  }
+  }
+}
+
+/* ---------- the explanation under the map ---------- */
+function phaseText(fr){
+  const i=focus, st=fr.k!==undefined?tour.steps[fr.k]:null, S=t=>'<span class="step">'+t+'</span> ';
+  switch(fr.ph){
+  case 'input': return S('Input.')+'The actor gets the instance as numbers: the demand of every node and the cost matrix, the cost of '
+    +'driving between any two nodes. It never sees the map; the coordinates are only for drawing. We follow node '+i+' through the encoder.';
+  case 'features': return S('Node features.')+'A neural network needs the same number of inputs for every node, but node '+i
+    +' has a whole row and column of costs, whose length depends on the instance. So each node is summarized by a fixed list of numbers: '
+    +'its demand, and statistics of its costs. A small minimum cost, for example, means the node has a close neighbour.';
+  case 'embed': return S('Embedding.')+'A linear layer turns the features of each node into a vector, its <b>embedding</b>. '
+    +'The depot has a layer of its own, since it plays a different role. At this point every embedding only knows about its own node.';
+  case 'attn': return S('Attention, layer '+(fr.l+1)+'.')+'Now the nodes exchange information. Node '+i+' decides how much to '
+    +'<b>attend</b> to every node <i>j</i>, itself included: a match between their embeddings (query · key), plus a <b>cost bias</b> '
+    +'computed from the cost '+i+'→<i>j</i> by a small network. The line widths on the map are the weights. '
+    +'Every node does the same at the same time.';
+  case 'update': return S('Update, layer '+(fr.l+1)+'.')+'Each node adds the weighted mix of what it attended to to its own '
+    +'embedding, then passes it through a small feed-forward network; both steps are followed by a normalization. '
+    +'After this layer, the embedding of node '+i+' also carries information about its neighbourhood. '
+    +(fr.l===L-1?'The notebook stacks <code>ENCODER_LAYER_NUM</code> = 6 such layers; the toy has '+L+'.':'The next layer repeats this on the new embeddings.');
+  case 'graph': return S('Graph embedding.')+'The mean of all node embeddings, <i>h̄</i>, summarizes the whole instance. '
+    +'This is the end of the encoder. It runs <b>once</b> per instance: from now on the decoder reuses these embeddings at every step.';
+  case 'context': return S('Decision '+(fr.k+1)+' · context.')+'The tour is at node '+st.cur+' with '+st.rem+' of '+CAP
+    +' left. The decoder puts three things together: what the instance looks like (<i>h̄</i>), where the vehicle is (the embedding of node '
+    +st.cur+'), and how much it still carries.'+(fr.k===0?' The first two moves, to the depot and to customer '+i+', are fixed by POMO.':'');
+  case 'glimpse': return S('Glimpse.')+'With the context as the query, the decoder attends over the nodes it may still go to; the '
+    +'<a href="#decoding">mask</a> hides the others. The weighted mix of their embeddings refines the query: '
+    +'a quick look at what is still left before scoring.';
+  case 'scores': return S('Scores.')+'The refined query is compared with the embedding of every node: one score <i>u<sub>j</sub></i> per node. '
+    +(fr.k===0?'The toy network has random weights, so its scores barely differ; in a trained actor they carry what it has learned.':'');
+  case 'bias': return S('Step-cost bias.')+'The embeddings know about costs only indirectly. So the decoder also looks up the true '
+    +'cost of the step, '+st.cur+'→<i>j</i>, and the cost of getting back, <i>j</i>→depot, and a small network turns the two into a bias '
+    +'that is added to the score. Cheap next steps get a higher total.';
+  case 'probs': return S('Mask and softmax.')+'Infeasible nodes get −∞, and the softmax turns the totals into probabilities. '
+    +'Here the actor takes the most likely node, '+(st.choice===0?'the depot':'customer '+st.choice)+', as at inference; in training it '
+    +'would <a href="#decoding">sample</a>. Then the vehicle moves, and the decoder runs again with the new context.';
+  case 'done': return S('Done.')+'Every customer is served and the vehicle is back at the depot. The encoder ran once; the decoder '
+    +'ran once per decision. Choose another node to follow another tour.';
+  }
+}
+
+function render(){
+  const fr=frames[fi], dec=fr.k!==undefined;
+  $('badge').textContent = fr.ph==='done' ? 'finished' : dec ? 'decoder · decision '+(fr.k+1)+' of '+tour.steps.length
+    : 'encoder · step '+(fi+1)+' of '+ENC_PH.length;
+  root.querySelectorAll('.pipe [data-ph]').forEach(c=>c.classList.toggle('on', c.dataset.ph===fr.ph));
+  drawMap(fr);
+  $('detail').innerHTML=detail(fr);
+  $('phase').innerHTML=phaseText(fr);
+  $('back').disabled = fi===0;
+  highlight('actor', fr.ph==='done'?null:fr.ph);
+}
+
+$('play').onclick=play;
+$('back').onclick=back;
+$('step').onclick=()=>{ if(timer) pause(); advance(); };
+$('reset').onclick=reset;
+$('speed').oninput=()=>{ if(timer){ clearInterval(timer); timer=setInterval(advance,speedMs()); } };
+$('focus').onchange=()=>{ focus=+$('focus').value; reset(); };
+reset();
+return {pause};
+})();
+
+/* ---------- tabs: #decoding (default), #training, #inference, #actor; #masking is the decoding tab's name until
    2026-12-10. Switching pauses the hidden animations. ---------- */
-const ANIMS={decoding:anim_decoding, training:anim_training, inference:anim_inference};
+const ANIMS={decoding:anim_decoding, training:anim_training, inference:anim_inference, actor:anim_actor};
 function showTab(){
   let h=location.hash.slice(1); if(h==='masking') h='decoding';
   const tab = h in ANIMS ? h : 'decoding';
