@@ -393,6 +393,29 @@ sup { top: -0.55em; }
   .pj-lead { max-width: 84ch; }
 }
 </style>
+<style>/* pj-1data.css */
+/* pj-1data.css: scene 150, no answer key (2026-12-11). */
+.pj-drow { flex-direction: column; gap: 12px; align-items: stretch; }
+.pj-dbox { display: flex; flex-direction: column; gap: 10px; }
+.pj-dbox-t { font-family: var(--sign); font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.05em; color: var(--ink2); }
+.pj-dbox.me .pj-dbox-t { color: var(--pink); }
+.pj-flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pj-flow-c { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); font-weight: 600; background: #F1EDF8; border-radius: 8px; padding: 4px 10px; white-space: nowrap; }
+.pj-flow-c.ans { background: #C8F0D6; }
+.pj-flow-c.none { background: #FFFFFF; border: 2.5px dashed #C21848; color: #C21848; }
+.pj-flow-c.sig { background: var(--yellow); }
+.pj-flow-a { font-weight: 700; color: var(--ink2); }
+.pj-minis { gap: 12px; }
+.pj-minic { gap: 4px; }
+.pj-mini2 { width: calc(120px * var(--tx)); height: auto; background: #FFFFFF; border: 2.5px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 0 var(--ink); }
+.pj-mini2 .st { stroke: #E4E0EE; stroke-width: 1.6; }
+.pj-mini2 .cu { fill: #CDEFFB; stroke: var(--ink); stroke-width: 1.2; }
+.pj-mini2 .dp { fill: var(--pink); stroke: var(--ink); stroke-width: 1.2; }
+.pj-yard { gap: 14px; }
+@media (max-width: 560px) {
+  .pj-mini2 { width: 26vw; }
+}
+</style>
 <style>/* pj-1problem.css */
 /* pj-1problem.css: part 1 of the project 3 presentation (2026-12-11). */
 
@@ -560,6 +583,82 @@ sup { top: -0.55em; }
   .pj-ab { grid-column: auto !important; grid-row: auto !important; }
 }
 </style>
+<style>/* pj-3decode.css */
+/* pj-3decode.css: scene 350, one tour decision by decision (2026-12-11). */
+.pj-dside { gap: 16px; }
+.pj-dtop { gap: 14px; }
+.pj-dtop .pj-count { min-width: 110px; padding: 6px 14px 4px; }
+.pj-dmid { gap: 26px; align-items: flex-start; }
+.pj-dbars { height: 170px; gap: 4px; }
+.pj-dbars .pj-bar { width: 34px; }
+.pj-roul { gap: 6px; }
+.pj-roulsvg { width: 190px; height: 190px; overflow: visible; }
+.pj-slice { stroke: #FFFFFF; stroke-width: 0.8; opacity: 0.85; }
+.pj-slice.pick { opacity: 1; stroke: var(--ink); stroke-width: 1.6; }
+.pj-slicel { font-family: var(--px); font-weight: 700; font-size: 7px; fill: #FFFFFF; text-anchor: middle; }
+.pj-roulhub { fill: #FFFFFF; stroke: var(--ink); stroke-width: 1.5; }
+.pj-needle path { fill: var(--ink); }
+.pj-needle circle { fill: var(--yellow); stroke: var(--ink); stroke-width: 1.4; }
+.pj-greedy { gap: 14px; justify-content: center; min-height: 190px; }
+.pj-gcmp { display: flex; flex-direction: column; gap: 8px; font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); }
+.pj-sw2 { display: inline-block; width: 26px; height: 0; border-top: 4px solid; vertical-align: middle; margin-right: 8px; }
+.pj-sw2.r1 { border-color: #B9B2CF; }
+.pj-sw2.r2 { border-color: #F2386F; }
+@media (max-width: 560px) {
+  .pj-dbars .pj-bar { width: 26px; }
+  .pj-roulsvg { width: 150px; height: 150px; }
+}
+</style>
+<style>/* pj-4learn.css */
+/* pj-4learn.css: scenes 425, 427 and 430, how the update works (2026-12-11). */
+
+/* 425: the probability of a tour. */
+.pj-pside { gap: 14px; max-width: 560px; }
+.pj-pchips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.pj-pc { display: flex; flex-direction: column; align-items: center; background: #FFFFFF; border: 2.5px solid var(--ink); border-radius: 10px;
+  box-shadow: 0 3px 0 0 var(--ink); padding: 3px 8px 2px; min-width: 52px; }
+.pj-pc-s { font-family: var(--px); font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); color: var(--ink2); white-space: nowrap; }
+.pj-pc-p { font-family: var(--px); font-weight: 700; font-size: calc(calc(15px * var(--tx)) * var(--fz, 1)); }
+.pj-pc.forced { background: #F1EDF8; border-style: dashed; box-shadow: none; }
+.pj-pc.forced .pj-pc-p { font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); color: var(--ink2); font-weight: 600; padding: 2px 0; }
+.pj-pc.sure .pj-pc-p { color: var(--ink2); }
+.pj-pc.flash { animation: pj-flash 0.8s; }
+@keyframes pj-flash { 0% { background: var(--yellow); transform: scale(1.12); } 100% { background: #FFFFFF; transform: scale(1); } }
+
+/* 427: one update. */
+.pj-urow { gap: 18px; align-items: center; }
+.pj-ubars { height: 170px; gap: 6px; }
+.pj-ubars .pj-bar { width: 38px; }
+.pj-ubars .pj-val { font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); }
+.pj-bars.signed .pj-bar.good .pj-fill { background: #0E7490; }
+.pj-bars.signed .pj-bar.bad .pj-fill { background: #C21848; }
+.pj-bar.odd .pj-fill { outline: 3px dashed var(--orange); outline-offset: 3px; }
+.pj-uarrow { font-family: var(--px); font-weight: 700; font-size: 34px; color: var(--ink); }
+.pj-lossn { display: block; margin-top: 4px; font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); color: var(--ink2); }
+
+/* 430: many updates. */
+.pj-mright { gap: 10px; }
+.pj-mcounts { gap: 14px; }
+.pj-mcounts .pj-count { min-width: 140px; padding: 6px 14px 4px; }
+.pj-curve.pj-mcurve { width: min(440px, 36vw); }
+.pj-curve .grid { stroke: #E4E0EE; stroke-width: 0.4; }
+.pj-curve .tk { font-family: var(--px); font-size: 3.4px; fill: var(--ink2); text-anchor: end; }
+.pj-curve .tk.mid { text-anchor: middle; }
+.pj-curve .raw { fill: none; stroke: #9FD3E0; stroke-width: 0.5; }
+.pj-curve .dot { fill: var(--yellow); stroke: var(--ink); stroke-width: 0.6; }
+.pj-mbtns { gap: 12px; }
+.pj-mbtn { font-family: var(--sign); font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); padding: 8px 18px 6px; min-width: 96px; }
+.pj-mafter { gap: 8px; }
+.pj-sbars { height: 150px; gap: 3px; }
+.pj-sbars .pj-bar { width: 28px; }
+
+@media (max-width: 560px) {
+  .pj-ubars .pj-bar { width: 30px; }
+  .pj-ubars { gap: 3px; }
+  .pj-mcurve { width: 88vw; }
+  .pj-sbars .pj-bar { width: 18px; }
+}
+</style>
 <style>/* pj-4pomo.css */
 /* pj-4pomo.css and part 5: parts 4 and 5 of the project 3 presentation (2026-12-11). */
 
@@ -611,12 +710,7 @@ sup { top: -0.55em; }
 .pj-chip.pj-good { border-color: #0E7490; box-shadow: 0 3px 0 0 #0E7490; }
 .pj-chip.pj-bad { border-color: #C21848; box-shadow: 0 3px 0 0 #C21848; }
 
-/* 430: the loop and the curve. */
-.pj-tl { display: flex; flex-direction: column; gap: 8px; min-width: calc(300px * var(--tx)); }
-.pj-tl-h { font-family: var(--sign); font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); color: var(--pink); letter-spacing: 0.05em; }
-.pj-tl-s { font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); padding: 4px 10px; border-radius: 8px; transition: background 0.4s; }
-.pj-tl-s.lit { background: var(--yellow); }
-.pj-tl-r { font-family: var(--sign); font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); color: var(--ink2); text-align: right; }
+/* The curve (scene 430, pj-4learn.js). */
 .pj-curve { width: min(420px, 36vw); background: #FFFFFF; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 0 var(--ink); }
 .pj-curve .ax { stroke: var(--ink); stroke-width: 0.8; }
 .pj-curve .axt { font-family: var(--px); font-size: 4px; fill: var(--ink2); text-anchor: middle; }
@@ -654,6 +748,67 @@ sup { top: -0.55em; }
   .pj-cbars .pj-bar, .pj-adv { width: 34px; }
   .pj-advrow { gap: 4px; }
   .pj-avg span { left: 0; top: -46px; }
+}
+
+/* 410: a batch, several groups stacked. */
+.pj-stack { position: relative; isolation: isolate; }
+.pj-stack.on .pj-grid { background: var(--bg); }
+.pj-stack::before, .pj-stack::after { content: ""; position: absolute; inset: 0; border: 2.5px solid var(--ink); border-radius: 10px; background: #FFFFFF;
+  opacity: 0; transition: opacity 0.8s, transform 0.8s; z-index: -1; }
+.pj-stack.on::before { opacity: 1; transform: translate(14px, -12px); }
+.pj-stack.on::after { opacity: 1; transform: translate(28px, -24px); z-index: -2; }
+@media (max-width: 560px) {
+  .pj-stack.on::before { transform: translate(5px, -6px); }
+  .pj-stack.on::after { transform: translate(10px, -12px); }
+}
+</style>
+<style>/* pj-5code.css */
+/* pj-5code.css: scenes 505 and 510, the code and the training in practice (2026-12-11). */
+
+/* 505: the four pieces of code. */
+.pj-code { display: grid; grid-template-columns: auto auto; grid-template-areas: "state actor" "env ." "train ."; column-gap: calc(120px * var(--tx));
+  row-gap: calc(30px * var(--tx)); align-items: center; }
+.pj-cbox { display: flex; flex-direction: column; gap: 4px; width: calc(300px * var(--tx)); padding: 10px 14px; transition: background 0.35s; }
+.pj-cbox.state { grid-area: state; }
+.pj-cbox.actor { grid-area: actor; background: #F1EDF8; }
+.pj-cbox.env { grid-area: env; }
+.pj-cbox.train { grid-area: train; }
+.pj-cbox.lit { background: var(--yellow); }
+.pj-cbox-t { font-family: var(--sign); font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.04em; }
+.pj-cbox-s { font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); color: var(--ink2); line-height: 1.35; }
+.pj-cbox-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pj-cbox-tag { white-space: nowrap; font-family: var(--sign); font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.05em;
+  border: 2px solid var(--ink2); color: var(--ink2); border-radius: 999px; padding: 2px 10px 1px; }
+.pj-cbox-tag.you { background: var(--pink); border-color: var(--ink); color: #FFFFFF; }
+
+/* 510: training in practice. */
+.pj-prow { gap: 14px; align-items: stretch; flex-wrap: nowrap; }
+.pj-pcard { display: flex; flex-direction: column; gap: 8px; width: min(31vw, calc(240px * var(--tx))); transition: background 0.35s; }
+.pj-pcard.lit { background: #FFF6D6; }
+.pj-pcard-t { font-family: var(--sign); font-size: calc(calc(13px * var(--tx)) * var(--fz, 1)); color: var(--pink); letter-spacing: 0.05em; }
+.pj-pcard-s { font-size: calc(calc(12.5px * var(--tx)) * var(--fz, 1)); line-height: 1.4; }
+.pj-pcard-pic svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pj-pcard-pic .ax { stroke: var(--ink); stroke-width: 0.8; }
+.pj-pcard-pic .ln { fill: none; stroke: #0E7490; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pj-pcard-pic .ln.bad { stroke: #C21848; }
+.pj-pcard-pic .or { stroke: var(--orange); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.pj-pcard-pic .lb { font-family: var(--px); font-size: 5px; fill: var(--ink2); text-anchor: middle; }
+.pj-pcard-pic .lb.end { text-anchor: end; }
+.pj-pcard-pic .b1, .pj-pcard-pic .b2, .pj-pcard-pic .b3 { fill: none; stroke-width: 1.8; }
+.pj-pcard-pic .b1 { stroke: #9FD3E0; }
+.pj-pcard-pic .b2 { stroke: #2F9FB8; }
+.pj-pcard-pic .b3 { stroke: #0E5A70; }
+.pj-shapes { display: flex; flex-direction: column; gap: 4px; }
+.pj-shapes > div { display: flex; align-items: center; gap: 8px; }
+.pj-shapes svg { width: 34%; flex: none; }
+.pj-shapes span { font-size: calc(calc(11.5px * var(--tx)) * var(--fz, 1)); line-height: 1.3; }
+.pj-shapes span.ok { color: #0E7490; font-weight: 600; }
+.pj-shapes span.bad { color: #C21848; font-weight: 600; }
+
+@media (max-width: 560px) {
+  .pj-prow { flex-wrap: wrap; }
+  .pj-code { grid-template-columns: 1fr; grid-template-areas: "state" "actor" "env" "train"; row-gap: 30px; }
+  .pj-cbox, .pj-pcard { width: 86vw; }
 }
 </style>
 <style>/* skin-base.css */
@@ -2461,6 +2616,107 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
   FEATS: FEATS, FEAT_IN: FEAT_IN, FEAT_OUT: FEAT_OUT, FEAT13: FEAT13, FEAT_NAMES: FEAT_NAMES, H0: H0, ENC: ENC, HN: HN, HBAR: HBAR, decide: decide, rollout: rollout, sampleRollout: sampleRollout, softmax: softmax };
 })();
 </script>
+<script>/* pj-00train.js */
+/* pj-00train.js: a real POMO training run on the toy instance, window.OB.pjtrain (2026-12-11).
+
+   The toy actor's scores (pj-00net.js, decide().total) stay fixed; the learnable part is a table of preferences
+   theta[here][next], 9 x 9 numbers added to the scores before the softmax: the table of Old Bessie's
+   proto-REINFORCE, one row per place the van can be. (The notebook trains every weight of the network instead.)
+   Each update: from every start customer one sampled tour (the group), the baseline b = the group's average cost,
+   the advantage A_i = b - cost_i, and theta <- theta + ALPHA * (1/N) sum_i A_i grad log p(tau_i), the exact gradient
+   of the softmax. Update 1 draws with the seeds 201 to 208 of OB.pjnet.sampleRollout: its tours are the tours of
+   scene 420. Seeded: every visit computes the same run (about 0.1 s).
+
+   T.sample(theta, start, seed) -> {path, steps, cost, logp}; a step is {cur, rem, why, p, a, r} (r: the draw).
+   T.greedy(theta, start) -> the same, with the most likely stop each time.
+   T.logp(theta, path) -> {logp, ps}: the log-probability of a path, and the probability of each chosen stop.
+   T.RUN: U updates, each {tours (paths), costs, avg}; T.CURVE: the average cost per update; T.GREEDY: every
+   EVERY updates, the greedy tours of the actor and the best one ({at, paths, costs, best}).
+   T.ONE: update 1 in detail: {paths, costs, avg, adv, before, after} (log p of each tour before and after it). */
+(function () {
+  "use strict";
+  var N = window.OB && window.OB.pjnet;
+  if (!N) { console.error("pj-00train: pj-00net.js is missing"); return; }
+  var NC = N.NC, N1 = N.N1, ALPHA = 0.1, U = 300, EVERY = 10;
+
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var cache = {};
+  function dec(cur, rem, vis, atD) {
+    var key = cur + "|" + rem + "|" + Object.keys(vis).sort().join(",") + "|" + atD;
+    if (!cache[key]) {
+      var s = new Set(Object.keys(vis).map(Number));
+      cache[key] = N.decide(cur, rem, s, atD);
+    }
+    return cache[key];
+  }
+  function cost(path) { var c = 0; for (var i = 1; i < path.length; i++) c += N.COST[path[i - 1]][path[i]]; return c; }
+  function zeros() { var t = []; for (var i = 0; i < N1; i++) { t.push([]); for (var j = 0; j < N1; j++) t[i].push(0); } return t; }
+
+  /* One tour from start: draw() gives the random numbers (null: the most likely stop); force: a path to follow. */
+  function play(theta, start, draw, force) {
+    var cur = start, rem = N.CAP - N.DEM[start], atD = false, vis = {}, path = [0, start], steps = [], lp = 0;
+    vis[start] = 1;
+    while (!(Object.keys(vis).length === NC && atD)) {
+      var s = dec(cur, rem, vis, atD), th = theta[cur];
+      var p = N.softmax(s.total.map(function (x, j) { return x + th[j] + s.mask[j]; }));
+      var a = 0, r = null;
+      if (force) a = force[path.length];
+      else if (draw) { r = draw(); var acc = 0; for (var n = 0; n < N1; n++) { if (p[n] > 0) { a = n; acc += p[n]; if (r < acc) break; } } }
+      else { for (var m = 1; m < N1; m++) if (p[m] > p[a]) a = m; }
+      steps.push({ cur: cur, rem: rem, why: s.why, p: p, a: a, r: r });
+      lp += Math.log(p[a]);
+      path.push(a);
+      if (a === 0) { atD = true; rem = N.CAP; } else { atD = false; rem -= N.DEM[a]; vis[a] = 1; }
+      cur = a;
+    }
+    return { path: path, steps: steps, cost: cost(path), logp: lp };
+  }
+  var T = window.OB.pjtrain = { ALPHA: ALPHA, U: U, EVERY: EVERY };
+  T.sample = function (theta, start, seed) { return play(theta, start, mulberry32(seed)); };
+  T.greedy = function (theta, start) { return play(theta, start, null); };
+  T.logp = function (theta, path) {
+    var t = play(theta, path[1], null, path);
+    return { logp: t.logp, ps: t.steps.map(function (s) { return s.p[s.a]; }) };
+  };
+  T.zeros = zeros;
+  function greedyAll(theta, at) {
+    var paths = [], costs = [];
+    for (var s = 1; s <= NC; s++) { var g = T.greedy(theta, s); paths.push(g.path); costs.push(g.cost); }
+    return { at: at, paths: paths, costs: costs, best: Math.min.apply(null, costs) };
+  }
+
+  /* The run. */
+  var theta = zeros(), RUN = [], GREEDY = [greedyAll(theta, 0)];
+  for (var u = 0; u < U; u++) {
+    var tours = [];
+    for (var s = 1; s <= NC; s++) tours.push(T.sample(theta, s, u === 0 ? 200 + s : 1000 * u + s));
+    var costs = tours.map(function (t) { return t.cost; });
+    var avg = costs.reduce(function (a, b) { return a + b; }, 0) / NC;
+    var g = zeros();
+    tours.forEach(function (t) {
+      var A = avg - t.cost;
+      t.steps.forEach(function (st) {
+        for (var j = 0; j < N1; j++) if (st.p[j] > 0) g[st.cur][j] += A * ((j === st.a ? 1 : 0) - st.p[j]) / NC;
+      });
+    });
+    var before = theta;
+    theta = theta.map(function (row, i) { return row.map(function (x, j) { return x + ALPHA * g[i][j]; }); });
+    if (u === 0) {
+      T.ONE = { paths: tours.map(function (t) { return t.path; }), costs: costs, avg: avg,
+        adv: costs.map(function (c) { return avg - c; }), steps: tours.map(function (t) { return t.steps; }),
+        before: tours.map(function (t) { return T.logp(before, t.path).logp; }),
+        after: tours.map(function (t) { return T.logp(theta, t.path).logp; }) };
+    }
+    RUN.push({ tours: tours.map(function (t) { return t.path; }), costs: costs, avg: avg });
+    if ((u + 1) % EVERY === 0) GREEDY.push(greedyAll(theta, u + 1));
+  }
+  T.RUN = RUN;
+  T.CURVE = RUN.map(function (r) { return r.avg; });
+  T.GREEDY = GREEDY;
+  T.THETA = theta;
+})();
+</script>
 <script>/* pj-0kit.js */
 /* pj-0kit.js: the kit of the project 3 presentation (2026-12-11), window.OB.pj. The toy instance and the toy actor are
    window.OB.pjnet (pj-00net.js): a depot and 8 customers, capacity 30, the same coordinates and demands as the
@@ -2705,6 +2961,87 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
     a.href = href; a.target = "_blank"; a.rel = "noopener";
     return a;
   };
+})();
+</script>
+<script>/* pj-1data.js */
+/* pj-1data.js: scene 150 of the project 3 presentation, where the data comes from (2026-12-11), after Section 2.2 of
+   the notebook: no labelled answers, fresh random instances on the fly, OR-Tools as the yardstick.
+
+   150 No answer key (3 beats): supervised learning has the right answers, this project has none; fresh random
+       instances, batch after batch; OR-Tools, the yardstick (a baseline solver, not the baseline b of part 4) */
+(function () {
+  "use strict";
+  var OB = window.OB, K = OB.pj, el = OB.el;
+  if (!K) { console.error("pj-1data: pj-0kit.js is missing"); return; }
+
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  /* A small random instance: a depot and n customers on a street grid (points on random streets). */
+  function mini(seed) {
+    var r = mulberry32(seed), n = 6 + Math.floor(r() * 7), h = "";
+    for (var g = 10; g < 100; g += 15) h += '<line x1="' + g + '" y1="4" x2="' + g + '" y2="66" class="st"/>';
+    for (var g2 = 8; g2 < 70; g2 += 14) h += '<line x1="4" y1="' + g2 + '" x2="96" y2="' + g2 + '" class="st"/>';
+    for (var i = 0; i < n; i++) {
+      var x, y;
+      if (r() < 0.5) { x = 10 + 15 * Math.floor(r() * 6); y = 8 + r() * 56; } else { x = 10 + r() * 75; y = 8 + 14 * Math.floor(r() * 5); }
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2" class="cu"/>';
+    }
+    var dx = 25 + r() * 50, dy = 20 + r() * 30;
+    h += '<rect x="' + (dx - 3.5).toFixed(1) + '" y="' + (dy - 3.5).toFixed(1) + '" width="7" height="7" class="dp"/>';
+    return { svg: '<svg viewBox="0 0 100 70" class="pj-mini2">' + h + "</svg>", n: n };
+  }
+  function flow(items) {
+    var d = el("div", "pj-flow");
+    items.forEach(function (t, i) {
+      if (i) d.appendChild(el("span", "pj-flow-a", "→"));
+      d.appendChild(OB.html("span", "pj-flow-c" + (t[1] ? " " + t[1] : ""), OB.texIn(t[0])));
+    });
+    return d;
+  }
+
+  var L150 = [
+    "In supervised learning every example comes with the right answer. Nobody has solved our instances: there is <b>no answer key</b>.",
+    "So the instances are made up on the fly: random customers on random streets of Zurich, random demands. A new batch for every update: the actor cannot memorize, it must learn to route.",
+    "How good is the actor? We compare it with <b>OR-Tools</b>, the classical solver: our yardstick. It is a baseline <i>solver</i>, not the baseline \\(b\\) of part 4.",
+  ];
+  OB.scene({
+    key: "data", order: 150, title: "No answer key", beats: L150.length,
+    build: function (root) {
+      root.classList.add("pj-root");
+      var P = this.parts = {};
+      P.lead = K.lead(root);
+      var row = el("div", "pj-row pj-drow");
+      var a = el("div", "pj-box pj-dbox");
+      a.appendChild(el("div", "pj-dbox-t", "SUPERVISED LEARNING"));
+      a.appendChild(flow([["an example"], ["its right answer", "ans"], ["learn from the error"]]));
+      var b = el("div", "pj-box pj-dbox me");
+      b.appendChild(el("div", "pj-dbox-t", "THIS PROJECT"));
+      b.appendChild(flow([["an instance"], ["right answer? none", "none"], ["the actor's own tour"], ["its cost: the only signal", "sig"]]));
+      row.appendChild(a); row.appendChild(b);
+      root.appendChild(row);
+      P.minis = el("div", "pj-row pj-minis");
+      P.m = [11, 23, 37, 41, 58, 64].map(function (s, i) {
+        var m = mini(s), c = el("div", "pj-col pj-minic");
+        c.innerHTML = m.svg;
+        c.appendChild(K.cap("BATCH " + (i + 1) + (i === 5 ? ", ..." : "")));
+        P.minis.appendChild(c);
+        return c;
+      });
+      root.appendChild(P.minis);
+      P.yard = el("div", "pj-row pj-yard");
+      P.or = K.chip("OR-Tools: the yardstick", "lit");
+      P.not = K.chip("baseline solver \\(\\neq\\) baseline \\(b\\)", "");
+      P.yard.appendChild(P.or); P.yard.appendChild(P.not);
+      root.appendChild(P.yard);
+    },
+    beat: function (k, api) {
+      var P = this.parts, go = K.live(api, k);
+      K.say(P.lead, L150[k], api);
+      P.m.forEach(function (c, i) { api.show(c, k >= 1, K.opt(go && k === 1, 300 + 450 * i)); });
+      api.show(P.or, k >= 2, K.opt(go, 300));
+      api.show(P.not, k >= 2, K.opt(go, 900));
+    },
+  });
 })();
 </script>
 <script>/* pj-1problem.js */
@@ -3497,15 +3834,441 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
   });
 })();
 </script>
+<script>/* pj-3decode.js */
+/* pj-3decode.js: scene 350 of the project 3 presentation, one tour built decision by decision (2026-12-11): the
+   decoding tab of the visualization page (viz/we3/project#decoding) at a high level, with the roulette of Old Bessie's
+   proto-REINFORCE (page 3, scene "pick"). The tour is the toy actor's tour from customer 1 sampled with seed 201,
+   tour 1 of scenes 410 and 420 (OB.pjtrain.sample with an untrained table: the same draws as OB.pjnet.sampleRollout).
+
+   350 One tour, decision by decision (4 beats): the probabilities of one decision, masked stops at zero; the roulette
+   draws the next stop; the rest of the tour, decision after decision; solving: the most likely stop, no roulette */
+(function () {
+  "use strict";
+  var OB = window.OB, K = OB.pj, T = OB.pjtrain, el = OB.el;
+  if (!K || !T) { console.error("pj-3decode: pj-0kit.js or pj-00train.js is missing"); return; }
+  var N = K.N, N1 = N.N1;
+  var TOUR = T.sample(T.zeros(), 1, 201), ST = TOUR.steps, PATH = TOUR.path, ND = ST.length;
+  var GT = T.greedy(T.zeros(), 1);
+  var WHY = { visited: "served", demand: "too big", depot: "just here" };
+  var COL = ["#F2386F", "#2F6BFF", "#FF8A2A", "#7A3FE0", "#1F9D55", "#0B74A6", "#C21848", "#B4560A", "#E0B000"];
+  var LABS = ["D", "1", "2", "3", "4", "5", "6", "7", "8"];
+
+  function slicePath(a0, a1) {
+    var r = 40, x0 = r * Math.sin(2 * Math.PI * a0), y0 = -r * Math.cos(2 * Math.PI * a0);
+    var x1 = r * Math.sin(2 * Math.PI * a1), y1 = -r * Math.cos(2 * Math.PI * a1);
+    if (a1 - a0 > 0.9999) return "M0 -40 A40 40 0 1 1 0 40 A40 40 0 1 1 0 -40 Z";
+    return "M0 0 L" + x0.toFixed(2) + " " + y0.toFixed(2) + " A" + r + " " + r + " 0 " + (a1 - a0 > 0.5 ? 1 : 0) + " 1 " +
+      x1.toFixed(2) + " " + y1.toFixed(2) + " Z";
+  }
+
+  var L350 = [
+    "The decoder's answer for one decision: a probability for every stop. Masked stops get exactly zero.",
+    "In training, the next stop is <b>drawn at random</b> with these probabilities, like a roulette: likely stops win often, but not always.",
+    "Then the same again, decision after decision, until every customer is served and the van is back. One episode.",
+    "To <b>solve</b> an instance there is no roulette: take the most likely stop every time. The same instance always gives the same tour.",
+  ];
+  OB.scene({
+    key: "decode", order: 350, title: "One tour, decision by decision", beats: L350.length,
+    build: function (root) {
+      root.classList.add("pj-root");
+      var P = this.parts = {};
+      P.lead = K.lead(root);
+      var row = el("div", "pj-row");
+      P.map = K.Map({ cls: "pj-mid" });
+      row.appendChild(P.map.svg);
+      var side = el("div", "pj-col pj-dside");
+      var top = P.top = el("div", "pj-row pj-dtop");
+      P.cap = K.Cap();
+      P.count = K.Count("DECISION");
+      top.appendChild(P.cap.el); top.appendChild(P.count.el);
+      side.appendChild(top);
+      var mid = el("div", "pj-row pj-dmid");
+      P.bars = K.Bars(LABS, { cls: "pj-dbars" });
+      var bw = el("div", "pj-col"); bw.appendChild(P.bars.el); bw.appendChild(K.cap("PROBABILITY OF EACH NEXT STOP"));
+      mid.appendChild(bw);
+      var rw = P.rw = el("div", "pj-col pj-roul");
+      var svg = OB.svgEl("svg", { viewBox: "-50 -50 100 100", class: "pj-roulsvg" });
+      P.pie = OB.svgEl("g", {}); svg.appendChild(P.pie);
+      svg.appendChild(OB.svgEl("circle", { cx: 0, cy: 0, r: 14, class: "pj-roulhub" }));
+      P.needle = OB.svgEl("g", { class: "pj-needle" });
+      P.needle.innerHTML = '<path d="M-3 0 L0 -46 L3 0 Z"/><circle cx="0" cy="0" r="4.5"/>';
+      svg.appendChild(P.needle);
+      rw.appendChild(svg);
+      P.rlab = K.cap("THE ROULETTE");
+      rw.appendChild(P.rlab);
+      mid.appendChild(rw);
+      P.greedy = el("div", "pj-col pj-greedy");
+      P.gchip = K.chip("most likely stop: no roulette", "lit");
+      P.greedy.appendChild(P.gchip);
+      P.cmp = el("div", "pj-gcmp");
+      P.cmp.innerHTML = '<div><span class="pj-sw2 r1"></span>sampled tour: <b>' + K.n(TOUR.cost) + '</b></div>' +
+        '<div><span class="pj-sw2 r2"></span>most likely stops: <b>' + K.n(GT.cost) + "</b></div>";
+      P.greedy.appendChild(P.cmp);
+      mid.appendChild(P.greedy);
+      side.appendChild(mid);
+      row.appendChild(side);
+      root.appendChild(row);
+    },
+    leave: function () { },
+    beat: function (k, api) {
+      var P = this.parts, M = P.map, go = K.live(api, k), self = this;
+      K.say(P.lead, L350[k], api);
+      api.show(P.rw, k === 1 || k === 2, K.opt(go && k === 1, 200));
+      P.rw.classList.toggle("ob-gone", k === 3);
+      api.show(P.top, k < 3);
+      P.greedy.classList.toggle("ob-gone", k !== 3);
+      if (k === 3) api.show(P.greedy, true, K.opt(go, 400));
+      M.clearTrails();
+      if (k === 0) { this.state(0, false); return; }
+      if (k === 1) {
+        if (!go) { this.state(0, true); return; }
+        this.state(0, false);
+        this.spin(api, 0, 0, function () { self.pickDrive(api, 0); });
+        return;
+      }
+      if (k === 2) {
+        if (!go) { this.state(ND - 1, true); return; }
+        this.state(1, false);
+        var t = 0, STEP = 1700;
+        for (var i = 1; i < ND; i++) (function (i) {
+          api.at(t, function () { self.state(i, false); });
+          self.spinLater(api, t + 450, i);
+          api.at(t + 1250, function () { self.pickDrive(api, i); });
+          t += STEP;
+        })(i);
+        return;
+      }
+      /* k === 3: the most likely stop, every time. */
+      M.clearTrails();
+      M.clsAll("done");
+      M.cls(0, "");
+      M.trail(PATH, "faint");
+      var g0 = GT.steps[0];
+      P.bars.set(g0.p, { max: 1, cls: g0.p.map(function (x, n) { return x === 0 ? "off" : n === g0.a ? "pick" : ""; }),
+        text: g0.p.map(function (x) { return x < 0.005 ? "" : x.toFixed(2); }), still: !go });
+      P.count.set("ALL");
+      P.cap.set(N.CAP);
+      M.van(0);
+      M.drive(api, GT.path, { live: go, legMs: 380, cls: "r2" });
+    },
+    /* The state of decision i: picked false, before the draw; true, after it and the drive. */
+    state: function (i, picked) {
+      var P = this.parts, M = P.map, s = ST[i];
+      var path = PATH.slice(0, 2 + i + (picked ? 1 : 0));
+      M.clearTrails();
+      M.trail(path, "r1");
+      for (var n = 0; n < N1; n++) {
+        var w = s.why[n];
+        if (n > 0 && path.indexOf(n) >= 0 && !(picked && n === s.a)) M.cls(n, "done", "");
+        else if (w) M.cls(n, "off", picked ? "" : WHY[w]);
+        else M.cls(n, picked && n === s.a ? "pick" : "ok");
+      }
+      M.van(path[path.length - 1]);
+      P.cap.set(picked ? (s.a === 0 ? N.CAP : s.rem - N.DEM[s.a]) : s.rem);
+      P.count.set((i + 1) + " OF " + ND);
+      P.bars.set(s.p, { max: 1, cls: s.p.map(function (x, n) { return s.why[n] ? "off" : picked && n === s.a ? "pick" : ""; }),
+        text: s.p.map(function (x, n) { return s.why[n] ? "0" : x < 0.005 ? "" : x.toFixed(2); }), still: true });
+      this.pie(i, picked ? s.r : null);
+    },
+    pie: function (i, r) {
+      var P = this.parts, s = ST[i], acc = 0, h = "";
+      for (var n = 0; n < N1; n++) {
+        if (!(s.p[n] > 0)) continue;
+        var a0 = acc, a1 = acc + s.p[n]; acc = a1;
+        h += '<path d="' + slicePath(a0, a1) + '" fill="' + COL[n] + '" class="pj-slice' + (r !== null && n === s.a ? " pick" : "") + '"/>';
+        if (s.p[n] > 0.07) {
+          var m = Math.PI * (a0 + a1), x = 29 * Math.sin(m), y = -29 * Math.cos(m);
+          h += '<text x="' + x.toFixed(1) + '" y="' + (y + 2.2).toFixed(1) + '" class="pj-slicel">' + LABS[n] + "</text>";
+        }
+      }
+      P.pie.innerHTML = h;
+      P.needle.setAttribute("transform", "rotate(" + (r === null ? 0 : 360 * r).toFixed(1) + ")");
+    },
+    spin: function (api, delay, i, done) {
+      var P = this.parts, r = ST[i].r, self = this;
+      api.at(delay, function () {
+        api.animate(1000, function (p) { P.needle.setAttribute("transform", "rotate(" + (360 * (2 + r) * p).toFixed(1) + ")"); },
+          function () { self.pie(i, r); if (done) done(); });
+      });
+    },
+    spinLater: function (api, at, i) { this.spin(api, at, i, null); },
+    pickDrive: function (api, i) {
+      var P = this.parts, M = P.map, s = ST[i], self = this;
+      var path = PATH.slice(0, 2 + i);
+      M.cls(s.a, "pick");
+      P.bars.set(s.p, { max: 1, cls: s.p.map(function (x, n) { return s.why[n] ? "off" : n === s.a ? "pick" : ""; }),
+        text: s.p.map(function (x, n) { return s.why[n] ? "0" : x < 0.005 ? "" : x.toFixed(2); }), still: true });
+      M.drive(api, [path[path.length - 1], s.a], { legMs: 400, dur: 420, cls: "r1",
+        done: function () { self.state(i, true); } });
+    },
+  });
+})();
+</script>
+<script>/* pj-4learn.js */
+/* pj-4learn.js: part 4 of the project 3 presentation, how the update works (2026-12-11). The numbers come from the
+   real training run of OB.pjtrain (pj-00train.js): the toy actor plus a table of preferences, trained with POMO on the
+   toy instance. Its update 1 uses the 8 sampled tours of scenes 410 and 420.
+
+   425 How likely was this tour? (3 beats): the probability of each chosen stop of tour 2; their product p(tau);
+       its log, a sum, what TRAIN records
+   427 One update (3 beats): the advantages and the update rule; how much more or less likely each tour is after one
+       update; the loss the optimizer makes smaller
+   430 Many updates (2 beats): the movie of 300 updates, the learning curve (PLAY, AGAIN); the probabilities of one
+       decision before and after training (the training tab of viz/we3/project at a high level, as Old Bessie's
+       "Many updates") */
+(function () {
+  "use strict";
+  var OB = window.OB, K = OB.pj, T = OB.pjtrain, el = OB.el;
+  if (!K || !T) { console.error("pj-4learn: pj-0kit.js or pj-00train.js is missing"); return; }
+  var N = K.N, NC = N.NC, ONE = T.ONE;
+  var TAU = ONE.paths.map(function (_, i) { return "\\(\\tau_" + (i + 1) + "\\)"; });
+
+  /* 425. The probability of a tour: tour 2, the best of the group. */
+  var I = 1, TP = ONE.paths[I], TS = ONE.steps[I];
+  var PT = TS.reduce(function (a, s) { return a * s.p[s.a]; }, 1), LP = Math.log(PT);
+  var L425 = [
+    "Every stop the roulette picked had a probability. Here tour \\(\\tau_2\\), the cheapest of the group. Its first stop is forced: no probability.",
+    "The probability of the whole tour multiplies them: \\(p(\\tau_2) = 0.16 \\times 0.31 \\times \\dots\\), about 1 in " + K.n(1 / PT) + ".",
+    "Products of many small numbers vanish, so the code adds their logarithms instead. <b>TRAIN</b> records each chosen probability, step by step.",
+  ];
+  OB.scene({
+    key: "tourprob", order: 425, title: "How likely was this tour?", beats: L425.length,
+    build: function (root) {
+      root.classList.add("pj-root");
+      var P = this.parts = {};
+      P.lead = K.lead(root);
+      var row = el("div", "pj-row");
+      P.map = K.Map({ cls: "pj-mid", demands: false });
+      row.appendChild(P.map.svg);
+      var side = el("div", "pj-col pj-pside");
+      var chips = el("div", "pj-pchips");
+      var f = el("div", "pj-pc forced");
+      f.innerHTML = '<div class="pj-pc-s">0 &rarr; ' + TP[1] + '</div><div class="pj-pc-p">forced</div>';
+      chips.appendChild(f);
+      P.chips = TS.map(function (s, j) {
+        var c = el("div", "pj-pc" + (s.p[s.a] > 0.995 ? " sure" : ""));
+        c.innerHTML = '<div class="pj-pc-s">' + TP[j + 1] + " &rarr; " + (s.a === 0 ? "D" : s.a) + '</div><div class="pj-pc-p">' + s.p[s.a].toFixed(2) + "</div>";
+        chips.appendChild(c);
+        return c;
+      });
+      side.appendChild(chips);
+      P.prod = OB.html("div", "pj-box pj-formula", OB.tex("p(\\tau_2) = \\prod_t \\pi(a_t \\mid s_t) = " + PT.toFixed(4)));
+      P.log = OB.html("div", "pj-box pj-formula", OB.tex("\\log p(\\tau_2) = \\sum_t \\log \\pi(a_t \\mid s_t) = " + LP.toFixed(2)));
+      side.appendChild(P.prod); side.appendChild(P.log);
+      P.note = K.cap("A PROBABILITY OF 1 (A SURE STOP, OR A TOUR WAITING AT THE DEPOT) ADDS LOG 1 = 0");
+      side.appendChild(P.note);
+      row.appendChild(side);
+      root.appendChild(row);
+    },
+    beat: function (k, api) {
+      var P = this.parts, M = P.map, go = K.live(api, k);
+      K.say(P.lead, L425[k], api);
+      M.clearTrails();
+      M.clsAll("");
+      if (go && k === 0) {
+        M.van(0);
+        P.chips.forEach(function (c) { c.classList.add("ob-hide"); });
+        M.drive(api, TP, { legMs: 450, cls: "r1", onNode: function (j) {
+          if (j >= 2 && P.chips[j - 2]) { api.show(P.chips[j - 2], true); P.chips[j - 2].classList.add("flash"); }
+        } });
+      } else {
+        M.trail(TP, "r1"); M.van(0);
+        P.chips.forEach(function (c) { api.show(c, true); c.classList.remove("flash"); });
+      }
+      api.show(P.prod, k >= 1, K.opt(go && k === 1, 200));
+      api.show(P.log, k >= 2, K.opt(go && k === 2, 200));
+      api.show(P.note, k >= 2, K.opt(go && k === 2, 900));
+    },
+  });
+
+  /* 427. One update. */
+  var DL = ONE.after.map(function (a, i) { return a - ONE.before[i]; });
+  function times(d) { var r = Math.exp(d); return r >= 1 ? "×" + (r >= 10 ? K.n(r) : r.toFixed(1)) : "÷" + (1 / r >= 10 ? K.n(1 / r) : (1 / r).toFixed(1)); }
+  var L427 = [
+    "The update pulls the actor toward every tour of the group, as hard as its <b>advantage</b> says; a negative advantage pushes it away.",
+    "After one update, the same 8 tours: how much more likely, or less likely, is each one now?",
+    "Big advantages win: \\(\\tau_2\\) became 8 times as likely, \\(\\tau_6\\) about 50 times less. Small ones can go either way: tours share decisions.",
+    "In code: the loss \\(-\\text{mean}(A \\cdot \\log p)\\). The optimizer makes it smaller, which is exactly this step uphill for \\(J\\).",
+  ];
+  OB.scene({
+    key: "update", order: 427, title: "One update", beats: L427.length,
+    build: function (root) {
+      root.classList.add("pj-root");
+      var P = this.parts = {};
+      P.lead = K.lead(root);
+      P.rule = OB.html("div", "pj-box pj-formula", OB.tex("\\theta \\leftarrow \\theta + \\alpha \\cdot \\frac{1}{N}\\sum_i A_i \\, \\nabla_\\theta \\log p_\\theta(\\tau_i)"));
+      root.appendChild(P.rule);
+      var row = el("div", "pj-row pj-urow");
+      var a = el("div", "pj-col");
+      P.adv = K.Bars(TAU.map(function (t) { return OB.texIn(t); }), { cls: "pj-ubars" });
+      a.appendChild(P.adv.el); a.appendChild(K.cap("ADVANTAGE \\(A_i\\)"));
+      row.appendChild(a);
+      P.arrow = el("div", "pj-uarrow", "→");
+      row.appendChild(P.arrow);
+      var b = P.bw = el("div", "pj-col");
+      P.chg = K.Bars(TAU.map(function (t) { return OB.texIn(t); }), { cls: "pj-ubars" });
+      b.appendChild(P.chg.el); b.appendChild(K.cap("HOW MUCH MORE LIKELY AFTER ONE UPDATE"));
+      row.appendChild(b);
+      root.appendChild(row);
+      P.loss = OB.html("div", "pj-box pj-formula", OB.tex("\\text{loss} = -\\frac{1}{N}\\sum_i A_i \\log p_\\theta(\\tau_i)") +
+        '<span class="pj-lossn">optimizer.step(): \\(\\theta\\) moves against the gradient of the loss</span>');
+      P.loss.lastChild.innerHTML = OB.texIn(P.loss.lastChild.innerHTML);
+      root.appendChild(P.loss);
+    },
+    beat: function (k, api) {
+      var P = this.parts, go = K.live(api, k);
+      K.say(P.lead, L427[k], api);
+      var cls = ONE.adv.map(function (x) { return x > 0 ? "good" : "bad"; });
+      P.adv.set(ONE.adv, { signed: true, max: 50, cls: cls, text: ONE.adv.map(function (x) { return (x > 0 ? "+" : "") + K.n(x); }), still: !(go && k === 0) });
+      var show = k >= 1;
+      var odd = DL.map(function (d, i) { return k >= 2 && (d > 0) !== (ONE.adv[i] > 0); });
+      if (show && go && k === 1) P.chg.set(DL.map(function () { return 0; }), { signed: true, max: 4, still: true });
+      var setChg = function () {
+        P.chg.set(DL, { signed: true, max: 4, cls: DL.map(function (d, i) { return (d > 0 ? "good" : "bad") + (odd[i] ? " odd" : ""); }),
+          text: DL.map(times), still: !(go && k === 1) });
+      };
+      if (show) { if (go && k === 1) api.at(400, setChg); else setChg(); }
+      api.show(P.bw, show, K.opt(go && k === 1, 100));
+      api.show(P.arrow, show, K.opt(go && k === 1, 100));
+      api.show(P.loss, k >= 3, K.opt(go, 300));
+    },
+  });
+
+  /* 430. Many updates: the movie. */
+  var U = T.U, CV = T.CURVE;
+  var SM = CV.map(function (_, i) { var a = Math.max(0, i - 9), s = 0; for (var j = a; j <= i; j++) s += CV[j]; return s / (i - a + 1); });
+  var YMIN = 300, YMAX = 440;
+  function cx(u) { return 14 + 102 * u / (U - 1); }
+  function cy(v) { return 66 - 58 * (Math.min(YMAX, Math.max(YMIN, v)) - YMIN) / (YMAX - YMIN); }
+  var G0 = T.GREEDY[0], GL = T.GREEDY[T.GREEDY.length - 1];
+  var D0 = T.sample(T.zeros(), 1, 201).steps[0];
+  var D1 = (function () { var t = T.greedy(T.THETA, 1); return t.steps[0]; })();
+  var L430 = [
+    "Now repeat: a new group of tours, an update, again and again. Here always the same instance, so that you can watch; the notebook draws new random instances every time.",
+    "300 updates later the average cost fell from " + K.n(CV[0]) + " to about " + K.n(SM[U - 1]) + ". At customer 1 the actor is now much more sure what to do next.",
+  ];
+  OB.scene({
+    key: "movie", order: 430, title: "Many updates", beats: L430.length,
+    build: function (root) {
+      root.classList.add("pj-root");
+      var P = this.parts = {};
+      P.lead = K.lead(root);
+      var row = el("div", "pj-row");
+      var left = P.left = el("div", "pj-col");
+      P.map = K.Map({ cls: "pj-mid", demands: false });
+      left.appendChild(P.map.svg);
+      P.mcap = K.cap("THE GROUP'S 8 TOURS, THE CHEAPEST IN BLUE");
+      left.appendChild(P.mcap);
+      row.appendChild(left);
+      var right = el("div", "pj-col pj-mright");
+      var counts = el("div", "pj-row pj-mcounts");
+      P.cu = K.Count("UPDATE"); P.ca = K.Count("AVERAGE COST");
+      counts.appendChild(P.cu.el); counts.appendChild(P.ca.el);
+      right.appendChild(counts);
+      var svg = P.svg = OB.svgEl("svg", { viewBox: "0 0 120 78", class: "pj-curve pj-mcurve" });
+      var ticks = "";
+      [320, 360, 400, 440].forEach(function (v) {
+        ticks += '<line x1="14" x2="116" y1="' + cy(v) + '" y2="' + cy(v) + '" class="grid"/><text x="12" y="' + (cy(v) + 1.2) + '" class="tk">' + v + "</text>";
+      });
+      [0, 100, 200, 300].forEach(function (u) { ticks += '<text x="' + cx(Math.min(u, U - 1)) + '" y="72" class="tk mid">' + u + "</text>"; });
+      svg.innerHTML = ticks + '<line x1="14" y1="66" x2="116" y2="66" class="ax"/><line x1="14" y1="6" x2="14" y2="66" class="ax"/>' +
+        '<text x="65" y="77.5" class="axt">updates</text>';
+      P.raw = OB.svgEl("polyline", { class: "raw", points: "" });
+      P.sm = OB.svgEl("polyline", { class: "ln", points: "" });
+      P.dot = OB.svgEl("circle", { r: 1.8, class: "dot" });
+      svg.appendChild(P.raw); svg.appendChild(P.sm); svg.appendChild(P.dot);
+      right.appendChild(svg);
+      right.appendChild(K.cap("AVERAGE COST OF THE GROUP, PER UPDATE"));
+      var btns = P.btns = el("div", "pj-row pj-mbtns");
+      P.play = el("button", "ob-btn quiet pj-mbtn", "PLAY");
+      P.again = el("button", "ob-btn quiet pj-mbtn", "AGAIN");
+      btns.appendChild(P.play); btns.appendChild(P.again);
+      right.appendChild(btns);
+      row.appendChild(right);
+      var after = P.after = el("div", "pj-col pj-mafter");
+      var lab = ["D", "1", "2", "3", "4", "5", "6", "7", "8"];
+      var two = el("div", "pj-row");
+      P.b0 = K.Bars(lab, { cls: "pj-sbars" }); P.b1 = K.Bars(lab, { cls: "pj-sbars" });
+      var c0 = el("div", "pj-col"); c0.appendChild(P.b0.el); c0.appendChild(K.cap("BEFORE TRAINING"));
+      var c1 = el("div", "pj-col"); c1.appendChild(P.b1.el); c1.appendChild(K.cap("AFTER 300 UPDATES"));
+      two.appendChild(c0); two.appendChild(c1);
+      after.appendChild(two);
+      after.appendChild(K.cap("AT CUSTOMER 1, 21 LEFT: PROBABILITY OF EACH NEXT STOP"));
+      row.appendChild(after);
+      root.appendChild(row);
+      var self = this;
+      this.mv = { u: 0, playing: false, raf: 0, t0: 0 };
+      P.play.addEventListener("click", function () { if (self.mv.playing) self.stop(); else self.play(self.mv.u >= U - 1); });
+      P.again.addEventListener("click", function () { self.play(true); });
+    },
+    render: function (u) {
+      var P = this.parts, M = P.map, r = T.RUN[u];
+      this.mv.u = u;
+      var pr = [], ps = [];
+      for (var i = 0; i <= u; i++) { pr.push(cx(i).toFixed(1) + "," + cy(CV[i]).toFixed(1)); ps.push(cx(i).toFixed(1) + "," + cy(SM[i]).toFixed(1)); }
+      P.raw.setAttribute("points", pr.join(" "));
+      P.sm.setAttribute("points", ps.join(" "));
+      P.dot.setAttribute("cx", cx(u).toFixed(1)); P.dot.setAttribute("cy", cy(SM[u]).toFixed(1));
+      M.clearTrails();
+      var best = r.costs.indexOf(Math.min.apply(null, r.costs));
+      r.tours.forEach(function (t, i) { if (i !== best) M.trail(t, "faint"); });
+      M.trail(r.tours[best], "r1");
+      P.cu.set((u + 1) + " OF " + U);
+      P.ca.set(K.n(r.avg));
+    },
+    stop: function () {
+      var mv = this.mv;
+      mv.playing = false;
+      if (mv.raf) cancelAnimationFrame(mv.raf);
+      mv.raf = 0;
+      if (this.parts) this.parts.play.textContent = "PLAY";
+    },
+    play: function (fromStart) {
+      var self = this, mv = this.mv, DUR = 9000;
+      this.stop();
+      if (fromStart) mv.u = 0;
+      mv.playing = true;
+      this.parts.play.textContent = "PAUSE";
+      var start = performance.now() - DUR * mv.u / (U - 1);
+      function tick(now) {
+        if (!mv.playing) return;
+        var u = Math.min(U - 1, Math.floor((U - 1) * (now - start) / DUR));
+        if (u !== mv.u || u === 0) self.render(u);
+        if (u >= U - 1) { self.stop(); return; }
+        mv.raf = requestAnimationFrame(tick);
+      }
+      mv.raf = requestAnimationFrame(tick);
+    },
+    leave: function () { this.stop(); },
+    beat: function (k, api) {
+      var P = this.parts, go = K.live(api, k);
+      this.stop();
+      K.say(P.lead, L430[k], api);
+      P.after.classList.toggle("ob-gone", k < 1);
+      P.left.classList.toggle("ob-gone", k >= 1);
+      P.btns.classList.toggle("ob-gone", k >= 1);
+      if (k === 1) {
+        api.show(P.after, true, K.opt(go, 200));
+        var cl = function (s) { return s.p.map(function (x, n) { return s.why[n] ? "off" : ""; }); };
+        P.b0.set(D0.p, { max: 1, cls: cl(D0), text: D0.p.map(function (x) { return x < 0.005 ? "" : x.toFixed(2); }), still: true });
+        P.b1.set(D1.p, { max: 1, cls: cl(D1), text: D1.p.map(function (x) { return x < 0.005 ? "" : x.toFixed(2); }), still: !go });
+      }
+      this.render(U - 1);
+      if (k === 0 && go) { this.render(0); this.play(true); }
+    },
+  });
+})();
+</script>
 <script>/* pj-4pomo.js */
 /* pj-4pomo.js: part 4 of the project 3 presentation, training and solving with POMO (2026-12-11). The tours are the
    toy actor's (pj-00net.js): sampled with seeds 201 to 208 for training, the most likely stops for solving.
 
    390 card PART 4
    400 Learning by trial and error (3 beats): the loop of REINFORCE; is a return good?; a baseline
-   410 One tour from every customer (3 beats): the depot; the forced first stops; the tours filled in, step by step
+   410 One tour from every customer (4 beats): the depot; the forced first stops; the tours filled in, step by step;
+       a batch of instances, B x N tours
    420 The group's average (3 beats): the costs; the baseline; the advantages
-   430 The training loop (2 beats): the four steps; the learning curve (an illustration)
+   (425, 427 and 430, the update and the movie of many updates, are in pj-4learn.js)
    440 Solving a new instance (3 beats): the tours of the most likely stops; the cheapest wins; training and solving */
 (function () {
   "use strict";
@@ -3583,6 +4346,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
     "POMO plays a whole <b>group</b> of tours on the same instance, side by side. Every tour starts at the depot...",
     "...and its first stop is <b>forced</b>: tour \\(\\tau_i\\) starts at customer \\(i\\). So the group explores N different beginnings.",
     "From there each tour goes on by sampling from the actor, all in parallel. One row per tour: the group state you build in the notebook.",
+    "And a batch holds B instances of the same size, each with its own group of N tours, all stepped together. Hence the tensors of shape (batch, group, ...).",
   ];
   OB.scene({
     key: "group", order: 410, title: "One tour from every customer", beats: L410.length,
@@ -3608,7 +4372,9 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
         return row;
       });
       P.grid = t;
-      root.appendChild(t);
+      P.stack = el("div", "pj-stack");
+      P.stack.appendChild(t);
+      root.appendChild(P.stack);
       P.note = K.cap("0 IS THE DEPOT. A TOUR THAT IS DONE WAITS AT THE DEPOT UNTIL THE WHOLE GROUP IS DONE");
       root.appendChild(P.note);
     },
@@ -3616,13 +4382,15 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       var P = this.parts, go = K.live(api, k);
       K.say(P.lead, L410[k], api);
       var upto = k === 0 ? 1 : k === 1 ? 2 : W;
+      P.stack.classList.toggle("on", k >= 3);
+      P.note.innerHTML = OB.texIn(k >= 3 ? "B INSTANCES, ONE GROUP STATE: SHAPE (B, N, STEPS)" : "0 IS THE DEPOT. A TOUR THAT IS DONE WAITS AT THE DEPOT UNTIL THE WHOLE GROUP IS DONE");
       function showCols(n) { P.cells.forEach(function (row) { row.forEach(function (td, c) { td.classList.toggle("hid", c >= n); }); }); }
       P.grid.classList.toggle("forcing", k === 1);
       if (go && k === 2) {
         showCols(2);
         api.animate(3600, function (p) { showCols(2 + Math.floor(p * (W - 2))); }, function () { showCols(W); });
       } else showCols(upto);
-      api.show(P.note, k >= 2, K.opt(go, 3800));
+      api.show(P.note, k >= 2, K.opt(go && k === 2, 3800));
     },
   });
 
@@ -3674,55 +4442,6 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       api.show(P.f, k >= 2, K.opt(go, 600));
       api.show(P.k1, k >= 2, K.opt(go, 900));
       api.show(P.k2, k >= 2, K.opt(go, 1100));
-    },
-  });
-
-  /* 430. The training loop (slide 16), with a learning curve drawn as an illustration. */
-  var TL = ["Random instances, a batch", "A group of N tours each, sampled", "Returns, and each group's average", "Advantages: a gradient step"];
-  var CURVE = [];
-  for (var i = 0; i <= 40; i++) { var x = i / 40; CURVE.push([x, 0.18 + 0.62 * Math.exp(-4.2 * x) + 0.03 * Math.sin(17 * x) * (1 - x)]); }
-  var L430 = [
-    "Put together: the POMO training loop. Repeat it for many batches of random instances.",
-    "Over many updates the average cost of the tours goes down. In the notebook you watch this learning curve while training.",
-  ];
-  OB.scene({
-    key: "loop", order: 430, title: "The training loop", beats: L430.length,
-    build: function (root) {
-      root.classList.add("pj-root");
-      var P = this.parts = {};
-      P.lead = K.lead(root);
-      var row = el("div", "pj-row");
-      var box = el("div", "pj-box pj-tl");
-      box.appendChild(el("div", "pj-tl-h", "POMO TRAINING"));
-      P.steps = TL.map(function (t, j) { var d = el("div", "pj-tl-s", (j + 1) + ". " + t); box.appendChild(d); return d; });
-      box.appendChild(el("div", "pj-tl-r", "repeat"));
-      row.appendChild(box);
-      var c = el("div", "pj-col");
-      var svg = P.svg = OB.svgEl("svg", { viewBox: "0 0 120 80", class: "pj-curve" });
-      svg.innerHTML = '<line x1="12" y1="70" x2="116" y2="70" class="ax"/><line x1="12" y1="6" x2="12" y2="70" class="ax"/>' +
-        '<text x="64" y="78" class="axt">updates</text><text x="5" y="40" class="axt" transform="rotate(-90 5 40)">average cost</text>';
-      P.path = OB.svgEl("polyline", { class: "ln", points: CURVE.map(function (p) { return (12 + 104 * p[0]).toFixed(1) + "," + (70 - 64 * p[1]).toFixed(1); }).join(" ") });
-      svg.appendChild(P.path);
-      c.appendChild(svg);
-      c.appendChild(K.cap("AN ILLUSTRATION, NOT A RUN"));
-      P.c = c;
-      row.appendChild(c);
-      root.appendChild(row);
-    },
-    beat: function (k, api) {
-      var P = this.parts, go = K.live(api, k);
-      K.say(P.lead, L430[k], api);
-      P.steps.forEach(function (s, j) {
-        s.classList.remove("lit");
-        if (go && k === 0) api.at(400 + 650 * j, function () { P.steps.forEach(function (x) { x.classList.remove("lit"); }); s.classList.add("lit"); });
-      });
-      api.show(P.c, k >= 1, K.opt(go, 200));
-      var len = 200;
-      P.path.style.strokeDasharray = len;
-      if (go && k === 1) {
-        P.path.style.strokeDashoffset = len;
-        api.animate(2000, function (p) { P.path.style.strokeDashoffset = len * (1 - p); }, function () { P.path.style.strokeDashoffset = 0; });
-      } else P.path.style.strokeDashoffset = 0;
     },
   });
 
@@ -3779,6 +4498,133 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       P.bars.set(GRC, { max: mx, cls: cls, text: txt, still: !go });
       if (k === 0) GR.forEach(function (u) { M.trail(u, "faint"); });
       else { GR.forEach(function (u, i) { if (i !== BEST) M.trail(u, "faint"); }); K.routes(GR[BEST]).forEach(function (r, i) { M.trail(r, "r" + (i % 3 + 1)); }); }
+    },
+  });
+})();
+</script>
+<script>/* pj-5code.js */
+/* pj-5code.js: part 5 of the project 3 presentation, the code and the training in practice (2026-12-11), after the
+   big picture of Part 4 of the notebook and the advice of Parts 5 and 7.
+
+   505 How the code fits together (3 beats): the four pieces, three of them yours; the loop of state, actor and
+       environment; the rewards to TRAIN, the update
+   510 Training in practice (3 beats): evaluate after every epoch; curriculum learning; reading the learning curve */
+(function () {
+  "use strict";
+  var OB = window.OB, K = OB.pj, el = OB.el;
+  if (!K) { console.error("pj-5code: pj-0kit.js is missing"); return; }
+
+  /* 505. How the code fits together. */
+  var BOX = [
+    ["state", "GROUP_STATE", "every tour: stops so far, load left, masks", true],
+    ["actor", "ACTOR", "reads the state, gives the probabilities", false],
+    ["env", "GROUP_ENVIRONMENT", "reset(), step(action), the cost of a tour", true],
+    ["train", "TRAIN", "baseline, advantages, loss, optimizer step", true],
+  ];
+  var L505 = [
+    "In the notebook the pieces of this presentation become four pieces of code. Three of them you write, in part 4.",
+    "The actor reads the group state and picks the next stop of every tour; the environment's <b>step()</b> moves the vans and updates the state. Until every tour is done.",
+    "Then the environment hands over the rewards, and <b>TRAIN</b> makes the update. Solving reuses the same loop: the most likely stop, no update.",
+  ];
+  OB.scene({
+    key: "code", order: 505, title: "How the code fits together", beats: L505.length,
+    build: function (root) {
+      root.classList.add("pj-root");
+      var P = this.parts = {};
+      P.lead = K.lead(root);
+      var g = el("div", "pj-code");
+      P.b = {};
+      BOX.forEach(function (b) {
+        var d = el("div", "pj-box pj-cbox " + b[0]);
+        var h = el("div", "pj-cbox-h");
+        h.appendChild(el("div", "pj-cbox-t", b[1]));
+        h.appendChild(el("div", "pj-cbox-tag" + (b[3] ? " you" : ""), b[3] ? "YOU WRITE IT" : "GIVEN"));
+        d.appendChild(h);
+        d.appendChild(el("div", "pj-cbox-s", b[2]));
+        g.appendChild(d);
+        P.b[b[0]] = d;
+      });
+      root.appendChild(g);
+    },
+    leave: function (api) { api.unarrow(); },
+    beat: function (k, api) {
+      var P = this.parts, go = K.live(api, k), B = P.b;
+      K.say(P.lead, L505[k], api);
+      ["state", "actor", "env", "train"].forEach(function (n, i) { api.show(B[n], n !== "train" || k >= 2, K.opt(go && (k === 0 || n === "train"), 250 * i)); });
+      var A = [
+        ["c1", B.state, B.actor, 1, { from: "right", to: "left", label: "reads" }],
+        ["c2", B.actor, B.env, 1, { from: "bottom", to: "right", elbow: true, label: "next stop of every tour" }],
+        ["c3", B.env, B.state, 1, { from: "top", to: "bottom", label: "step()" }],
+        ["c4", B.env, B.train, 2, { from: "bottom", to: "top", label: "done: rewards" }],
+      ];
+      A.forEach(function (a) {
+        if (k >= a[3]) api.arrow(a[0], a[1], a[2], Object.assign({ rest: !(go && k === a[3]) }, a[4]));
+        else api.unarrow(a[0]);
+      });
+      ["state", "actor", "env", "train"].forEach(function (n) { B[n].classList.remove("lit"); });
+      if (k === 1) {
+        var seq = ["state", "actor", "env"], t = go ? 1300 : 0;
+        if (go) for (var r = 0; r < 9; r++) (function (r) {
+          api.at(t + 650 * r, function () { seq.forEach(function (n, i) { B[n].classList.toggle("lit", i === r % 3); }); });
+        })(r);
+        api.at(t + 650 * 9, function () { seq.forEach(function (n) { B[n].classList.remove("lit"); }); });
+      }
+      if (k === 2) B.train.classList.add("lit");
+    },
+  });
+
+  /* 510. Training in practice. */
+  function curve(f, cls) {
+    var pts = [];
+    for (var i = 0; i <= 30; i++) { var x = i / 30; pts.push((8 + 84 * x).toFixed(1) + "," + (52 - 44 * f(x)).toFixed(1)); }
+    return '<polyline points="' + pts.join(" ") + '" class="' + (cls || "ln") + '"/>';
+  }
+  var AX = '<line x1="8" y1="54" x2="94" y2="54" class="ax"/><line x1="8" y1="4" x2="8" y2="54" class="ax"/>';
+  function bell(mu, sd, cls) {
+    var pts = [];
+    for (var i = 0; i <= 40; i++) { var x = i / 40, y = Math.exp(-0.5 * Math.pow((x - mu) / sd, 2)) * 0.95 * 0.07 / sd; pts.push((8 + 84 * x).toFixed(1) + "," + (54 - 44 * Math.min(1, y)).toFixed(1)); }
+    return '<polyline points="' + pts.join(" ") + '" class="' + cls + '"/>';
+  }
+  var CARDS = [
+    ["EVALUATE", "After every epoch the actor solves fresh test instances of every size. Their average cost is your learning curve, next to OR-Tools.",
+      '<svg viewBox="0 0 100 62">' + AX + '<line x1="8" y1="38" x2="94" y2="38" class="or"/><text x="92" y="35" class="lb end">OR-Tools</text>' +
+      curve(function (x) { return 0.9 * Math.exp(-3.5 * x) + 0.22; }) + '<text x="51" y="61" class="lb">epochs</text></svg>'],
+    ["CURRICULUM", "Small instances first, then bigger and more varied ones. You choose the sizes of each epoch in the training loop.",
+      '<svg viewBox="0 0 100 62">' + AX + bell(0.25, 0.07, "b1") + bell(0.55, 0.12, "b2") + bell(0.72, 0.18, "b3") +
+      '<text x="25" y="9" class="lb">early</text><text x="86" y="34" class="lb">later</text><text x="51" y="61" class="lb">number of customers</text></svg>'],
+    ["READ THE CURVE", "",
+      '<div class="pj-shapes">' +
+      '<div><svg viewBox="0 0 100 58">' + AX + curve(function (x) { return 0.85 * Math.exp(-5 * x) + 0.12; }) + '</svg><span class="ok">falls, then flat: it converged</span></div>' +
+      '<div><svg viewBox="0 0 100 58">' + AX + curve(function (x) { return 0.95 - 0.7 * x; }) + '</svg><span>still falling: train longer</span></div>' +
+      '<div><svg viewBox="0 0 100 58">' + AX + curve(function (x) { return 0.75 + 0.05 * Math.sin(20 * x); }, "ln bad") + '</svg><span class="bad">flat: check the code and the hyperparameters</span></div>' +
+      "</div>"],
+  ];
+  var L510 = [
+    "Training takes about an hour on a GPU. Three things decide how it goes. First: watch it.",
+    "Second: <b>curriculum learning</b>. Mixing all sizes from the start can confuse the actor.",
+    "Third: read the learning curve, and adjust. The hyperparameters (sizes, batch, learning rate) are yours to tune.",
+  ];
+  OB.scene({
+    key: "practice", order: 510, title: "Training in practice", beats: L510.length,
+    build: function (root) {
+      root.classList.add("pj-root");
+      var P = this.parts = {};
+      P.lead = K.lead(root);
+      var row = el("div", "pj-row pj-prow");
+      P.c = CARDS.map(function (c) {
+        var d = el("div", "pj-box pj-pcard");
+        d.appendChild(el("div", "pj-pcard-t", c[0]));
+        var pic = el("div", "pj-pcard-pic"); pic.innerHTML = c[2]; d.appendChild(pic);
+        if (c[1]) d.appendChild(el("div", "pj-pcard-s", c[1]));
+        row.appendChild(d);
+        return d;
+      });
+      root.appendChild(row);
+    },
+    beat: function (k, api) {
+      var P = this.parts, go = K.live(api, k);
+      K.say(P.lead, L510[k], api);
+      P.c.forEach(function (c, i) { api.show(c, k >= i, K.opt(go && k === i, 300)); c.classList.toggle("lit", i === k); });
     },
   });
 })();
