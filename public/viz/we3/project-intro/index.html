@@ -764,6 +764,12 @@ sup { top: -0.55em; }
   border: 2px solid var(--ink2); color: var(--ink2); border-radius: 999px; padding: 2px 10px 1px; }
 .pj-cbox-tag.you { background: none; border-color: transparent; box-shadow: none; padding: 0; letter-spacing: 0; font-family: sans-serif; font-size: calc(20px * var(--tx)); line-height: 1; }
 
+/* 505: the arrows' labels beside their arrows, not on them (opts.labelSide, core.js). */
+.ob-arrow-label.ob-side-above { transform: translate(-50%, calc(-100% - 8px)); }
+.ob-arrow-label.ob-side-below { transform: translate(-50%, 8px); }
+.ob-arrow-label.ob-side-right { transform: translate(10px, -50%); }
+.ob-arrow-label.ob-side-left { transform: translate(calc(-100% - 10px), -50%); }
+
 /* 510: training in practice. */
 .pj-prow { gap: 14px; align-items: stretch; flex-wrap: nowrap; }
 .pj-pcard { display: flex; flex-direction: column; gap: 8px; width: min(31vw, calc(240px * var(--tx))); transition: background 0.35s; }
@@ -795,7 +801,8 @@ sup { top: -0.55em; }
 
 @media (max-width: 560px) {
   .pj-prow { flex-wrap: wrap; }
-  .pj-code { grid-template-columns: 1fr; grid-template-areas: "state" "actor" "env" "train"; row-gap: 30px; }
+  .pj-code { grid-template-columns: 1fr; grid-template-areas: "state" "actor" "env" "train"; row-gap: 46px; justify-items: start; }
+  .pj-cbox { width: 66vw !important; }
   .pj-cbox, .pj-pcard { width: 86vw; }
 }
 </style>
@@ -1591,7 +1598,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     A.svg.appendChild(A.line);
     A.svg.appendChild(A.head);
     ov.appendChild(A.svg);
-    if (opts.label) { A.label = el("div", "ob-arrow-label", opts.label); ov.appendChild(A.label); }
+    if (opts.label) { A.label = el("div", "ob-arrow-label" + (opts.labelSide ? " ob-side-" + opts.labelSide : ""), opts.label); ov.appendChild(A.label); }
     s.arrows[id] = A;
     drawArrow(s, A, 0);
     /* opts.rest (2026-12-02): the arrow stands at once, drawn, with no motion and no juice, also on a beat entered with
@@ -4472,11 +4479,19 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       K.say(P.lead, L505[k], api);
       ["state", "actor", "env", "train"].forEach(function (n, i) { api.show(B[n], n !== "train" || k >= 2, K.opt(go && (k === 0 || n === "train"), 250 * i)); });
       var A = [
-        ["c1", B.state, B.actor, 1, { from: "right", to: "left", label: "reads" }],
-        ["c2", B.actor, B.env, 1, { from: "bottom", to: "right", elbow: true, label: "next stop of every tour" }],
-        ["c3", B.env, B.state, 1, { from: "top", to: "bottom", label: "step()" }],
-        ["c4", B.env, B.train, 2, { from: "bottom", to: "top", label: "done: rewards" }],
+        ["c1", B.actor, B.state, 1, { from: "left", to: "right", label: "reads", labelSide: "above" }],
+        ["c2", B.actor, B.env, 1, { from: "bottom", to: "right", elbow: true, label: "next stop of every tour", labelAt: 0.75, labelSide: "below" }],
+        ["c3", B.env, B.state, 1, { from: "top", to: "bottom", label: "step()", labelSide: "right" }],
+        ["c4", B.env, B.train, 2, { from: "bottom", to: "top", label: "done: rewards", labelSide: "right" }],
       ];
+      /* On a phone the boxes stand in one column, state, actor, environment, TRAIN: every arrow runs straight up or
+         down, and step() is left out, since it would cross the actor (the lead says it). */
+      if (window.matchMedia("(max-width: 560px)").matches) A = [
+        ["c1", B.actor, B.state, 1, { from: "top", to: "bottom", label: "reads", labelSide: "right" }],
+        ["c2", B.actor, B.env, 1, { from: "bottom", to: "top", label: "next stop of every tour", labelSide: "right" }],
+        ["c4", B.env, B.train, 2, { from: "bottom", to: "top", label: "done: rewards", labelSide: "right" }],
+      ];
+      ["c1", "c2", "c3", "c4"].forEach(function (id) { if (!A.some(function (a) { return a[0] === id; })) api.unarrow(id); });
       A.forEach(function (a) {
         if (k >= a[3]) api.arrow(a[0], a[1], a[2], Object.assign({ rest: !(go && k === a[3]) }, a[4]));
         else api.unarrow(a[0]);
