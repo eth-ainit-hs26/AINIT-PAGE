@@ -3444,7 +3444,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
   var L220 = [
     "Each drive costs fuel. The <b>reward</b> of a step is minus the cost of its drive. The van collects one reward per drive.",
     "The episode ends when every customer is served and the van is back. The <b>return</b> adds up the rewards, with no discount: \\(\\gamma = 1\\).",
-    "So the return is minus the total cost. A higher return is a cheaper solution: the goal of RL here is exactly the goal of the CVRP.",
+    "So the return is minus the total cost. A higher return is a cheaper solution: the goal of RL here is exactly the goal of the CVRP. In the code, the environment hands over this sum once, at the end: the same return.",
   ];
   OB.scene({
     key: "reward", order: 220, title: "Reward and return", beats: L220.length,

@@ -873,6 +873,7 @@ export const weekends: Weekend[] = [
         title: 'Project intro: Reinforcement learning for vehicle routing',
         type: 'project',
         links: [
+          { label: 'Project Intro Presentation', url: viz(3, 'project-intro') },
           { label: 'Project Notebook', url: colab('w3-project-public', 'project3_student.ipynb'), keepWithGames: true },
           { label: 'Project Visualization', url: viz(3, 'project') },
         ],
