@@ -4479,7 +4479,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       K.say(P.lead, L505[k], api);
       ["state", "actor", "env", "train"].forEach(function (n, i) { api.show(B[n], n !== "train" || k >= 2, K.opt(go && (k === 0 || n === "train"), 250 * i)); });
       var A = [
-        ["c1", B.actor, B.state, 1, { from: "left", to: "right", label: "reads", labelSide: "above" }],
+        ["c1", B.state, B.actor, 1, { from: "right", to: "left" }],
         ["c2", B.actor, B.env, 1, { from: "bottom", to: "right", elbow: true, label: "next stop of every tour", labelAt: 0.75, labelSide: "below" }],
         ["c3", B.env, B.state, 1, { from: "top", to: "bottom", label: "step()", labelSide: "right" }],
         ["c4", B.env, B.train, 2, { from: "bottom", to: "top", label: "done: rewards", labelSide: "right" }],
@@ -4487,7 +4487,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       /* On a phone the boxes stand in one column, state, actor, environment, TRAIN: every arrow runs straight up or
          down, and step() is left out, since it would cross the actor (the lead says it). */
       if (window.matchMedia("(max-width: 560px)").matches) A = [
-        ["c1", B.actor, B.state, 1, { from: "top", to: "bottom", label: "reads", labelSide: "right" }],
+        ["c1", B.state, B.actor, 1, { from: "bottom", to: "top" }],
         ["c2", B.actor, B.env, 1, { from: "bottom", to: "top", label: "next stop of every tour", labelSide: "right" }],
         ["c4", B.env, B.train, 2, { from: "bottom", to: "top", label: "done: rewards", labelSide: "right" }],
       ];
