@@ -839,15 +839,6 @@ export const weekends: Weekend[] = [
         // day, where "RL with representations" is Saturday 08:00; until then it was "Preparation for the project".
         links: [{ label: 'Coupon of the Week', url: viz(3, 'coupon-of-the-week') }],
       },
-      { 
-        time: '09:00', 
-        title: 'Preparation for the project', 
-        type: 'exercise',
-        links: [
-          { label: 'Project Preparation', url: colab('w3-cx-public', '09_cx_project_prep_student.ipynb') },
-        ],
-      },
-      { time: '10:00', title: 'Coffee break outside the classroom, until 10:30', type: 'break' },
       // "Car Racing: a little car learns to drive" (w3-cx-private 13_car_racing_viz) since 2026-12-10, at Carlos's
       // "Publish it on Saturday 10:30 AM. Drop the epilogue": PPO learns Gymnasium's CarRacing from pixels with a policy
       // network, the notebook of w3-cx-private 12_car_racing (public in w3-cx-public) explained. The row was "Epilogue"
@@ -858,13 +849,22 @@ export const weekends: Weekend[] = [
       // Then, since the same evening at his "Yes publish", the slides of the CAS ETH in AI and Software Development
       // (w3-cx-private 14_cas_ais, cas-ais.pdf unchanged, every click, 21 pages).
       {
-        time: '10:30',
+        time: '09:00',
         title: 'RL with neural networks: PPO',
         type: 'lecture',
         links: [
           { label: 'Car Racing', url: viz(3, 'car-racing') },
           { label: 'CAS ETH in AI, Agentic and Digital Systems', url: deck(3, 'ainit-hs26-cas-ai-agentic-and-digital-systems.pdf') },
           { label: 'CAS ETH in AI and Software Development', url: deck(3, 'ainit-hs26-cas-ai-and-software-development.pdf') },
+        ],
+      },      
+      { time: '10:00', title: 'Coffee break outside the classroom, until 10:30', type: 'break' },
+      { 
+        time: '10:30', 
+        title: 'Preparation for the project', 
+        type: 'exercise',
+        links: [
+          { label: 'Project Preparation', url: colab('w3-cx-public', '09_cx_project_prep_student.ipynb') },
         ],
       },
       // The tab gives the project intro two hours, 11:00 and 12:00, since 2026-11-19.
