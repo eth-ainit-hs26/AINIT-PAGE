@@ -891,7 +891,6 @@ export const weekends: Weekend[] = [
       { group: 'Coding exercises', label: 'proto-REINFORCE: Last-Minute Pricing, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2b_last_minute_pricing_forward_pass_student.ipynb') },
       { group: 'Coding exercises', label: 'proto-REINFORCE: Last-Minute Pricing, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2c_last_minute_pricing_backward_pass_student.ipynb') },
       { group: 'Coding exercises', label: 'Project preparation', url: colab('w3-cx-public', '09_cx_project_prep_student.ipynb') },
-      { group: 'Project', label: 'RL vehicle routing: project description', url: SOON },
       { group: 'Project', label: 'RL vehicle routing: Colab notebook', url: colab('w3-project-public', 'project3_student.ipynb'), keepWithGames: true },
       { group: 'Project', label: 'RL vehicle routing: Project visualization', url: viz(3, 'project') },
       { group: 'Project', label: 'RL vehicle routing: Project intro presentation', url: viz(3, 'project-intro') },
