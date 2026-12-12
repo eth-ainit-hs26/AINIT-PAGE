@@ -901,7 +901,7 @@ export const weekends: Weekend[] = [
       { group: 'CX solutions', label: 'proto-REINFORCE: Last-Minute Pricing, episodes and returns', url: colab('w3-cx-public', '03_cx_proto_reinforce_2a_last_minute_pricing_episodes_and_returns_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Last-Minute Pricing, forward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2b_last_minute_pricing_forward_pass_solutions.ipynb') },
       { group: 'CX solutions', label: 'proto-REINFORCE: Last-Minute Pricing, backward pass', url: colab('w3-cx-public', '03_cx_proto_reinforce_2c_last_minute_pricing_backward_pass_solutions.ipynb') },
-      { group: 'CX solutions', label: 'Project preparation', url: colab('w3-cx-public', '09_cx_project_prep_solutions.ipynb') },
+      { group: 'CX solutions', label: 'Project preparation', url: colab('w3-cx-public', '09_cx_project_prep_solutions.ipynb'), keepWithGames: true },
     ],
   },
 ];
