@@ -1039,10 +1039,119 @@ sup { top: -0.55em; }
   .cw-st-f .cw-fword { font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); margin-right: 2px; }
 }
 </style>
+<style>/* cw-2d-pick.css */
+/* cw-2d-pick.css: card 235 and scenes 240 to 270 of "Coupon of the Week", picking actions with W and E (main session,
+   2026-12-11; cw-2d-pick.js). One grid, the textbook cross of one household: the state's 24 columns (9 px), W's row
+   icons (14 px), the representation's 2 (34 px), a gap (22 px), the products' 24 (32 px), 1,088 px in all. Rows: the
+   heads (24 px), W's 24 rows (14, 22 x 11, 14; E stands in the last three, the products' icons in the two above), a gap
+   (8), the state's icons (14), the row of the state, the representation and the preferences (28), the captions,
+   softmax (30), the probabilities (34), their caption. The matrices reuse the classes of scene 230 (cw-2c-stair.css:
+   cw-st-m, cw-st-r, cw-st-c, cw-st-ic, cw-st-sic, cw-st-ric, cw-st-eh, cw-st-cap). Words scale with --tx; the matrices
+   are plain px. */
+
+/* The card: 24 numbers, W, 2 numbers, E, a coupon. */
+.cw-pk-road { display: flex; align-items: center; gap: 18px; font-family: var(--disp); color: var(--ink); }
+.cw-pk-road .cw-cz24, .cw-pk-road .cw-cz2 { font-size: 52px; }
+.cw-pk-carr { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cw-pk-road .cw-czarr { width: 64px; }
+.cw-mtag.cw-pk-ctag { font-size: 20px; }
+.cw-ticket.cw-pk-ctk { min-width: 0; }
+
+/* The board. */
+.cw-pk-stage { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.cw-pk-w { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 6px 2px; }
+.cw-pk-g { position: relative; display: grid; grid-template-columns: repeat(24, 9px) 14px repeat(2, 34px) 22px repeat(24, 32px);
+  grid-template-rows: 24px 14px repeat(22, 11px) 14px 8px 14px 28px auto 30px 34px auto; }
+.cw-pk-dim { opacity: 0.3; }
+
+/* The household's box above its state: HOUSEHOLD, WEEK 1, its habits, its coupon (step 11). */
+.cw-pk-hh { align-self: end; justify-self: stretch; margin: 0 14px 4px 0; padding: 10px 8px 12px; display: flex; flex-direction: column;
+  align-items: center; gap: 6px; min-width: 0; }
+.cw-pk-hht { font-family: var(--sign); font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.06em; color: var(--ink); line-height: 1; }
+.cw-pk-hhw { font-family: var(--sign); font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.06em; color: var(--pink); line-height: 1; }
+.cw-pk-hhl { font-family: var(--sign); font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.05em; color: var(--ink2); line-height: 1;
+  margin-top: 4px; white-space: nowrap; }
+.cw-pk-habs { display: flex; gap: 6px; }
+.cw-pk-hab1 { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 21px; line-height: 1;
+  border: 2px solid var(--ink); border-radius: 9px; background: var(--wear0-soft); box-sizing: border-box; }
+.cw-pk-hhc { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cw-ticket.cw-pk-tks { min-width: 0; padding: 4px 14px 5px; box-shadow: 3px 3px 0 0 var(--ink); }
+.cw-pk-tks .cw-tk-off { font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); padding-bottom: 2px; }
+.cw-pk-tks .cw-tk-ic { font-size: 24px; }
+.cw-pk-tks .cw-tk-nm { font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); }
+
+/* A habit among the products above E: it gets no coupon, so it stands back. */
+.cw-st-ic.cw-pk-hab { opacity: 0.35; }
+
+/* The panel above E: the two numbers worked out (steps 2 and 3) at its left, next to W; the preference for tiramisu
+   (steps 5 and 6) in its middle; the roulette and the ticket (steps 9 to 11). All in one cell of a grid. */
+.cw-pk-pan { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; }
+.cw-pk-pan > * { grid-area: 1 / 1; }
+.cw-fbox.cw-pk-f { align-self: end; margin-bottom: 10px; padding: 8px 18px; font-size: calc(calc(12.5px * var(--tx)) * var(--fz, 1)); }
+.cw-pk-fz { justify-self: start; margin-left: 6px; }
+.cw-pk-ft { justify-self: center; }
+.cw-pk-roul { align-self: center; justify-self: center; display: flex; align-items: center; gap: 48px; }
+.cw-pk-wbg { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
+
+/* Softmax between the preferences and the probabilities. */
+.cw-pk-sm { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.cw-pk-smp { font-family: var(--sign); font-size: calc(calc(8px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.06em; line-height: 1; color: var(--ink);
+  background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px 3px; }
+.cw-pk-dn { position: relative; width: 3px; height: 14px; margin-bottom: 6px; background: var(--ink); border-radius: 2px; }
+.cw-pk-dn::after { content: ""; position: absolute; left: -5px; bottom: -7px; border-top: 8px solid var(--ink); border-left: 6.5px solid transparent;
+  border-right: 6.5px solid transparent; }
+
+/* The probabilities: a framed row, each cell its number at the top and a bar as long as its probability against the
+   largest at the bottom, in the colour of its slice of the roulette from step 9; a habit's cell blank. */
+.cw-pk-pm .cw-st-c { position: relative; align-items: flex-start; padding-top: 5px; }
+.cw-pk-pm .cw-tn { font-size: 10px; font-variant-numeric: tabular-nums lining-nums; }
+.cw-pk-bar { position: absolute; left: 3px; bottom: 4px; height: 5px; border-radius: 3px; background: var(--violet); }
+.cw-pk-cap2 { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.cw-pk-cap2 .cw-cap { margin-top: 7px; }
+.cw-pk-sum { margin-top: 7px; font-family: var(--sign); font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.04em; line-height: 1;
+  white-space: nowrap; background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 8px 2px; }
+
+/* A chip of a slice's colour that flies from a probability's bar to its slice (step 9). */
+.cw-pk-chip { position: fixed; z-index: 41; pointer-events: none; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 3px; }
+
+@media (max-width: 560px) {
+  .cw-pk-road { gap: 8px; }
+  .cw-pk-road .cw-cz24, .cw-pk-road .cw-cz2 { font-size: 30px; padding: 4px 8px; }
+  .cw-pk-road .cw-czarr { width: 30px; }
+  .cw-pk-carr { gap: 8px; }
+  .cw-mtag.cw-pk-ctag { font-size: 15px; }
+  .cw-ticket.cw-pk-ctk { padding: 6px 10px; }
+  .cw-pk-ctk .cw-tk-ic { font-size: 24px; }
+  .cw-fbox.cw-pk-f { padding: 6px 10px; font-size: 11px; }
+  /* On a phone a worked line puts its words (NUMBER 1, THE PREFERENCE FOR) above its numbers, so that the box fits
+     beside W and the representation (steps 2 and 3) and over E (steps 5 and 6). */
+  .cw-pk-f .cw-fnum { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; column-gap: 6px; row-gap: 2px; }
+  .cw-pk-f .cw-fword { grid-column: 1 / -1; justify-self: start; margin-right: 0; font-size: calc(calc(7px * var(--tx)) * var(--fz, 1)); }
+  .cw-pk-fz { margin-left: 0; }
+  /* The roulette and its ticket side by side in 370 px. */
+  .cw-pk-roul { gap: 14px; }
+  .cw-pk-roul .cw-wheelw svg { width: 150px; height: 165px; }
+  .cw-pk-roul .cw-ticket.big { min-width: 0; padding: 8px 12px 10px; }
+  .cw-pk-roul .cw-ticket.big .cw-tk-ic { font-size: 36px; }
+}
+
+/* The state's small icons stand over columns of 9 px. */
+.cw-pk-g .cw-st-sic { font-size: 6.5px; }
+
+/* ITS COUPON: a dashed slot "?" under the ticket's place until the roulette's ticket lands (step 11). */
+.cw-pk-slotw { display: grid; }
+.cw-pk-slotw > * { grid-area: 1 / 1; }
+.cw-pk-slot { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--ink2); border-radius: 10px;
+  background: #FFFFFF; font-family: var(--disp); font-size: 26px; line-height: 1; color: var(--ink2); }
+/* Lit parts of the small matrices: a habit's row of W framed as a whole, a habit's cell of the state with a thinner
+   line inside than cw-mlit's 2.5 px. */
+.cw-pk-g .cw-st-r.cw-pk-rlit { position: relative; z-index: 2; outline: 2px solid var(--ink); outline-offset: -1px; }
+.cw-pk-g .cw-st-m.s .cw-st-c.cw-mlit { box-shadow: inset 0 0 0 1.5px var(--ink) !important; }
+</style>
 <style>/* cw-2policy.css */
-/* cw-2policy.css: scenes 200 to 299 of "Coupon of the Week" (main session, 2026-11-18). */
+/* cw-2policy.css: card 200 and scene 220 of "Coupon of the Week" (main session, 2026-11-18). The worked lines
+   (cw-fbox, cw-fnum, cw-fres, cw-fword) and the heads (cw-cxh) serve scenes 210 to 270 too. */
 .cw-word { font-family: var(--sign); font-size: calc(calc(7.5px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.04em; color: var(--ink2); }
-.cw-zn { font-family: var(--px); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums lining-nums; }
 .cw-under { margin-top: 4px; }
 .cw-fbox { padding: 10px 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: calc(calc(14px * var(--tx)) * var(--fz, 1)); }
 .cw-fgen { color: var(--ink2); font-size: 0.9em; }
@@ -1053,8 +1162,6 @@ sup { top: -0.55em; }
 .cw-fword { align-self: center; margin-right: 6px; font-family: var(--sign); font-size: calc(calc(8.5px * var(--tx)) * var(--fz, 1));
   letter-spacing: 0.05em; color: var(--ink2); white-space: nowrap; }
 .cw-fword .cw-subic { font-size: 1.7em; vertical-align: -0.2em; }
-.cw-psum { font-family: var(--sign); font-size: 10px; letter-spacing: 0.04em; white-space: nowrap; background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 6px 2px; }
-.cw-roulrow { display: flex; align-items: center; justify-content: center; gap: 70px; }
 
 /* The card of the policy: 24 numbers become 2. */
 .cw-cardz { display: flex; align-items: center; gap: 22px; font-family: var(--disp); color: var(--ink); }
@@ -1063,7 +1170,6 @@ sup { top: -0.55em; }
 .cw-czarr { width: 90px; height: 6px; background: var(--ink); position: relative; border-radius: 3px; }
 .cw-czarr::after { content: ""; position: absolute; right: -6px; top: -9px; border-left: 16px solid var(--ink); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
 @media (max-width: 560px) {
-  .cw-roulrow { flex-direction: column; gap: 20px; }
   .cw-cardz { gap: 14px; }
   .cw-cz24, .cw-cz2 { font-size: 46px; }
   .cw-czarr { width: 58px; }
@@ -1071,12 +1177,10 @@ sup { top: -0.55em; }
 }
 
 /* Scene 220 (cw-2policy.js): scene 210's cross (cw-2b-e24.css, 1106 x 424 px with its padding) with W, z, the box of
-   the numbers per household and the map of the households. Cross 2 (240) is narrower than a phone too: the crosses
-   scroll sideways (ob-hscroll). */
-.cw-cxw { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 6px 4px; }
+   the numbers per household and the map of the households; it scrolls sideways on a phone (ob-hscroll). */
 /* Copies of cells that fly (api.fly, class ob-ghost of core.css) stay fixed: the cells' own position and margin come
    later in the page and would put the copies in the flow, below the slide (2026-11-20). */
-.cw-ex-th.ob-ghost, .cw-cxz.ob-ghost { position: fixed; margin: 0; }
+.cw-ex-th.ob-ghost { position: fixed; margin: 0; }
 
 /* W in E's first columns, z under W, W's name over E's in the corner. W and z have 23 columns, those beyond k hidden
    (setK()); the last one shown carries the right edge of the frame (edge), the one opening while they widen is
@@ -1121,44 +1225,7 @@ sup { top: -0.55em; }
 .cw-hl.x { transform: translate(-50%, 0); }
 .cw-hl.y { transform: translate(-100%, -50%); }
 
-.cw-cx2 { display: grid; grid-template-columns: 26px 54px 54px 22px repeat(24, 34px) auto; grid-template-rows: 32px 28px 28px 18px 30px 34px; }
 .cw-cxh { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; font-family: var(--sign); font-size: 10px; color: var(--ink2); }
-.cw-cx2 .cw-cxh { align-items: center; padding-bottom: 0; }
-.cw-cxl { display: flex; align-items: center; white-space: nowrap; color: var(--ink); font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); }
-.cw-cxl .katex { font-size: 1.05em; }
-.cw-cxl.l { justify-content: flex-end; padding-right: 7px; }
-.cw-cxl.r { justify-content: flex-start; padding-left: 8px; }
-/* The words right of the preferences and the probabilities, the caption under the two numbers (Round 12): the 24
-   columns went from 38 to 34 px so that the words fit where the symbols stood. */
-.cw-cxl.cw-c2-w { font-family: var(--sign); font-size: calc(calc(6.5px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.03em; color: var(--ink2); }
-.cw-c2-e .cw-tn, .cw-c2-th .cw-tn { font-size: 11px; }
-.cw-cap.cw-c2-zcap { justify-self: center; align-self: start; margin-top: 7px; }
-.cw-cxz { position: relative; margin: 1px 3px; display: flex; align-items: center; justify-content: center; background: #FFFFFF;
-  border: 3px solid var(--ink); border-radius: 6px; }
-.cw-cxz.lit { background: var(--yellow); }
-/* E carries its heat colours inline (K.heat); a lit column turns yellow over them. */
-.cw-c2-e.lit { background: var(--yellow) !important; }
-
-/* Cross 2: z, E, theta and the probabilities. */
-.cw-c2-ic { position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font-size: 21px; line-height: 1;
-  border-radius: 6px 6px 0 0; }
-.cw-c2-ic.hab::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 0; height: 4px; border-radius: 2px; background: var(--wear0);
-  border: 1.5px solid var(--ink); }
-.cw-c2-ic.lit { background: #FFF3C4; }
-.cw-c2-e, .cw-c2-th, .cw-c2-p { position: relative; display: flex; align-items: center; justify-content: center; background: #FFFFFF;
-  border-right: 1.5px solid var(--line, #DCD5EC); }
-.cw-c2-e.r0 { border-top: 3px solid var(--ink); border-bottom: 1.5px solid var(--line, #DCD5EC); }
-.cw-c2-e.r1 { border-bottom: 3px solid var(--ink); }
-.cw-c2-th { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
-.cw-c2-p { border-bottom: 3px solid var(--ink); flex-direction: column; justify-content: flex-start; padding-top: 5px; }
-.cw-c2-p .cw-tn { font-size: 11.5px; }
-.cw-c2-e.first, .cw-c2-th.first, .cw-c2-p.first { border-left: 3px solid var(--ink); }
-.cw-c2-e.last, .cw-c2-th.last, .cw-c2-p.last { border-right: 3px solid var(--ink); }
-.cw-c2-th.lit { background: var(--yellow); }
-.cw-c2-e.mute .cw-tn { color: #B9B2CE; }
-.cw-c2-th.blank, .cw-c2-p.blank { background: repeating-linear-gradient(45deg, #F3EFFA 0 4px, #FFFFFF 4px 8px); }
-.cw-c2-th.ring, .cw-c2-p.ring { outline: 3px solid var(--pink); outline-offset: -3px; z-index: 2; }
-.cw-c2-sum { margin-top: 4px; }
 
 @media (max-width: 560px) {
   /* z's caption ends under z, where the window of the sideways scroll ends at beats 2 and 3. */
@@ -3776,7 +3843,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   };
 
   /* The roulette wheel: one slice per product with a probability above 0, in the order of the 24, clockwise from the
-     top; the pointer stays on top. W.spin(u, api, o) turns the wheel so that the pointer lands on u (0 to 1). */
+     top; the pointer stays on top. W.spin(u, api, o) turns the wheel so that the pointer lands on u (0 to 1). Wh.slices[a]
+     is product a's slice, Wh.icons[a] its icon (only on a slice wider than 0.2 rad). */
   var WHEEL_COLORS = ["#FFC736", "#FF8A2A", "#F2386F", "#7A3FE0", "#19B6E8", "#2F6BFF", "#2EC4B6"];
   K.Wheel = function (size) {
     var R = size / 2, Wh = { size: size }, wrap = el("div", "cw-wheelw");
@@ -3794,6 +3862,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     Wh.set = function (p) {
       while (rot.firstChild) rot.removeChild(rot.firstChild);
       Wh.slices = {};
+      Wh.icons = {};
       var cum = 0, ci = 0, r = R - 4;
       for (var a = 0; a < N; a++) {
         if (!(p[a] > 0)) continue;
@@ -3807,6 +3876,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
           var t = OB.svgEl("text", { x: m[0].toFixed(1), y: (m[1] + 7).toFixed(1), class: "cw-wic" });
           t.textContent = CW.ICONS[a];
           rot.appendChild(t);
+          Wh.icons[a] = t;
         }
         cum += p[a];
         ci++;
@@ -5587,8 +5657,8 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
            between -1 and 1), then the two numbers and the preferences roll to theirs, with no second computation.
          6 The numbers to learn: 24 x 2 + 2 x 24 = 96 flies into the row W, E under TABLE and E; 201,326,592 / 96 =
            2,097,152.
-       Left with Next from beat 6, the view hands over to scene 240 (handIn240() in cw-2policy.js), with the app's
-       numbers.
+       Next on beat 6 leads to card 235, "Picking actions" (cw-2d-pick.js), with no hand-off; until 2026-12-11 the
+       view handed over to scene 240 of cw-2policy.js.
 
    The grid keeps the columns of scene 202's table: the preferences' 24 columns of 34 px start 278 px from the left in
    every beat. Before beat 2, the states' 24 columns are 11 px and a column of 14 px follows them; from beat 2, the
@@ -5631,10 +5701,9 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       h.p.forEach(function (v, a) { if ((v === null) !== (TH[i][a] === null) || (v === null) !== (THT[i][a] === null)) console.error("cw-2c-stair: the blank cells of row " + i + " differ"); });
     });
   })();
-  /* The matrices' blocks for blockFly: W and E of whole numbers (beats 0 to 4), E of the data (scene 240). */
+  /* The matrices' blocks for blockFly: W and E of whole numbers (beats 0 to 4). */
   var MWT = { m: "W", rows: N, cols: 2, v: function (r, c) { return WT[c][r]; }, f: f0, o: RG.W };
   var MET = { m: "E", rows: 2, cols: N, v: function (r, c) { return ET[c][r]; }, f: f0, o: RG.E };
-  var ME = { m: "E", rows: 2, cols: N, v: function (r, c) { return IE[c][r]; } };
 
   function placer(g) {
     return function (e, row, col, rows, cols) {
@@ -5798,7 +5867,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
      element or a function that returns a rectangle; to is an element or a list of cells, hidden until the copy lands
      on the rectangle around them; o.hide is hidden as the copy leaves; o.clone flies a copy of from itself (a row of
      icons). Scene 230: the cross of 220 gives W to its small map, the small maps grow into their places in the
-     staircase; scene 240 (handIn240() in cw-2policy.js) takes E, z, theta and the icons from 230. */
+     staircase (until 2026-12-11 scene 240 of cw-2policy.js also took E, z, theta and the icons from 230 with it). */
   function blockFly(api, from, to, M, o) {
     o = o || {};
     var tos = Array.isArray(to) ? to : [to];
@@ -5864,7 +5933,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
     });
     return r > l ? { left: l, top: t, width: r - l, height: b - t } : { width: 0 };
   }
-  K.stair = { blockFly: blockFly, ME: ME };
+  K.stair = { blockFly: blockFly };
 
   /* The rectangle of W's cells in scene 220's copy (each of its rows spans 23 columns there, two of them shown). */
   function wRect(rows) {
@@ -6219,18 +6288,654 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
         api.at(2700, function () { if (OB.fx && OB.fx.burst) OB.fx.burst(P.sb.weN, "sparkle"); bump(P.C.x); });
       }
     },
-    /* Left with Next from the last beat: the view hands over to scene 240 (handIn240() in cw-2policy.js), which keeps E,
-       the example household's two numbers and its preferences. */
-    leave: function (api) {
-      var P = this.parts;
-      if (!P || api.beat !== L230.length - 1) { K.hand = null; return; }
-      K.handOut("stair", api.root, { lead: P.lead, z0: P.X.Z.r[0].el, e: P.X.E.el, th0: P.X.T.r[0].el, ic: P.X.icT.el, score: P.sb.el });
-    },
+    /* Next on the last beat leads to card 235 (cw-2d-pick.js): no hand-off. Until 2026-12-11 the view handed over to
+       scene 240 of cw-2policy.js (K.handOut("stair", ...)). */
+    leave: function () { K.hand = null; },
   });
 })();
 </script>
+<script>/* cw-2d-pick.js */
+/* cw-2d-pick.js: card 235 and scenes 240 to 270 of "Coupon of the Week" (main session, 2026-12-11), the section
+   "Using W and E to pick actions for the household", request CW.1 of ../../REQUESTS.md (Carlos, 2026-12-11): "So like
+   I need a slide deck that explains in detail and slowly how to pick an action using W and E from as household state.
+   And this should be like a section on its own just before you start doing the forward pass to learn W and E. ... We
+   take the household, then W comes in. From W we compute the representation. Then from the representation E comes in,
+   and then we compute from it the row of preferences for that household. Then from that household we apply the
+   softmax, and then that gives me the row of probabilities, and with the row of probabilities I create the roulette
+   and I spin the roulette to pick which coupon to send next." The section replaces the scenes 240 (cross 2 with the
+   probabilities) and 250 (the roulette) of cw-2policy.js.
+
+   235 The card "Picking actions" (kicker USING W AND E).
+   One board, the textbook cross of one household under the app's starting weights (CWD.init), shared by four scenes.
+   Each scene builds the board again and draws its beat k as step g = G0 + k of the chain (rest(P, g)); reached with
+   Next, a step plays its motion from the step before (MOTION[g]), so the first beat of a scene starts from the last
+   beat of the scene before and the scenes join without a cut, as on Old Bessie's page 2 from 700 to 740.
+   240 The household's representation (4 beats): 0 the example household in week 1 (its box: its habits and the dashed
+       slot ITS COUPON), its state of 24 numbers, its 4 habits lit one by one; 1 W comes in row by row, the representation's two cells wait; 2 the habits' rows of W
+       lit, NUMBER 1 and NUMBER 2 as sums, Guess, Compute; 3 1.10 and 1.80 fly into the representation.
+   250 The household's preferences (3 beats): 4 E comes in, one column per product, W dimmed, the row of preferences
+       empty and the habits' cells blank; 5 the preference for tiramisu: the two numbers, tiramisu's column of E,
+       Guess, Compute; 6 1.71 flies into its cell, then the other 19 come.
+   260 From preferences to probabilities (2 beats): 7 softmax, E dimmed: each preference flies down into its
+       probability, whose bar grows; 8 the highest preference, salmon, has the highest probability; the 20
+       probabilities add up to 1.
+   270 The roulette (3 beats): 9 the roulette, one slice per coupon, each slice carried out of its probability's bar,
+       Spin; 10 the wheel spins ("The roulette spins." until it stops) and stops on tiramisu, the ticket; 11 the
+       ticket flies into the household's box, onto the slot ITS COUPON.
+   The household is the example household of the page (CWD.EXAMPLE of the guided luck, K.EP), week 1: its state, the
+   luck u of its roulette and the coupon tiramisu are those of scene 110.
+
+   The grid: the state's 24 columns (9 px), W's row icons (14 px), the representation's 2 (34 px), a gap (22 px), the
+   products' 24 (32 px): 1,088 px. Rows: the heads (24 px), W's 24 rows (14, 22 x 11, 14), a gap (8), the state's
+   icons (14), the row of the state, the representation and the preferences (28), the captions, softmax (30), the
+   probabilities (34), their caption. E stands in W's last three rows with the products' icons above it, as in scene
+   230 (cw-2c-stair.js, whose matrix(), icons() and classes this file reuses). The household's box stands above its
+   state, left of W; the panel above E holds the worked lines and the roulette.
+
+   On a phone the board scrolls sideways (ob-hscroll) and each step brings its part into view (focus()); the worked
+   lines put their words above their numbers, the roulette and its ticket are smaller (cw-2d-pick.css). */
+(function () {
+  "use strict";
+  var OB = window.OB, CW = window.CW, D = window.CWD, K = OB.cw, el = OB.el;
+  if (!K || !K.EP || !K.Wheel) { console.error("cw-2d-pick: cw-0kit.js or cw-1game.js is missing"); return; }
+
+  var N = CW.N, W1 = K.EP.weeks[0], S1 = W1.s, A1 = W1.a, U1 = W1.u;
+  var IW = D.init.W, IE = D.init.E, POL = CW.policy(IW, IE, S1);
+  var Z = POL.z, TH = POL.theta, PR = POL.p;
+  var H1 = [], NON = [];
+  S1.forEach(function (b, j) { if (b) H1.push(j); else NON.push(j); });
+  var NC = NON.length, NM = K.name(A1);
+  var OTHERS = NON.filter(function (a) { return a !== A1; });
+  var BEST = NON[0], PMAX = 0;
+  NON.forEach(function (a) { if (PR[a] > PR[BEST]) BEST = a; PMAX = Math.max(PMAX, PR[a]); });
+  if (CW.pick(PR, U1) !== A1) console.error("cw-2d-pick: the roulette of week 1 does not pick the coupon of week 1");
+  if (K.HAB && K.HAB.join() !== H1.join()) console.error("cw-2d-pick: the habits of week 1 differ from the example household's");
+
+  /* A number in a product of a worked line: in parentheses when negative. A probability: two decimals, "<0.01" below
+     0.005 (a slice of the roulette all the same). */
+  var par = function (s) { return s.charAt(0) === "-" ? "(" + s + ")" : s; };
+  var pf = function (p) { return p < 0.005 ? "<0.01" : K.n2(p); };
+
+  /* The roulette: its size, and the middle of each coupon's slice (radians clockwise from the top, the wheel at rest). */
+  var WHEEL = 200, BARW = 25, MID = [];
+  (function () { var cum = 0; for (var a = 0; a < N; a++) { if (PR[a] > 0) { MID[a] = (cum + PR[a] / 2) * 2 * Math.PI; cum += PR[a]; } } })();
+
+  var C_S = 1, C_IC = 25, C_Z = 26, C_G = 28, C_T = 29;
+  var R_H = 1, R_W = 2, R_SIC = 27, R_ROW = 28, R_CAP = 29, R_SM = 30, R_P = 31, R_CAP2 = 32, R_IC = R_W + 19, R_E = R_W + 21;
+
+  function placer(g) {
+    return function (e, row, col, rows, cols) {
+      e.style.gridRow = row + (rows ? " / span " + rows : "");
+      e.style.gridColumn = col + (cols ? " / span " + cols : "");
+      g.appendChild(e);
+      return e;
+    };
+  }
+  function grow(api, e, d, dur) { e.classList.add("ob-hide"); api.show(e, true, { delay: d, dur: dur || 700 }); }
+  function bare(list, on) { list.forEach(function (e) { e.classList.toggle("ob-hide", !on); e.style.opacity = ""; }); }
+  function vis(list) { list.forEach(function (e) { e.style.visibility = ""; }); }
+  function bump(e) { if (OB.fx && OB.fx.bump) OB.fx.bump(e, 0.3, 360); }
+  function burst(e) { if (OB.fx && OB.fx.burst) OB.fx.burst(e, "sparkle"); }
+
+  /* A matrix of rows x n cells, as in scene 230 (cw-2c-stair.js): Mx.set(r, c, v) shows v in cell (r, c), a number in
+     its matrix's colour, "?" asked, "" empty, null blank (a habit's preference). */
+  function matrix(m, rows, n, tpl, cls, f) {
+    var Mx = { el: el("div", "cw-st-m " + cls), r: [], f: f || K.n2, o: null };
+    Mx.el.style.gridTemplateRows = tpl;
+    for (var r = 0; r < rows; r++) {
+      var row = { el: el("div", "cw-st-r" + (r === 0 ? " top" : "") + (r === rows - 1 ? " bot" : "")), c: [], n: [] };
+      row.el.style.gridTemplateColumns = "repeat(" + n + ", minmax(0, 1fr))";
+      for (var c = 0; c < n; c++) {
+        var cell = el("div", "cw-st-c" + (c === 0 ? " first" : "") + (c === n - 1 ? " last" : "")), t = el("span", "cw-tn", "");
+        cell.dataset.m = m;
+        cell.appendChild(t);
+        row.el.appendChild(cell);
+        row.c.push(cell);
+        row.n.push(t);
+      }
+      Mx.el.appendChild(row.el);
+      Mx.r.push(row);
+    }
+    Mx.set = function (r, c, v, fv) {
+      var cell = Mx.r[r].c[c], t = Mx.r[r].n[c], txt = v === null || v === "" ? "" : v === "?" ? "?" : (fv || Mx.f)(v);
+      if (t.textContent !== txt) t.textContent = txt;
+      cell.classList.toggle("blank", v === null);
+      K.paint(cell, m, typeof v === "number" ? v : null, Mx.o);
+    };
+    return Mx;
+  }
+  function icons(cls, small) {
+    var I = { el: el("div", "cw-st-icr " + cls), i: [] };
+    I.el.style.gridTemplateColumns = "repeat(24, minmax(0, 1fr))";
+    for (var a = 0; a < N; a++) {
+      var e = el("div", small ? "cw-st-sic" : "cw-st-ic", CW.ICONS[a]);
+      e.title = CW.NAMES[a];
+      I.el.appendChild(e);
+      I.i.push(e);
+    }
+    return I;
+  }
+
+  /* The household's box: HOUSEHOLD, WEEK 1, its habits as tiles, and ITS COUPON: a dashed slot "?" until step 11,
+     when the roulette's ticket lands in it. */
+  function household() {
+    var Hh = { el: el("div", "ob-box cw-pk-hh") };
+    Hh.el.appendChild(el("div", "cw-pk-hht", "HOUSEHOLD"));
+    Hh.el.appendChild(el("div", "cw-pk-hhw", "WEEK 1"));
+    Hh.el.appendChild(el("div", "cw-pk-hhl", "ITS HABITS"));
+    var hs = el("div", "cw-pk-habs");
+    Hh.hab = H1.map(function (j) { var t = el("div", "cw-pk-hab1", CW.ICONS[j]); t.title = CW.NAMES[j]; hs.appendChild(t); return t; });
+    Hh.el.appendChild(hs);
+    Hh.crow = el("div", "cw-pk-hhc");
+    Hh.clab = el("div", "cw-pk-hhl", "ITS COUPON");
+    Hh.crow.appendChild(Hh.clab);
+    var sw = el("div", "cw-pk-slotw");
+    Hh.slot = el("div", "cw-pk-slot", "?");
+    Hh.tk = K.ticket(A1, "cw-pk-tks");
+    sw.appendChild(Hh.slot);
+    sw.appendChild(Hh.tk);
+    Hh.crow.appendChild(sw);
+    Hh.el.appendChild(Hh.crow);
+    return Hh;
+  }
+  /* Steps 2 and 3: the household's two numbers, each the sum of its habits' numbers in one column of W. */
+  function numbersBox() {
+    var B = { el: el("div", "ob-box cw-fbox cw-pk-f cw-pk-fz") };
+    B.res = [0, 1].map(function (c) {
+      var terms = H1.map(function (j, i) { return (i ? "+ " : "") + par(K.wf(IW[c][j])); }).join(" ");
+      var line = OB.html("div", "cw-fnum", "<span class=\"cw-fword\">NUMBER " + (c + 1) + "</span> " + OB.tex(terms + " =\\;"));
+      var r = el("span", "ob-texn cw-fres", "?");
+      line.appendChild(r);
+      B.el.appendChild(line);
+      return r;
+    });
+    return B;
+  }
+  /* Steps 5 and 6: the preference for tiramisu, the two numbers times tiramisu's two numbers in E, added up. */
+  function prefBox() {
+    var B = { el: el("div", "ob-box cw-fbox cw-pk-f cw-pk-ft") };
+    var terms = par(K.n2(Z[0])) + " \\times " + par(K.wf(IE[A1][0])) + " + " + par(K.n2(Z[1])) + " \\times " + par(K.wf(IE[A1][1]));
+    var line = OB.html("div", "cw-fnum", "<span class=\"cw-fword\">THE PREFERENCE FOR <span class=\"cw-subic\">" + CW.ICONS[A1] + "</span></span> " +
+      OB.tex(terms + " =\\;"));
+    B.res = el("span", "ob-texn cw-fres", "?");
+    line.appendChild(B.res);
+    B.el.appendChild(line);
+    return B;
+  }
+  /* The probabilities: one framed row as a matrix's, each cell its number and a bar as long as its probability against
+     the largest; a habit's cell blank. */
+  function probs() {
+    var M = { el: el("div", "cw-st-m cw-pk-pm"), c: [], n: [], bar: [] };
+    M.el.style.gridTemplateRows = "28px";
+    var row = el("div", "cw-st-r top bot");
+    row.style.gridTemplateColumns = "repeat(" + N + ", minmax(0, 1fr))";
+    for (var a = 0; a < N; a++) {
+      var cell = el("div", "cw-st-c" + (a === 0 ? " first" : "") + (a === N - 1 ? " last" : "")), t = el("span", "cw-tn", ""), b = null;
+      if (S1[a]) cell.classList.add("blank");
+      else {
+        t.textContent = pf(PR[a]);
+        b = el("i", "cw-pk-bar");
+        b.style.width = barW(a) + "px";
+        cell.appendChild(b);
+      }
+      cell.insertBefore(t, cell.firstChild);
+      row.appendChild(cell);
+      M.c.push(cell);
+      M.n.push(t);
+      M.bar.push(b);
+    }
+    M.el.appendChild(row);
+    return M;
+  }
+  function barW(a) { return (BARW * PR[a] / PMAX).toFixed(1); }
+
+  /* The board of the four scenes. */
+  function board(root) {
+    root.classList.add("cw-root");
+    var P = {};
+    P.lead = K.lead(root);
+    var st = el("div", "cw-pk-stage"), wrap = el("div", "cw-pk-w ob-hscroll"), g = el("div", "cw-pk-g"), put = placer(g);
+    wrap.appendChild(g);
+    st.appendChild(wrap);
+    root.appendChild(st);
+    var X = P.X = { el: wrap, g: g };
+
+    // The household's box above its state; the state, its icons, its caption.
+    X.hh = household();
+    put(X.hh.el, R_W, C_S, N, N);
+    X.S = matrix("S", 1, N, "22px", "s", String);
+    S1.forEach(function (b, j) { X.S.set(0, j, b); });
+    put(X.S.el, R_ROW, C_S, 1, N);
+    X.sic = icons("s", true);
+    put(X.sic.el, R_SIC, C_S, 1, N);
+    X.capS = put(el("div", "cw-cap cw-st-cap", "STATE"), R_CAP, C_S, 1, N);
+
+    // W, its row icons, 1 and 2 over its columns, its name; the representation under it.
+    X.W = matrix("W", N, 2, "repeat(24, 11px)", "w", K.wf);
+    for (var j = 0; j < N; j++) for (var c = 0; c < 2; c++) X.W.set(j, c, IW[c][j]);
+    put(X.W.el, R_W, C_Z, N, 2);
+    X.ric = [];
+    for (var jj = 0; jj < N; jj++) {
+      var ri = put(el("div", "cw-st-ric" + (jj === 0 ? " f" : jj === N - 1 ? " l" : ""), CW.ICONS[jj]), R_W + jj, C_IC);
+      ri.title = CW.NAMES[jj];
+      X.ric.push(ri);
+    }
+    X.wh = [put(el("div", "cw-cxh", "1"), R_H, C_Z), put(el("div", "cw-cxh", "2"), R_H, C_Z + 1)];
+    X.nameW = put(K.tag("W", null, "cw-st-wname"), R_H, 1, 1, C_IC);
+    X.Z = matrix("Z", 1, 2, "22px", "z");
+    put(X.Z.el, R_ROW, C_Z, 1, 2);
+    X.capZ = put(el("div", "cw-cap cw-st-cap", "REPRESENTATION"), R_CAP, C_IC, 1, 4);
+    X.wEls = [X.W.el, X.nameW].concat(X.wh, X.ric);
+
+    // E, the products' icons above it (a habit's marked), 1 and 2 left of its rows, its name; the preferences.
+    X.icT = icons("t");
+    H1.forEach(function (h) { X.icT.i[h].classList.add("cw-pk-hab"); });
+    put(X.icT.el, R_IC, C_T, 2, N);
+    X.E = matrix("E", 2, N, "15px 15px", "e", K.wf);
+    for (var a = 0; a < N; a++) for (var r = 0; r < 2; r++) X.E.set(r, a, IE[a][r]);
+    put(X.E.el, R_E, C_T, 3, N);
+    X.eh = put(el("div", "cw-st-eh"), R_E, C_G, 3, 1);
+    X.eh.appendChild(el("div", "cw-cxh", "1"));
+    X.eh.appendChild(el("div", "cw-cxh", "2"));
+    X.nameE = put(K.tag("E", null, "cw-st-ename"), R_IC, C_G, 2, 1);
+    X.eEls = [X.E.el, X.eh, X.nameE];
+    X.T = matrix("T", 1, N, "22px", "t");
+    put(X.T.el, R_ROW, C_T, 1, N);
+    X.capT = put(el("div", "cw-cap cw-st-cap", "PREFERENCES"), R_CAP, C_T, 1, N);
+
+    // Softmax, the probabilities, their caption and their sum.
+    X.sm = put(el("div", "cw-pk-sm"), R_SM, C_T, 1, N);
+    X.sm.appendChild(el("i", "cw-pk-dn"));
+    X.sm.appendChild(el("span", "cw-pk-smp", "SOFTMAX"));
+    X.sm.appendChild(el("i", "cw-pk-dn"));
+    X.Pm = probs();
+    put(X.Pm.el, R_P, C_T, 1, N);
+    X.cap2 = put(el("div", "cw-pk-cap2"), R_CAP2, C_T, 1, N);
+    X.capP = el("div", "cw-cap cw-st-cap", "PROBABILITIES");
+    X.sum = el("span", "cw-pk-sum", "THE " + NC + " ADD UP TO 1");
+    X.cap2.appendChild(X.capP);
+    X.cap2.appendChild(X.sum);
+
+    // The panel above E: the two worked lines, the roulette and the ticket.
+    var pan = put(el("div", "cw-pk-pan"), R_H, C_T, R_IC - R_H, N);
+    P.B = numbersBox();
+    P.F = prefBox();
+    pan.appendChild(P.B.el);
+    pan.appendChild(P.F.el);
+    P.R = el("div", "cw-pk-roul");
+    P.Wh = K.Wheel(WHEEL);
+    P.Wh.set(PR);
+    var svg = P.Wh.el.querySelector("svg");
+    svg.insertBefore(OB.svgEl("circle", { cx: P.Wh.cx, cy: P.Wh.cy, r: WHEEL / 2 - 4, class: "cw-pk-wbg" }), P.Wh.rot);
+    P.R.appendChild(P.Wh.el);
+    P.tk = K.ticket(A1, "big");
+    P.R.appendChild(P.tk);
+    pan.appendChild(P.R);
+    P.scol = [];
+    NON.forEach(function (b) { P.scol[b] = P.Wh.slices[b] ? P.Wh.slices[b].getAttribute("fill") : ""; });
+
+    // What the motions hide with style.visibility, shown again by rest().
+    P.touch = [X.Z.r[0].n[0], X.Z.r[0].n[1], X.T.r[0].n[A1], P.tk, X.hh.tk].concat(X.Pm.n);
+
+    X.scrolls = function () { return wrap.scrollWidth > wrap.clientWidth + 1; };
+    /* On a phone: element e in view near the right edge, or (left) near the left edge. */
+    X.focusEl = function (e, left) {
+      if (!X.scrolls()) return;
+      var wr = wrap.getBoundingClientRect(), cr = e.getBoundingClientRect();
+      wrap.scrollLeft = Math.max(0, wrap.scrollLeft + (left ? cr.left - wr.left - 8 : cr.right - wr.right + 24));
+    };
+    return P;
+  }
+
+  /* The outlines. litS: the habits' 1s in the state and their icons. litW: habit j's row of W and its icon. litZE: the
+     two numbers, tiramisu's column of E and its icon. */
+  function litS(X, on) {
+    H1.forEach(function (j) { X.S.r[0].c[j].classList.toggle("cw-mlit", on); X.sic.i[j].classList.toggle("lit", on); });
+  }
+  /* A habit's row of W is lit as a whole (a frame around its two cells, cw-pk-rlit): cw-mlit's inner line would fill
+     its cells of 11 px. */
+  function litW(X, j, on) {
+    X.W.r[j].el.classList.toggle("cw-pk-rlit", on);
+    X.ric[j].classList.toggle("lit", on);
+  }
+  function litZE(X, on) {
+    X.Z.r[0].c.forEach(function (c) { c.classList.toggle("cw-mlit", on); });
+    X.E.r.forEach(function (row) { row.c[A1].classList.toggle("cw-mlit", on); });
+    X.icT.i[A1].classList.toggle("lit", on);
+  }
+  /* The matrices that stepped back: their opacity falls to 0.3 over 0.6 s (class cw-pk-dim at rest). */
+  function dimIn(api, list, delay) {
+    list.forEach(function (e) { e.classList.remove("cw-pk-dim"); e.style.opacity = ""; });
+    api.at(delay || 0, function () {
+      api.animate(600, function (p) { list.forEach(function (e) { e.style.opacity = (1 - 0.7 * p).toFixed(3); }); },
+        function () { list.forEach(function (e) { e.style.opacity = ""; e.classList.add("cw-pk-dim"); }); });
+    });
+  }
+
+  /* Step g at rest: what every way into a beat shows, and where a motion ends. */
+  function rest(P, g) {
+    var X = P.X, Hh = X.hh;
+    vis(P.touch);
+    // The parts on the board at step g.
+    bare([Hh.el, X.S.el, X.sic.el, X.capS, Hh.crow, Hh.clab].concat(Hh.hab), true);
+    bare(X.wEls.concat(X.W.r.map(function (r) { return r.el; }), [X.Z.el, X.capZ]), g >= 1);
+    bare(X.eEls.concat(X.icT.i, [X.icT.el, X.T.el, X.capT]), g >= 4);
+    bare([X.sm, X.Pm.el, X.cap2, X.capP], g >= 7);
+    bare([X.sum], g >= 8);
+    bare([Hh.slot], g < 11);
+    bare([Hh.tk], g >= 11);
+    bare([P.B.el], g === 2 || g === 3);
+    bare([P.F.el], g === 5 || g === 6);
+    bare([P.R, P.Wh.el], g >= 9);
+    bare([P.tk], g === 10);
+    X.wEls.forEach(function (e) { e.classList.toggle("cw-pk-dim", g >= 4); });
+    X.eEls.forEach(function (e) { e.classList.toggle("cw-pk-dim", g >= 7); });
+
+    // The numbers: the representation asked until step 3; the preferences empty until 5 (tiramisu's asked at 5).
+    for (var c = 0; c < 2; c++) X.Z.set(0, c, g >= 3 ? Z[c] : "?");
+    for (var a = 0; a < N; a++) X.T.set(0, a, S1[a] ? null : g >= 6 ? TH[a] : g === 5 && a === A1 ? "?" : "");
+    P.B.res.forEach(function (r, i) { r.textContent = g >= 3 ? K.n2(Z[i]) : "?"; r.classList.toggle("done", g >= 3); });
+    P.F.res.textContent = g >= 6 ? K.n2(TH[A1]) : "?";
+    P.F.res.classList.toggle("done", g >= 6);
+    NON.forEach(function (b) {
+      var bar = X.Pm.bar[b];
+      bar.style.width = barW(b) + "px";
+      bar.style.background = g >= 9 ? P.scol[b] : "";
+    });
+
+    // The outlines and rings.
+    litS(X, g <= 3);
+    H1.forEach(function (j) { litW(X, j, g === 2 || g === 3); });
+    litZE(X, g === 5);
+    X.T.r[0].c[A1].classList.toggle("ring", g === 5);
+    X.T.r[0].c[BEST].classList.toggle("ring", g === 8);
+    X.Pm.c.forEach(function (cell, b) { cell.classList.toggle("ring", (g === 8 && b === BEST) || (g >= 10 && b === A1)); });
+
+    // The roulette: still at step 9, on tiramisu from step 10.
+    Object.keys(P.Wh.slices).forEach(function (k) { P.Wh.slices[k].style.opacity = ""; });
+    Object.keys(P.Wh.icons || {}).forEach(function (k) { P.Wh.icons[k].style.opacity = ""; });
+    if (g >= 10) { P.Wh.rest(U1); P.Wh.lit(A1); } else { P.Wh.turn(0); P.Wh.lit(-1); }
+  }
+
+  /* On a phone the board scrolls sideways: the state, W and the representation at steps 0 to 3 and 11, the
+     representation and E at 4, the worked line at 5 and 6, the probabilities from salmon's at 7 and 8, the roulette at
+     9 and 10. A beat that shows the left end sets it itself, since a scroll stays when Back returns. */
+  function focus(P, g) {
+    var X = P.X;
+    if (!X.scrolls()) return;
+    X.el.scrollLeft = 0;
+    if (g === 2 || g === 3) X.focusEl(X.ric[0], true);
+    else if (g === 4) X.focusEl(X.Z.el, true);
+    else if (g === 5 || g === 6) X.focusEl(P.F.res);
+    else if (g === 7 || g === 8) X.focusEl(X.Pm.c[BEST], true);
+    else if (g === 9 || g === 10) X.focusEl(P.Wh.el, true);
+  }
+
+  /* A chip of colour col flies from element from to the point pt() (px in the window), shrinking on the way; it goes
+     when it lands. */
+  function chip(api, from, pt, col, delay, dur) {
+    api.at(delay, function () {
+      var a = from.getBoundingClientRect(), b = pt();
+      if (!a.width || !b) return;
+      var c = el("div", "cw-pk-chip");
+      c.style.background = col;
+      document.body.appendChild(c);
+      var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, w0 = Math.max(a.width, 10), h0 = Math.max(a.height, 8);
+      function at(p) {
+        var w = w0 + (12 - w0) * p, h = h0 + (12 - h0) * p, x = x0 + (b.x - x0) * p, y = y0 + (b.y - y0) * p - Math.sin(Math.PI * p) * 46;
+        c.style.left = (x - w / 2).toFixed(1) + "px";
+        c.style.top = (y - h / 2).toFixed(1) + "px";
+        c.style.width = w.toFixed(1) + "px";
+        c.style.height = h.toFixed(1) + "px";
+      }
+      at(0);
+      api.animate(dur, at, function () { if (c.parentNode) c.parentNode.removeChild(c); });
+    });
+  }
+  /* The middle of coupon a's slice in the window, the wheel at rest. */
+  function slicePt(P, a) {
+    return function () {
+      var svg = P.Wh.el.querySelector("svg"), r = svg.getBoundingClientRect(), s = r.width / WHEEL, rr = (WHEEL / 2 - 4) * 0.6;
+      if (!r.width) return null;
+      return { x: r.left + (P.Wh.cx + rr * Math.sin(MID[a])) * s, y: r.top + (P.Wh.cy - rr * Math.cos(MID[a])) * s };
+    };
+  }
+  function growBar(api, bar, w) {
+    api.animate(450, function (p) { bar.style.width = (w * p).toFixed(1) + "px"; }, function () { bar.style.width = w + "px"; });
+  }
+
+  /* The motions: step g reached with Next plays from the look of step g - 1 to rest(P, g), already set. */
+  var MOTION = [
+    // 0: the household's box, its state and the state's icons come in; the habits light one by one, each with its tile.
+    function (P, api) {
+      var X = P.X;
+      grow(api, X.hh.el, 150, 600);
+      X.hh.hab.forEach(function (t, i) { grow(api, t, 450 + 120 * i, 400); });
+      grow(api, X.sic.el, 700, 500);
+      grow(api, X.S.el, 800, 600);
+      grow(api, X.capS, 1200, 500);
+      litS(X, false);
+      H1.forEach(function (j, i) {
+        api.at(1600 + 300 * i, function () {
+          X.S.r[0].c[j].classList.add("cw-mlit");
+          X.sic.i[j].classList.add("lit");
+          bump(X.S.r[0].n[j]);
+          bump(X.hh.hab[i]);
+        });
+      });
+    },
+    // 1: W comes in, its rows one after the other; the representation's two cells wait under it.
+    function (P, api) {
+      var X = P.X;
+      grow(api, X.nameW, 200, 500);
+      grow(api, X.W.el, 300, 400);
+      X.wh.forEach(function (e) { grow(api, e, 450, 400); });
+      X.W.r.forEach(function (row, j) { grow(api, row.el, 450 + 45 * j, 350); });
+      X.ric.forEach(function (e, j) { grow(api, e, 450 + 45 * j, 350); });
+      grow(api, X.Z.el, 1700, 500);
+      grow(api, X.capZ, 1900, 500);
+    },
+    // 2: the habits' rows of W light one by one; the box of the two numbers.
+    function (P, api) {
+      var X = P.X;
+      H1.forEach(function (j, i) {
+        litW(X, j, false);
+        api.at(250 + 400 * i, function () { litW(X, j, true); bump(X.ric[j]); });
+      });
+      grow(api, P.B.el, 1900, 600);
+    },
+    // 3, Compute: the two sums, then each flies into the representation.
+    function (P, api) {
+      var X = P.X;
+      [0, 1].forEach(function (c) {
+        P.B.res[c].textContent = "?";
+        P.B.res[c].classList.remove("done");
+        X.Z.set(0, c, "?");
+        api.at(250 + 150 * c, function () { P.B.res[c].textContent = K.n2(Z[c]); P.B.res[c].classList.add("done"); bump(P.B.res[c]); });
+        K.flyKeep(api, P.B.res[c], X.Z.r[0].n[c], { delay: 800 + 350 * c, dur: 1100, arc: 30, land: function () { X.Z.set(0, c, Z[c]); } });
+      });
+    },
+    // 4: the box goes; W steps back; the products' icons, E, its heads and name, the empty row of preferences come.
+    function (P, api) {
+      var X = P.X;
+      P.B.el.classList.remove("ob-hide");
+      api.fade(P.B.el, false, { dur: 400 });
+      litS(X, true);
+      H1.forEach(function (j) { litW(X, j, true); });
+      api.at(300, function () { litS(X, false); H1.forEach(function (j) { litW(X, j, false); }); });
+      dimIn(api, X.wEls, 300);
+      X.icT.i.forEach(function (e, a) { grow(api, e, 500 + 25 * a, 400); });
+      grow(api, X.E.el, 1000, 700);
+      grow(api, X.nameE, 1200, 500);
+      grow(api, X.eh, 1300, 500);
+      grow(api, X.T.el, 1800, 600);
+      grow(api, X.capT, 2100, 500);
+    },
+    // 5: the two numbers, tiramisu's column of E and its icon light; tiramisu's preference is asked; the box comes.
+    function (P, api) {
+      var X = P.X;
+      litZE(X, false);
+      X.T.r[0].c[A1].classList.remove("ring");
+      X.T.set(0, A1, "");
+      api.at(250, function () { X.Z.r[0].c.forEach(function (c) { c.classList.add("cw-mlit"); }); bump(X.Z.r[0].n[0]); bump(X.Z.r[0].n[1]); });
+      api.at(750, function () { litZE(X, true); bump(X.icT.i[A1]); });
+      api.at(1250, function () { X.T.r[0].c[A1].classList.add("ring"); X.T.set(0, A1, "?"); bump(X.T.r[0].n[A1]); });
+      grow(api, P.F.el, 1500, 600);
+    },
+    // 6, Compute: 1.71 flies into its cell; the outlines go; the other preferences come one by one.
+    function (P, api) {
+      var X = P.X;
+      P.F.res.textContent = "?";
+      P.F.res.classList.remove("done");
+      NON.forEach(function (a) { X.T.set(0, a, a === A1 ? "?" : ""); });
+      litZE(X, true);
+      X.T.r[0].c[A1].classList.add("ring");
+      api.at(250, function () { P.F.res.textContent = K.n2(TH[A1]); P.F.res.classList.add("done"); bump(P.F.res); });
+      K.flyKeep(api, P.F.res, X.T.r[0].n[A1], { delay: 800, dur: 1100, arc: 30, land: function () { X.T.set(0, A1, TH[A1]); } });
+      api.at(2000, function () { litZE(X, false); X.T.r[0].c[A1].classList.remove("ring"); });
+      OTHERS.forEach(function (a, i) { api.at(2200 + 70 * i, function () { X.T.set(0, a, TH[a]); bump(X.T.r[0].n[a]); }); });
+    },
+    // 7: the box goes, E steps back; softmax; each preference flies down into its probability, whose bar grows.
+    function (P, api) {
+      var X = P.X;
+      P.F.el.classList.remove("ob-hide");
+      api.fade(P.F.el, false, { dur: 400 });
+      dimIn(api, X.eEls, 300);
+      grow(api, X.sm, 400, 500);
+      grow(api, X.Pm.el, 700, 500);
+      NON.forEach(function (a, i) {
+        var d = 1100 + 80 * i;
+        X.Pm.n[a].style.visibility = "hidden";
+        X.Pm.bar[a].style.width = "0px";
+        K.flyKeep(api, X.T.r[0].n[a], X.Pm.n[a], { delay: d, dur: 700, arc: 0 });
+        api.at(d + 700, function () { growBar(api, X.Pm.bar[a], +barW(a)); });
+      });
+      grow(api, X.cap2, 1100 + 80 * NC + 500, 500);
+    },
+    // 8: the highest preference and the highest probability ringed; the sum.
+    function (P, api) {
+      var X = P.X;
+      X.T.r[0].c[BEST].classList.remove("ring");
+      X.Pm.c[BEST].classList.remove("ring");
+      api.at(250, function () { X.T.r[0].c[BEST].classList.add("ring"); bump(X.T.r[0].n[BEST]); });
+      api.at(850, function () { X.Pm.c[BEST].classList.add("ring"); bump(X.Pm.n[BEST]); });
+      grow(api, X.sum, 1500, 500);
+    },
+    // 9: the empty wheel; one chip per coupon leaves its bar, which takes the slice's colour, and its slice appears.
+    function (P, api) {
+      var X = P.X;
+      grow(api, P.R, 150, 10);
+      grow(api, P.Wh.el, 200, 500);
+      NON.forEach(function (a, i) {
+        var d = 800 + 95 * i, s = P.Wh.slices[a], ic = P.Wh.icons ? P.Wh.icons[a] : null;
+        X.Pm.bar[a].style.background = "";
+        s.style.opacity = "0";
+        if (ic) ic.style.opacity = "0";
+        api.at(d, function () { X.Pm.bar[a].style.background = P.scol[a]; });
+        chip(api, X.Pm.bar[a], slicePt(P, a), P.scol[a], d, 650);
+        api.at(d + 600, function () {
+          api.animate(250, function (p) { s.style.opacity = p.toFixed(3); if (ic) ic.style.opacity = p.toFixed(3); },
+            function () { s.style.opacity = ""; if (ic) ic.style.opacity = ""; });
+        });
+      });
+    },
+    // 10, Spin: the wheel turns and stops on tiramisu; its probability ringed; the ticket.
+    function (P, api) {
+      var X = P.X;
+      P.Wh.turn(0);
+      P.Wh.lit(-1);
+      X.Pm.c[A1].classList.remove("ring");
+      P.Wh.spin(U1, api, { delay: 200, dur: 3600 });
+      api.at(3800, function () { P.Wh.lit(A1); X.Pm.c[A1].classList.add("ring"); bump(X.Pm.n[A1]); });
+      api.at(3850, function () { P.Wh.rest(U1); });
+      grow(api, P.tk, 3900, 600);
+      api.at(3900, function () { burst(P.tk); });
+    },
+    // 11: the ticket flies into the household's box.
+    function (P, api) {
+      var X = P.X;
+      P.tk.classList.remove("ob-hide");
+      X.hh.slot.classList.remove("ob-hide");
+      K.move(api, P.tk, X.hh.tk, 300, 1300);
+      api.at(1550, function () { api.fade(X.hh.slot, false, { dur: 250 }); });
+      api.at(1650, function () { burst(X.hh.tk); });
+      api.at(1700, function () { P.tk.classList.add("ob-hide"); P.tk.style.visibility = ""; });
+    },
+  ];
+
+  var L = [
+    "The example household in week 1. Its state: 24 numbers, a 1 for each of its " + H1.length + " habits.",
+    "\\(W\\) comes in, with the app's starting weights. It turns the state's 24 numbers into 2, the representation.",
+    "Each number adds up the rows of the " + H1.length + " habits in one column of \\(W\\). Guess both, then press Compute.",
+    "The household's representation: " + K.n2(Z[0]) + " and " + K.n2(Z[1]) + ". Two numbers in place of 24.",
+    "Then \\(E\\) comes in: one column of 2 numbers per product. The " + H1.length + " habits get no preference, since they get no coupon.",
+    "The preference for " + NM + ": the two numbers times " + NM + "'s two numbers in \\(E\\), added up. Guess, then press Compute.",
+    K.n2(TH[A1]) + ". The other preferences come the same way, each from the same two numbers and its own column of \\(E\\).",
+    "Softmax turns the preferences into probabilities, one per coupon, as for Old Bessie.",
+    "The higher the preference, the higher the probability: " + K.name(BEST) + ", " + K.n2(TH[BEST]) + ", gets " + K.n2(PR[BEST]) +
+      ". The " + NC + " probabilities add up to 1.",
+    "The roulette: one slice per coupon, as wide as its probability. Press Spin.",
+    "The roulette picks this week's coupon: " + NM + ", whose probability is " + K.n2(PR[A1]) + ".",
+    "The app sends the household a coupon for " + NM + ". Next week the same steps start from its new state.",
+  ];
+  var NEXT = { 2: "Compute", 5: "Compute", 9: "Spin" };
+  /* Step 10 reached with Next: the lead names the coupon only once the wheel stops. */
+  var SPIN = "The roulette spins.";
+  if (MOTION.length !== L.length) console.error("cw-2d-pick: " + MOTION.length + " motions for " + L.length + " steps");
+
+  /* 235. The card: 24 numbers, W, 2 numbers, E, a coupon. */
+  function arrowWith(m) {
+    var w = el("span", "cw-pk-carr");
+    w.appendChild(K.tag(m, null, "cw-pk-ctag"));
+    w.appendChild(el("span", "cw-czarr"));
+    return w;
+  }
+  OB.scene({
+    key: "pick-card", order: 235, title: "Picking actions",
+    card: { kicker: "USING W AND E", title: "Picking actions", line: "From one household's state to its coupon of the week: W, E, softmax, the roulette.", van: false },
+    build: function (root) {
+      var road = root.querySelector(".road");
+      if (!road) return;
+      var b = el("div", "cw-pk-road drive");
+      b.appendChild(el("span", "cw-cz24", "24"));
+      b.appendChild(arrowWith("W"));
+      b.appendChild(el("span", "cw-cz2", "2"));
+      b.appendChild(arrowWith("E"));
+      var t = K.ticket(null, "cw-pk-ctk");
+      t.querySelector(".cw-tk-ic").textContent = "?";
+      var nm = t.querySelector(".cw-tk-nm");
+      if (nm) t.removeChild(nm);
+      b.appendChild(t);
+      road.appendChild(b);
+    },
+  });
+
+  /* 240 to 270: one board, step g = g0 + k. */
+  function stage(key, order, title, g0, n) {
+    OB.scene({
+      key: key, order: order, title: title, beats: n,
+      build: function (root) { this.parts = board(root); },
+      beat: function (k, api) {
+        var P = this.parts, g = g0 + k, live = K.live(api, k);
+        rest(P, g);
+        focus(P, g);
+        if (live && g === 10) {
+          K.say(P.lead, SPIN, api);
+          api.at(3800, function () { K.say(P.lead, L[g], api); });
+        } else K.say(P.lead, L[g], api);
+        if (live) MOTION[g](P, api);
+        if (NEXT[g]) api.nextLabel(NEXT[g]);
+      },
+    });
+  }
+  stage("pick-rep", 240, "The household's representation", 0, 4);
+  stage("pick-pref", 250, "The household's preferences", 4, 3);
+  stage("probabilities", 260, "From preferences to probabilities", 7, 2);
+  stage("roulette", 270, "The roulette", 9, 3);
+})();
+</script>
 <script>/* cw-2policy.js */
-/* cw-2policy.js: the policy, scenes 200 to 299 of "Coupon of the Week" (main session, 2026-11-18). The policy is a
+/* cw-2policy.js: the policy, card 200 and scene 220 of "Coupon of the Week" (main session, 2026-11-18). The policy is a
    chain, drawn in weekend 2's textbook cross (Carlos, 2026-11-18: "The row describing the household, then the matrix
    W, then the matrix E. In that way, the household representation becomes a two-dimensional representation, and then
    that two-dimensional representation becomes then a vector of bets over the products. And then the softmax converts
@@ -6267,16 +6972,14 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
        Left with Next from beat 6, the view hands over to scene 230 (cw-2c-stair.js). Until the evening of 2026-11-20
        the scene had 11 beats: after the map, a cross 2 (the two numbers, E 2 x 24, the preferences) with tiramisu's
        preference and the count of the 96 numbers; those moved to scene 230.
-   240 From preferences to probabilities (2 beats): reached with Next from 230's last beat, 230's E, the example
-       household's two numbers and preferences and the coupons' icons fly into cross 2 (handIn240()); the probabilities
-       under the preferences; the sum 1
-   250 The roulette (3 beats): the wheel; the spin samples tiramisu; week 2 starts from a new state
+   (230 is cw-2c-stair.js; card 235 and scenes 240 to 270, "Using W and E to pick actions for the household", are
+   cw-2d-pick.js since 2026-12-11. Until then this file drew 240, cross 2 with the probabilities under the preferences,
+   and 250, the roulette.)
 
-   The crosses are wider than a phone: there they scroll sideways (class ob-hscroll; the walk does not count their
-   hidden part as text that leaves the window), and draw no arrows; scene 220's cross opens at its left end (the state,
-   W and the two numbers) and moves to the map at beat 6, cross 2 opens at the column of the coupon in focus. Every
-   number of scenes 240 and 250 is computed from CWD.init (the starting weights) and the example household's week 1 and
-   week 2 (cw-1game.js keeps its episode in OB.cw.EP); scene 220's from K.teach. Every cell carries its matrix's colour
+   Scene 220's cross is wider than a phone: there it scrolls sideways (class ob-hscroll; the walk does not count its
+   hidden part as text that leaves the window), and draws no arrows; it opens at its left end (the state, W and the two
+   numbers) and moves to the map at beat 6. Every number of scene 220 is computed from K.teach and the example
+   household's week 1 (cw-1game.js keeps its episode in OB.cw.EP). Every cell carries its matrix's colour
    from its first appearance (K.paint, cw-0kit.js; Carlos, 2026-11-20: "use now colors for each of these matrices
    throughout the whole visualization"): the states turquoise, W raspberry, the households' two numbers violet, E
    orange, the preferences blue, the stronger the larger the number; the whole numbers of K.teach on their own ranges
@@ -6286,10 +6989,7 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   var OB = window.OB, CW = window.CW, D = window.CWD, K = OB.cw, el = OB.el;
   if (!K || !K.EP || !K.ex || !K.teach) { console.error("cw-2policy: cw-0kit.js, cw-1game.js, cw-2a-teach.js or cw-2b-e24.js is missing"); return; }
 
-  var EP = K.EP, HAB = K.HAB, W1 = EP.weeks[0], W2 = EP.weeks[1], A1 = W1.a;
-  var IW = D.init.W, IE = D.init.E;
-  var POL1 = CW.policy(IW, IE, W1.s), POL2 = CW.policy(IW, IE, W2.s);
-  var NC = CW.N - HAB.length;
+  var W1 = K.EP.weeks[0];
   /* A number in a product of a worked line: in parentheses when negative. */
   var par = function (s) { return s.charAt(0) === "-" ? "(" + s + ")" : s; };
 
@@ -6307,79 +7007,6 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
   });
 
 
-  /* A grid's placer: e at row, col (1-based), spanning rows x cols. */
-  function placer(g) {
-    return function (e, row, col, rows, cols) {
-      e.style.gridRow = row + (rows ? " / span " + rows : "");
-      e.style.gridColumn = col + (cols ? " / span " + cols : "");
-      g.appendChild(e);
-      return e;
-    };
-  }
-  function scroller(wrap) { return function () { return wrap.scrollWidth > wrap.clientWidth + 1; }; }
-
-  /* Cross 2, the household's two numbers times E (and the probabilities under the preferences): the two numbers on the
-     left, their caption REPRESENTATION under them; E above the preferences, one row per number and one column per
-     product, its column the product's two numbers; the preferences where they cross; the probabilities in the row
-     under the preferences, the words PREFERENCES and PROBABILITIES right of their rows. The icons head E's columns; 1
-     and 2 head the two numbers and E's rows in the empty corner. A grid of 29 columns (E's name, the two numbers, E's
-     row heads, the 24 products, the words) and 6 rows (the icons, E's two rows, the heads of the two numbers, the two
-     numbers and the preferences, the probabilities). The habits' preferences and probabilities are blank: a habit gets
-     no coupon. */
-  function cross2(state, pol) {
-    var N = CW.N, Y = { ic: [], e: [[], []], en: [[], []], zh: [], eh: [], z: [], th: [], thn: [], p: [], bars: [], hab: [] };
-    var wrap = el("div", "cw-cxw ob-hscroll"), g = el("div", "cw-cx2"), put = placer(g);
-    wrap.appendChild(g);
-    Y.el = wrap;
-    state.forEach(function (b, a) { if (b) Y.hab.push(a); });
-    for (var c = 0; c < 2; c++) {
-      Y.eh.push(put(el("div", "cw-cxh", String(c + 1)), 2 + c, 4));
-      Y.zh.push(put(el("div", "cw-cxh b", String(c + 1)), 4, 2 + c));
-      var x = put(el("div", "cw-cxz"), 5, 2 + c), zn = el("span", "cw-zn", K.n2(pol.z[c]));
-      K.paint(x, "Z", pol.z[c]);
-      x.appendChild(zn);
-      Y.z.push({ x: x, n: zn });
-    }
-    for (var a = 0; a < N; a++) {
-      var hab = !!state[a], ends = (a === 0 ? " first" : "") + (a === N - 1 ? " last" : "");
-      var ic = put(el("div", "cw-c2-ic" + (hab ? " hab" : ""), CW.ICONS[a]), 1, 5 + a);
-      ic.title = CW.NAMES[a];
-      Y.ic.push(ic);
-      for (var r = 0; r < 2; r++) {
-        var ec = put(el("div", "cw-c2-e r" + r + ends), 2 + r, 5 + a), en = el("span", "cw-tn", K.wf(IE[a][r]));
-        K.paint(ec, "E", IE[a][r]);
-        ec.appendChild(en);
-        Y.e[r].push(ec);
-        Y.en[r].push(en);
-      }
-      var tc = put(el("div", "cw-c2-th" + ends + (hab ? " blank" : "")), 5, 5 + a), tn = el("span", "cw-tn", hab ? "" : K.n2(pol.theta[a]));
-      if (!hab) K.paint(tc, "T", pol.theta[a]);
-      tc.appendChild(tn);
-      Y.th.push(tc);
-      Y.thn.push(tn);
-      var pc = put(el("div", "cw-c2-p" + ends + (hab ? " blank" : "")), 6, 5 + a);
-      var pn = el("span", "cw-tn", hab ? "" : K.n2(pol.p[a])), bar = el("i", "cw-pbar");
-      bar.style.width = hab ? "0" : (pol.p[a] * 100).toFixed(1) + "%";
-      pc.appendChild(pn);
-      pc.appendChild(bar);
-      Y.p.push(pc);
-      Y.bars.push(bar);
-    }
-    Y.zlab = put(el("div", "cw-cap cw-c2-zcap", "REPRESENTATION"), 6, 2, 1, 2);
-    Y.elab = put(OB.html("div", "cw-cxl l", K.tag("E", null, "sm").outerHTML), 2, 1, 2, 3);
-    Y.thlab = put(el("div", "cw-cxl r cw-c2-w", "PREFERENCES"), 5, 29);
-    Y.plab = put(el("div", "cw-cxl r cw-c2-w", "PROBABILITIES"), 6, 29);
-    Y.eEls = [Y.elab].concat(Y.eh, Y.ic, Y.e[0], Y.e[1]);
-    Y.zEls = [Y.zlab].concat(Y.zh, Y.z.map(function (z) { return z.x; }));
-    Y.scrolls = scroller(wrap);
-    /* On a phone: the column of product a in view, near the right edge (the two numbers stay in view when they can). */
-    Y.focus = function (a) {
-      if (!Y.scrolls()) return;
-      var wr = wrap.getBoundingClientRect(), cr = Y.th[a].getBoundingClientRect();
-      wrap.scrollLeft = Math.max(0, wrap.scrollLeft + cr.right - wr.right + 24);
-    };
-    return Y;
-  }
   function grow(api, e, d, dur) { e.classList.add("ob-hide"); api.show(e, true, { delay: d, dur: dur || 700 }); }
   function bare(list, on) { list.forEach(function (e) { e.classList.toggle("ob-hide", !on); e.style.opacity = ""; }); }
   function bump(e) { if (OB.fx && OB.fx.bump) OB.fx.bump(e, 0.3, 360); }
@@ -6751,111 +7378,6 @@ html.fx-still .fx-bulbs i:nth-child(odd)::after { opacity: 1; }
       var P = this.parts;
       if (!P || api.beat !== L220.length - 1) { K.hand = null; return; }
       K.handOut("household", api.root, { lead: P.lead, map: P.X.M.el, srow: P.X.sr, score: P.X.S.el });
-    },
-  });
-
-  /* 240. From preferences to probabilities: cross 2 with the probabilities under the preferences. */
-  var best = 0;
-  /* 240 reached with Next from the last beat of scene 230 (cw-2c-stair.js): 230's view, laid over this one by K.handIn,
-     hands over. Its lead line and its numbers to learn fade; E, the example household's two numbers and its row of
-     preferences fly into cross 2 as blocks and take its sizes (K.stair.blockFly), the coupons' icons with them; the rest fades;
-     the labels and the heads come; then the probabilities, as when the scene is entered otherwise. */
-  var MZ1 = { m: "Z", rows: 1, cols: 2, v: function (r, c) { return POL1.z[c]; }, f: K.n2 };
-  var MT1 = { m: "T", rows: 1, cols: CW.N, v: function (r, a) { return W1.s[a] ? null : Math.round(POL1.theta[a] * 100) / 100; }, f: K.n2 };
-  function handIn240(P, H, api) {
-    var Y = P.Y, F = K.stair, e = H.part("e"), z0 = H.part("z0"), th0 = H.part("th0"), ic = H.part("ic"), sb = H.part("score");
-    api.fade(H.part("lead"), false, { dur: 250 });
-    if (sb) api.fade(sb, false, { dur: 400 });
-    if (F && e) F.blockFly(api, e, Y.e[0].concat(Y.e[1]), F.ME, { delay: 60, dur: 1100, nums: "keep", hide: [e] });
-    if (F && z0) F.blockFly(api, z0, Y.z.map(function (z) { return z.x; }), MZ1, { delay: 60, dur: 1100, nums: "keep", hide: [z0] });
-    if (F && th0) F.blockFly(api, th0, Y.th, MT1, { delay: 60, dur: 1100, nums: "keep", hide: [th0] });
-    if (F && ic) F.blockFly(api, ic, Y.ic, null, { delay: 60, dur: 1100, clone: true, hide: [ic] });
-    api.fade(H.el, false, { delay: 150, dur: 700 });
-    [Y.zlab, Y.elab, Y.thlab].concat(Y.eh, Y.zh).forEach(function (x) { grow(api, x, 1000, 500); });
-    P.lead.classList.add("ob-hide");
-    api.show(P.lead, true, { delay: 350, dur: 450 });
-  }
-  POL1.p.forEach(function (q, a) { if (q > POL1.p[best]) best = a; });
-  var L240 = [
-    "Softmax turns the preferences of the " + NC + " coupons into probabilities, as for Old Bessie.",
-    "The higher the preference, the higher the probability. The " + NC + " probabilities add up to 1.",
-  ];
-  OB.scene({
-    key: "probabilities", order: 240, title: "From preferences to probabilities", beats: L240.length,
-    build: function (root) {
-      root.classList.add("cw-root");
-      var P = this.parts = {};
-      P.lead = K.lead(root);
-      P.Y = cross2(W1.s, POL1);
-      root.appendChild(P.Y.el);
-      P.sum = el("div", "cw-psum cw-c2-sum", "SUM OF THE " + NC + " PROBABILITIES: 1.00");
-      root.appendChild(P.sum);
-    },
-    beat: function (k, api) {
-      var P = this.parts, Y = P.Y, go = K.live(api, k);
-      var H = k === 0 ? K.handIn(api, "stair", 2600) : null, d0 = H ? 1200 : 0;
-      K.say(P.lead, L240[k], H ? null : api);
-      bare(Y.zEls.concat(Y.eEls, Y.th, [Y.thlab], Y.p, [Y.plab]), true);
-      Y.th.forEach(function (c) { c.classList.remove("lit"); });
-      /* On a phone beat 0 shows the cross from its left end, whichever beat came before (beat 1 scrolls it). */
-      if (k === 0 && Y.scrolls()) Y.el.scrollLeft = 0;
-      if (go && k === 0) {
-        if (H) handIn240(P, H, api);
-        grow(api, Y.plab, d0 + 300);
-        Y.p.forEach(function (c, a) {
-          grow(api, c, d0 + 300 + 50 * a, 800);
-          if (Y.hab.indexOf(a) >= 0) return;
-          var bar = Y.bars[a], w = bar.style.width;
-          bar.style.width = "0";
-          api.at(d0 + 300 + 50 * (a + 1), function () { api.animate(1200, function (p) { bar.style.width = (parseFloat(w) * p).toFixed(1) + "%"; }, function () { bar.style.width = w; }); });
-        });
-      }
-      api.show(P.sum, k >= 1, K.opt(go && k === 1, 300));
-      Y.p[best].classList.toggle("ring", k >= 1);
-      Y.th[best].classList.toggle("ring", k >= 1);
-      if (k >= 1) Y.focus(best);
-    },
-  });
-
-  /* 250. The roulette. */
-  var L250 = [
-    "The roulette: one slice per coupon, as wide as its probability. Press Spin.",
-    "The roulette samples this week's coupon: " + K.name(A1) + ", whose probability is " + K.n2(POL1.p[A1]) + ".",
-    "Week 2 starts from a new state: " + K.name(A1) + " is a habit now. New two numbers, new preferences, new probabilities.",
-  ];
-  OB.scene({
-    key: "roulette", order: 250, title: "The roulette", beats: L250.length,
-    build: function (root) {
-      root.classList.add("cw-root");
-      var P = this.parts = {};
-      P.lead = K.lead(root);
-      P.T = K.Table([{ key: "ic", kind: "icon" }, { key: "p", kind: "prob" }], {});
-      P.T.el.appendChild(el("div", "cw-cap cw-tcap", "PROBABILITIES"));
-      root.appendChild(P.T.el);
-      var row = el("div", "cw-roulrow");
-      P.Wh = K.Wheel(270);
-      row.appendChild(P.Wh.el);
-      P.ticket = K.ticket(A1, "big");
-      row.appendChild(P.ticket);
-      root.appendChild(row);
-    },
-    beat: function (k, api) {
-      var P = this.parts, T = P.T, go = K.live(api, k), pol = k >= 2 ? POL2 : POL1, st = k >= 2 ? W2.s : W1.s;
-      K.say(P.lead, L250[k], api);
-      T.set("p", pol.p.map(function (q, a) { return st[a] ? null : q; }), K.n2);
-      var hab = [];
-      st.forEach(function (b, j) { if (b) hab.push(j); });
-      T.cls("ic", hab, "habit");
-      T.cls("p", k === 1 ? [A1] : [], "ring");
-      P.Wh.set(pol.p);
-      if (k === 1) {
-        if (go) { P.Wh.turn(0); P.Wh.spin(W1.u, api, { delay: 200, dur: 3600 }); } else P.Wh.rest(W1.u);
-        P.Wh.lit(A1);
-      } else { P.Wh.turn(0); P.Wh.lit(-1); }
-      api.show(P.ticket, k === 1, K.opt(go && k === 1, 3900));
-      if (k !== 1) P.ticket.classList.add("ob-hide");
-      if (go && k === 1 && OB.fx && OB.fx.burst) api.at(3900, function () { OB.fx.burst(P.ticket, "sparkle"); });
-      if (k === 0) api.nextLabel("Spin");
     },
   });
 })();
