@@ -423,7 +423,7 @@ sup { top: -0.55em; }
 .pj-xl { font-family: var(--px); font-weight: 700; font-size: 4.4px; text-anchor: middle; fill: var(--ink); }
 .pj-route { fill: none; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
 .pj-route.blue { stroke: #2F6BFF; }
-.pj-route.orange { stroke: var(--orange); transform: translate(-2.2px, 2.2px); }
+.pj-route.orange { stroke: var(--orange); }
 .pj-cust { fill: var(--yellow); stroke: var(--ink); stroke-width: 0.8; }
 .pj-pql { font-family: var(--px); font-weight: 700; font-style: italic; font-size: 4.4px; fill: var(--ink); text-anchor: middle; }
 .pj-chip.pj-blue { border-color: #2F6BFF; box-shadow: 0 3px 0 0 #2F6BFF; }
@@ -500,7 +500,10 @@ sup { top: -0.55em; }
 .pj-rc-v { font-weight: 700; font-size: calc(calc(12px * var(--tx)) * var(--fz, 1)); color: #C21848; }
 .pj-rc.flash { animation: pj-rflash 0.9s; }
 @keyframes pj-rflash { 0% { background: var(--yellow); transform: scale(1.18); } 100% { background: #FFFFFF; transform: scale(1); } }
-.pj-rc.sum { background: #FFF6D6; }
+.pj-rc { transition: background 0.3s, opacity 0.4s; }
+.pj-rc.sum { opacity: 0.28; }
+.pj-bumpg { animation: pj-bumpg 0.35s; }
+@keyframes pj-bumpg { 0% { transform: scale(1.06); } 100% { transform: scale(1); } }
 @media (max-width: 560px) { .pj-rcells { grid-template-columns: repeat(4, auto); } }
 </style>
 <style>/* pj-3actor.css */
@@ -528,6 +531,9 @@ sup { top: -0.55em; }
 .pj-ab.lit { background: var(--yellow); }
 .pj-ab.tick { animation: pj-tick 0.9s; }
 @keyframes pj-tick { 0% { background: var(--yellow); } 100% { background: #E9E0FB; } }
+.pj-arch .pj-ab.hot { background: var(--yellow); }
+.ob-arrow.pj-hot polyline { stroke: #C21848 !important; stroke-width: 5px; }
+.ob-arrow.pj-hot polygon { fill: #C21848 !important; }
 .pj-ab.data { grid-column: 1; grid-row: 1; }
 .pj-ab.enc { grid-column: 2; grid-row: 1; }
 .pj-ab.emb { grid-column: 3; grid-row: 1; }
@@ -605,6 +611,7 @@ sup { top: -0.55em; }
 .pj-pc-s { font-family: var(--px); font-size: calc(calc(10px * var(--tx)) * var(--fz, 1)); color: var(--ink2); white-space: nowrap; }
 .pj-pc-p { font-family: var(--px); font-weight: 700; font-size: calc(calc(15px * var(--tx)) * var(--fz, 1)); }
 .pj-pc.forced { background: #F1EDF8; border-style: dashed; box-shadow: none; }
+.pj-pc-r { font-family: var(--px); font-weight: 600; font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); color: #C21848; }
 .pj-pc.forced .pj-pc-p { font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); color: var(--ink2); font-weight: 600; padding: 2px 0; }
 .pj-pc.sure .pj-pc-p { color: var(--ink2); }
 .pj-pc.flash { animation: pj-flash 0.8s; }
@@ -648,19 +655,19 @@ sup { top: -0.55em; }
 /* pj-4pomo.css and part 5: parts 4 and 5 of the project 3 presentation (2026-12-11). */
 
 /* 400: the loop of REINFORCE. */
-.pj-loop { position: relative; width: calc(360px * var(--tx)); height: calc(300px * var(--tx)); max-width: 46vw; }
-.pj-loopc { position: absolute; inset: 12% 16%; z-index: 0; }
-.pj-loopc svg { width: 100%; height: 100%; overflow: visible; }
-.pj-loopc circle { fill: none; stroke: var(--pink); stroke-width: 3; stroke-dasharray: 5 4; }
-.pj-loopc path { fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.pj-lstep { position: absolute; z-index: 1; width: calc(150px * var(--tx)); display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+.pj-loop { display: grid; grid-template-columns: repeat(3, calc(136px * var(--tx))); grid-template-rows: auto calc(136px * var(--tx)) auto;
+  gap: calc(14px * var(--tx)); align-items: center; justify-items: center; }
+.pj-loopc { grid-column: 2; grid-row: 2; width: 100%; height: 100%; }
+.pj-loopc svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.pj-loopc circle { fill: none; stroke: var(--pink); stroke-width: 2.6; stroke-dasharray: 5 4; }
+.pj-loopc path { fill: none; stroke: var(--pink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pj-lstep { width: calc(136px * var(--tx)); box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
   background: #FFFFFF; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 0 var(--ink); transition: background 0.4s; }
-.pj-lstep.s0 { top: 0; left: 50%; translate: -50% 0; }
-.pj-lstep.s1 { top: 50%; right: 0; translate: 0 -50%; }
-.pj-lstep.s2 { bottom: 0; left: 50%; translate: -50% 0; }
-.pj-lstep.s3 { top: 50%; left: 0; translate: 0 -50%; }
+.pj-lstep.s0 { grid-column: 2; grid-row: 1; align-self: end; }
+.pj-lstep.s1 { grid-column: 3; grid-row: 2; justify-self: start; }
+.pj-lstep.s2 { grid-column: 2; grid-row: 3; align-self: start; }
+.pj-lstep.s3 { grid-column: 1; grid-row: 2; justify-self: end; }
 .pj-lstep.lit { background: var(--yellow); }
-.pj-lstep.ring { outline: 4px solid var(--pink); outline-offset: 4px; }
 .pj-lstep-n { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--ink); color: #FFFFFF; font-family: var(--sign); font-size: 12px;
   display: flex; align-items: center; justify-content: center; }
 .pj-lstep-t { font-size: calc(calc(11px * var(--tx)) * var(--fz, 1)); line-height: 1.25; }
@@ -714,7 +721,8 @@ sup { top: -0.55em; }
 .pj-nbtag { font-family: var(--sign); font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); background: var(--pink); color: #FFFFFF; border-radius: 999px; padding: 3px 10px; }
 
 @media (max-width: 560px) {
-  .pj-loop { width: 88vw; max-width: none; }
+  .pj-loop { grid-template-columns: repeat(3, 28vw); grid-template-rows: auto 28vw auto; gap: 6px; }
+  .pj-lstep { width: 28vw; padding: 5px; }
   .pj-grid td { width: 22px; height: 24px; font-size: 11px; }
   .pj-curve { width: 88vw; }
   .pj-cbars { gap: 4px; height: 180px; }
@@ -754,7 +762,7 @@ sup { top: -0.55em; }
 .pj-cbox-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pj-cbox-tag { white-space: nowrap; font-family: var(--sign); font-size: calc(calc(9px * var(--tx)) * var(--fz, 1)); letter-spacing: 0.05em;
   border: 2px solid var(--ink2); color: var(--ink2); border-radius: 999px; padding: 2px 10px 1px; }
-.pj-cbox-tag.you { background: var(--pink); border-color: var(--ink); color: #FFFFFF; }
+.pj-cbox-tag.you { background: none; border-color: transparent; box-shadow: none; padding: 0; letter-spacing: 0; font-family: sans-serif; font-size: calc(20px * var(--tx)); line-height: 1; }
 
 /* 510: training in practice. */
 .pj-prow { gap: 14px; align-items: stretch; flex-wrap: nowrap; }
@@ -2838,6 +2846,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       reach(0);
       var dur = o.dur || Math.max(1400, (path.length - 1) * (o.legMs || 700));
       return api.animate(dur, function (p) {
+        if (o.linear) p = unease(p);
         var d = p * total, pts = [path[0]].map(function (n) { return P[n][0] + "," + P[n][1]; });
         var x = P[path[0]][0], y = P[path[0]][1], dir = 0;
         for (var i = 0; i < seg.length; i++) {
@@ -2854,6 +2863,41 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       }, finish);
     };
     return M;
+  };
+
+  /* The engine eases every motion (core.js, ease); unease undoes it, for a van that drives at one speed. */
+  function unease(e) { return e < 0.5 ? Math.cbrt(e / 4) : 1 - Math.cbrt(2 * (1 - e)) / 2; }
+  K.unease = unease;
+
+  /* Flights of a copy of an element (the engine's fly, core.js) from a point of a map, or into the middle of another
+     element without hiding it. Each measures where it starts and lands when it starts, after o.delay; o.done runs at
+     the landing. */
+  function spot(x, y, w, h) {
+    var d = document.createElement("div");
+    d.style.cssText = "position:fixed;pointer-events:none;visibility:hidden;left:" + (x - w / 2) + "px;top:" + (y - h / 2) + "px;width:" + w + "px;height:" + h + "px";
+    document.body.appendChild(d);
+    return d;
+  }
+  function drop(d) { if (d && d.parentNode) d.parentNode.removeChild(d); }
+  K.flyPt = function (api, svg, pt, target, o) {
+    o = o || {};
+    target.classList.add("ob-hide");
+    api.at(o.delay || 0, function () {
+      var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, t = target.getBoundingClientRect();
+      var a = spot(r.left + (pt[0] - vb.x) / vb.width * r.width, r.top + (pt[1] - vb.y) / vb.height * r.height, t.width, t.height);
+      api.fly(a, target, { ghost: target, dur: o.dur || 650, arc: o.arc === undefined ? 18 : o.arc })
+        .then(function () { drop(a); target.classList.remove("ob-hide"); target.style.visibility = ""; if (o.done) o.done(); });
+    });
+  };
+  K.flyInto = function (api, src, dst, o) {
+    o = o || {};
+    api.at(o.delay || 0, function () {
+      var s = src.getBoundingClientRect(), d = dst.getBoundingClientRect();
+      var b = spot(d.left + d.width / 2, d.top + d.height / 2, s.width * 0.6, s.height * 0.6);
+      if (o.leave) src.classList.add(o.leave);
+      api.fly(src, b, { ghost: src, dur: o.dur || 650, arc: o.arc === undefined ? 30 : o.arc })
+        .then(function () { drop(b); if (o.done) o.done(); });
+    });
   };
 
   /* The van's load left: a gauge of CAP boxes. */
@@ -3003,7 +3047,6 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       K.say(P.lead, L100[k], api);
       api.show(P.arrows[1], k >= 1, K.opt(go, 200));
       api.show(P.tiles[2], k >= 1, K.opt(go, 500));
-      api.ring(P.tiles[2], k >= 1);
       if (go && k === 1) api.at(1700, function () { OB.fx && OB.fx.bump && OB.fx.bump(P.tiles[2]); });
     },
   });
@@ -3101,8 +3144,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
         '<defs><marker id="pj-ow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1E1442"/></marker></defs>' +
         '<g class="pj-roads">' +
         '<line x1="14" y1="60" x2="86" y2="60"/><line x1="86" y1="60" x2="86" y2="12"/><line x1="86" y1="12" x2="14" y2="12"/><line x1="14" y1="12" x2="14" y2="60"/></g>' +
-        '<line class="pj-oneway" x1="86" y1="52" x2="86" y2="20" marker-end="url(#pj-ow)"/>' +
-        '<text class="pj-rt" x="30" y="68">65 s</text><text class="pj-rt" x="92" y="49" text-anchor="start">72 s</text>' +
+        '<text class="pj-rt" x="50" y="68">65 s</text><text class="pj-rt" x="93.5" y="30.2" text-anchor="start">72 s</text>' +
         '<text class="pj-rt" x="50" y="7.5">84 s</text><text class="pj-rt" x="6" y="38" text-anchor="end">58 s</text>' +
         '<text class="pj-ow-t" x="80" y="22" text-anchor="end">ONE-WAY</text>';
       ["D", "A", "B", "C"].forEach(function (k) {
@@ -3112,6 +3154,8 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       P.pq = OB.svgEl("polyline", { points: pts(PATH_PQ), class: "pj-route blue" });
       P.qp = OB.svgEl("polyline", { points: pts(PATH_QP), class: "pj-route orange" });
       svg.appendChild(P.pq); svg.appendChild(P.qp);
+      /* The one-way arrow above the routes, so that the route from q, which runs on that street, does not hide it. */
+      svg.appendChild(OB.svgEl("line", { class: "pj-oneway", x1: 86, y1: 52, x2: 86, y2: 20, "marker-end": "url(#pj-ow)" }));
       P.dots = OB.svgEl("g", {});
       [["p", PQ.p, 0, -4], ["q", PQ.q, -6.5, 1.5]].forEach(function (d) {
         P.dots.appendChild(OB.svgEl("circle", { cx: d[1][0], cy: d[1][1], r: 2.4, class: "pj-cust" }));
@@ -3240,7 +3284,6 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       P.f.forEach(function (e, i) { api.show(e, true, K.opt(go && k === 0, 600 * i + 300)); });
       P.facts.classList.toggle("small", k >= 1);
       P.w.forEach(function (e, i) { api.show(e, k >= WAYS[i].b, K.opt(go && k === WAYS[i].b, 250 * (i % 2))); });
-      api.ring(P.w[3], k >= 3);
     },
   });
 })();
@@ -3407,7 +3450,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       tape.appendChild(K.cap("REWARDS COLLECTED"));
       var cells = el("div", "pj-rcells");
       P.rs = LEGS.map(function (r, i) {
-        var c = OB.html("div", "pj-rc", '<span class="pj-rc-n">' + OB.texIn("\\(r_{" + (i + 1) + "}\\)") + '</span><span class="pj-rc-v">−' + K.n(-r) + "</span>");
+        var c = OB.html("div", "pj-rc", '<span class="pj-rc-n">' + OB.texIn("\\(r_{" + (i + 1) + "}\\)") + '</span><span class="pj-rc-v">\u2212' + K.n(-r) + "</span>");
         cells.appendChild(c);
         return c;
       });
@@ -3427,7 +3470,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       paint(M, [0], false);
       M.van(0);
       api.show(P.f1, true);
-      api.show(P.f2, k >= 1, K.opt(go && k === 1, 400 * LEGS.length + 300));
+      api.show(P.f2, k >= 1, K.opt(go && k === 1, 380 * LEGS.length + 900));
       api.show(P.G.el, k >= 1, K.opt(go && k === 1, 200));
       P.G.el.classList.toggle("lit", k >= 2);
       P.rs.forEach(function (c) { c.classList.remove("flash", "sum"); });
@@ -3436,27 +3479,33 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
         for (var n = 1; n < N.N1; n++) M.cls(n, "done");
         P.rs.forEach(function (c) { api.show(c, true); });
         if (go && k === 1) {
+          /* Each reward flies into the box of the return, which adds it up. */
           P.G.set("0");
           P.rs.forEach(function (c, i) {
-            api.at(300 + 400 * i, function () {
-              P.rs.forEach(function (d, j) { d.classList.toggle("sum", j <= i); });
-              P.G.set(K.n(RUN[i]).replace("-", "−"));
-            });
+            K.flyInto(api, c, P.G.v, { delay: 500 + 380 * i, dur: 700, leave: "sum", done: function () {
+              P.G.set(K.n(RUN[i]).replace("-", "\u2212"));
+              P.G.el.classList.remove("pj-bumpg"); void P.G.el.offsetWidth; P.G.el.classList.add("pj-bumpg");
+            } });
           });
         } else {
           P.rs.forEach(function (c) { c.classList.add("sum"); });
-          P.G.set(K.n(RUN[RUN.length - 1]).replace("-", "−"));
+          P.G.set(K.n(RUN[RUN.length - 1]).replace("-", "\u2212"));
         }
         return;
       }
       P.G.set("");
       P.rs.forEach(function (c) { api.show(c, !go); });
+      /* The van drives at one speed; at the end of each drive its reward flies from the middle of the drive into its
+         place in the row. */
       M.drive(api, TOUR, {
-        live: go, legMs: 1100,
+        live: go, legMs: 1150, linear: true,
         onNode: function (i) {
           var n = TOUR[i];
           if (n) M.cls(n, "done");
-          if (i > 0) { var c = P.rs[i - 1]; api.show(c, true); c.classList.remove("flash"); void c.offsetWidth; if (go) c.classList.add("flash"); }
+          if (i < 1) return;
+          var a = N.PTS[TOUR[i - 1]], b = N.PTS[n];
+          if (go) K.flyPt(api, M.svg, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], P.rs[i - 1], { dur: 700 });
+          else api.show(P.rs[i - 1], true);
         },
       });
     },
@@ -3555,11 +3604,16 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
     var sd = F[0].map(function (_, c) { return Math.sqrt(F.reduce(function (s, f) { return s + (f[c] - m[c]) * (f[c] - m[c]); }, 0) / F.length) || 1; });
     return F.map(function (f) { return f.map(function (x, c) { return (x - m[c]) / sd[c]; }); });
   })();
-  var STEPMS = 1500;
+  var STEPMS = 1150;
+  var B0 = BUILD[0];
   var L310 = [
     "The actor has two parts. The <b>encoder</b> reads the node data (13 numbers per node) and the cost matrix, and gives one <b>embedding</b> per node. Once per instance.",
     "The <b>decoder</b> runs at every step. From the embeddings, the state (where the van is, the load left, the mask) and the costs of the next drives, it gives every stop a probability.",
-    "Sample a stop: the environment updates the state, and the new state goes back into the decoder. The tour grows one stop at a time; the encoder does not run again.",
+    "One step, slowly. The van is at customer 2 with " + B0.rem + " boxes left. The decoder reads the embeddings, this state and the costs of the next drives...",
+    "...and gives every stop a probability. Customer 2 is already served, so it is masked: 0.",
+    "A stop is sampled: customer " + B0.a + ", with probability " + B0.p[B0.a].toFixed(2) + ". The environment steps: the van drives there, and the load left drops to " + BUILD[1].rem + ".",
+    "The new state goes back into the decoder, and the loop starts again.",
+    "Again and again, one stop at a time, until every customer is served and the van is back. The encoder never runs again.",
     "The next three scenes open the boxes. The visualization page steps through every number.",
   ];
   OB.scene({
@@ -3567,6 +3621,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
     build: function (root) {
       root.classList.add("pj-root");
       var P = this.parts = {};
+      P.root = root;
       P.lead = K.lead(root);
       var g = el("div", "pj-arch");
       function box(cls, title, sub) {
@@ -3611,15 +3666,23 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       root.appendChild(P.link);
     },
     leave: function (api) { api.unarrow(); },
-    shown: function (P, j, plain) {
+    /* The state after j decisions, on the map and in the load left. */
+    stateAt: function (P, j) {
       var S = BUILD[j], M = P.map;
       M.clearTrails(); M.clsAll("");
       M.trail(S.path, "r1"); M.van(S.path[S.path.length - 1]);
       S.path.forEach(function (n) { if (n) M.cls(n, "done"); });
-      var Q = S.p ? S : BUILD[j - 1], pick = !plain;
-      P.bars.set(Q.p, { max: 1, cls: Q.p.map(function (p, n) { return Q.why[n] ? "off" : pick && n === Q.a ? "pick" : ""; }) });
-      if (S.p && pick) { M.trail([S.path[S.path.length - 1], S.a], "cand"); M.cls(S.a, "pick"); }
       P.load.innerHTML = "load left <b>" + S.rem + "</b>";
+    },
+    /* The probabilities of decision j, the sampled stop marked when pick. */
+    barsAt: function (P, j, pick, still) {
+      var Q = BUILD[j];
+      P.bars.set(Q.p, { max: 1, still: still, cls: Q.p.map(function (p, n) { return Q.why[n] ? "off" : pick && n === Q.a ? "pick" : ""; }) });
+    },
+    /* Light the parts of the loop that work now: boxes by class, arrows by their ids. */
+    hot: function (P, boxes, arrows) {
+      [P.dec, P.prob, P.state].forEach(function (b) { b.classList.toggle("hot", boxes.indexOf(b) >= 0); });
+      P.root.querySelectorAll(".ob-arrow").forEach(function (a) { a.classList.toggle("pj-hot", arrows.indexOf(a.getAttribute("data-id")) >= 0); });
     },
     beat: function (k, api) {
       var P = this.parts, go = K.live(api, k), self = this;
@@ -3627,7 +3690,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       var phone = window.matchMedia("(max-width: 560px)").matches;
       [P.dec, P.prob, P.state].forEach(function (b) { api.show(b, k >= 1, K.opt(go && k === 1, 300)); });
       P.vecs.forEach(function (v, i) { if (go && k === 0) api.show(v, false); api.show(v, true, K.opt(go && k === 0, 1300 + 140 * i)); });
-      api.show(P.link, k >= 3, K.opt(go, 200));
+      api.show(P.link, k >= 7, K.opt(go, 200));
       P.enc.classList.toggle("lit", k === 0);
       P.dec.classList.toggle("lit", k === 1);
       var A = [
@@ -3638,25 +3701,42 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
         ["a5", P.cost, P.inC, 1, { from: "right", to: "bottom", elbow: true, label: "step costs", labelAt: 0.3 }],
         ["a6", P.state, P.inS, 1, { from: "left", to: "bottom", elbow: true, label: "state", labelAt: 0.3 }],
         ["a7", P.dec, P.prob, 1, {}],
-        ["a8", P.prob, P.state, 2, { from: "bottom", to: "top", label: "sample, step", color: "#C21848" }],
+        ["a8", P.prob, P.state, 1, { from: "bottom", to: "top", label: "sample, step" }],
       ];
       if (phone) A = A.filter(function (a) { return ["a2", "a5", "a6"].indexOf(a[0]) < 0; });
       A.forEach(function (a) {
         if (k >= a[3]) api.arrow(a[0], a[1], a[2], Object.assign({ rest: !(go && k === a[3]) }, a[4]));
         else api.unarrow(a[0]);
       });
-      var last = BUILD.length - 1;
-      if (k < 2) { this.shown(P, 0, true); return; }
-      if (go && k === 2) {
-        this.shown(P, 0);
-        for (var j = 1; j <= last; j++) (function (j) {
-          api.at(1000 + STEPMS * j, function () {
-            self.shown(P, j);
-            P.dec.classList.remove("tick"); void P.dec.offsetWidth;
-            if (j < last) P.dec.classList.add("tick");
-          });
+      var last = BUILD.length - 1, IN = ["a4", "a5", "a6"];
+      this.hot(P, [], []);
+      if (k <= 2) {
+        this.stateAt(P, 0);
+        P.bars.set(B0.p.map(function () { return 0; }), { max: 1, still: true });
+        if (k === 2) this.hot(P, [P.dec], IN);
+        return;
+      }
+      if (k === 3) { this.stateAt(P, 0); this.barsAt(P, 0, false, !go); this.hot(P, [P.prob], ["a7"]); return; }
+      if (k === 4) {
+        this.barsAt(P, 0, true, true); this.hot(P, [P.state], ["a8"]);
+        if (go) { this.stateAt(P, 0); P.map.trail([2, B0.a], "cand"); P.map.cls(B0.a, "pick"); api.at(900, function () { self.stateAt(P, 1); }); }
+        else this.stateAt(P, 1);
+        return;
+      }
+      if (k === 5) { this.stateAt(P, 1); this.barsAt(P, 0, true, true); this.hot(P, [P.dec], ["a6"]); return; }
+      if (k === 6 && go) {
+        /* The rest of the tour: each decision lights the decoder, then the probabilities, then the state. */
+        this.stateAt(P, 1); this.barsAt(P, 0, true, true);
+        for (var j = 1; j < last; j++) (function (j) {
+          var t = 300 + STEPMS * (j - 1);
+          api.at(t, function () { self.hot(P, [P.dec], IN); });
+          api.at(t + 350, function () { self.barsAt(P, j, true); self.hot(P, [P.prob], ["a7"]); });
+          api.at(t + 750, function () { self.stateAt(P, j + 1); self.hot(P, [P.state], ["a8"]); });
         })(j);
-      } else this.shown(P, last);
+        api.at(300 + STEPMS * (last - 1), function () { self.hot(P, [], []); });
+        return;
+      }
+      this.stateAt(P, last); this.barsAt(P, last - 1, true, true);
     },
   });
 
@@ -3862,15 +3942,19 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       row.appendChild(P.map.svg);
       var side = el("div", "pj-col pj-pside");
       var chips = el("div", "pj-pchips");
+      /* One box per drive: the drive, its reward, and the probability with which the actor sampled it (the first
+         drive is forced). */
+      function rew(j) { return '<div class="pj-pc-r">r ' + "\u2212" + K.n(N.COST[TP[j]][TP[j + 1]]) + "</div>"; }
       var f = el("div", "pj-pc forced");
-      f.innerHTML = '<div class="pj-pc-s">0 &rarr; ' + TP[1] + '</div><div class="pj-pc-p">forced</div>';
+      f.innerHTML = '<div class="pj-pc-s">0 &rarr; ' + TP[1] + "</div>" + rew(0) + '<div class="pj-pc-p">forced</div>';
       chips.appendChild(f);
-      P.chips = TS.map(function (s, j) {
+      P.chips = [f].concat(TS.map(function (s, j) {
         var c = el("div", "pj-pc" + (s.p[s.a] > 0.995 ? " sure" : ""));
-        c.innerHTML = '<div class="pj-pc-s">' + TP[j + 1] + " &rarr; " + (s.a === 0 ? "D" : s.a) + '</div><div class="pj-pc-p">' + s.p[s.a].toFixed(2) + "</div>";
+        c.innerHTML = '<div class="pj-pc-s">' + TP[j + 1] + " &rarr; " + (s.a === 0 ? "D" : s.a) + "</div>" + rew(j + 1) +
+          '<div class="pj-pc-p">p ' + s.p[s.a].toFixed(2) + "</div>";
         chips.appendChild(c);
         return c;
-      });
+      }));
       side.appendChild(chips);
       P.prod = OB.html("div", "pj-box pj-formula", OB.tex("p(\\tau_2) = \\prod_t \\pi(a_t \\mid s_t) = " + PT.toFixed(4)));
       P.log = OB.html("div", "pj-box pj-formula", OB.tex("\\log p(\\tau_2) = \\sum_t \\log \\pi(a_t \\mid s_t) = " + LP.toFixed(2)));
@@ -3886,10 +3970,13 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       M.clearTrails();
       M.clsAll("");
       if (go && k === 0) {
+        /* The van drives at one speed; at the end of each drive its box flies from the middle of the drive. */
         M.van(0);
         P.chips.forEach(function (c) { c.classList.add("ob-hide"); });
-        M.drive(api, TP, { legMs: 450, cls: "r1", onNode: function (j) {
-          if (j >= 2 && P.chips[j - 2]) { api.show(P.chips[j - 2], true); P.chips[j - 2].classList.add("flash"); }
+        M.drive(api, TP, { legMs: 900, linear: true, cls: "r1", onNode: function (j) {
+          if (j < 1 || !P.chips[j - 1]) return;
+          var a = N.PTS[TP[j - 1]], b = N.PTS[TP[j]];
+          K.flyPt(api, M.svg, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], P.chips[j - 1], { dur: 650 });
         } });
       } else {
         M.trail(TP, "r1"); M.van(0);
@@ -4052,7 +4139,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
       var start = performance.now() - DUR * mv.u / (U - 1);
       function tick(now) {
         if (!mv.playing) return;
-        var u = Math.min(U - 1, Math.floor((U - 1) * (now - start) / DUR));
+        var u = Math.max(0, Math.min(U - 1, Math.floor((U - 1) * (now - start) / DUR)));
         if (u !== mv.u || u === 0) self.render(u);
         if (u >= U - 1) { self.stop(); return; }
         mv.raf = requestAnimationFrame(tick);
@@ -4130,7 +4217,14 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
         loop.appendChild(b);
         return b;
       });
-      loop.appendChild(OB.html("div", "pj-loopc", '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/><path d="M50 12 l5 4 l-5 4" /></svg>'));
+      /* The circle in the middle cell of a 3 x 3 grid, the four steps around it at the same distance; a chevron at
+         each diagonal shows the way round, clockwise. */
+      var chev = [45, 135, 225, 315].map(function (deg) {
+        var t = deg * Math.PI / 180, x = 50 + 44 * Math.sin(t), y = 50 - 44 * Math.cos(t), tx = Math.cos(t), ty = Math.sin(t), nx = -ty, ny = tx;
+        return "M" + (x - 4 * tx + 4 * nx).toFixed(1) + " " + (y - 4 * ty + 4 * ny).toFixed(1) + " L" + (x + 2 * tx).toFixed(1) + " " + (y + 2 * ty).toFixed(1) +
+          " L" + (x - 4 * tx - 4 * nx).toFixed(1) + " " + (y - 4 * ty - 4 * ny).toFixed(1);
+      }).join(" ");
+      loop.appendChild(OB.html("div", "pj-loopc", '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="' + chev + '" /></svg>'));
       row.appendChild(loop);
       P.q = el("div", "pj-col pj-side");
       P.f = OB.html("div", "pj-box pj-formula", OB.tex("\\theta \\leftarrow \\theta + \\alpha \\, R(\\tau) \\, \\nabla_\\theta \\log p_\\theta(\\tau)"));
@@ -4143,16 +4237,10 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
     beat: function (k, api) {
       var P = this.parts, go = K.live(api, k);
       K.say(P.lead, L400[k], api);
-      P.steps.forEach(function (b, i) {
-        b.classList.remove("lit");
-        if (go && k === 0) api.at(500 + 700 * i, function () { P.steps.forEach(function (c) { c.classList.remove("lit"); }); b.classList.add("lit"); });
-      });
-      if (k === 0 && !go) P.steps[3].classList.add("lit");
-      if (k === 0 && go) api.at(500 + 700 * 4, function () { P.steps.forEach(function (c) { c.classList.remove("lit"); }); P.steps[3].classList.add("lit"); });
       api.show(P.f, k >= 1, K.opt(go, 300));
       api.show(P.up, k >= 1, K.opt(go, 900));
       api.show(P.dn, k >= 1, K.opt(go, 1200));
-      P.steps[3].classList.toggle("ring", k >= 1);
+      P.steps[3].classList.toggle("lit", k >= 1);
     },
   });
 
@@ -4349,7 +4437,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
     ["train", "TRAIN", "baseline, advantages, loss, optimizer step", true],
   ];
   var L505 = [
-    "In the notebook the pieces of this presentation become four pieces of code. Three of them you write, in part 4.",
+    "In the notebook the pieces of this presentation become four pieces of code. Three of them, marked \uD83C\uDFAF, you write, in part 4.",
     "The actor reads the group state and picks the next stop of every tour; the environment's <b>step()</b> moves the vans and updates the state. Until every tour is done.",
     "Then the environment hands over the rewards, and <b>TRAIN</b> makes the update. Solving reuses the same loop: the most likely stop, no update.",
   ];
@@ -4365,7 +4453,7 @@ window.OB.pjnet = { PTS: PTS, DEM: DEM, CAP: CAP, NC: NC, N1: N1, MAXD: MAXD, D:
         var d = el("div", "pj-box pj-cbox " + b[0]);
         var h = el("div", "pj-cbox-h");
         h.appendChild(el("div", "pj-cbox-t", b[1]));
-        h.appendChild(el("div", "pj-cbox-tag" + (b[3] ? " you" : ""), b[3] ? "YOU WRITE IT" : "GIVEN"));
+        h.appendChild(el("div", "pj-cbox-tag" + (b[3] ? " you" : ""), b[3] ? "\uD83C\uDFAF" : "GIVEN"));
         d.appendChild(h);
         d.appendChild(el("div", "pj-cbox-s", b[2]));
         g.appendChild(d);
